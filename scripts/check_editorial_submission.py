@@ -85,7 +85,7 @@ def readiness_errors(copies, date, root=ROOT, purpose="release"):
     if purpose == 'reserve':
         # Reserve PRs never trigger collection/publication or change a persisted session.
         unpublished = [c for c in copies if c['id'] not in published_ids and canonicalize_url(c['source_url']) not in published_urls]
-        return [] if unpublished else ['reserve review contains no unpublished articles']
+        return [] if unpublished and len(unpublished) == len(copies) else ['reserve review must contain only unpublished articles']
     if len(eligible) < floor:
         errors.append(f'unpublished reviewed articles={len(eligible)} below fallback floor={floor}; keep PR draft')
     if (root / 'data/publish' / f'{date}.done.json').exists():
@@ -98,9 +98,27 @@ def readiness_errors(copies, date, root=ROOT, purpose="release"):
 def immutable_submission(path, data, prior, read_previous):
     if path in prior:
         raise ReviewError('merged editorial review is immutable')
-    for old in prior:
-        if old.endswith('.json') and read_previous(old).get('source_run_id') == data['source_run_id']:
+    previous = [(old, read_previous(old)) for old in prior if old.endswith('.json')]
+    same_run = [(old, d) for old, d in previous if d.get('source_run_id') == data['source_run_id']]
+    if not data.get('supplements'):
+        if same_run:
             raise ReviewError('source Collector run already submitted')
+        return
+    expected = f'data/editorial-reviews/{data["date"]}-{data["source_run_id"]}-supplement.json'
+    if (path != expected or data.get('purpose') != 'reserve' or len(same_run) != 1
+            or same_run[0][0] != data['supplements']):
+        raise ReviewError('only one reserve supplement to an existing original review is allowed')
+    parent = same_run[0][1]
+    if (parent.get('supplements') or parent.get('purpose') != 'reserve'
+            or any(parent.get(k) != data.get(k) for k in ('date', 'source_head_sha', 'reviewer'))):
+        raise ReviewError('supplement parent purpose/provenance mismatch')
+    ids, urls = set(), set()
+    for _, old in previous:
+        ids.update(old.get('items', {}))
+        urls.update(canonicalize_url(r.get('source_url', '')) for r in old.get('items', {}).values())
+    new_ids, new_urls = set(data['items']), [canonicalize_url(r.get('source_url', '')) for r in data['items'].values()]
+    if new_ids & ids or set(new_urls) & urls or len(set(new_urls)) != len(new_urls):
+        raise ReviewError('supplement contains already submitted or duplicate article IDs/URLs')
 
 
 def main():

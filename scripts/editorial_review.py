@@ -35,7 +35,7 @@ def read_review(date, root=ROOT):
 def read_review_file(path, date=None):
     """Immutable daily release or a separate reserve batch bound to its run."""
     path = Path(path)
-    match = re.fullmatch(r'(20\d{2}-\d{2}-\d{2})(?:-([1-9][0-9]*))?\.json', path.name)
+    match = re.fullmatch(r'(20\d{2}-\d{2}-\d{2})(?:-([1-9][0-9]*)(-supplement)?)?\.json', path.name)
     if not match or (date is not None and date != match[1]):
         raise ReviewError('invalid editorial review filename/date')
     date = match[1]
@@ -53,6 +53,12 @@ def read_review_file(path, date=None):
             raise ReviewError('editorial review schema/date/provenance invalid')
         if match[2] and (data.get('purpose') != 'reserve' or data['source_run_id'] != int(match[2])):
             raise ReviewError('supplemental file must be reserve bound to filename run')
+        if bool(match[3]) != bool(data.get('supplements')):
+            raise ReviewError('supplement filename and parent review must agree')
+        if match[3] and data['supplements'] not in (
+                f'data/editorial-reviews/{date}.json',
+                f'data/editorial-reviews/{date}-{data["source_run_id"]}.json'):
+            raise ReviewError('supplement must name the original review of the same date')
         return data
     except ReviewError:
         raise
