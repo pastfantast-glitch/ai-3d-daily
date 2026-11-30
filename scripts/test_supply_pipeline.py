@@ -7,11 +7,11 @@ import tempfile
 import unittest
 import zipfile
 from unittest.mock import patch
-from test_editorial_review import article, envelope, candidate, DATE
+from test_editorial_review import article, envelope, candidate, record, DATE
 import editorial_review as review
 from editorial_reserve import approved_reserve, reserve_seeds
 from reader_quality import reader_errors
-from check_editorial_submission import packet_from_zip, readiness_errors
+from check_editorial_submission import packet_from_zip, readiness_errors, immutable_submission
 from handoff_diagnostics import save_failure, recovery_error
 import daily_release_status as status
 
@@ -68,6 +68,57 @@ class SupplyTests(unittest.TestCase):
         with self.assertRaisesRegex(review.ReviewError,'already submitted'):
             immutable_submission('new.json',release,prior,lambda _:release)
         immutable_submission('new.json',{'source_run_id':456},prior,lambda _:release)
+
+    def test_one_append_only_reserve_supplement_and_next_day_adoption(self):
+        a=article(); parent=envelope(a); parent['purpose']='reserve'
+        old=f'data/editorial-reviews/{DATE}.json'
+        extra=article(); extra.update(id='extra',source_url='https://example.com/extra')
+        data=envelope(extra); data.update(purpose='reserve',supplements=old)
+        path=f'data/editorial-reviews/{DATE}-123-supplement.json'
+        immutable_submission(path,data,[old],lambda _:parent)
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); (root/old).parent.mkdir(parents=True)
+            (root/old).write_text(json.dumps(parent),encoding='utf-8')
+            (root/path).write_text(json.dumps(data),encoding='utf-8')
+            self.assertEqual(review.read_review_file(root/path),data)
+            self.assertEqual(len(reserve_seeds(root,'2026-10-16',[{'id':'example','base_url':'https://example.com'}])),2)
+            c=candidate(extra); self.assertIsNotNone(review.candidate_copy(c,'2026-10-16',root)[0])
+            c['meta']['article_evidence']['blocks'][0]['text']='changed'
+            self.assertTrue(review.candidate_copy(c,'2026-10-16',root)[1])
+        for changes in ({'purpose':'release'},{'source_head_sha':'b'*40},{'date':'2026-10-16'},
+                        {'supplements':'data/editorial-reviews/other.json'}):
+            with self.assertRaises(review.ReviewError):
+                immutable_submission(path,{**data,**changes},[old],lambda _:parent)
+        with self.assertRaises(review.ReviewError):
+            immutable_submission(path,data,[],lambda _:None)
+        with self.assertRaises(review.ReviewError):
+            immutable_submission(path,data,[old,path],lambda p:parent if p==old else data)
+        with self.assertRaises(review.ReviewError):
+            immutable_submission(path.replace('-supplement','-supplement-2'),data,[old,path],lambda p:parent if p==old else data)
+        for items in ({'fixture':record(extra)}, {'extra':record(a)},
+                      {'extra':record(extra),'another':record(extra)}):
+            with self.assertRaisesRegex(review.ReviewError,'duplicate'):
+                immutable_submission(path,{**data,'items':items},[old],lambda _:parent)
+        with self.assertRaises(review.ReviewError):
+            immutable_submission(path,data,[old],lambda _:{**parent,'purpose':'release'})
+
+    def test_supplement_schema_requires_parent_and_exact_filename(self):
+        data=envelope(article()); data['purpose']='reserve'
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/f'{DATE}-123-supplement.json'
+            path.write_text(json.dumps(data))
+            with self.assertRaises(review.ReviewError): review.read_review_file(path)
+            data['supplements']=f'data/editorial-reviews/{DATE}.json'
+            wrong=Path(td)/f'{DATE}-123.json'; wrong.write_text(json.dumps(data))
+            with self.assertRaises(review.ReviewError): review.read_review_file(wrong)
+
+    def test_reserve_cannot_mix_published_and_unpublished(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);a=article();extra={**a,'id':'extra','source_url':'https://example.com/extra'}
+            for folder in ['data/daily','data/publish']:(root/folder).mkdir(parents=True)
+            (root/f'data/daily/{DATE}.json').write_text(json.dumps({'items':[a]}))
+            (root/f'data/publish/{DATE}.done.json').write_text('{}')
+            self.assertTrue(readiness_errors([a,extra],DATE,root,purpose='reserve'))
 
     def test_old_source_cannot_be_reviewed_or_reused_as_reserve(self):
         a=article();a['source_published_at']='2025-10-14';data=envelope(a)

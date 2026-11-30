@@ -4,6 +4,12 @@
 
 ## 排程審稿交接（2026-11-23 更新）
 
+### 2026-11-30：一次性備稿補交（取代下文同 run 絕對禁止補交的舊限制）
+
+站主授權同一 genuine Collector 的原始 reserve PR 合併後，僅再補交一次尚未提交的文章。使用 `data/editorial-reviews/YYYY-MM-DD-RUN_ID-supplement.json`，`purpose=reserve`，`supplements` 明確指向已合併原檔；原檔、來源 run/head/date/reviewer 皆不可改。不得補交 release 或補交檔的補交。CI 對 current base 拒絕已存在檔案、第三批、重複 ID／canonical URL、已發布文章與來源身分差異；同批仍至多 40 篇，原 artifact/run、六項核對及品質門檻全數保留。標題只能用 `[editorial-reserve]`，不得啟動新的 Collector 或重開日報。
+
+補交使用固定本機目錄 `.editorial-work/supplements/` 下的同日期/run checkpoint；先核對原 PR 確實合併且補交未提交，再用原封不動的官方 packet/run 初始化。只審原 checkpoint 尚未處理且未提交的文章，保存原 checkpoint 不重寫；以同一補交 checkpoint 接續、每篇兩輪上限。不要因原 checkpoint 還有 pending 就建立第三批。補交完成後同 run 只追蹤既有兩個 PR，不再提交。每日任務優先完成本批核對再一次提交，避免把逐篇提交當作不限次數的入庫方式。
+
 ### 2026-11-30：來源計畫與結束前交接檢查
 
 待審與手動推薦網址在已排定來源內優先擷取，不直接增加初始來源清單。來源輪替與 bounded refill 共用原有 deterministic plan；未排入本次來源的網址保留佇列，不能冒稱已檢查。空值的 URL／endpoint observations 只視為沒有觀測，不代表來源成功，也不得清掉既有待審證據綁定。
