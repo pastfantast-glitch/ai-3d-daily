@@ -1,0 +1,467 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "reserve",
+  "source_run_id": 46335139906,
+  "source_head_sha": "b2597848180a0ded8a2525e15b5df145a2985e50",
+  "items": {
+    "80-level-beautiful-shimmering-veil-in-blender-inspired-by-foundatio-743ebe150cf4628e": {
+      "title": "Blender 粒子光幕案例：以幾何節點重現《基地》片頭的流動旗幟",
+      "summary": "scorching_crab 以《鳴潮》的 Aemeath 與 Rover 為主題，製作受《基地》片頭啟發的發光粒子旗幟。作者說明閃爍來自粒子材質的鏡面反射，粒子形狀則透過幾何節點中的模擬節點生成；報導另連結 Marinko Tambur 的 Blender 4.5 教學。",
+      "content_kind": "practice",
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "粒子形狀與反光分開處理",
+          "text": "作者將兩個視覺來源分開說明：幾何節點中的模擬節點產生粒子形狀，粒子材質的鏡面反射形成閃爍效果。由此推論，拆解這個案例時應區分模擬生成的形狀與材質呈現的高光，兩者共同構成畫面中的光幕。",
+          "evidence_refs": [
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "從片頭參考轉化為遊戲致敬作品",
+          "text": "這件作品把《基地》片頭的粒子旗幟視覺，轉為呈現《鳴潮》兩名角色情感連結的致敬案例。製作上的推論是：同一種流動光幕語彙可服務不同題材；原文並未提供可直接套用到其他角色的專案模板。",
+          "evidence_refs": [
+            "p002",
+            "p004"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "教學版本與實作資訊邊界",
+          "text": "報導連結的 Marinko Tambur 旗幟教學使用 Blender 4.5，可作為理解效果的入口。文章只概述材質反射與模擬節點，沒有列出節點參數、粒子數或效能測量，無法由此保證其他場景的運算成本。",
+          "evidence_refs": [
+            "p003",
+            "p004"
+          ]
+        }
+      ],
+      "source_url": "https://80.lv/articles/beautiful-shimmering-veil-in-blender-inspired-by-foundation-title-sequence",
+      "source_published_at": "2026-11-27",
+      "source_evidence_sha256": "650a24756b2c4376f79d02d5f88ce565357696942329c76b935119554ad9579e",
+      "reviewed_on": "2026-11-30",
+      "evidence_refs": [
+        "p003",
+        "p002",
+        "p004"
+      ],
+      "analysis_level": "BRIEF",
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p003",
+          "p002",
+          "p004"
+        ]
+      }
+    },
+    "80-level-hurricane-new-multi-solver-physics-engine-for-blender-8c12e3b63d6ebb22": {
+      "title": "Hurricane 模擬工具：在 Blender 以混合求解器處理多種材質互動",
+      "summary": "這篇 2026 年 7 月報導介紹 BeFX Studios 的 Hurricane：透過 DDR 與 XPBD 混合求解器，在同一系統模擬流體、布料、柔體與砂粒等材料，並提供 HEL 腳本及幾何節點整合。報導當時版本使用 CPU，GPU 與更多求解器則列為後續計畫。",
+      "content_kind": "practice",
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "混合求解器與粒子腳本控制",
+          "text": "Hurricane 以 DDR 與 XPBD 混合求解器處理不同材料，讓流體、布料、柔體與顆粒在同一模擬內互動。內建的 HEL 腳本系統可在 Blender 中編寫程式，即時控制及操作粒子模擬；原文將其彈性類比 Houdini 的 VEX。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "以模板與幾何節點作為起點",
+          "text": "工具與 Blender 幾何節點整合，並附範例場景、預寫 HEL 腳本及最佳化著色器作為模擬起點。製作上的推論是，使用者可先從既有模板理解粒子控制，再調整腳本；文章沒有量化這樣能節省多少製作時間。",
+          "evidence_refs": [
+            "p004"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "CPU 現況與 GPU 路線圖需分開",
+          "text": "以 2026 年 7 月這篇報導為準，Hurricane 當時在 CPU 執行並針對多核心處理器最佳化。GPU 上的物理、網格與白水效果，以及進一步的 FLIP、MPM 求解器都是開發計畫，本文沒有證據證明它們已在後續版本交付。",
+          "evidence_refs": [
+            "p005",
+            "p007"
+          ]
+        }
+      ],
+      "source_url": "https://80.lv/articles/hurricane-new-multi-solver-physics-engine-for-blender",
+      "source_published_at": "2026-07-16",
+      "source_evidence_sha256": "921096573e3dfbce31a2ac4c55e41a4952ef56ccaba13e47a4c4dbf5882522d5",
+      "reviewed_on": "2026-11-30",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p007"
+      ],
+      "analysis_level": "BRIEF",
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p007"
+        ]
+      }
+    },
+    "3dnchu-texture-studio-46bdc3ab6ee14ca9": {
+      "title": "Texture Studio：整合直接繪製、節點材質與 GPU 烘焙的 Windows 工具",
+      "summary": "這篇 2026 年 7 月報導介紹 Texture Studio：可在模型或 UV 上直接繪製，並提供圖層、遮罩、程序材質節點與 GPU 烘焙。原文列出買斷及可商用授權、免費展示版；當時的早鳥優惠有明確期限，不能當成現在仍有效的售價。",
+      "content_kind": "practice",
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "繪製與程序紋理並列",
+          "text": "工具可直接在 3D 模型或 UV 上作畫，提供多種筆刷、左右對稱、圖層與遮罩，另外以節點建立程序紋理。原文列出 57 種智慧材質與 48 種智慧遮罩，並包含生成器、濾鏡與雜訊功能。",
+          "evidence_refs": [
+            "p003",
+            "p004",
+            "p005",
+            "p006"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "從素材匯入銜接烘焙與輸出",
+          "text": "原文列出的匯入格式包含 FBX、OBJ、glTF 與 PSD；GPU 烘焙涵蓋 AO、曲率、厚度、法線及高模轉低模。也列出 Unity、UE、Blender、Maya 與 VRChat 的輸出方向，可作為評估既有貼圖工作流程介接範圍的功能清單。",
+          "evidence_refs": [
+            "p007",
+            "p009",
+            "p010"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "區分上市資料與現行價格",
+          "text": "來源介紹的是 Windows 買斷版本，並表示可商用且有免費展示版。文中優惠明列截止日為 7 月 17 日，因此只能視為當時的上市資訊；文章沒有提供實際大型資產的烘焙時間或相容性測試結果。",
+          "evidence_refs": [
+            "p001",
+            "p013",
+            "p014",
+            "p015",
+            "p016"
+          ]
+        }
+      ],
+      "source_url": "https://3dnchu.com/archives/texture-studio",
+      "source_published_at": "2026-07-12",
+      "source_evidence_sha256": "9c525a098dcd6632ba6e6b5c2183f21e11c508392c9d92d8ae5f1806b6e92ffc",
+      "reviewed_on": "2026-11-30",
+      "evidence_refs": [
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p009",
+        "p010",
+        "p001",
+        "p013",
+        "p014",
+        "p015",
+        "p016"
+      ],
+      "analysis_level": "BRIEF",
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p009",
+          "p010",
+          "p001",
+          "p013",
+          "p014",
+          "p015",
+          "p016"
+        ]
+      }
+    },
+    "3dnchu-cveld-edit-paint-c90372bc30e5cb50": {
+      "title": "cvELD Edit Paint：在編輯模式繪製多骨骼權重，保留姿勢檢查變形",
+      "summary": "cvELD Edit Paint 讓 Blender 使用者在編輯模式調整權重，包含多骨骼同時繪製、半圓筆刷與五種漸層。其骨骼操作模式可先擺出姿勢，再保留變形狀態返回權重編修，將關節彎曲時的問題直接納入調整流程。",
+      "content_kind": "practice",
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "獨立實作筆刷與多骨骼繪製",
+          "text": "來源表示，外掛的筆刷、漸層與權重處理採獨立實作，並非直接沿用 Blender 標準權重繪製功能。Multi Paint 可一起編輯多根骨骼，半圓筆刷則沿邊界使用半個圓形範圍，另提供五種類型的漸層。",
+          "evidence_refs": [
+            "p002",
+            "p004",
+            "p005",
+            "p006"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "在關節彎曲狀態修正權重",
+          "text": "骨骼操作模式可移動骨骼建立姿勢，再維持當下變形返回 Edit Paint。原文把這項流程描述為：直接觀察關節彎曲後的形狀，並在有問題的位置繪製修正，而不是只依靜止姿態分配權重。",
+          "evidence_refs": [
+            "p014",
+            "p016"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "保護鎖定權重並保留數值檢視",
+          "text": "外掛列出保護鎖定權重的正規化、選取頂點的數值編輯器，以及清除遠離骨骼之不必要權重的功能。這些是來源揭露的控制方式；文中沒有大型骨架效能或不同角色拓樸的測試數據，不能推定所有綁定都能自動修好。",
+          "evidence_refs": [
+            "p009",
+            "p010",
+            "p011"
+          ]
+        }
+      ],
+      "source_url": "https://3dnchu.com/archives/cveld-edit-paint",
+      "source_published_at": "2026-09-26",
+      "source_evidence_sha256": "7e6a2294891351dc21d120462654228da76a8255fb7f98fda6503604479ae384",
+      "reviewed_on": "2026-11-30",
+      "evidence_refs": [
+        "p002",
+        "p004",
+        "p005",
+        "p006",
+        "p014",
+        "p016",
+        "p009",
+        "p010",
+        "p011"
+      ],
+      "analysis_level": "BRIEF",
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p004",
+          "p005",
+          "p006",
+          "p014",
+          "p016",
+          "p009",
+          "p010",
+          "p011"
+        ]
+      }
+    },
+    "3dnchu-cveld-shellfit-brush-be2313607950b1ec": {
+      "title": "cvELD ShellFit Brush：沿角色表面局部調整衣裝，維持指定間距",
+      "summary": "cvELD ShellFit Brush 是 Blender 的局部衣裝貼合與形狀編修外掛，透過筆刷沿目標表面移動、重排頂點或調整間距。它另提供保留裝飾形狀與還原已存形狀的功能，與名稱近似、偏重整件衣裝貼合的 ShellFit 是不同產品。",
+      "content_kind": "practice",
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "貼合、移動與放鬆各有用途",
+          "text": "Shell Fit 依指定間隔把衣裝貼向目標，Shell Fit Move 沿目標表面移動形狀，Shell Fit Relax 則在維持偏移的前提下重排頂點。Flatten 與 Space 另外處理表面平滑及頂點間距，讓局部貼合有不同操作方式。",
+          "evidence_refs": [
+            "p003",
+            "p004",
+            "p005",
+            "p006"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "局部衣裝與裝飾的修整",
+          "text": "Preserve Shape 用於盡可能維持緞帶或裝飾的厚度及形狀，Restore Shape 可把模型拉回先前儲存的形狀。來源也列出編輯、權重繪製、紋理繪製與頂點繪製模式均可使用，重點在局部形狀調整。",
+          "evidence_refs": [
+            "p002",
+            "p007",
+            "p008",
+            "p009"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "不要與整件貼合工具混淆",
+          "text": "原文明確區分 ShellFit Brush 與另一款 ShellFit：前者以筆刷做局部貼合，後者著重衣裝整體貼合與穿透修正。保留厚度的描述也是盡可能維持，並非保證任何裝飾都不變形或可自動消除所有穿插。",
+          "evidence_refs": [
+            "p007",
+            "p010"
+          ]
+        }
+      ],
+      "source_url": "https://3dnchu.com/archives/cveld-shellfit-brush",
+      "source_published_at": "2026-09-26",
+      "source_evidence_sha256": "4806990e1fa88949ec389145320693172f2ed19bc35d3ee10f98ace042828fca",
+      "reviewed_on": "2026-11-30",
+      "evidence_refs": [
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p002",
+        "p007",
+        "p008",
+        "p009",
+        "p010"
+      ],
+      "analysis_level": "BRIEF",
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p002",
+          "p007",
+          "p008",
+          "p009",
+          "p010"
+        ]
+      }
+    },
+    "3dnchu-cveld-x-ray-x-loop-d022cf171bd34da8": {
+      "title": "cvELD X-Ray X-Loop：選取背面環線並銜接拓樸整形",
+      "summary": "cvELD X-Ray X-Loop 為 Blender 提供可涵蓋網格背面的環線選取，支援框選、圓形與套索，以及依畫面方向、世界軸或邊線流向選取。來源另列出 17 種放鬆與環線整形功能，但作者註明尚未實際試用，這篇屬功能介紹。",
+      "content_kind": "practice",
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "依方向與停止條件選取環線",
+          "text": "選取可依畫面垂直／水平方向、世界 X／Y／Z 軸，或 Follow The Flow 沿網格流向延伸。UV 接縫、銳邊與邊界可作為停止條件；也能間隔選取環線，或一次選取頭髮與管狀物的一整束網格。",
+          "evidence_refs": [
+            "p002",
+            "p004",
+            "p005",
+            "p006",
+            "p007",
+            "p008",
+            "p009",
+            "p010"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "從選取延續到形狀與密度調整",
+          "text": "原文列出 17 種放鬆與環線整形操作，包括頂點密度、環距、截面、錐度、扭轉、直線化與平面化。頭髮或手指的例子會讓橫向邊線沿既有縱向邊線滑動，盡可能維持厚度，將選取與後續拓樸修整串在一起。",
+          "evidence_refs": [
+            "p016"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "功能介紹尚未經作者實測",
+          "text": "作者在文末表示，原本想實際試用後再介紹，但因時間不足先行公開。因此本文列出的選取與整形能力應理解為來源整理的功能說明，不能當成已完成複雜角色測試；其保留厚度也採盡可能維持的描述。",
+          "evidence_refs": [
+            "p016",
+            "p017"
+          ]
+        }
+      ],
+      "source_url": "https://3dnchu.com/archives/cveld-x-ray-x-loop",
+      "source_published_at": "2026-09-26",
+      "source_evidence_sha256": "4fac7a4617582c843080ec9facd2dd4b46ad163928b2ed05c1e2513490c6abab",
+      "reviewed_on": "2026-11-30",
+      "evidence_refs": [
+        "p002",
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p008",
+        "p009",
+        "p010",
+        "p016",
+        "p017"
+      ],
+      "analysis_level": "BRIEF",
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p008",
+          "p009",
+          "p010",
+          "p016",
+          "p017"
+        ]
+      }
+    }
+  }
+}
