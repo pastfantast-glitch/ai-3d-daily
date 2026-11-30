@@ -17,6 +17,21 @@ import daily_release_status as status
 
 
 class SupplyTests(unittest.TestCase):
+    def test_reserve_routes_registered_subdomains_and_rejects_lookalikes(self):
+        source = {'id':'blender-official','base_url':'https://www.blender.org/news/','enabled':True}
+        valid = ['https://www.blender.org/news/item', 'https://code.blender.org/2026/11/item',
+                 'https://forum.blender.org/t/item/123']
+        invalid = ['https://evil-blender.org/item', 'https://blender.org.example.com/item',
+                   'https://example.com/item', 'http://code.blender.org/item',
+                   'https://user@code.blender.org/item', 'https://code.blender.org:444/item']
+        rows = {url:({'date':DATE}, {'title':'reviewed','source_published_at':DATE}) for url in valid + invalid}
+        with tempfile.TemporaryDirectory() as td, patch('editorial_reserve.approved_reserve', return_value=rows):
+            root = Path(td)
+            seeds = reserve_seeds(root, DATE, [source])
+            self.assertEqual([s['source_url'] for s in seeds], valid)
+            self.assertTrue(all(s['source_id']=='blender-official' for s in seeds))
+            self.assertEqual(reserve_seeds(root, DATE, [{**source,'enabled':False}]), [])
+
     def test_failed_monitor_keeps_queue_when_probe_observations_are_null(self):
         from collection_monitor import summarize
         from collection_queue import merge_queue
