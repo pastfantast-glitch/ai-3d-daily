@@ -11,6 +11,18 @@ from test_editorial_review import article, record, DATE, SHA
 
 
 class Tests(unittest.TestCase):
+    def test_approved_subset_requires_handoff_even_with_pending_articles(self):
+        self.draft_then_approve()
+        state = progress.load(self.session)[0]
+        state['items']['remaining'] = {'state':'pending','rounds':0}
+        result = progress.summary(state)
+        self.assertEqual(result['state'], 'REVIEWED_UNSUBMITTED')
+        self.assertTrue(result['needs_submission'])
+        self.assertIn('submit', result['next_step'])
+        self.assertEqual(result['counts']['pending'], 1)
+        state['submission_url'] = 'https://github.com/pastfantast-glitch/ai-3d-daily/pull/123'
+        self.assertFalse(progress.summary(state)['needs_submission'])
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

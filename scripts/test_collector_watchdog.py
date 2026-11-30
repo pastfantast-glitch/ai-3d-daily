@@ -1,7 +1,7 @@
 import base64
 import json
 import unittest
-from collector_watchdog import execute, trigger_input, REPO, TRIGGER, GitHub, MUTATION
+from collector_watchdog import execute, trigger_input, confirm_trigger, REPO, TRIGGER, GitHub, MUTATION
 from unittest.mock import patch
 
 SHA = 'a' * 40
@@ -32,6 +32,20 @@ class Fake:
         return {'oid': 'c' * 40}
 
 class WatchdogTests(unittest.TestCase):
+    def test_confirmation_requires_exact_push_run_and_never_writes_again(self):
+        c = Fake()
+        result = execute(c, DAY, True)
+        self.assertFalse(confirm_trigger(c, result)['collector_started'])
+        row = {'name':'Autonomous daily Collector', 'head_branch':'main',
+               'event':'push','head_sha':'b'*40,'status':'queued','conclusion':None,'html_url':'run'}
+        c.events = [row]
+        self.assertFalse(confirm_trigger(c, result)['collector_started'])
+        row['head_sha'] = result['commit']['oid']
+        self.assertEqual(confirm_trigger(c, result)['run_urls'], ['run'])
+        row.update(status='completed', conclusion='skipped')
+        self.assertFalse(confirm_trigger(c, result)['collector_started'])
+        self.assertEqual(len(c.writes), 1)
+
     def test_graphql_uses_fixed_mutation_not_rest_wrapper(self):
         c = GitHub('test-not-a-credential')
         with patch.object(c, 'request', return_value={'data': {'createCommitOnBranch': {'commit': {'oid': SHA}}}}) as request:

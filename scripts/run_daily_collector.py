@@ -1380,7 +1380,9 @@ def main() -> int:
     from collection_queue import pending_seeds
     from editorial_controls import held_urls
     session.pending_by_source = pending_seeds(ROOT, report_date, settings, published_sources, held_urls(ROOT))
-    selected = list(dict.fromkeys(selected + list(session.pending_by_source)))
+    # Queue URLs get priority inside source_probe, not authority to change the
+    # deterministic initial/refill source plan. Unscheduled sources stay queued
+    # until reached by this run's bounded refill or a later rotation.
 
     used_ids: set[str] = set()
     discovered: list[dict] = []

@@ -71,6 +71,7 @@ class ReliabilityTests(unittest.TestCase):
              patch.object(collector, 'ROOT', Path(temporary)), \
              patch.object(collector.sys, 'argv', ['collector','2026-10-13']), \
              patch.object(collector, 'load_json', side_effect=load), \
+             patch('collection_queue.pending_seeds', return_value={'cg-channel':[('https://www.cgchannel.com/queued', 'Queued')]}), \
              patch.object(collector, 'registered_source_probe_plan', return_value={'selected':['80-level']}), \
              patch.object(collector, 'registered_source_refill_plan', side_effect=lambda date, visited, *args: {'selected': [] if 'cg-channel' in visited else ['cg-channel']}), \
              patch.object(collector, 'source_probe', side_effect=probe) as mocked, \
@@ -82,6 +83,11 @@ class ReliabilityTests(unittest.TestCase):
         self.assertEqual(len({x['source_url'] for x in outputs['backlog']['items']}), 4)
         self.assertEqual(len(outputs['data/daily/2026-10-13.json']['items']), 30)
         daily = outputs['data/daily/2026-10-13.json']
+        # Queue continuation must not silently promote a refill source into the
+        # initial plan (the November 29 production handoff failure).
+        audit = daily['metadata']['discovery_coverage']['registered_source_probe']
+        self.assertEqual(audit['initial_selected'], ['80-level'])
+        self.assertEqual(audit['refill_selected'], ['cg-channel'])
         self.assertEqual(daily['metadata']['discovery_coverage']['backlog_remaining_eligible'], 4)
         reserve_ids = {x['id'] for x in outputs['backlog']['items']}
         self.assertEqual(len(reserve_ids), 4)

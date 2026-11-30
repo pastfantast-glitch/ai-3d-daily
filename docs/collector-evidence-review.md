@@ -4,6 +4,14 @@
 
 ## 排程審稿交接（2026-11-23 更新）
 
+### 2026-11-30：來源計畫與結束前交接檢查
+
+待審與手動推薦網址在已排定來源內優先擷取，不直接增加初始來源清單。來源輪替與 bounded refill 共用原有 deterministic plan；未排入本次來源的網址保留佇列，不能冒稱已檢查。空值的 URL／endpoint observations 只視為沒有觀測，不代表來源成功，也不得清掉既有待審證據綁定。
+
+審稿結束前執行 `python tools/editorial_progress.py status <session> --require-handoff`。即使仍有待審文章，只要已有核准子集卻沒有 PR，狀態是 `REVIEWED_UNSUBMITTED` 並回傳非零；依 release/reserve 規則提交，或用 block 保存具體原因。跨日 session 只診斷，不改日期重送。此檢查不能證明 PR 已合併或網站發布。
+
+Watchdog 仍使用同一 `scripts/collector_watchdog.py --date YYYY-MM-DD --apply` 的雙重 preflight 與 CAS。寫入後以同一 commit 的 main/push Collector run 確認啟動；最多六次唯讀查詢，未確認時明確回報非零且不得再次寫入。唯讀 `NOT_STARTED` 不是完成 Watchdog：條件全滿足時必須執行既有 apply，否則留下具體阻塞。排程時間、writer、品質門檻維持不變。
+
 ### 同日發布後的獨立備稿批次（2026-11-26）
 
 若 `YYYY-MM-DD.json` 已合併，不得覆寫。來自另一個 genuine completed Collector run 的備稿使用 `data/editorial-reviews/YYYY-MM-DD-RUN_ID.json`，必須 `purpose: reserve`，檔名 run 必須等於來源 run。每個來源 run 仍只能合併一次；不能把同一 run 拆成多份來突破限制。CI 拒絕修改已合併檔案或重複 run，仍下載未過期原 artifact，核對正文、段落、日期與品質。PR 仍只含一份審稿結果，程式修正須先分開合併。
