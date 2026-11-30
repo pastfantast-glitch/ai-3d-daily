@@ -36,18 +36,18 @@ def approved_reserve(root, date):
 
 def reserve_seeds(root, date, sources):
     """Seed only registered publishers; actual fetching remains Collector-owned."""
-    from urllib.parse import urlparse
+    from collection_queue import source_for
     entries = []
+    enabled_sources = [s for s in sources if s.get('enabled', True)]
     from editorial_controls import held_urls
     held = held_urls(root)
     for url, (data, record) in approved_reserve(root, date).items():
         if url in held:
             continue
-        # Publishers commonly redirect their www host. Match exact normalized
-        # hosts only; never accept arbitrary suffix/subdomain lookalikes.
-        host = (urlparse(url).hostname or '').removeprefix('www.')
-        source = next((s for s in sources if s.get('enabled', True)
-            and (urlparse(s.get('base_url', '')).hostname or '').removeprefix('www.') == host), None)
+        # Use the same registered-domain boundary as the intake queue: official
+        # subdomains belong to their publisher, suffix lookalikes do not. This
+        # also keeps HTTPS/credentials/port restrictions consistent.
+        source = source_for(url, enabled_sources)
         if source:
             entries.append({'source_url': url, 'source_id': source['id'], 'title': record['title'],
                 'discovered_for': data['date'], 'source_published_at': record.get('source_published_at')})
