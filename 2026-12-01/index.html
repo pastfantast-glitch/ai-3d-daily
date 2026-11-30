@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   AI／3D／遊戲美術 Production Intelligence — 2026-12-01
+  </title>
+  <link href="../styles.css?v=20261201-r1-workspace-v17-home-card-library" rel="stylesheet"/>
+  <link href="../shared-components.css?v=20261201-r1-workspace-v17-home-card-library" rel="stylesheet"/>
+  <link href="../daily.css?v=20261201-r1-workspace-v17-home-card-library" rel="stylesheet"/>
+  <link href="../shared-components.css?v=20261201-r1-workspace-v17-home-card-library" rel="stylesheet"/>
+  <meta content="2026-12-01 Production Intelligence 日報：以可驗證來源整理 AI、3D 製作、動畫、遊戲引擎與 Blender／DCC 情報。" name="description"/>
+ </head>
+ <body class="archive-page" data-next="" data-previous="2026-11-30" data-report-date="2026-12-01">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../2026-11-30/">
+       ←
+      </a>
+      <span>
+       2026-12-01
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link is-active" href="#top">
+     TOP5
+    </a>
+    <a class="global-category-link" data-category="ai-generation" href="ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link" data-category="3d-production" href="3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link" data-category="engine-art" href="engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link" data-category="emerging-case" href="emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link" data-category="blender-dcc" href="blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page daily-main">
+   <section class="block" id="top">
+    <div class="block-head">
+     <div>
+      <span>
+       2026-12-01
+      </span>
+      <h2>
+       TOP5
+      </h2>
+     </div>
+    </div>
+    <article class="news daily-card daily-card-top" data-intel-id="blender-official-46466-309990f2229daaaf" data-intel-role="card">
+     <div class="news-rank">
+      01
+     </div>
+     <div class="news-main">
+      <div class="meta">
+       <span class="pill">
+        case-study
+       </span>
+      </div>
+      <h3>
+       Blender 合成器會議：修復預覽與 Render Result 的顯示回歸
+      </h3>
+      <p class="summary">
+       Blender 11 月 26 日合成器會議記錄討論 5.3 的 Scene Effects 回歸：預覽與正式渲染可分開啟用效果後，互動 Render Result 更新被停用。團隊決議推進修正 PR，讓行為接近 5.2；這份會議記錄不等同修正已隨版本發布。
+      </p>
+      <figure class="case-preview daily-visual" data-intel-id="blender-official-46466-309990f2229daaaf" data-intel-role="visual" data-visual-id="blender-official-46466-309990f2229daaaf">
+       <a href="https://forum.blender.org/t/2026-11-26-compositor-meeting-notes/46466" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-01/blender-official-46466-309990f2229daaaf.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact daily-impact">
+       <span><b class="quick-impact-label">製作案例</b> ★★★★★</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+        <h4>
+         預覽與結果視窗失去同步
+        </h4>
+        <p>
+         Scene Effects 可對 Preview 和 Render 分別開關，因而停用了互動更新 Render Result。記錄指出這造成無法同時查看 Viewer Image 與 Render Result 的合成工作回歸，團隊決議讓互動合成器再次更新結果影像。
+        </p>
+        <h4>
+         修正分支與快取範圍
+        </h4>
+        <p>
+         這個 PR 被要求只針對 5.3 發布分支，主分支另設計更好的方案，並預計開回饋討論。Playback Caching 仍只套用 Viewer Image，因此不能把此次結果顯示修正理解為所有影像輸出都新增播放快取。
+        </p>
+        <h4>
+         精度取捨與待規劃功能
+        </h4>
+        <p>
+         記錄提醒另一種緩解方法對 5.3.1 風險太高，可能改變精度與降噪品質的既有行為。Bake Node 雖是當時得票最高的需求，也只列入下一年規劃考量；會議意向不能寫成已完成的功能或保證交付日期。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source daily-source" href="https://forum.blender.org/t/2026-11-26-compositor-meeting-notes/46466" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </div>
+    </article>
+    <article class="news daily-card daily-card-top" data-intel-id="blender-official-46450-ca6fe997897add42" data-intel-role="card">
+     <div class="news-rank">
+      02
+     </div>
+     <div class="news-main">
+      <div class="meta">
+       <span class="pill">
+        production-workflow
+       </span>
+      </div>
+      <h3>
+       Blender 繪製模組進度：Smear 已合併，模糊筆刷仍在調整
+      </h3>
+      <p class="summary">
+       Blender 11 月 24 日雕刻、繪製與材質模組會議記錄指出，3D Texture Paint 的 Smear 筆刷已合併，但 Blur／Smooth 試作仍有解析度與色帶問題。團隊討論影像空間替代方案及新年度候選項目；合併狀態、試作與未來願望需分開理解。
+      </p>
+      <figure class="case-preview daily-visual" data-intel-id="blender-official-46450-ca6fe997897add42" data-intel-role="visual" data-visual-id="blender-official-46450-ca6fe997897add42">
+       <a href="https://forum.blender.org/t/2026-11-24-sculpt-paint-texture-module-meeting/46450" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-01/blender-official-46450-ca6fe997897add42.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact daily-impact">
+       <span><b class="quick-impact-label">製作流程</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+        <h4>
+         模糊筆刷的取樣問題
+        </h4>
+        <p>
+         記錄說明 Smear 已合併，Blur／Smooth 的初步回饋則指出解析度偏低與色帶。由於網格表面上的採樣點會讓離散三維格子留下空格，討論中的解法包括光柵化填滿格子或建立有保證覆蓋層級的結構。
+        </p>
+        <h4>
+         先推進可測試的替代方案
+        </h4>
+        <p>
+         Sean 改試影像空間的 Blur Brush，原雜湊格子仍可能有助於未來 Wet Paint 混色；Julien 與 Vivien 可能以新材質筆刷做壓力測試。會議決議更新回饋討論，讓開發中的行為有更多使用者可檢視。
+        </p>
+        <h4>
+         新年度清單尚非交付承諾
+        </h4>
+        <p>
+         會議將局部重網格原型、真正圖層支援、筆刷覆寫及 Undo 整合列為候選，並明說清單不完整、尚未排序優先級。圖層範圍和工期仍待界定，因此不能把 5.5 或 6.0 的理想目標寫成已確定發布內容。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source daily-source" href="https://forum.blender.org/t/2026-11-24-sculpt-paint-texture-module-meeting/46450" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </div>
+    </article>
+    <article class="news daily-card daily-card-top" data-intel-id="80-level-beautiful-shimmering-veil-in-blender-inspired-by-foundatio-743ebe150cf4628e" data-intel-role="card">
+     <div class="news-rank">
+      03
+     </div>
+     <div class="news-main">
+      <div class="meta">
+       <span class="pill">
+        blender
+       </span>
+      </div>
+      <h3>
+       Blender 粒子光幕案例：以幾何節點重現《基地》片頭的流動旗幟
+      </h3>
+      <p class="summary">
+       scorching_crab 以《鳴潮》的 Aemeath 與 Rover 為主題，製作受《基地》片頭啟發的發光粒子旗幟。作者說明閃爍來自粒子材質的鏡面反射，粒子形狀則透過幾何節點中的模擬節點生成；報導另連結 Marinko Tambur 的 Blender 4.5 教學。
+      </p>
+      <figure class="case-preview daily-visual" data-intel-id="80-level-beautiful-shimmering-veil-in-blender-inspired-by-foundatio-743ebe150cf4628e" data-intel-role="visual" data-visual-id="80-level-beautiful-shimmering-veil-in-blender-inspired-by-foundatio-743ebe150cf4628e">
+       <a href="https://80.lv/articles/beautiful-shimmering-veil-in-blender-inspired-by-foundation-title-sequence" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-01/80-level-beautiful-shimmering-veil-in-blender-inspired-by-foundatio-743ebe150cf4628e.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact daily-impact">
+       <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+        <h4>
+         粒子形狀與反光分開處理
+        </h4>
+        <p>
+         作者將兩個視覺來源分開說明：幾何節點中的模擬節點產生粒子形狀，粒子材質的鏡面反射形成閃爍效果。由此推論，拆解這個案例時應區分模擬生成的形狀與材質呈現的高光，兩者共同構成畫面中的光幕。
+        </p>
+        <h4>
+         從片頭參考轉化為遊戲致敬作品
+        </h4>
+        <p>
+         這件作品把《基地》片頭的粒子旗幟視覺，轉為呈現《鳴潮》兩名角色情感連結的致敬案例。製作上的推論是：同一種流動光幕語彙可服務不同題材；原文並未提供可直接套用到其他角色的專案模板。
+        </p>
+        <h4>
+         教學版本與實作資訊邊界
+        </h4>
+        <p>
+         報導連結的 Marinko Tambur 旗幟教學使用 Blender 4.5，可作為理解效果的入口。文章只概述材質反射與模擬節點，沒有列出節點參數、粒子數或效能測量，無法由此保證其他場景的運算成本。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source daily-source" href="https://80.lv/articles/beautiful-shimmering-veil-in-blender-inspired-by-foundation-title-sequence" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </div>
+    </article>
+    <article class="news daily-card daily-card-top" data-intel-id="blender-official-46442-c8d6816ae9a01c2e" data-intel-role="card">
+     <div class="news-rank">
+      04
+     </div>
+     <div class="news-main">
+      <div class="meta">
+       <span class="pill">
+        maya
+       </span>
+      </div>
+      <h3>
+       Blender 剪輯器會議：整理快取、片段變換與時間重映射修正
+      </h3>
+      <p class="summary">
+       Blender 2026 年 11 月 24 日 Sequencer 會議列出多項 VSE 修正，涉及場景片段快取、旋轉片段控制框、單影格速度表及時間重映射。記錄也討論 Vulkan 影片解碼等後續工作；提交與會議討論不能一概等同正式版本已發布。
+      </p>
+      <figure class="case-preview daily-visual" data-intel-id="blender-official-46442-c8d6816ae9a01c2e" data-intel-role="visual" data-visual-id="blender-official-46442-c8d6816ae9a01c2e">
+       <a href="https://forum.blender.org/t/2026-11-24-sequencer-meeting/46442" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-01/blender-official-46442-c8d6816ae9a01c2e.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact daily-impact">
+       <span><b class="quick-impact-label">Maya</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+        <h4>
+         快取與場景資料的一致性
+        </h4>
+        <p>
+         提交清單包含避免選取改變使場景片段快取失效、從外層依賴圖清除快取，以及場景片段保留舊 View Layer 名稱等修正。另有可選的 CPU 像素儲存池用於 VSE，呈現剪輯器在資料與快取管理上的維護方向。
+        </p>
+        <h4>
+         時間與多片段操作的修正
+        </h4>
+        <p>
+         清單列出 Time Extend 吸附、單影格片段速度表除零、重設時間重映射把裁切片段展回全長，以及多片段變換忽略中位樞紐等問題。旋轉片段的變換框尺寸也在修正項目內，這些都有具體操作觸發條件。
+        </p>
+        <h4>
+         研究項目尚未完成
+        </h4>
+        <p>
+         Vulkan Video 經 FFmpeg 解碼在記錄中仍是可繼續研究的 WIP；音訊分貝單位也寫成尚需提交 PR。本文只描述當次討論與提交清單，未把它們指定成任何正式穩定版本已具備的功能，也不推算效能提升幅度。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source daily-source" href="https://forum.blender.org/t/2026-11-24-sequencer-meeting/46442" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </div>
+    </article>
+    <article class="news daily-card daily-card-top" data-intel-id="blender-official-project-setup-whats-in-and-whats-next-b9414e47cc09acd8" data-intel-role="card">
+     <div class="news-rank">
+      05
+     </div>
+     <div class="news-main">
+      <div class="meta">
+       <span class="pill">
+        environment-production
+       </span>
+      </div>
+      <h3>
+       Blender Project Setup 以專案目錄共用資產、路徑與色彩設定
+      </h3>
+      <p class="summary">
+       Blender 官方介紹 5.3 的選用式 Project Setup：以專案根目錄組織相關 .blend 檔，共用資產庫、路徑變數與 OpenColorIO 設定。專案可隨資料夾搬移；自帶外掛及更廣的路徑欄位支援則列在 5.4 後續工作，需與現有功能區分。
+      </p>
+      <figure class="case-preview daily-visual" data-intel-id="blender-official-project-setup-whats-in-and-whats-next-b9414e47cc09acd8" data-intel-role="visual" data-visual-id="blender-official-project-setup-whats-in-and-whats-next-b9414e47cc09acd8">
+       <a href="https://code.blender.org/2026/11/project-setup-whats-in-and-whats-next" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-01/blender-official-project-setup-whats-in-and-whats-next-b9414e47cc09acd8.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact daily-impact">
+       <span><b class="quick-impact-label">場景製作</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+        <h4>
+         根目錄決定專案環境
+        </h4>
+        <p>
+         專案根目錄內的 .blender_project 包含 Blender 管理的 project.toml。開啟 .blend 時會沿父資料夾尋找該目錄，有找到便啟用專案，否則維持非專案狀態；專案設定優先於個人偏好，並可作為文字檔納入版本控制。
+        </p>
+        <h4>
+         共用路徑與色彩流程
+        </h4>
+        <p>
+         輸出路徑可用 project_root、project_name 及自訂變數，變更變數可同步影響引用它的路徑。專案也可定義自己的資產庫及 OpenColorIO 設定，官方列出預設設定、ACES 1.3、ACES 2.0 或自訂配置，供成員共用色彩流程。
+        </p>
+        <h4>
+         外掛隨專案交付仍屬後續目標
+        </h4>
+        <p>
+         讓專案帶自己的外掛倉庫資料夾及個別外掛設定，是官方列出的 5.4 優先事項；讓幾乎所有路徑欄位支援變數也仍是最終目標。檔案瀏覽器專案選擇與限制另存範圍同樣列為規劃，不能全部歸入 5.3 已有功能。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source daily-source" href="https://code.blender.org/2026/11/project-setup-whats-in-and-whats-next" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </div>
+    </article>
+   </section>
+   <section class="block daily-more" id="more">
+    <div class="block-head">
+     <div>
+      <span>
+       2026-12-01
+      </span>
+      <h2>
+       當日其他資訊
+      </h2>
+     </div>
+    </div>
+    <article class="daily-card daily-card-more category-news" data-intel-id="cg-channel-octanestudio-2027-launches-with-greyscalegorilla-x-kitba-f2fe70bd53aa1d90" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       other-dcc
+      </span>
+     </div>
+     <h3>
+      Octane 2027.1 加入神經視窗渲染、Physical Optics 與 MCP 伺服器
+     </h3>
+     <p class="summary">
+      OTOY 在 CG Channel 的贊助介紹列出 Octane 2027.1 的神經互動渲染、波動光學材質與 Standalone MCP 伺服器，同時預告 2028 開發方向。本文聚焦功能與適用範圍；效能數字及套裝優惠屬廠商說明，不能視為獨立測試結果。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="cg-channel-octanestudio-2027-launches-with-greyscalegorilla-x-kitba-f2fe70bd53aa1d90" data-intel-role="visual" data-visual-id="cg-channel-octanestudio-2027-launches-with-greyscalegorilla-x-kitba-f2fe70bd53aa1d90">
+      <a href="https://www.cgchannel.com/2026/11/octanestudio-2027-launches-with-greyscalegorilla-x-kitbash3d-and-more" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE CARD preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-01/cg-channel-octanestudio-2027-launches-with-greyscalegorilla-x-kitba-f2fe70bd53aa1d90.svg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE CARD
+       </span>
+       · Generated source card · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">其他 DCC</b> ★★★★☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        互動預覽與光學材質
+       </h4>
+       <p>
+        新神經渲染模式提供視窗互動預覽，廠商說明可用於 Standalone 及支援 GPU 的 DCC 外掛，亦包含高斯潑濺。Physical Optics 材質則處理光碟、肥皂泡或鍍膜玻璃的光學外觀，與一般幾何或場景操作功能分開。
+       </p>
+       <h4>
+        代理與素材交換入口
+       </h4>
+       <p>
+        Octane Standalone 內建 MCP 伺服器，可由 AI 代理建立、編輯及渲染場景。版本清單也列出 MaterialX PBR、OpenPBR 1.2、含 OpenPBR 材質的 glTF 2.0 匯入，以及 Vectron SDF 轉網格烘焙，增加場景組裝與交換入口。
+       </p>
+       <h4>
+        廠商宣稱與未來路線分列
+       </h4>
+       <p>
+        來源為贊助文章，高斯與體積加速數值均屬 OTOY 說明，並非本次獨立量測。可重打光高斯、螢光材質與程序雲列在 2028 及之後的開發清單；不能將這些預告功能算入 2027.1 已交付範圍。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://www.cgchannel.com/2026/11/octanestudio-2027-launches-with-greyscalegorilla-x-kitbash3d-and-more" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="cg-channel-game-ready-3d-characters-how-to-build-a-cast-that-fits-y-57ddd2101da437af" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       character-production
+      </span>
+     </div>
+     <h3>
+      遊戲角色資產實務：模組化外觀也要配合骨架、版本與檔案組織
+     </h3>
+     <p class="summary">
+      RenderHub 的贊助訪談邀四位角色美術說明 NPC 資產的製作與選用：可用於遊戲不只代表低面數，也包含骨架變形、UV、PBR 材質、檔案結構及引擎版本。角色群的視覺一致性與模組重用，是文章提出的具體製作重點。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="cg-channel-game-ready-3d-characters-how-to-build-a-cast-that-fits-y-57ddd2101da437af" data-intel-role="visual" data-visual-id="cg-channel-game-ready-3d-characters-how-to-build-a-cast-that-fits-y-57ddd2101da437af">
+      <a href="https://www.cgchannel.com/2026/11/game-ready-3d-characters-how-to-build-a-cast-that-fits-your-world" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE CARD preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-01/cg-channel-game-ready-3d-characters-how-to-build-a-cast-that-fits-y-57ddd2101da437af.svg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE CARD
+       </span>
+       · Generated source card · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">角色製作</b> ★★★☆☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        細節依角色用途分配
+       </h4>
+       <p>
+        受訪者區分主角或主要頭目與大量一般 NPC：前者出場數較少，能使用較複雜的幾何及材質；後者需兼顧同畫面數量。RyanReos 將身體、頭髮、盔甲和服裝拆成模組，讓開發者切換部件產生外觀變化。
+       </p>
+       <h4>
+        共同風格也包含資料命名
+       </h4>
+       <p>
+        Furqoni 以主題角色系列先建立共同視覺方向，再調整輪廓、武器與盔甲區分角色職能；他同時統一貼圖名稱、資料夾、集合及檔案。這讓角色群的整體性不只體現在成品外觀，也反映在交付資料的可理解程度。
+       </p>
+       <h4>
+        商品宣傳不能代替相容性核對
+       </h4>
+       <p>
+        Ryan 特別提醒支援的引擎版本，Furqoni 則列出面數、貼圖解析度、骨架種類、格式及功能需要核對；受訪者也提醒 AI 宣傳圖可能與實際模型不同。這是市集贊助的製作訪談，沒有提供統一專案的效能比較測試。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://www.cgchannel.com/2026/11/game-ready-3d-characters-how-to-build-a-cast-that-fits-your-world" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="3dnchu-premier-insights-vol-6-c024975c3e09715a" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       case-study
+      </span>
+     </div>
+     <h3>
+      Premier Insights 第六屆預告：八場遊戲 VFX 講座聚焦可讀性與迭代
+     </h3>
+     <p class="summary">
+      3dnchu 預告 CGWORLD 的 Premier Insights Vol.6 將於 2026 年 12 月 12、13 日線上舉行，八位遊戲 VFX 美術各有 90 分鐘課程並附日文字幕。內容涵蓋戰鬥資訊傳達、風格化效果與可修改的資產組織；本文整理的是活動議程。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="3dnchu-premier-insights-vol-6-c024975c3e09715a" data-intel-role="visual" data-visual-id="3dnchu-premier-insights-vol-6-c024975c3e09715a">
+      <a href="https://3dnchu.com/archives/premier-insights-vol-6" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-01/3dnchu-premier-insights-vol-6-c024975c3e09715a.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">製作案例</b> ★★★★☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        把視覺效果轉成遊戲資訊
+       </h4>
+       <p>
+        議程中，Yan Shu 將結合眼動研究與英雄聯盟案例談形狀、色彩；Artem Sorokin 則以 Destiny 2 案例說明照明與距離變化下的辨識、命中手感及威脅提示。兩者聚焦效果如何讓玩家讀懂機制。
+       </p>
+       <h4>
+        素材重用與可修改的設計
+       </h4>
+       <p>
+        Alex Redfish 的課程從角色攻擊能力出發，談強度差異、素材庫與風格一致性；Ryan Hoss 以武器效果組示範如何把美術方向轉成可觀察規則，建立容易回應修改、產生不同外觀的共同基礎。
+       </p>
+       <h4>
+        議程與實際成果分開
+       </h4>
+       <p>
+        報導列出八場各 90 分鐘、附日文字幕的講座，購票者的六個月活動錄影回看仍表述為預定安排。這些是 12 月活動前的課程介紹，不能當成已完成的教學實測或保證可重現的專案結果。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://3dnchu.com/archives/premier-insights-vol-6" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="cg-channel-free-tutorial-painting-a-battle-worn-titan-in-photoshop-f64d5e91137a4e03" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       case-study
+      </span>
+     </div>
+     <h3>
+      戰損巨人 Photoshop 教學：從灰階構圖逐步建立色彩與光影
+     </h3>
+     <p class="summary">
+      The Gnomon Workshop 的免費教學由 Hamish Frater 示範，把灰階草圖轉為戰損醫療巨人的完整插畫。課程超過 30 分鐘，面向中階概念美術與插畫者，從 Multiply 大筆觸鋪色，再整理形體、光影、空氣感及油污鏽蝕。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="cg-channel-free-tutorial-painting-a-battle-worn-titan-in-photoshop-f64d5e91137a4e03" data-intel-role="visual" data-visual-id="cg-channel-free-tutorial-painting-a-battle-worn-titan-in-photoshop-f64d5e91137a4e03">
+      <a href="https://www.cgchannel.com/2026/09/free-tutorial-painting-a-battle-worn-titan-in-photoshop" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-01/cg-channel-free-tutorial-painting-a-battle-worn-titan-in-photoshop-f64d5e91137a4e03.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        先以大筆觸建立變化
+       </h4>
+       <p>
+        Frater 從灰階配置開始，以帶紋理的大型筆刷和 Multiply 圖層鬆散鋪色，產生帶有偶然性的色彩組合。原文把這個由混亂逐步收斂的流程用於機械表面，並非先逐片精描所有裝甲細節。
+       </p>
+       <h4>
+        用邊緣與明度整理畫面
+       </h4>
+       <p>
+        接著用硬邊鑿形筆刷修整基本形體與邊緣，以灰階 Overlay 恢復照明結構，再用 Levels 調整空氣透視明度，最後加上油污與鏽蝕。作品以巨大醫療機械和牧羊人的日常對比建立敘事。
+       </p>
+       <h4>
+        課程範圍與來源關係
+       </h4>
+       <p>
+        這是面向中階創作者、超過 30 分鐘的 Photoshop 繪畫教學，不是完整 3D 建模或即時引擎教材。報導將此單篇課程列為免費，並揭露 CG Channel 由 Gnomon 擁有；不能把其他課程的訂閱方案混為此影片的必要費用。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://www.cgchannel.com/2026/09/free-tutorial-painting-a-battle-worn-titan-in-photoshop" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="cg-channel-check-out-vfx-breakdowns-for-lanterns-492e9ea21a84cb03" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       case-study
+      </span>
+     </div>
+     <h3>
+      《Lanterns》視效拆解：光能構造與從洛杉磯改造的內布拉斯加場景
+     </h3>
+     <p class="summary">
+      CG Channel 彙整《Lanterns》的兩家視效拆解：Accenture Song 製作光能構造與雷雨海面，CoSA VFX 則以地形、天空和光線替換改造拍攝地，並加入灰塵、彈著與數位鬍鬚。來源提供鏡頭工作範圍，尚未公開詳細軟體技術資料。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="cg-channel-check-out-vfx-breakdowns-for-lanterns-492e9ea21a84cb03" data-intel-role="visual" data-visual-id="cg-channel-check-out-vfx-breakdowns-for-lanterns-492e9ea21a84cb03">
+      <a href="https://www.cgchannel.com/2026/10/check-out-vfx-breakdowns-for-lanterns" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-01/cg-channel-check-out-vfx-breakdowns-for-lanterns-492e9ea21a84cb03.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        由小道具到大型光能機械
+       </h4>
+       <p>
+        Accenture Song 製作的光能構造從紙鈔、開瓶器延伸到大型隧道鑽掘機，另包含燃燒車輛與受閃電背光照亮、覆有霧帶的 CG 海面。這些例子呈現該團隊在超能力物件及環境氛圍兩方面的工作範圍。
+       </p>
+       <h4>
+        拍攝地與角色時間的改造
+       </h4>
+       <p>
+        CoSA VFX 的解說將洛杉磯改成內布拉斯加的 Rushville，需要替換地形、天空，有時連光質也調整。除了模擬灰塵與彈著，還替 John Stewart 的演員加上 CG 鬍鬚，表現任務期間的時間經過。
+       </p>
+       <h4>
+        拆解涵蓋範圍有限
+       </h4>
+       <p>
+        文章只集中介紹 Accenture Song 與 CoSA VFX，並指出整部影集有超過十家視效公司參與。技術資訊欄尚未提供其他細節，因此不能從這份整理推斷特定軟體、模擬參數、單鏡頭工時或完整製作流程。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://www.cgchannel.com/2026/10/check-out-vfx-breakdowns-for-lanterns" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="80-level-hurricane-new-multi-solver-physics-engine-for-blender-8c12e3b63d6ebb22" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       blender
+      </span>
+     </div>
+     <h3>
+      Hurricane 模擬工具：在 Blender 以混合求解器處理多種材質互動
+     </h3>
+     <p class="summary">
+      這篇 2026 年 7 月報導介紹 BeFX Studios 的 Hurricane：透過 DDR 與 XPBD 混合求解器，在同一系統模擬流體、布料、柔體與砂粒等材料，並提供 HEL 腳本及幾何節點整合。報導當時版本使用 CPU，GPU 與更多求解器則列為後續計畫。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="80-level-hurricane-new-multi-solver-physics-engine-for-blender-8c12e3b63d6ebb22" data-intel-role="visual" data-visual-id="80-level-hurricane-new-multi-solver-physics-engine-for-blender-8c12e3b63d6ebb22">
+      <a href="https://80.lv/articles/hurricane-new-multi-solver-physics-engine-for-blender" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-01/80-level-hurricane-new-multi-solver-physics-engine-for-blender-8c12e3b63d6ebb22.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">Blender</b> ★★★☆☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        混合求解器與粒子腳本控制
+       </h4>
+       <p>
+        Hurricane 以 DDR 與 XPBD 混合求解器處理不同材料，讓流體、布料、柔體與顆粒在同一模擬內互動。內建的 HEL 腳本系統可在 Blender 中編寫程式，即時控制及操作粒子模擬；原文將其彈性類比 Houdini 的 VEX。
+       </p>
+       <h4>
+        以模板與幾何節點作為起點
+       </h4>
+       <p>
+        工具與 Blender 幾何節點整合，並附範例場景、預寫 HEL 腳本及最佳化著色器作為模擬起點。製作上的推論是，使用者可先從既有模板理解粒子控制，再調整腳本；文章沒有量化這樣能節省多少製作時間。
+       </p>
+       <h4>
+        CPU 現況與 GPU 路線圖需分開
+       </h4>
+       <p>
+        以 2026 年 7 月這篇報導為準，Hurricane 當時在 CPU 執行並針對多核心處理器最佳化。GPU 上的物理、網格與白水效果，以及進一步的 FLIP、MPM 求解器都是開發計畫，本文沒有證據證明它們已在後續版本交付。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://80.lv/articles/hurricane-new-multi-solver-physics-engine-for-blender" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="3dnchu-texture-studio-46bdc3ab6ee14ca9" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       production-workflow
+      </span>
+     </div>
+     <h3>
+      Texture Studio：整合直接繪製、節點材質與 GPU 烘焙的 Windows 工具
+     </h3>
+     <p class="summary">
+      這篇 2026 年 7 月報導介紹 Texture Studio：可在模型或 UV 上直接繪製，並提供圖層、遮罩、程序材質節點與 GPU 烘焙。原文列出買斷及可商用授權、免費展示版；當時的早鳥優惠有明確期限，不能當成現在仍有效的售價。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="3dnchu-texture-studio-46bdc3ab6ee14ca9" data-intel-role="visual" data-visual-id="3dnchu-texture-studio-46bdc3ab6ee14ca9">
+      <a href="https://3dnchu.com/archives/texture-studio" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-01/3dnchu-texture-studio-46bdc3ab6ee14ca9.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">製作流程</b> ★★★☆☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        繪製與程序紋理並列
+       </h4>
+       <p>
+        工具可直接在 3D 模型或 UV 上作畫，提供多種筆刷、左右對稱、圖層與遮罩，另外以節點建立程序紋理。原文列出 57 種智慧材質與 48 種智慧遮罩，並包含生成器、濾鏡與雜訊功能。
+       </p>
+       <h4>
+        從素材匯入銜接烘焙與輸出
+       </h4>
+       <p>
+        原文列出的匯入格式包含 FBX、OBJ、glTF 與 PSD；GPU 烘焙涵蓋 AO、曲率、厚度、法線及高模轉低模。也列出 Unity、UE、Blender、Maya 與 VRChat 的輸出方向，可作為評估既有貼圖工作流程介接範圍的功能清單。
+       </p>
+       <h4>
+        區分上市資料與現行價格
+       </h4>
+       <p>
+        來源介紹的是 Windows 買斷版本，並表示可商用且有免費展示版。文中優惠明列截止日為 7 月 17 日，因此只能視為當時的上市資訊；文章沒有提供實際大型資產的烘焙時間或相容性測試結果。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://3dnchu.com/archives/texture-studio" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="80-level-blender-5-3-has-finally-arrived-f47bb565db33ba06" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       blender
+      </span>
+     </div>
+     <h3>
+      Blender 5.3 整合高斯潑濺、材質色散與 DLSS 降噪
+     </h3>
+     <p class="summary">
+      80 Level 的 Blender 5.3 更新整理介紹原生高斯潑濺匯入與渲染、Principled BSDF 色散，以及 DLSS 4.5 Ray Reconstruction 降噪；其中 DLSS 需 NVIDIA 620 以上驅動，不能把報導中的即時感受形容當成效能測試。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="80-level-blender-5-3-has-finally-arrived-f47bb565db33ba06" data-intel-role="visual" data-visual-id="80-level-blender-5-3-has-finally-arrived-f47bb565db33ba06">
+      <a href="https://80.lv/articles/blender-5-3-has-finally-arrived" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-01/80-level-blender-5-3-has-finally-arrived-f47bb565db33ba06.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">Blender</b> ★★★☆☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        從匯入到原生渲染
+       </h4>
+       <p>
+        報導列出 PLY、SPZ 與 glTF 高斯潑濺匯入，可接 Geometry Nodes、以 Workbench 預覽，再交 EEVEE 或 Cycles 渲染。Principled BSDF 另外加入色散，用於玻璃及寶石的彩虹分光外觀。
+       </p>
+       <h4>
+        材質與全景鏡頭整合
+       </h4>
+       <p>
+        Material Lighting 節點可控制 EEVEE 材質對光的反應，報導列舉卡通風格與虹彩；全景相機則增加等距柱狀、立方體、魚眼與鏡球等投影。這些是渲染控制的具體更新，並非同一項高斯功能的別名。
+       </p>
+       <h4>
+        降噪需求與開發中項目
+       </h4>
+       <p>
+        DLSS 4.5 Ray Reconstruction 使用升頻與前幀樣本，入口在 Render Properties 的 Sampling／Denoise，需 NVIDIA 620 以上驅動。報導另將平板支援及材質圖層列為開發中項目，不能視為本版已交付功能。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://80.lv/articles/blender-5-3-has-finally-arrived" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="blender-official-bcon26-talks-by-blender-developers-d07b048c6ce9828e" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       blender
+      </span>
+     </div>
+     <h3>
+      BCON26 開發者講座索引：物理節點、材質一致性與跨平台渲染
+     </h3>
+     <p class="summary">
+      Blender 官方整理 BCON26 開發者講座，涵蓋 Android 移植、OpenPBR、合成器、物理節點、動畫綁定與底層 GPU 工作。這份 2026 年 10 月文章提供影片導覽及各場主題，適合按工作需求選擇觀看，不能當成所有開發項目都已正式交付。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="blender-official-bcon26-talks-by-blender-developers-d07b048c6ce9828e" data-intel-role="visual" data-visual-id="blender-official-bcon26-talks-by-blender-developers-d07b048c6ce9828e">
+      <a href="https://code.blender.org/2026/10/bcon26-talks-by-blender-developers" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-01/blender-official-bcon26-talks-by-blender-developers-d07b048c6ce9828e.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">Blender</b> ★★★☆☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        製作端的節點與動畫主題
+       </h4>
+       <p>
+        Simon Thommes 的工作坊從零建立自訂物理設定，介紹不同模擬控制方法與節點構造；動畫綁定團隊則回顧一年進度並談 Actions 動畫圖層。合成器講座另外整理與 Blender Studio 美術及社群協作得到的設計經驗。
+       </p>
+       <h4>
+        材質一致性與圖形底層
+       </h4>
+       <p>
+        OpenPBR 講座討論跨應用外觀一致性、已實作功能及後續計畫；BSL 介紹用自訂著色語言處理跨圖形 API 的程式重複與編譯問題。GPU 講座則說明 draw call 到後端、驅動及硬體的工作層次，服務不同深度的開發學習。
+       </p>
+       <h4>
+        影片導覽不是完整技術驗證
+       </h4>
+       <p>
+        Android 講座有可下載測試的示範組建，OpenPBR 與動畫講座同時包含現況與未來方向。此文只整理講座介紹，沒有逐段講義或統一相容性測試，因此不把試用組建或路線討論當成穩定版功能保證。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://code.blender.org/2026/10/bcon26-talks-by-blender-developers" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="3dnchu-cveld-edit-paint-c90372bc30e5cb50" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       blender
+      </span>
+     </div>
+     <h3>
+      cvELD Edit Paint：在編輯模式繪製多骨骼權重，保留姿勢檢查變形
+     </h3>
+     <p class="summary">
+      cvELD Edit Paint 讓 Blender 使用者在編輯模式調整權重，包含多骨骼同時繪製、半圓筆刷與五種漸層。其骨骼操作模式可先擺出姿勢，再保留變形狀態返回權重編修，將關節彎曲時的問題直接納入調整流程。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="3dnchu-cveld-edit-paint-c90372bc30e5cb50" data-intel-role="visual" data-visual-id="3dnchu-cveld-edit-paint-c90372bc30e5cb50">
+      <a href="https://3dnchu.com/archives/cveld-edit-paint" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-01/3dnchu-cveld-edit-paint-c90372bc30e5cb50.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">Blender</b> ★★★☆☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        獨立實作筆刷與多骨骼繪製
+       </h4>
+       <p>
+        來源表示，外掛的筆刷、漸層與權重處理採獨立實作，並非直接沿用 Blender 標準權重繪製功能。Multi Paint 可一起編輯多根骨骼，半圓筆刷則沿邊界使用半個圓形範圍，另提供五種類型的漸層。
+       </p>
+       <h4>
+        在關節彎曲狀態修正權重
+       </h4>
+       <p>
+        骨骼操作模式可移動骨骼建立姿勢，再維持當下變形返回 Edit Paint。原文把這項流程描述為：直接觀察關節彎曲後的形狀，並在有問題的位置繪製修正，而不是只依靜止姿態分配權重。
+       </p>
+       <h4>
+        保護鎖定權重並保留數值檢視
+       </h4>
+       <p>
+        外掛列出保護鎖定權重的正規化、選取頂點的數值編輯器，以及清除遠離骨骼之不必要權重的功能。這些是來源揭露的控制方式；文中沒有大型骨架效能或不同角色拓樸的測試數據，不能推定所有綁定都能自動修好。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://3dnchu.com/archives/cveld-edit-paint" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+   </section>
+  </main>
+  <script src="../daily.js?v=20261201-r1-workspace-v17-home-card-library">
+  </script>
+  <script defer="" src="../archive-nav-state.js?v=20261201-r1-workspace-v17-home-card-library">
+  </script>
+ </body>
+</html>

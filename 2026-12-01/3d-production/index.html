@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   3D 製作｜2026-12-01｜AI 3D Daily
+  </title>
+  <meta content="2026-12-01 3D 製作 Production Intelligence：3D 角色製作 / 3D 物件製作 / 3D 場景製作 / 製作流程，共 5 項可驗證情報。" name="description"/>
+  <link href="../../styles.css?v=20261201-r1-workspace-v17-home-card-library" rel="stylesheet"/>
+  <link href="../../shared-components.css?v=20261201-r1-workspace-v17-home-card-library" rel="stylesheet"/>
+  <link href="../../category.css?v=20261201-r1-workspace-v17-home-card-library" rel="stylesheet"/>
+ </head>
+ <body class="category-page" data-category="3d-production" data-report-date="2026-12-01">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../../2026-11-30/3d-production/">
+       ←
+      </a>
+      <span>
+       2026-12-01
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link" href="../#top">
+     TOP5
+    </a>
+    <a class="global-category-link" data-category="ai-generation" href="../ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link is-active" data-category="3d-production" href="../3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="../3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link" data-category="engine-art" href="../engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link" data-category="emerging-case" href="../emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link" data-category="blender-dcc" href="../blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page category-main">
+   <article class="category-card" data-intel-id="blender-official-46450-ca6fe997897add42" data-intel-role="card" id="intel-blender-official-46450-ca6fe997897add42">
+    <div class="category-meta">
+     #02 · production-workflow
+    </div>
+    <h2>
+     Blender 繪製模組進度：Smear 已合併，模糊筆刷仍在調整
+    </h2>
+    <p class="summary">
+     Blender 11 月 24 日雕刻、繪製與材質模組會議記錄指出，3D Texture Paint 的 Smear 筆刷已合併，但 Blur／Smooth 試作仍有解析度與色帶問題。團隊討論影像空間替代方案及新年度候選項目；合併狀態、試作與未來願望需分開理解。
+    </p>
+    <figure class="case-preview" data-intel-id="blender-official-46450-ca6fe997897add42" data-intel-role="visual" data-visual-id="blender-official-46450-ca6fe997897add42">
+     <a href="https://forum.blender.org/t/2026-11-24-sculpt-paint-texture-module-meeting/46450" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-01/blender-official-46450-ca6fe997897add42.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">製作流程</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       模糊筆刷的取樣問題
+      </h4>
+      <p>
+       記錄說明 Smear 已合併，Blur／Smooth 的初步回饋則指出解析度偏低與色帶。由於網格表面上的採樣點會讓離散三維格子留下空格，討論中的解法包括光柵化填滿格子或建立有保證覆蓋層級的結構。
+      </p>
+      <h4>
+       先推進可測試的替代方案
+      </h4>
+      <p>
+       Sean 改試影像空間的 Blur Brush，原雜湊格子仍可能有助於未來 Wet Paint 混色；Julien 與 Vivien 可能以新材質筆刷做壓力測試。會議決議更新回饋討論，讓開發中的行為有更多使用者可檢視。
+      </p>
+      <h4>
+       新年度清單尚非交付承諾
+      </h4>
+      <p>
+       會議將局部重網格原型、真正圖層支援、筆刷覆寫及 Undo 整合列為候選，並明說清單不完整、尚未排序優先級。圖層範圍和工期仍待界定，因此不能把 5.5 或 6.0 的理想目標寫成已確定發布內容。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://forum.blender.org/t/2026-11-24-sculpt-paint-texture-module-meeting/46450" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="blender-official-project-setup-whats-in-and-whats-next-b9414e47cc09acd8" data-intel-role="card" id="intel-blender-official-project-setup-whats-in-and-whats-next-b9414e47cc09acd8">
+    <div class="category-meta">
+     #05 · environment-production
+    </div>
+    <h2>
+     Blender Project Setup 以專案目錄共用資產、路徑與色彩設定
+    </h2>
+    <p class="summary">
+     Blender 官方介紹 5.3 的選用式 Project Setup：以專案根目錄組織相關 .blend 檔，共用資產庫、路徑變數與 OpenColorIO 設定。專案可隨資料夾搬移；自帶外掛及更廣的路徑欄位支援則列在 5.4 後續工作，需與現有功能區分。
+    </p>
+    <figure class="case-preview" data-intel-id="blender-official-project-setup-whats-in-and-whats-next-b9414e47cc09acd8" data-intel-role="visual" data-visual-id="blender-official-project-setup-whats-in-and-whats-next-b9414e47cc09acd8">
+     <a href="https://code.blender.org/2026/11/project-setup-whats-in-and-whats-next" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-01/blender-official-project-setup-whats-in-and-whats-next-b9414e47cc09acd8.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">場景製作</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       根目錄決定專案環境
+      </h4>
+      <p>
+       專案根目錄內的 .blender_project 包含 Blender 管理的 project.toml。開啟 .blend 時會沿父資料夾尋找該目錄，有找到便啟用專案，否則維持非專案狀態；專案設定優先於個人偏好，並可作為文字檔納入版本控制。
+      </p>
+      <h4>
+       共用路徑與色彩流程
+      </h4>
+      <p>
+       輸出路徑可用 project_root、project_name 及自訂變數，變更變數可同步影響引用它的路徑。專案也可定義自己的資產庫及 OpenColorIO 設定，官方列出預設設定、ACES 1.3、ACES 2.0 或自訂配置，供成員共用色彩流程。
+      </p>
+      <h4>
+       外掛隨專案交付仍屬後續目標
+      </h4>
+      <p>
+       讓專案帶自己的外掛倉庫資料夾及個別外掛設定，是官方列出的 5.4 優先事項；讓幾乎所有路徑欄位支援變數也仍是最終目標。檔案瀏覽器專案選擇與限制另存範圍同樣列為規劃，不能全部歸入 5.3 已有功能。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://code.blender.org/2026/11/project-setup-whats-in-and-whats-next" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cg-channel-game-ready-3d-characters-how-to-build-a-cast-that-fits-y-57ddd2101da437af" data-intel-role="card" id="intel-cg-channel-game-ready-3d-characters-how-to-build-a-cast-that-fits-y-57ddd2101da437af">
+    <div class="category-meta">
+     #07 · character-production
+    </div>
+    <h2>
+     遊戲角色資產實務：模組化外觀也要配合骨架、版本與檔案組織
+    </h2>
+    <p class="summary">
+     RenderHub 的贊助訪談邀四位角色美術說明 NPC 資產的製作與選用：可用於遊戲不只代表低面數，也包含骨架變形、UV、PBR 材質、檔案結構及引擎版本。角色群的視覺一致性與模組重用，是文章提出的具體製作重點。
+    </p>
+    <figure class="case-preview" data-intel-id="cg-channel-game-ready-3d-characters-how-to-build-a-cast-that-fits-y-57ddd2101da437af" data-intel-role="visual" data-visual-id="cg-channel-game-ready-3d-characters-how-to-build-a-cast-that-fits-y-57ddd2101da437af">
+     <a href="https://www.cgchannel.com/2026/11/game-ready-3d-characters-how-to-build-a-cast-that-fits-your-world" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE CARD preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-01/cg-channel-game-ready-3d-characters-how-to-build-a-cast-that-fits-y-57ddd2101da437af.svg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE CARD
+      </span>
+      · Generated source card · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">角色製作</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       細節依角色用途分配
+      </h4>
+      <p>
+       受訪者區分主角或主要頭目與大量一般 NPC：前者出場數較少，能使用較複雜的幾何及材質；後者需兼顧同畫面數量。RyanReos 將身體、頭髮、盔甲和服裝拆成模組，讓開發者切換部件產生外觀變化。
+      </p>
+      <h4>
+       共同風格也包含資料命名
+      </h4>
+      <p>
+       Furqoni 以主題角色系列先建立共同視覺方向，再調整輪廓、武器與盔甲區分角色職能；他同時統一貼圖名稱、資料夾、集合及檔案。這讓角色群的整體性不只體現在成品外觀，也反映在交付資料的可理解程度。
+      </p>
+      <h4>
+       商品宣傳不能代替相容性核對
+      </h4>
+      <p>
+       Ryan 特別提醒支援的引擎版本，Furqoni 則列出面數、貼圖解析度、骨架種類、格式及功能需要核對；受訪者也提醒 AI 宣傳圖可能與實際模型不同。這是市集贊助的製作訪談，沒有提供統一專案的效能比較測試。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.cgchannel.com/2026/11/game-ready-3d-characters-how-to-build-a-cast-that-fits-your-world" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="3dnchu-texture-studio-46bdc3ab6ee14ca9" data-intel-role="card" id="intel-3dnchu-texture-studio-46bdc3ab6ee14ca9">
+    <div class="category-meta">
+     #12 · production-workflow
+    </div>
+    <h2>
+     Texture Studio：整合直接繪製、節點材質與 GPU 烘焙的 Windows 工具
+    </h2>
+    <p class="summary">
+     這篇 2026 年 7 月報導介紹 Texture Studio：可在模型或 UV 上直接繪製，並提供圖層、遮罩、程序材質節點與 GPU 烘焙。原文列出買斷及可商用授權、免費展示版；當時的早鳥優惠有明確期限，不能當成現在仍有效的售價。
+    </p>
+    <figure class="case-preview" data-intel-id="3dnchu-texture-studio-46bdc3ab6ee14ca9" data-intel-role="visual" data-visual-id="3dnchu-texture-studio-46bdc3ab6ee14ca9">
+     <a href="https://3dnchu.com/archives/texture-studio" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-01/3dnchu-texture-studio-46bdc3ab6ee14ca9.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">製作流程</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       繪製與程序紋理並列
+      </h4>
+      <p>
+       工具可直接在 3D 模型或 UV 上作畫，提供多種筆刷、左右對稱、圖層與遮罩，另外以節點建立程序紋理。原文列出 57 種智慧材質與 48 種智慧遮罩，並包含生成器、濾鏡與雜訊功能。
+      </p>
+      <h4>
+       從素材匯入銜接烘焙與輸出
+      </h4>
+      <p>
+       原文列出的匯入格式包含 FBX、OBJ、glTF 與 PSD；GPU 烘焙涵蓋 AO、曲率、厚度、法線及高模轉低模。也列出 Unity、UE、Blender、Maya 與 VRChat 的輸出方向，可作為評估既有貼圖工作流程介接範圍的功能清單。
+      </p>
+      <h4>
+       區分上市資料與現行價格
+      </h4>
+      <p>
+       來源介紹的是 Windows 買斷版本，並表示可商用且有免費展示版。文中優惠明列截止日為 7 月 17 日，因此只能視為當時的上市資訊；文章沒有提供實際大型資產的烘焙時間或相容性測試結果。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://3dnchu.com/archives/texture-studio" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cg-channel-10-expert-tips-for-building-production-ready-lighting-ma-def86f3cedb058a9" data-intel-role="card" id="intel-cg-channel-10-expert-tips-for-building-production-ready-lighting-ma-def86f3cedb058a9">
+    <div class="category-meta">
+     #20 · environment-production
+    </div>
+    <h2>
+     歷史參考｜Katana 燈光巨集的交接、輸入檢查與效能整理
+    </h2>
+    <p class="summary">
+     這篇 2026 年 5 月歷史參考由 ILM 燈光 TD Jonathan Wai 整理 Katana 巨集維護經驗，從控制介面、版本封存、跨機器路徑到缺失資源警告與效能分析。重點是讓同一套工具可供多位美術與多個鏡頭可靠使用，而非單一場景能跑就算完成。
+    </p>
+    <figure class="case-preview" data-intel-id="cg-channel-10-expert-tips-for-building-production-ready-lighting-ma-def86f3cedb058a9" data-intel-role="visual" data-visual-id="cg-channel-10-expert-tips-for-building-production-ready-lighting-ma-def86f3cedb058a9">
+     <a href="https://www.cgchannel.com/2026/05/10-expert-tips-for-building-production-ready-lighting-macros" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE CARD preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-01/cg-channel-10-expert-tips-for-building-production-ready-lighting-ma-def86f3cedb058a9.svg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE CARD
+      </span>
+      · Generated source card · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">場景製作</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       讓接手者看懂節點與版本
+      </h4>
+      <p>
+       作者建議將控制項按曝光、色彩、塑形與額外設定排序，進階設定可折疊，工具上方留一句用途說明。更新巨集時另存版本、記錄日期與原因並保留封存；必要外部資源則明示，避免依賴個人磁碟與未納入工作室環境的腳本。
+      </p>
+      <h4>
+       缺失資源應在渲染前暴露
+      </h4>
+      <p>
+       文中列出找不到貼圖時顯示警告、空值或越界控制變色，以及輸入檢查開關；效能方面可共用重複貼圖讀取、把靜態計算移到上游，並用 Katana Performance Monitor 找出高成本節點。這些是作者提出的具體檢查方法。
+      </p>
+      <h4>
+       跨鏡頭試用比簡單場景更有代表性
+      </h4>
+      <p>
+       作者指出簡單測試場景的即時反應，不能代表數百鏡頭或多角色使用成本；建議先交兩三位不同段落的美術在重型場景試用，記錄回饋，穩定後凍結版本。這些屬製作經驗，文章沒有量化每項措施的加速比例。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.cgchannel.com/2026/05/10-expert-tips-for-building-production-ready-lighting-macros" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <nav aria-label="相鄰分類" class="category-bottom-nav">
+    <a href="../ai-generation/">
+     ← AI 生成
+    </a>
+    <a href="../#top">
+     TOP5
+    </a>
+    <a href="../3d-animation/">
+     3D 動作 →
+    </a>
+   </nav>
+  </main>
+  <script defer="" src="../../archive-nav-state.js?v=20261201-r1-workspace-v17-home-card-library">
+  </script>
+ </body>
+</html>

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   新技術 / Case｜2026-12-01｜AI 3D Daily
+  </title>
+  <meta content="2026-12-01 新技術 / Case Production Intelligence：新技術 / Production Case，共 8 項可驗證情報。" name="description"/>
+  <link href="../../styles.css?v=20261201-r1-workspace-v17-home-card-library" rel="stylesheet"/>
+  <link href="../../shared-components.css?v=20261201-r1-workspace-v17-home-card-library" rel="stylesheet"/>
+  <link href="../../category.css?v=20261201-r1-workspace-v17-home-card-library" rel="stylesheet"/>
+ </head>
+ <body class="category-page" data-category="emerging-case" data-report-date="2026-12-01">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../../2026-11-30/emerging-case/">
+       ←
+      </a>
+      <span>
+       2026-12-01
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link" href="../#top">
+     TOP5
+    </a>
+    <a class="global-category-link" data-category="ai-generation" href="../ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link" data-category="3d-production" href="../3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="../3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link" data-category="engine-art" href="../engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link is-active" data-category="emerging-case" href="../emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link" data-category="blender-dcc" href="../blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page category-main">
+   <article class="category-card" data-intel-id="blender-official-46466-309990f2229daaaf" data-intel-role="card" id="intel-blender-official-46466-309990f2229daaaf">
+    <div class="category-meta">
+     #01 · case-study
+    </div>
+    <h2>
+     Blender 合成器會議：修復預覽與 Render Result 的顯示回歸
+    </h2>
+    <p class="summary">
+     Blender 11 月 26 日合成器會議記錄討論 5.3 的 Scene Effects 回歸：預覽與正式渲染可分開啟用效果後，互動 Render Result 更新被停用。團隊決議推進修正 PR，讓行為接近 5.2；這份會議記錄不等同修正已隨版本發布。
+    </p>
+    <figure class="case-preview" data-intel-id="blender-official-46466-309990f2229daaaf" data-intel-role="visual" data-visual-id="blender-official-46466-309990f2229daaaf">
+     <a href="https://forum.blender.org/t/2026-11-26-compositor-meeting-notes/46466" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-01/blender-official-46466-309990f2229daaaf.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">製作案例</b> ★★★★★</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       預覽與結果視窗失去同步
+      </h4>
+      <p>
+       Scene Effects 可對 Preview 和 Render 分別開關，因而停用了互動更新 Render Result。記錄指出這造成無法同時查看 Viewer Image 與 Render Result 的合成工作回歸，團隊決議讓互動合成器再次更新結果影像。
+      </p>
+      <h4>
+       修正分支與快取範圍
+      </h4>
+      <p>
+       這個 PR 被要求只針對 5.3 發布分支，主分支另設計更好的方案，並預計開回饋討論。Playback Caching 仍只套用 Viewer Image，因此不能把此次結果顯示修正理解為所有影像輸出都新增播放快取。
+      </p>
+      <h4>
+       精度取捨與待規劃功能
+      </h4>
+      <p>
+       記錄提醒另一種緩解方法對 5.3.1 風險太高，可能改變精度與降噪品質的既有行為。Bake Node 雖是當時得票最高的需求，也只列入下一年規劃考量；會議意向不能寫成已完成的功能或保證交付日期。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://forum.blender.org/t/2026-11-26-compositor-meeting-notes/46466" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="3dnchu-premier-insights-vol-6-c024975c3e09715a" data-intel-role="card" id="intel-3dnchu-premier-insights-vol-6-c024975c3e09715a">
+    <div class="category-meta">
+     #08 · case-study
+    </div>
+    <h2>
+     Premier Insights 第六屆預告：八場遊戲 VFX 講座聚焦可讀性與迭代
+    </h2>
+    <p class="summary">
+     3dnchu 預告 CGWORLD 的 Premier Insights Vol.6 將於 2026 年 12 月 12、13 日線上舉行，八位遊戲 VFX 美術各有 90 分鐘課程並附日文字幕。內容涵蓋戰鬥資訊傳達、風格化效果與可修改的資產組織；本文整理的是活動議程。
+    </p>
+    <figure class="case-preview" data-intel-id="3dnchu-premier-insights-vol-6-c024975c3e09715a" data-intel-role="visual" data-visual-id="3dnchu-premier-insights-vol-6-c024975c3e09715a">
+     <a href="https://3dnchu.com/archives/premier-insights-vol-6" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-01/3dnchu-premier-insights-vol-6-c024975c3e09715a.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">製作案例</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       把視覺效果轉成遊戲資訊
+      </h4>
+      <p>
+       議程中，Yan Shu 將結合眼動研究與英雄聯盟案例談形狀、色彩；Artem Sorokin 則以 Destiny 2 案例說明照明與距離變化下的辨識、命中手感及威脅提示。兩者聚焦效果如何讓玩家讀懂機制。
+      </p>
+      <h4>
+       素材重用與可修改的設計
+      </h4>
+      <p>
+       Alex Redfish 的課程從角色攻擊能力出發，談強度差異、素材庫與風格一致性；Ryan Hoss 以武器效果組示範如何把美術方向轉成可觀察規則，建立容易回應修改、產生不同外觀的共同基礎。
+      </p>
+      <h4>
+       議程與實際成果分開
+      </h4>
+      <p>
+       報導列出八場各 90 分鐘、附日文字幕的講座，購票者的六個月活動錄影回看仍表述為預定安排。這些是 12 月活動前的課程介紹，不能當成已完成的教學實測或保證可重現的專案結果。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://3dnchu.com/archives/premier-insights-vol-6" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cg-channel-free-tutorial-painting-a-battle-worn-titan-in-photoshop-f64d5e91137a4e03" data-intel-role="card" id="intel-cg-channel-free-tutorial-painting-a-battle-worn-titan-in-photoshop-f64d5e91137a4e03">
+    <div class="category-meta">
+     #09 · case-study
+    </div>
+    <h2>
+     戰損巨人 Photoshop 教學：從灰階構圖逐步建立色彩與光影
+    </h2>
+    <p class="summary">
+     The Gnomon Workshop 的免費教學由 Hamish Frater 示範，把灰階草圖轉為戰損醫療巨人的完整插畫。課程超過 30 分鐘，面向中階概念美術與插畫者，從 Multiply 大筆觸鋪色，再整理形體、光影、空氣感及油污鏽蝕。
+    </p>
+    <figure class="case-preview" data-intel-id="cg-channel-free-tutorial-painting-a-battle-worn-titan-in-photoshop-f64d5e91137a4e03" data-intel-role="visual" data-visual-id="cg-channel-free-tutorial-painting-a-battle-worn-titan-in-photoshop-f64d5e91137a4e03">
+     <a href="https://www.cgchannel.com/2026/09/free-tutorial-painting-a-battle-worn-titan-in-photoshop" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-01/cg-channel-free-tutorial-painting-a-battle-worn-titan-in-photoshop-f64d5e91137a4e03.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       先以大筆觸建立變化
+      </h4>
+      <p>
+       Frater 從灰階配置開始，以帶紋理的大型筆刷和 Multiply 圖層鬆散鋪色，產生帶有偶然性的色彩組合。原文把這個由混亂逐步收斂的流程用於機械表面，並非先逐片精描所有裝甲細節。
+      </p>
+      <h4>
+       用邊緣與明度整理畫面
+      </h4>
+      <p>
+       接著用硬邊鑿形筆刷修整基本形體與邊緣，以灰階 Overlay 恢復照明結構，再用 Levels 調整空氣透視明度，最後加上油污與鏽蝕。作品以巨大醫療機械和牧羊人的日常對比建立敘事。
+      </p>
+      <h4>
+       課程範圍與來源關係
+      </h4>
+      <p>
+       這是面向中階創作者、超過 30 分鐘的 Photoshop 繪畫教學，不是完整 3D 建模或即時引擎教材。報導將此單篇課程列為免費，並揭露 CG Channel 由 Gnomon 擁有；不能把其他課程的訂閱方案混為此影片的必要費用。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.cgchannel.com/2026/09/free-tutorial-painting-a-battle-worn-titan-in-photoshop" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cg-channel-check-out-vfx-breakdowns-for-lanterns-492e9ea21a84cb03" data-intel-role="card" id="intel-cg-channel-check-out-vfx-breakdowns-for-lanterns-492e9ea21a84cb03">
+    <div class="category-meta">
+     #10 · case-study
+    </div>
+    <h2>
+     《Lanterns》視效拆解：光能構造與從洛杉磯改造的內布拉斯加場景
+    </h2>
+    <p class="summary">
+     CG Channel 彙整《Lanterns》的兩家視效拆解：Accenture Song 製作光能構造與雷雨海面，CoSA VFX 則以地形、天空和光線替換改造拍攝地，並加入灰塵、彈著與數位鬍鬚。來源提供鏡頭工作範圍，尚未公開詳細軟體技術資料。
+    </p>
+    <figure class="case-preview" data-intel-id="cg-channel-check-out-vfx-breakdowns-for-lanterns-492e9ea21a84cb03" data-intel-role="visual" data-visual-id="cg-channel-check-out-vfx-breakdowns-for-lanterns-492e9ea21a84cb03">
+     <a href="https://www.cgchannel.com/2026/10/check-out-vfx-breakdowns-for-lanterns" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-01/cg-channel-check-out-vfx-breakdowns-for-lanterns-492e9ea21a84cb03.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       由小道具到大型光能機械
+      </h4>
+      <p>
+       Accenture Song 製作的光能構造從紙鈔、開瓶器延伸到大型隧道鑽掘機，另包含燃燒車輛與受閃電背光照亮、覆有霧帶的 CG 海面。這些例子呈現該團隊在超能力物件及環境氛圍兩方面的工作範圍。
+      </p>
+      <h4>
+       拍攝地與角色時間的改造
+      </h4>
+      <p>
+       CoSA VFX 的解說將洛杉磯改成內布拉斯加的 Rushville，需要替換地形、天空，有時連光質也調整。除了模擬灰塵與彈著，還替 John Stewart 的演員加上 CG 鬍鬚，表現任務期間的時間經過。
+      </p>
+      <h4>
+       拆解涵蓋範圍有限
+      </h4>
+      <p>
+       文章只集中介紹 Accenture Song 與 CoSA VFX，並指出整部影集有超過十家視效公司參與。技術資訊欄尚未提供其他細節，因此不能從這份整理推斷特定軟體、模擬參數、單鏡頭工時或完整製作流程。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.cgchannel.com/2026/10/check-out-vfx-breakdowns-for-lanterns" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="3dnchu-caddis-1-1-0-7960bd117162e37f" data-intel-role="card" id="intel-3dnchu-caddis-1-1-0-7960bd117162e37f">
+    <div class="category-meta">
+     #22 · case-study
+    </div>
+    <h2>
+     Caddis 1.1.0 以時間軸串接節點，加入粒子解算與 Cryptomatte
+    </h2>
+    <p class="summary">
+     2026 年 10 月的 Caddis 1.1.0 介紹指出，每個時間軸圖層都有獨立節點圖，可把合成、參數驅動與動畫放在同一工具。此版增加粒子、跨影格 Solver 與 EXR Cryptomatte；免費試用的輸出期限和另計的 AI 點數需分開理解。
+    </p>
+    <figure class="case-preview" data-intel-id="3dnchu-caddis-1-1-0-7960bd117162e37f" data-intel-role="visual" data-visual-id="3dnchu-caddis-1-1-0-7960bd117162e37f">
+     <a href="https://3dnchu.com/archives/caddis-1-1-0" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-01/3dnchu-caddis-1-1-0-7960bd117162e37f.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       圖層內的程序式處理
+      </h4>
+      <p>
+       時間軸負責片段長度與關鍵影格，各圖層的節點圖負責效果及合成。新粒子系統使用 Point Emitter 與 Point Solver，能設定壽命、初速、重力及阻力，Field 也能作為力場，輸出仍可接既有 Point 節點。
+      </p>
+      <h4>
+       跨影格狀態與渲染通道
+      </h4>
+      <p>
+       Solver 可將上一影格結果帶到下一影格，用於回饋、拖影與累積繪畫；Cryptomatte 可讀取 EXR 內的物件、材質及資產 ID，建立含反鋸齒的遮罩。兩項功能分別處理時間狀態與外部 3D 渲染素材的選取。
+      </p>
+      <h4>
+       免費編輯不等於永久免費輸出
+      </h4>
+      <p>
+       報導說明 Windows、macOS 與 Linux 版本可持續免費編輯，但完整輸出試用只有七天，之後輸出需要授權。AI 影像與影片生成另採用量點數；不使用 AI 的使用者可在介面隱藏相關功能。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://3dnchu.com/archives/caddis-1-1-0" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="3dnchu-solidcraft-247b24a852e9472a" data-intel-role="card" id="intel-3dnchu-solidcraft-247b24a852e9472a">
+    <div class="category-meta">
+     #23 · case-study
+    </div>
+    <h2>
+     SolidCraft 以草圖約束與建模歷史製作零件，支援 MCP 操作
+    </h2>
+    <p class="summary">
+     2026 年 10 月的 SolidCraft 介紹整理這套 Rust 開源 CAD 的草圖、尺寸約束、實體建模與歷史編輯功能，並展示 AI 代理透過 MCP 調整電子設備外殼參數。報導明確指出軟體仍在早期階段，不能把參照零件測試當成與 Fusion 完全相容。
+    </p>
+    <figure class="case-preview" data-intel-id="3dnchu-solidcraft-247b24a852e9472a" data-intel-role="visual" data-visual-id="3dnchu-solidcraft-247b24a852e9472a">
+     <a href="https://3dnchu.com/archives/solidcraft" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-01/3dnchu-solidcraft-247b24a852e9472a.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       由尺寸與歷史重建形狀
+      </h4>
+      <p>
+       SolidCraft 原名 SolveCraft，以草圖、尺寸約束及擠出等實體操作建立零件；修改尺寸後依歷史重建。時間軸可編輯、排序、停用及刪除建模步驟，參數支援帶單位的公式與變數，並提供桌面及瀏覽器版本。
+      </p>
+      <h4>
+       代理操作仍可在畫面檢視
+      </h4>
+      <p>
+       內建 MCP 伺服器讓相容客戶端建立草圖、修改尺寸、量測體積與面積，並輸出檔案；連上桌面程式後可在畫面查看操作。原文的外殼示範特別展示更改寬度及壁厚後重建形狀，屬可核對的參數操作案例。
+      </p>
+      <h4>
+       參照測試不代表完全相容
+      </h4>
+      <p>
+       報導記錄開發者以 76 個 Fusion 參照零件比較體積、表面積與拓撲，並稱比較項目一致，但明確不保證形狀或操作完全相容。文中的 v0.3.1 是 10 月 12 日版本；部分匯入格式只以網格讀取，仍有形狀與操作限制。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://3dnchu.com/archives/solidcraft" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="3dnchu-xppen-artist-16-3rd-review-c06551232d71d9ed" data-intel-role="card" id="intel-3dnchu-xppen-artist-16-3rd-review-c06551232d71d9ed">
+    <div class="category-meta">
+     #24 · case-study
+    </div>
+    <h2>
+     XPPen Artist 16 第三代合作評測：旋鈕快捷鍵與雕刻操作體驗
+    </h2>
+    <p class="summary">
+     3dnchu 於 2026 年 8 月的合作評測試用 XPPen Artist 16 第三代，介紹 15.4 吋螢幕、X4 壓感筆及 X-Dial 快捷操作，並用雕刻作業觀察手感。文章已揭露由廠商提供產品；筆感描述是作者體驗，八至九月促銷不列為目前售價。
+    </p>
+    <figure class="case-preview" data-intel-id="3dnchu-xppen-artist-16-3rd-review-c06551232d71d9ed" data-intel-role="visual" data-visual-id="3dnchu-xppen-artist-16-3rd-review-c06551232d71d9ed">
+     <a href="https://3dnchu.com/archives/xppen-artist-16-3rd-review" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-01/3dnchu-xppen-artist-16-3rd-review-c06551232d71d9ed.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       把常用操作放到機身
+      </h4>
+      <p>
+       機身左側提供 X-Dial 與八個快捷鍵，可將筆刷大小、縮放、捲動或自訂按鍵分配給旋鈕。作者也為 Nomad Sculpt 自訂操作；這項設計將部分原本需鍵盤或另購控制器的動作集中在繪圖螢幕。
+      </p>
+      <h4>
+       實際雕刻與筆感觀察
+      </h4>
+      <p>
+       評測以常見猴頭模型進行雕刻，作者認為 15.4 吋作業區便於觸及，操作一段時間後不特別注意到筆的跟隨與壓感。這是單一作者的試用觀察；AG 蝕刻玻璃的摩擦感也屬個人偏好，沒有跨裝置量測排名。
+      </p>
+      <h4>
+       螢幕、支架與評測關係
+      </h4>
+      <p>
+       文中說明螢幕為 Full HD、60Hz，隨附金屬折疊支架無法調整角度；需要 4K 或更高更新率者不能把本機規格混淆。此篇為 XPPen 合作文章，列出的周年折扣期間是 2026 年 8 月 16 日至 9 月 16 日。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://3dnchu.com/archives/xppen-artist-16-3rd-review" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cg-channel-check-out-weta-fxs-vfx-highlights-reel-for-moana-0693dac700713e8f" data-intel-role="card" id="intel-cg-channel-check-out-weta-fxs-vfx-highlights-reel-for-moana-0693dac700713e8f">
+    <div class="category-meta">
+     #25 · case-study
+    </div>
+    <h2>
+     《Moana》真人版視效短摘：Te Kā 的熔岩角色綁定與模擬
+    </h2>
+    <p class="summary">
+     CG Channel 整理 Wētā FX 的《Moana》真人版展示與解說影片：除了完成鏡頭，片尾可見 Te Kā 的煙、蒸氣及熔岩模擬；後續解說涉及模擬和手動動畫結合的挑戰。文字來源很短，本文只保留已說明的工作範圍。
+    </p>
+    <figure class="case-preview" data-intel-id="cg-channel-check-out-weta-fxs-vfx-highlights-reel-for-moana-0693dac700713e8f" data-intel-role="visual" data-visual-id="cg-channel-check-out-weta-fxs-vfx-highlights-reel-for-moana-0693dac700713e8f">
+     <a href="https://www.cgchannel.com/2026/10/check-out-weta-fxs-vfx-highlights-reel-for-moana" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-01/cg-channel-check-out-weta-fxs-vfx-highlights-reel-for-moana-0693dac700713e8f.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       完成鏡頭中的模擬線索
+      </h4>
+      <p>
+       第一支展示以最終效果為主，末段才短暫呈現 Te Kā 的煙、蒸氣與熔岩模擬，包括海洋分開、讓 Moana 與火山角色面對面的高潮片段。這些是影片展示的場景範圍，並非完整步驟教學。
+      </p>
+      <h4>
+       熔岩角色的動畫控制問題
+      </h4>
+      <p>
+       後續公開的解說影片由美術談到模擬與手動動畫如何結合，並討論為熔岩模擬構成的 Te Kā 建立動畫綁定時遇到的問題。文字支持的是這項製作課題，沒有列出已採用的骨架結構或控制器設定。
+      </p>
+      <h4>
+       技術細節仍未公開
+      </h4>
+      <p>
+       文章明示解說沒有深入大量技術細節，技術資訊欄也沒有補充資料。因此本摘錄不推定模擬軟體、解算器、快取尺寸或渲染成本，也不把展示成片視為任何特定工具效能的證明。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.cgchannel.com/2026/10/check-out-weta-fxs-vfx-highlights-reel-for-moana" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <nav aria-label="相鄰分類" class="category-bottom-nav">
+    <a href="../engine-art/">
+     ← 遊戲引擎
+    </a>
+    <a href="../#top">
+     TOP5
+    </a>
+    <a href="../blender-dcc/">
+     Blender / DCC →
+    </a>
+   </nav>
+  </main>
+  <script defer="" src="../../archive-nav-state.js?v=20261201-r1-workspace-v17-home-card-library">
+  </script>
+ </body>
+</html>
