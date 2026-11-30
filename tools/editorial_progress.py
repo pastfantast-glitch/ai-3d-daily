@@ -100,17 +100,19 @@ def summary(state):
                     if row['state'] == status), None)
     phase = ('BLOCKED' if state['blocked_reason'] else
              'SUBMITTED_UNVERIFIED' if state['submission_url'] else
-             'REVIEW_INCOMPLETE' if counts['pending'] + counts['draft'] else
-             'REVIEWED_UNSUBMITTED' if counts['approved'] else 'NO_APPROVED_CONTENT')
+             'REVIEW_INCOMPLETE' if counts['draft'] else
+             'REVIEWED_UNSUBMITTED' if counts['approved'] else
+             'REVIEW_INCOMPLETE' if counts['pending'] else 'NO_APPROVED_CONTENT')
     return {'date': state['date'], 'source_run_id': state['source_run_id'],
             'revision': state['revision'], 'state': phase, 'counts': counts,
             'next_article_id': next_id, 'blocker': state['blocked_reason'],
             'submission_url': state['submission_url'], 'publication_verified': False,
+            'needs_submission': bool(counts['approved'] and not state['submission_url']),
             'next_step': ('Inspect existing PR and live GitHub state' if state['submission_url'] else
                           'Resolve blocker, then resume saved article' if state['blocked_reason'] else
                           'Re-read source and finish draft second pass' if counts['draft'] else
-                          'Read next source; save one article at a time' if counts['pending'] else
                           'Validate/export approved subset and submit existing/new PR' if counts['approved'] else
+                          'Read next source; save one article at a time' if counts['pending'] else
                           'Report exclusions; do not claim successful review/publication')}
 
 
@@ -226,6 +228,8 @@ def main():
     listing.add_argument('--workdir', type=Path, required=True)
     status = sub.add_parser('status')
     status.add_argument('session', type=Path)
+    status.add_argument('--require-handoff', action='store_true',
+                        help='Fail when approved copy remains unsubmitted; never claims PR/DONE success')
     for action in ('draft', 'approve', 'exclude', 'block', 'resume', 'submission'):
         cmd = sub.add_parser(action)
         cmd.add_argument('session', type=Path)
@@ -266,6 +270,8 @@ def main():
                             record=read(args.record) if hasattr(args, 'record') else None,
                             reason=getattr(args, 'reason', ''), url=getattr(args, 'url', None))
         print(json.dumps(result, ensure_ascii=False, indent=2))
+        if args.command == 'status' and args.require_handoff and result['needs_submission']:
+            raise SystemExit('EDITORIAL HANDOFF REQUIRED: approved subset has no PR; submit or save a concrete blocker')
     except (OSError, ValueError, KeyError, TypeError) as error:
         raise SystemExit(f'EDITORIAL CHECKPOINT BLOCKED: {error}') from None
 

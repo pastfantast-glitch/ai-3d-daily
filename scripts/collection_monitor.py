@@ -7,6 +7,11 @@ import re
 from urllib.parse import urlsplit
 
 
+def list_or_empty(value):
+    """Optional probe observations can be null on blocked/unscheduled sources."""
+    return value if isinstance(value, list) else []
+
+
 def workflow_mutation_errors(content):
     parts = content.split('      - name: Persist bounded Collector monitoring metadata', 1)
     if len(parts) != 2 or parts[0].count('git commit ') != 1 or parts[0].count('git push ') != 1:
@@ -43,7 +48,7 @@ def summarize(packet, conclusion):
             'title': str(article.get('source_title') or article.get('id', ''))[:300],
             'source_date': str(article.get('source_published_at') or '')[:10],
             'review_status': str(article.get('review_status', 'unknown'))[:60],
-            'errors': [str(e)[:300] for e in article.get('editorial_errors', [])[:12]],
+            'errors': [str(e)[:300] for e in list_or_empty(article.get('editorial_errors'))[:12]],
             'body_readable': evidence.get('status') == 'extracted' and evidence.get('truncated') is False,
         })
     supply = (packet.get('summary') or {}).get('content_supply') or {}
@@ -59,8 +64,8 @@ def summarize(packet, conclusion):
                 row[key] = raw[key]
         row['coverage_scope'] = 'bounded-configured-indexes'
         row['url_observations'] = [{k:x[k] for k in ('source_url','state','errors') if k in x}
-                                   for x in raw.get('url_observations', [])[:200] if isinstance(x,dict) and str(x.get('source_url','')).startswith('https://')]
-        row['endpoint_results'] = [{k:x[k] for k in ('url','status','error') if k in x} for x in raw.get('endpoint_results', [])[:5] if isinstance(x,dict)]
+                                   for x in list_or_empty(raw.get('url_observations'))[:200] if isinstance(x,dict) and str(x.get('source_url','')).startswith('https://')]
+        row['endpoint_results'] = [{k:x[k] for k in ('url','status','error') if k in x} for x in list_or_empty(raw.get('endpoint_results'))[:5] if isinstance(x,dict)]
     return {'schema_version': 1, 'date': date, 'source_run_id': run, 'source_head_sha': head,
             'mode': 'source-trial' if packet.get('mode') == 'source-trial' else 'daily',
             'collector_conclusion': conclusion, 'observed_at': datetime.now(timezone.utc).isoformat(),

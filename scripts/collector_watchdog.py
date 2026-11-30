@@ -7,6 +7,7 @@ import json
 import os
 import re
 import subprocess
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -156,6 +157,19 @@ def execute(client, date, apply=False):
             'next_step': 'Confirm existing Collector run starts; trigger is not publication success.'}
 
 
+def confirm_trigger(client, result):
+    """Read-only confirmation bound to the exact CAS commit, never a retry."""
+    sha = result['commit']['oid']
+    runs = client.runs({'branch': 'main', 'head_sha': sha})
+    collectors = [r for r in runs if r.get('head_sha') == sha
+                  and r.get('head_branch') == 'main' and r.get('event') == 'push'
+                  and r.get('name') == WRITERS[0] and r.get('conclusion') != 'skipped']
+    return {**result, 'collector_started': bool(collectors),
+            'run_urls': [r['html_url'] for r in collectors],
+            'next_step': ('Track existing Collector; publication still requires valid DONE.' if collectors else
+                          'Trigger committed but Collector start is unconfirmed; inspect Actions, do not write again.')}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--date', default=datetime.now(TAIPEI).date().isoformat())
@@ -163,7 +177,23 @@ def main():
     args = parser.parse_args()
     if args.date != datetime.now(TAIPEI).date().isoformat():
         parser.error('Watchdog only acts on the current Asia/Taipei date')
-    print(json.dumps(execute(GitHub(credential()), args.date, args.apply), ensure_ascii=False, indent=2))
+    client = GitHub(credential())
+    result = execute(client, args.date, args.apply)
+    if result['state'] == 'WATCHDOG_TRIGGERED':
+        for attempt in range(6):
+            try:
+                result = confirm_trigger(client, result)
+            except Exception as error:
+                result.update(collector_started=None, confirmation_error=str(error),
+                              next_step='Check committed trigger and Actions; do not retry mutation.')
+                break
+            if result['collector_started']:
+                break
+            if attempt < 5:
+                time.sleep(5)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    if args.apply and result.get('state') == 'WATCHDOG_TRIGGERED' and result.get('collector_started') is not True:
+        raise SystemExit('WATCHDOG START UNCONFIRMED: trigger saved; no second write')
 
 
 if __name__ == '__main__':

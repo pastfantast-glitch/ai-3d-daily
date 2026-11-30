@@ -17,6 +17,27 @@ import daily_release_status as status
 
 
 class SupplyTests(unittest.TestCase):
+    def test_failed_monitor_keeps_queue_when_probe_observations_are_null(self):
+        from collection_monitor import summarize
+        from collection_queue import merge_queue
+        packet = {'date':DATE, 'source_run_id':123, 'source_head_sha':'a'*40,
+                  'articles':[], 'sources':{
+                      'blocked':{'status':'blocked','reason':'HTTP 403','url_observations':None,'endpoint_results':None},
+                      'idle':{'status':'not-scheduled','url_observations':{},'endpoint_results':'invalid'}}}
+        current = summarize(packet, 'failure')
+        self.assertEqual(current['collector_conclusion'], 'failure')
+        for row in current['sources'].values():
+            self.assertEqual(row['url_observations'], [])
+            self.assertEqual(row['endpoint_results'], [])
+        previous = {'date':DATE, 'source_run_id':122, 'source_head_sha':'b'*40,
+                    'articles':[{'id':'pending','source_url':'https://80.lv/articles/pending',
+                                 'source_date':DATE,'errors':['awaiting-editorial-review']}]}
+        with tempfile.TemporaryDirectory() as td:
+            queue = merge_queue(current, previous, Path(td))['pending_queue']
+        self.assertEqual(len(queue),1)
+        self.assertEqual(queue[0]['source_run_id'],122)
+        self.assertEqual(queue[0]['state'],'awaiting_review')
+
     def test_supplemental_reserve_keeps_release_and_revalidates_next_day(self):
         from check_editorial_submission import immutable_submission
         with tempfile.TemporaryDirectory() as td:
