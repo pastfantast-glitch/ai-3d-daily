@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   AI 生成｜2026-12-02｜AI 3D Daily
+  </title>
+  <meta content="2026-12-02 AI 生成 Production Intelligence：AI 3D 生成 / AI 2D 生成 / AI 動作生成，共 6 項可驗證情報。" name="description"/>
+  <link href="../../styles.css?v=20261202-r1-workspace-v17-home-card-library" rel="stylesheet"/>
+  <link href="../../shared-components.css?v=20261202-r1-workspace-v17-home-card-library" rel="stylesheet"/>
+  <link href="../../category.css?v=20261202-r1-workspace-v17-home-card-library" rel="stylesheet"/>
+ </head>
+ <body class="category-page" data-category="ai-generation" data-report-date="2026-12-02">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../../2026-12-01/ai-generation/">
+       ←
+      </a>
+      <span>
+       2026-12-02
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link" href="../#top">
+     TOP5
+    </a>
+    <a class="global-category-link is-active" data-category="ai-generation" href="../ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link" data-category="3d-production" href="../3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="../3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link" data-category="engine-art" href="../engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link" data-category="emerging-case" href="../emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link" data-category="blender-dcc" href="../blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page category-main">
+   <article class="category-card" data-intel-id="tripo3d-reference-image-to-3d-print-figurine-h3-5-4209a97657ddb05e" data-intel-role="card" id="intel-tripo3d-reference-image-to-3d-print-figurine-h3-5-4209a97657ddb05e">
+    <div class="category-meta">
+     #06 · ai-3d
+    </div>
+    <h2>
+     Tripo 天使公仔列印案例：先移除懸空裝飾，再分件封口與檢查薄壁
+    </h2>
+    <p class="summary">
+     這篇官方教學以天使公仔示範 H3.5 流程：先從參考圖移除懸空鳥與光環，生成後分割部件、封閉開口，再依實際列印尺寸檢查；範例把高度由 150 毫米提高至 200 毫米以通過薄壁檢查。
+    </p>
+    <figure class="case-preview" data-intel-id="tripo3d-reference-image-to-3d-print-figurine-h3-5-4209a97657ddb05e" data-intel-role="visual" data-visual-id="tripo3d-reference-image-to-3d-print-figurine-h3-5-4209a97657ddb05e">
+     <a href="https://www.tripo3d.ai/zh/tutorials/reference-image-to-3d-print-figurine-h3-5" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-02/tripo3d-reference-image-to-3d-print-figurine-h3-5-4209a97657ddb05e.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">AI 3D</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       從影像到封閉部件
+      </h4>
+      <p>
+       範例先移除難以直接落在列印平台的鳥與光環，再生成模型。Segment 可依描述或顏色建議分割；分割後的開放面須進入 Fill Parts，以 Quick Cap 或 AI Completion 封閉。
+      </p>
+      <h4>
+       尺寸決定檢查結果
+      </h4>
+      <p>
+       3D Print 檢查依實際尺寸進行，修改尺寸會重新檢查。示範公仔在 150 毫米時只有薄壁項目未通過，增高至 200 毫米後顯示 Ready to Print；匯出 STL／3MF 會保留設定尺寸。
+      </p>
+      <h4>
+       自動修復不能加厚薄壁
+      </h4>
+      <p>
+       教學明確指出 Auto Fix 處理孔洞與非流形邊，每個模型只能用一次，且不會加厚薄壁。Ready to Print 僅代表目前尺寸下的軟體檢查通過，切片時仍須處理頭髮、翅膀與裙擺等懸空區域的支撐。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.tripo3d.ai/zh/tutorials/reference-image-to-3d-print-figurine-h3-5" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="tripo3d-tripo-gpt-astra-bat-workflow-b88c1ecdf0429619" data-intel-role="card" id="intel-tripo3d-tripo-gpt-astra-bat-workflow-b88c1ecdf0429619">
+    <div class="category-meta">
+     #12 · ai-3d
+    </div>
+    <h2>
+     Tripo 蝙蝠製作示範：把模型生成與 Blender 場景製作分開計時
+    </h2>
+    <p class="summary">
+     這篇官方案例先以 Tripo Smart Mesh P2 將蝙蝠參考圖轉成模型，再加上 8K 貼圖並預覽，確認資產後才進入 Blender，由 Astra 協助場景、簡單綁定與渲染；兩個階段的耗時分開計算。
+    </p>
+    <figure class="case-preview" data-intel-id="tripo3d-tripo-gpt-astra-bat-workflow-b88c1ecdf0429619" data-intel-role="visual" data-visual-id="tripo3d-tripo-gpt-astra-bat-workflow-b88c1ecdf0429619">
+     <a href="https://www.tripo3d.ai/zh/tutorials/tripo-gpt-astra-bat-workflow" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-02/tripo3d-tripo-gpt-astra-bat-workflow-b88c1ecdf0429619.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">AI 3D</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       生成後先設預覽檢查點
+      </h4>
+      <p>
+       案例將參考圖輸入 Smart Mesh P2 生成幾何，再套用 8K 貼圖，先在 Tripo 查看與確認資產。完成檢查後才移入 Blender，避免把模型確認與最終場景製作混成同一步。
+      </p>
+      <h4>
+       後段製作仍需額外時間
+      </h4>
+      <p>
+       Astra 與 Blender 階段包含場景構建、簡單綁定、渲染調整與後期製作。原文回報這段約 20 分鐘，並明確說明它是圖像轉 3D 生成之外的額外工作。
+      </p>
+      <h4>
+       比較數字的邊界
+      </h4>
+      <p>
+       原文提醒，參考展示的 19 秒數字還聲稱包含綁定，不能當成純模型生成時間；沒有實際支出與點數費率，也不能推算確定省下多少美元。案例中的速度與預算是作者回報，並非跨工具受控測試。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.tripo3d.ai/zh/tutorials/tripo-gpt-astra-bat-workflow" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="tripo3d-workflow-game-scene-3b8a54de7fa9a8ae" data-intel-role="card" id="intel-tripo3d-workflow-game-scene-3b8a54de7fa9a8ae">
+    <div class="category-meta">
+     #13 · ai-3d
+    </div>
+    <h2>
+     Tripo 到 Unity 的機器人案例：分離可驅動部件，再建立可玩關卡
+    </h2>
+    <p class="summary">
+     官方教學用 Smart Mesh P2.0 製作科幻機器人，分離身體、武器與可替換部件，完成貼圖後經 DCC Bridge 送入 Unity；重點是小型可玩流程，文章明確指出成果尚非可商業化的完整遊戲。
+    </p>
+    <figure class="case-preview" data-intel-id="tripo3d-workflow-game-scene-3b8a54de7fa9a8ae" data-intel-role="visual" data-visual-id="tripo3d-workflow-game-scene-3b8a54de7fa9a8ae">
+     <a href="https://www.tripo3d.ai/zh/tutorials/workflow-game-scene" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-02/tripo3d-workflow-game-scene-3b8a54de7fa9a8ae.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">AI 3D</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       依遊戲需求分件
+      </h4>
+      <p>
+       案例選擇 Smart Mesh，而非先做高細節模型再接下一步；生成後用 Segments 拆出身體、武器及需裝備或替換的部位，讓這些部件可各自選取、貼圖與匯出。
+      </p>
+      <h4>
+       橋接後先完成遊戲循環
+      </h4>
+      <p>
+       安裝 Unity 的 Tripo Bridge 後，從 Tripo 啟用連線並連接專案即可傳送網格。教學先搭關卡、放入機器人與武器並加入移動，待流程可玩後才投入燈光與視覺特效。
+      </p>
+      <h4>
+       生成網格與材質仍需檢視
+      </h4>
+      <p>
+       Quad 模式不代表每個面都是四邊形，複雜輪廓仍可能含三角形；多視圖的姿勢與比例不一致也會造成網格偏移。PBR 貼圖不能取代引擎內材質檢查，原文亦限定成果為小型可玩案例。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.tripo3d.ai/zh/tutorials/workflow-game-scene" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="tripo3d-h-series-hd-model-46d299d22c81c39b" data-intel-role="card" id="intel-tripo3d-h-series-hd-model-46d299d22c81c39b">
+    <div class="category-meta">
+     #16 · ai-3d
+    </div>
+    <h2>
+     Tripo H3.5 使用指南：高細節三角網格與列印前的面數限制
+    </h2>
+    <p class="summary">
+     Tripo 官方文件將 H3.5 定位為高細節模型生成器，可選圖片或文字單一輸入，輸出 500 至 500 萬面的三角形網格；文件也提醒列印尺寸會影響薄壁檢查，高面數可能拖慢或阻礙切片軟體載入。
+    </p>
+    <figure class="case-preview" data-intel-id="tripo3d-h-series-hd-model-46d299d22c81c39b" data-intel-role="visual" data-visual-id="tripo3d-h-series-hd-model-46d299d22c81c39b">
+     <a href="https://www.tripo3d.ai/zh/product-doc/ai-3d-models/h-series-hd-model" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-02/tripo3d-h-series-hd-model-46d299d22c81c39b.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">AI 3D</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       輸入與模型設定
+      </h4>
+      <p>
+       在高細節模型工作區選擇 H3.5，輸入圖片或文字其中一種，再設定貼圖品質、面數、移除光照與 PBR。H3.5 僅輸出三角形拓撲，若需四邊形須另走重拓撲流程。
+      </p>
+      <h4>
+       銜接列印與重新打光
+      </h4>
+      <p>
+       模型可匯出 FBX、OBJ、GLB、USDZ、STL 或 3MF，亦可送到切片或 3D 軟體。文件建議重新打光時啟用移除光照，並先設定實際列印尺寸，因為縮小模型可能讓原本通過的薄壁檢查失效。
+      </p>
+      <h4>
+       修復與高面數邊界
+      </h4>
+      <p>
+       每個模型只能執行一次 Auto Fix。官方文件指出超過 150 萬個三角形可能拖慢切片或無法載入，警告介面可選擇保留原模型，或開啟預選三角形拓撲與 100 萬面的重拓撲。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.tripo3d.ai/zh/product-doc/ai-3d-models/h-series-hd-model" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="tripo3d-p-series-smart-mesh-4cce02ee3c348f2b" data-intel-role="card" id="intel-tripo3d-p-series-smart-mesh-4cce02ee3c348f2b">
+    <div class="category-meta">
+     #17 · ai-3d
+    </div>
+    <h2>
+     Tripo 智慧網格指南：選擇四邊形拓撲並檢查模型內部交疊
+    </h2>
+    <p class="summary">
+     Tripo 的 P2.0 智慧網格可選四邊形或三角形與目標面數，並以線框及全像顯示檢查拓撲和內部結構；輸出僅含幾何，貼圖須另加，保留四邊形時官方建議使用 FBX。
+    </p>
+    <figure class="case-preview" data-intel-id="tripo3d-p-series-smart-mesh-4cce02ee3c348f2b" data-intel-role="visual" data-visual-id="tripo3d-p-series-smart-mesh-4cce02ee3c348f2b">
+     <a href="https://www.tripo3d.ai/zh/product-doc/ai-3d-models/p-series-smart-mesh" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-02/tripo3d-p-series-smart-mesh-4cce02ee3c348f2b.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">AI 3D</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       依用途設定拓撲
+      </h4>
+      <p>
+       在 Smart Topology Mesh 工作區上傳單張、多視圖圖片或輸入文字，選 Quad 或 Triangle 並設定面數。文件列出的 P2.0 上限是 5 萬三角形或 2.5 萬四邊形，亦可一次生成多個變體。
+      </p>
+      <h4>
+       檢查表面與內部網格
+      </h4>
+      <p>
+       Wireframe view 用於觀察邊流與密度，Hologram shader 可穿透外層，查看衣物下的身體、重疊網格或部件交叉。這讓生成後的檢視涵蓋外觀之外的內部結構。
+      </p>
+      <h4>
+       貼圖與匯出限制
+      </h4>
+      <p>
+       P 系列只輸出幾何，不能直接輸出帶貼圖的模型，須另用 Texture 模組處理。官方建議以 FBX 保留四邊形，因 OBJ 與 GLB 匯出時可能三角化；對稱性由系統自動偵測而非手動開關。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.tripo3d.ai/zh/product-doc/ai-3d-models/p-series-smart-mesh" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="tripo3d-image-preparation-8e32824578b6b2cd" data-intel-role="card" id="intel-tripo3d-image-preparation-8e32824578b6b2cd">
+    <div class="category-meta">
+     #18 · ai-3d
+    </div>
+    <h2>
+     Tripo 參考圖準備：先拆角色與場景資產，再送入 3D 生成
+    </h2>
+    <p class="summary">
+     Tripo 的圖像準備流程可由文字、參考圖或模板建立輸入圖，再直接送至 3D 生成。官方文件建議角色使用 T 字姿勢、複雜場景先拆成道具，並說明 4K 並非基礎 3D 生成的必要條件。
+    </p>
+    <figure class="case-preview" data-intel-id="tripo3d-image-preparation-8e32824578b6b2cd" data-intel-role="visual" data-visual-id="tripo3d-image-preparation-8e32824578b6b2cd">
+     <a href="https://www.tripo3d.ai/zh/product-doc/model-generation/image-preparation" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-02/tripo3d-image-preparation-8e32824578b6b2cd.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">AI 3D</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       參考圖接入生成流程
+      </h4>
+      <p>
+       從 3D 工作區進入圖像生成，選文字、參考圖或模板，調整長寬比與數量後產生圖像；檢視結果後可按「傳送至 3D」，直接交給後續模型生成。
+      </p>
+      <h4>
+       依資產型態整理輸入
+      </h4>
+      <p>
+       文件建議角色先轉為 T 字姿勢；複雜場景用資產擷取拆成獨立道具，多部件角色則分離頭部和身體再各自生成。列印用途可先準備高對比白模風格圖片。
+      </p>
+      <h4>
+       格式與額外成本
+      </h4>
+      <p>
+       輸入支援 PNG、JPG、WebP，建議主體清楚並佔據畫面大部分區域。4K 為額外付費功能，基礎 3D 生成無須啟用；圖像模型與超解析度的費用應分別確認，不能把所有圖像操作當成免費。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.tripo3d.ai/zh/product-doc/model-generation/image-preparation" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <nav aria-label="相鄰分類" class="category-bottom-nav">
+    <a href="../blender-dcc/">
+     ← Blender / DCC
+    </a>
+    <a href="../#top">
+     TOP5
+    </a>
+    <a href="../3d-production/">
+     3D 製作 →
+    </a>
+   </nav>
+  </main>
+  <script defer="" src="../../archive-nav-state.js?v=20261202-r1-workspace-v17-home-card-library">
+  </script>
+ </body>
+</html>
