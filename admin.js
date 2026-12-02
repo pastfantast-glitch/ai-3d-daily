@@ -1,4 +1,4 @@
-import {categoryStatus,newCategoryVisibility} from './admin-category-state.mjs?v=20261202-tracking2';
+import {categoryStatus,newCategoryVisibility} from './admin-category-state.mjs?v=20261202-status';
 import {mountLayoutStorage} from './admin-graph-storage.mjs?v=20261202-tracking2';
 import {mountStudio} from './admin-studio.mjs?v=20261202-reserve';
 import {mountGraph} from './admin-graph.js?v=20261202-tracking2';
