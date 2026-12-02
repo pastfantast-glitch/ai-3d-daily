@@ -49,8 +49,8 @@ export function sourceHealth(monitor,id){
 export function reserveBreakdown(ops){
  if(!ops||ops.reserve_complete!==true)return null;
  const states={};for(const row of ops.reserve||[])states[row.state]=(states[row.state]||0)+1;
- const ready=Number.isInteger(ops.reserve_count)?ops.reserve_count:null,target=ops.reserve_target||60;
- return {total:ops.reserve.length,ready,states,target,daily:ops.daily_target||30,gap:ready===null?null:Math.max(0,target-ready)};
+ const ready=Number.isInteger(ops.reserve_count)?ops.reserve_count:null,target=ops.focused_tracking?null:ops.reserve_target??60;
+ return {total:ops.reserve.length,ready,states,target,daily:ops.focused_tracking?null:ops.daily_target??30,gap:ready===null||target===null?null:Math.max(0,target-ready)};
 }
 export function heldSelection(controls,rows,urls,held){
  const allowed=new Set(rows.map(r=>r.source_url)),next=new Set(controls.held_urls);
