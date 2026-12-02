@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "reserve",
+  "source_run_id": 46893617001,
+  "source_head_sha": "1c671f4314d6abefc1613659b1f3d9ef8cafd363",
+  "items": {
+    "3dnchu-wcw-snapjump-f6b5d7dd1770cf4a": {
+      "title": "WCW SnapJump 把相機位置與 GPU 負載寫入截圖，協助 UE5 重現問題",
+      "summary": "3D人於 12 月 1 日報導 WCW SnapJump：UE5 開發者可從截圖回到拍攝座標與視角，並查看當時的 GPU 負載。工具另支援 Redmine 起單，目前以 v0.2.2 Beta、MIT 授權免費提供。",
+      "full_analysis": [
+        {
+          "label": "截圖攜帶重現線索",
+          "text": "透過控制台指令或 Blueprint 拍攝時，外掛會把關卡、相機位置與方向、視角，以及 GPU、FPS、GPU 處理時間與記憶體用量寫入 PNG，也可另存同名 JSON。這些資料讓畫面問題與拍攝時的執行環境一起交付。",
+          "evidence_refs": [
+            "p003"
+          ],
+          "angle": "workflow_or_technical_change"
+        },
+        {
+          "label": "從回報連回編輯器與實機",
+          "text": "開發者可在 Viewer 點選縮圖回到相同位置；封裝版本則可預先把檢查點加入 DataTable，再以遊戲手把巡查。Viewer 還能指定 Redmine 負責人與父票，附上 PNG 和 JSON 建立問題單。",
+          "evidence_refs": [
+            "p002",
+            "p004",
+            "p005"
+          ],
+          "angle": "production_impact"
+        },
+        {
+          "label": "遊戲狀態需自行接入",
+          "text": "目前公開版為 v0.2.2 Beta，報導列出的引擎範圍是 UE 5.6、5.7、5.8。任務進度或過場播放位置的還原，需要專案自行加入 C++ 或 Blueprint 處理；不能把回到相機位置等同於自動還原完整遊戲狀態。",
+          "evidence_refs": [
+            "p006",
+            "p007"
+          ],
+          "angle": "test_risk_or_limit"
+        }
+      ],
+      "source_url": "https://3dnchu.com/archives/wcw-snapjump",
+      "source_published_at": "2026-12-01",
+      "source_evidence_sha256": "0441c25250c22918d68161ce6d114f7f1d1d3eeddb88e7f8591ceaeaded3c3c4",
+      "reviewed_on": "2026-12-02",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p003",
+        "p002",
+        "p004",
+        "p005",
+        "p006",
+        "p007"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "issues": [],
+        "unsupported_claims": [],
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "evidence_refs": [
+          "p003",
+          "p002",
+          "p004",
+          "p005",
+          "p006",
+          "p007"
+        ]
+      }
+    },
+    "3dnchu-orochi5-free-399e7ecb9705a2b6": {
+      "title": "OROCHI5 預定 12 月 15 日免費開放 Windows 版，主機版仍需另約",
+      "summary": "3D人於 12 月 1 日報導，AHIRU 預定在 2026 年 12 月 15 日開放 OROCHI5 Windows 版。依報導，使用者註冊並同意條款後可用於商業製作，Steam 銷售不另收引擎費或營收權利金；主機平台與付費中介軟體另計。",
+      "full_analysis": [
+        {
+          "label": "Windows 製作環境的開放範圍",
+          "text": "OROCHI5 提供材質編輯、視覺化程式設計、效能分析與除錯功能，也支援 GPU 驅動渲染。開發環境列為 Windows 10／11、C++ 與 Visual Studio 2022 以上；這次宣布的是 Windows 版一般公開計畫。",
+          "evidence_refs": [
+            "p001",
+            "p003",
+            "p004",
+            "p005"
+          ],
+          "angle": "workflow_or_technical_change"
+        },
+        {
+          "label": "商業使用與發行成本",
+          "text": "報導表示，個人與法人都能在註冊並接受條款後使用 Windows 版，商業與非商業用途皆涵蓋。對 Steam 發行而言，公告的變化是免收引擎使用費及營收權利金，不代表遊戲製作的所有外部費用都已包含。",
+          "evidence_refs": [
+            "p001",
+            "p007"
+          ],
+          "angle": "production_impact"
+        },
+        {
+          "label": "免費開放不等於開源或全平台免費",
+          "text": "來源明確指出引擎原始碼依條款原則上不公開；Nintendo Switch、PlayStation、Xbox 等非 Windows 平台仍須個別付費契約，付費中介軟體也需另外簽約。12 月 15 日是預定開放日，本篇不宣稱已可下載正式免費版。",
+          "evidence_refs": [
+            "p001",
+            "p007",
+            "p008"
+          ],
+          "angle": "test_risk_or_limit"
+        }
+      ],
+      "source_url": "https://3dnchu.com/archives/orochi5-free",
+      "source_published_at": "2026-12-01",
+      "source_evidence_sha256": "31421cc0b96fe04115a3523a09fe941f5dfcc3e9737e2969da81f00893e9ada6",
+      "reviewed_on": "2026-12-02",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p003",
+        "p004",
+        "p005",
+        "p007",
+        "p008"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "issues": [],
+        "unsupported_claims": [],
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "evidence_refs": [
+          "p001",
+          "p003",
+          "p004",
+          "p005",
+          "p007",
+          "p008"
+        ]
+      }
+    },
+    "cgworld-jp-01-202612-olmtools-f900127c2237ba0d": {
+      "title": "OLM Open Tools 更新報導：AE 新增 UV 換圖與去除抗鋸齒工具",
+      "summary": "CGWORLD 在 12 月 2 日報導 OLM Open Tools 的 11 月 12 日更新：新增 OLM UV Map 與 OLM Anti Anti Alias，另更新四款外掛。前者讓 AE 利用 UV 影像更換貼圖，後者把抗鋸齒中間色移除；工具依 Apache-2.0 授權提供。",
+      "full_analysis": [
+        {
+          "label": "把貼圖調整移到合成階段",
+          "text": "OLM UV Map 以先渲染出的 UV 座標影像定位另一圖層的紋理，在 After Effects 內完成映射。報導指出，調整或替換貼圖時因此不必重新渲染原本的 3D 畫面；這不是在 AE 內重新建立三維模型。",
+          "evidence_refs": [
+            "p003"
+          ],
+          "angle": "workflow_or_technical_change"
+        },
+        {
+          "label": "清理動畫攝影需要的色彩邊界",
+          "text": "OLM Anti Anti Alias 藉由色階分離去除中間色，把影像轉成指定顏色構成的結果，並可自動偵測使用中的顏色。報導將其用途連到 OLM Color Key 的去背處理，適合關注動畫攝影色彩分離流程的讀者。",
+          "evidence_refs": [
+            "p002"
+          ],
+          "angle": "production_impact"
+        },
+        {
+          "label": "版本與更新日期需分清",
+          "text": "報導列出的 Windows 相容範圍為 Anti Anti Alias 對應 AE 2022 至 2026，UV Map 對應 AE 2021 至 2026。Apache-2.0 允許商用並附帶改作、再散布條件；實際更新日是 11 月 12 日，12 月 2 日是這篇報導日期。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p003",
+            "p005"
+          ],
+          "angle": "test_risk_or_limit"
+        }
+      ],
+      "source_url": "https://cgworld.jp/flashnews/01-202612-OLMTools.html",
+      "source_published_at": "2026-12-02",
+      "source_evidence_sha256": "10acc5cc9932ec29f6e97497d97cfea4c866e6ff5277dc4b46184f9bce843de0",
+      "reviewed_on": "2026-12-02",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p003",
+        "p002",
+        "p001",
+        "p005"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "issues": [],
+        "unsupported_claims": [],
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "evidence_refs": [
+          "p003",
+          "p002",
+          "p001",
+          "p005"
+        ]
+      }
+    }
+  }
+}
