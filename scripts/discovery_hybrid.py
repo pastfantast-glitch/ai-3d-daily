@@ -591,6 +591,9 @@ def low_volume_release_allowed(data, category_ids, cfg=None):
         return False
     count = len(data.get('items') or [])
     fallback = int(low['fallback_floor'])
+    from tracking_rules import focused, settings_for
+    if focused(settings_for(data)):
+        fallback = 1
     normal = int(low['normal_floor'])
     maximum = int(low['maximum'])
     if not (fallback <= count < normal <= maximum):
@@ -600,6 +603,9 @@ def low_volume_release_allowed(data, category_ids, cfg=None):
 
 def release_mode(data, category_ids, normal_floor, maximum, cfg=None):
     count = len(data.get('items') or [])
+    from tracking_rules import focused, settings_for
+    if focused(settings_for(data)) and 1 <= count <= maximum and not coverage_audit_errors(data, category_ids, cfg):
+        return 'FOCUSED'
     if normal_floor <= count <= maximum:
         return 'NORMAL'
     if low_volume_release_allowed(data, category_ids, cfg):

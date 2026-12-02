@@ -7,7 +7,7 @@ from navigation_categories import BUILTINS
 
 ROOT=Path(__file__).resolve().parents[1]
 def configured():
-    s=json.loads((ROOT/'config/collection-admin.json').read_text('utf-8'))
+    s=json.loads((ROOT/'data/daily/2026-11-27.json').read_text('utf-8'))['metadata']['collection_settings']
     s['navigation']=[dict(id=id,name=id,description='',enabled=True,visible=True,hide_empty=False,order=i,include_terms=[],exclude_terms=[],source_ids=[x['id'] for x in s['sources']],manual_urls=[],excluded_urls=[]) for i,id in enumerate(sorted(BUILTINS))]
     return s
 

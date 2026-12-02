@@ -35,6 +35,8 @@ def topic_errors(data):
     except (TypeError, ValueError, KeyError) as exc:
         return [str(exc)]
     errors = []
+    from tracking_rules import release_errors
+    errors.extend(release_errors(data))
     if not isinstance(extras, list) or any(not isinstance(x, dict) for x in extras):
         return ['topic_items must contain article objects']
     topics = {t['id']:t for t in settings['topics'] if t['enabled']}

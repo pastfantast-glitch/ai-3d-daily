@@ -91,6 +91,10 @@ def effective_hybrid(base, settings):
     enabled = {s['id'] for s in cfg['discovery_source_pool']['sources'] if s['enabled']}
     probe = cfg['registered_source_coverage_probe']
     probe['core_source_ids'] = [x for x in probe['core_source_ids'] if x in enabled]
+    from tracking_rules import focused
+    if focused(settings):
+        # Six explicitly chosen sources are checked each day, not broad rotation.
+        probe['core_source_ids'] = sorted(enabled)
     # Keep the same bounded rotation and neutral ranking. New sources join rotation.
     probe['rolling_window_days'] = max(probe['rolling_window_days'], (len(enabled)+probe['rotating_sources_per_day']-1)//probe['rotating_sources_per_day'])
     return cfg
@@ -116,7 +120,7 @@ def within_topic_window(published, reference_date, months):
 def topic_matches(meta, source, settings, primary_match=False, reference_date=None):
     text = ' '.join(str(meta.get(k) or '') for k in ('title','description','article_excerpt')).casefold()
     from navigation_categories import collection_category_match
-    primary_match = collection_category_match(meta, source, settings or {}, primary_match)
+    primary_match = collection_category_match(meta, source, settings or {}, primary_match, reference_date)
     result = []
     for topic in (settings or {}).get('topics', []):
         if not topic['enabled'] or topic['id'] not in source.get('topic_ids', [PRIMARY]):

@@ -67,7 +67,14 @@ def original_packet(data):
         blob = response.content
     else:
         raise ReviewError('artifact download failed')
-    return validate_packet(data, packet_from_zip(blob), data['date'])
+    packet = packet_from_zip(blob)
+    copies = validate_packet(data, packet, data['date'])
+    from tracking_rules import review_scope_errors
+    from collection_settings import load_settings
+    errors = review_scope_errors(copies, packet, load_settings(ROOT), data['date'])
+    if errors:
+        raise ReviewError('; '.join(errors))
+    return copies
 
 
 def readiness_errors(copies, date, root=ROOT, purpose="release"):
@@ -81,6 +88,10 @@ def readiness_errors(copies, date, root=ROOT, purpose="release"):
     eligible = [c for c in copies if 'ai-3d' in c.get('topic_ids', ['ai-3d']) and c['id'] not in published_ids and canonicalize_url(c['source_url']) not in published_urls]
     cfg = json.loads((ROOT / 'config/discovery-hybrid.json').read_text('utf-8'))
     floor = cfg['low_volume_release']['fallback_floor']
+    from collection_settings import load_settings
+    from tracking_rules import focused
+    if focused(load_settings(root)):
+        floor = 1
     errors = []
     if purpose == 'reserve':
         # Reserve PRs never trigger collection/publication or change a persisted session.

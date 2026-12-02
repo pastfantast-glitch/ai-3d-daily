@@ -22,6 +22,14 @@ test('strict DONE matches real receipt and refuses date, URL, commit data and la
 test('controls cannot approve or write arbitrary data; twelve calendar months enforced',()=>{assert.throws(()=>validateControls({schema_version:1,held_urls:[],approved:true}));assert.throws(()=>validateControls({schema_version:1,held_urls:['https://a.test','https://a.test']}));assert.throws(()=>validateControls({schema_version:1,held_urls:['http://a.test']}));assert.equal(recentSource('2025-11-19',date),true);assert.equal(recentSource('2025-11-18',date),false);assert.equal(recentSource('2026-02-30',date),false);assert.equal(recentSource('2026-11-20',date),false);assert.equal(taipeiDate(new Date('2026-11-18T23:50:00Z')),date);});
 function repo(files){return async p=>{if(p==='/git/ref/heads/main')return{object:{sha:'a'.repeat(40)}};const key=p.split('?')[0].replace('/contents/','');if(!(key in files))throw new Error('repository_404');return{sha:'b'.repeat(40),content:Buffer.from(JSON.stringify(files[key])).toString('base64')};};}
 
+test('focused dashboard has no quota and keeps provenance across a full pending queue',async()=>{
+ const settings=read('scripts/fixtures/focused-collection-admin.json');
+ const rows=Array.from({length:1000},(_,i)=>({id:String(i),source_url:`https://80.lv/articles/item-${i}`,source_date:date,source_run_id:100+i,errors:['awaiting-editorial-review']}));
+ const r=await operations(repo({'config/collection-admin.json':settings,'data/ops/collection-monitor.json':{date,pending_queue:rows}}),async()=>[],new Date('2026-11-19T00:00:00Z'));
+ assert.equal(r.queue.length,1000);assert.equal(r.queue[999].source_run_id,1099);
+ assert.equal(r.focused_tracking,true);assert.equal(r.daily_target,null);assert.equal(r.reserve_target,null);assert.equal(r.reserve_days,null);
+});
+
 test('same-day reserve batch is loaded alongside immutable release and removed from review queue',async()=>{
  const row={source_url:'https://example.com/reserve',source_published_at:date,title:'Reserve',review:{approved:true}};
  const files={'config/collection-admin.json':{topics:[{id:'ai-3d',enabled:true,target_items:30}],sources:[{id:'example',base_url:'https://example.com/',enabled:true,topic_ids:['ai-3d']}]},

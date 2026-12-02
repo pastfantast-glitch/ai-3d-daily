@@ -15,8 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGINAL_GATE = core.daily_gate
 
 
-def hybrid_gate(cfg, items):
-    gate = ORIGINAL_GATE(cfg, items)
+def hybrid_gate(cfg, items, settings=None):
+    gate = ORIGINAL_GATE(cfg, items, settings)
     target = sys.argv[1] if len(sys.argv) > 1 else ''
     data_path = ROOT / 'data' / 'daily' / f'{target}.json'
     if not data_path.exists():
@@ -45,6 +45,9 @@ def hybrid_gate(cfg, items):
     else:
         gate['release_mode'] = 'NORMAL' if gate['release_ready'] else 'BLOCKED'
         gate['low_volume_authorized'] = False
+        from tracking_rules import focused
+        if focused(settings) and gate['release_ready']:
+            gate['release_mode'] = 'FOCUSED'
     return gate
 
 

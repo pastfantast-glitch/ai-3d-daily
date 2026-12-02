@@ -11,6 +11,9 @@ on:
       - 'daily.js'
       - 'home.js'
       - 'category-*.mjs'
+      - 'tracking-rules*'
+      - 'scripts/tracking_rules.py'
+      - 'scripts/test_tracking_rules.py'
       - 'scripts/navigation_categories.py'
       - 'scripts/test_navigation_categories.py'
       - 'history.js'
@@ -210,7 +213,8 @@ jobs:
         run: |
           node --check home.js
           node --check category-navigation.mjs
-          node --test category-model.test.mjs
+          node --test category-model.test.mjs tracking-rules.test.mjs
+          python scripts/test_tracking_rules.py
           python scripts/test_navigation_categories.py
           node --check admin.js
           node --check admin-graph.js

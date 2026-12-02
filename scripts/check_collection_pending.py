@@ -8,7 +8,8 @@ from zoneinfo import ZoneInfo
 import requests
 from collection_settings import validate_settings, effective_hybrid, within_topic_window
 from discovery_hybrid import load_hybrid_config, registered_source_probe_plan
-from run_daily_collector import fetch, page_metadata, extract_links, extract_feed_article_links, collector_http_headers
+from run_daily_collector import fetch, page_metadata, extract_links, extract_feed_article_links, extract_feed_urls, collector_http_headers
+from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -40,7 +41,15 @@ def preview(source, date, fetcher=fetch):
         if result.get('status') != 200:
             errors.append(f"{url}: HTTP {result.get('status') or 'unavailable'} ({result.get('error') or 'unavailable'}; {result.get('error_detail','')})");continue
         inspect(result); text=result.get('html',''); final=result.get('final_url') or url
-        links += extract_feed_article_links(text,final,domain,5) or extract_links(text,final,domain,5)
+        feed_links = extract_feed_article_links(text,final,domain,5)
+        for feed_url in extract_feed_urls(text,final,domain,2):
+            feed = fetcher(session,feed_url,8,allow_feed=True)
+            if feed.get('status') == 200:
+                feed_links += extract_feed_article_links(feed.get('html',''),feed.get('final_url') or feed_url,domain,5)
+        # Navigation links are not evidence samples; prefer publisher-declared feeds.
+        soup=BeautifulSoup(text,'html.parser')
+        for node in soup.select('nav,header,footer,aside'):node.decompose()
+        links += feed_links or extract_links(str(soup),final,domain,20)
     for url,_ in links:
         if url in seen or len(seen)>=3:continue
         seen.add(url)
