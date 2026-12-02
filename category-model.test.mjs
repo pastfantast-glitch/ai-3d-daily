@@ -97,3 +97,17 @@ test('category deletion can be undone as a whole and refuses remote edits to del
  assert(mergeSettings(base,removed,remote).conflicts.includes('topics/delete-me'));
  assert.equal(mergeSettings(base,removed,base).settings.topics.some(t=>t.id==='delete-me'),false);
 });
+
+test('graph source ordering does not falsely report tracking settings awaiting deployment',()=>{
+ const live=JSON.parse(readFileSync(new URL('./scripts/fixtures/focused-collection-admin.json',import.meta.url)));
+ const view=unprojectSettings(projectSettings(live));
+ for(const c of view.navigation){
+  c.source_ids.reverse();if(c.tracking){c.tracking.events.reverse();c.tracking.subjects.reverse();}
+ }
+ const id='daily-news',context={settings:view,active:view,saved:view,publicState:{settings:live,date:'2026-12-02',items:[]}};
+ assert.equal(categoryStatus(id,context).application,'已套用');
+ assert.doesNotMatch(categoryStatus(id,context).homepage,/舊設定|等待部署/);
+ context.publicState.settings=structuredClone(live);
+ context.publicState.settings.navigation.find(c=>c.id===id).tracking.lookback_days=0;
+ assert.match(categoryStatus(id,context).homepage,/等待部署/);
+});

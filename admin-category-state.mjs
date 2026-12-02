@@ -1,6 +1,9 @@
 import {categories,categoryItems} from './category-model.mjs?v=20261202-tracking2';
 
-const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+// Source links and keyword groups are sets. The graph adapter reconstructs
+// their order from node order; that must not imply an undeployed setting.
+const stable=value=>Array.isArray(value)?value.map(stable).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))):value&&typeof value==='object'?Object.fromEntries(Object.keys(value).sort().map(key=>[key,stable(value[key])])):value;
+const same=(a,b)=>JSON.stringify(stable(a))===JSON.stringify(stable(b));
 export const newCategoryVisibility={visible:true,hide_empty:false};
 export function saveControl({busy,dirty,validation}){
   if(busy)return {disabled:true,busy:true,label:'正在儲存設定…',reason:'正在確認儲存結果，請稍候。'};
