@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "reserve",
+  "source_run_id": 46929945553,
+  "source_head_sha": "2f62abd5a2c96e6b57046f9a63c5a31d520539f1",
+  "items": {
+    "3dnchu-s-a-m-solo-animation-mode-ue5-b48fa767ab4e3b16": {
+      "source_url": "https://3dnchu.com/archives/s-a-m-solo-animation-mode-ue5",
+      "source_published_at": "2026-07-19",
+      "source_evidence_sha256": "1b34c1b661c33aac20ec9aeec41048b8490533acd242e71af1b56dfae24ab8ec",
+      "reviewed_on": "2026-12-03",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "S.A.M 為 UE 動畫製作提供隔離視圖，保留 Sequencer 工作流程",
+      "summary": "這篇 2026 年 7 月 19 日的工具介紹說明 S.A.M（Solo Animation Mode）：UE 5.7／5.8 的免費 Editor Utility Widget，可隔離角色與 Actor、調整工作照明與剪影顯示，協助動畫師在複雜場景中檢查動作。",
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "隔離角色而保留時間軸流程",
+          "text": "S.A.M 可一鍵隔離選取的角色或 Actor，也能依 Actor Tag 對整組物件進行隔離。來源說明它維持 Sequencer 工作流程，並支援 Skeletal Mesh、Static Mesh、Animation Actor 與 Spawnable Actor 等不同物件類型。",
+          "evidence_refs": [
+            "p003",
+            "p005",
+            "p013",
+            "p014"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "用獨立照明與剪影檢查動作",
+          "text": "工具會建立臨時相機、燈光與環境，並提供跟隨相機的方向光；Keep Lights 則可保留原場景燈光。動畫師也能切換剪影模式、更改背景與剪影顏色，或隱藏 Sprite 與相機圖示，減少檢視畫面中的干擾。",
+          "evidence_refs": [
+            "p006",
+            "p007",
+            "p009",
+            "p011",
+            "p012"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "確認引擎版本與還原操作",
+          "text": "來源列出的相容版本為 UE 5.7／5.8，安裝方式是把工具資料夾複製到專案。結束隔離時，Restore 會移除臨時產生的 Actor 並還原場景；Blueprint 結構可供擴充。文中未提供其他引擎版本的測試結果。",
+          "evidence_refs": [
+            "p015",
+            "p016",
+            "p017",
+            "p019"
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "p001",
+        "p003",
+        "p005",
+        "p013",
+        "p014",
+        "p006",
+        "p007",
+        "p009",
+        "p011",
+        "p012",
+        "p015",
+        "p016",
+        "p017",
+        "p019"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p003",
+          "p005",
+          "p013",
+          "p014",
+          "p006",
+          "p007",
+          "p009",
+          "p011",
+          "p012",
+          "p015",
+          "p016",
+          "p017",
+          "p019"
+        ]
+      }
+    }
+  }
+}
