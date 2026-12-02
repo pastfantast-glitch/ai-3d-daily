@@ -203,12 +203,15 @@ def prior_registry(target_date):
     return owners, ids
 
 
-def daily_gate(cfg, items):
+def daily_gate(cfg, items, settings=None):
     collection = cfg.get('collection') or {}
     have = len(items)
     minimum = int(collection['daily_min_items'])
     target = int(collection['daily_target_items'])
     maximum = int(collection['daily_max_items'])
+    from tracking_rules import focused
+    if focused(settings):
+        minimum, target = 1, have
     counts = Counter(str(item.get('category', '')).strip() for item in items)
     return {
         'have': have,
@@ -299,7 +302,7 @@ def main():
     if collection.get('discovery_windows'):
         meta['discovery_windows'] = collection['discovery_windows']
 
-    gate = daily_gate(cfg, kept)
+    gate = daily_gate(cfg, kept, (data.get('metadata') or {}).get('collection_settings'))
     registry_meta = {
         'dropped_count': len(dropped),
         'rewritten_count': len(rewrites),

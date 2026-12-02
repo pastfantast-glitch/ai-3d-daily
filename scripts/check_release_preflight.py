@@ -14,6 +14,38 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def focused_fixture(root, date):
+    """Isolated one-article fixture; never evidence of a real collection run."""
+    from collection_settings import effective_hybrid
+    from discovery_hybrid import load_hybrid_config, registered_source_probe_plan
+    path=root/f'data/daily/{date}.json'
+    data=json.loads(path.read_text('utf-8'))
+    settings=json.loads((ROOT/'scripts/fixtures/focused-collection-admin.json').read_text('utf-8'))
+    item=next(i for i in data['items'] if 'blender.org/' in i['source_url'])
+    item['navigation_category_ids']=['track-blender']
+    data['items']=[item]; data['topic_items']=[]
+    data['metadata']['collection_settings']=settings
+    probe=data['metadata']['discovery_coverage']['registered_source_probe']
+    plan=registered_source_probe_plan(date,effective_hybrid(load_hybrid_config(),settings))
+    probe['initial_selected']=plan['selected'];probe['refill_selected']=[]
+    probe['sources']={k:v for k,v in probe['sources'].items() if k in plan['selected']}
+    # Test attempts are synthetic; retained prose and its approvals are unmodified.
+    for row in probe['sources'].values():
+        if row['status']=='not-scheduled':
+            row.update(status='checked',method='latest-index')
+    path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n','utf-8')
+    for manifest_path in (root/'assets/visual/manifest.json',root/f'assets/visual/{date}/manifest.json'):
+        manifest=json.loads(manifest_path.read_text('utf-8'))
+        manifest['entries']=[x for x in manifest['entries'] if x['id']==item['id']]
+        manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n','utf-8')
+    ledger_path=root/f'data/candidates/decision-ledger/{date}.json'
+    ledger=json.loads(ledger_path.read_text('utf-8'))
+    for row in ledger['items']:
+        if row['decision']=='selected' and row['candidate_id']!=item['id']:
+            row.update(decision='backlog',reason_code='isolated-test-not-selected')
+    ledger_path.write_text(json.dumps(ledger,ensure_ascii=False,indent=2)+'\n','utf-8')
+
+
 def main():
     date = json.loads((ROOT / 'data/publish/latest-success.json').read_text('utf-8'))['date']
     names = subprocess.check_output(['git', 'ls-files', '--cached', '--others', '--exclude-standard', '-z'], cwd=ROOT).decode('utf-8').split('\0')
@@ -29,6 +61,8 @@ def main():
                 shutil.copyfile(source, target)
         # Test fixture only. The actual worktree receipt and canonical are untouched.
         (root / f'data/publish/{date}.done.json').unlink()
+        if '--focused-single' in sys.argv:
+            focused_fixture(root,date)
         sequence = [('prepare_release_candidate.py', date), ('check_ready_contract.py', date),
             ('render_daily_navigation.py',), ('render_home_archive_links.py',),
             ('render_information_architecture.py', date), ('build_intelligence.py', date),

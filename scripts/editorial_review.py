@@ -200,7 +200,13 @@ def main():
         if not args.packet or not args.run_json:
             parser.error('--packet and --run-json required for source validation')
         validate_run(data, json.loads(args.run_json.read_text()), args.date)
-        copies = validate_packet(data, json.loads(args.packet.read_text()), args.date)
+        packet = json.loads(args.packet.read_text(encoding='utf-8'))
+        copies = validate_packet(data, packet, args.date)
+        from tracking_rules import review_scope_errors
+        from collection_settings import load_settings
+        errors = review_scope_errors(copies, packet, load_settings(ROOT), args.date)
+        if errors:
+            raise ReviewError('; '.join(errors))
         print(f'EDITORIAL REVIEW PASS: {args.date} records={len(copies)} source_run={data["source_run_id"]}')
     except (OSError, ValueError) as error:
         raise SystemExit(f'EDITORIAL REVIEW FAILED: {error}') from None

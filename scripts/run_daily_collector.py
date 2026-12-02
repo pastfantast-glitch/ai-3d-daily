@@ -1467,6 +1467,10 @@ def main() -> int:
 
     low_cfg = hybrid.get("low_volume_release") or {}
     fallback = int(low_cfg.get("fallback_floor", 0) or 0)
+    from tracking_rules import focused, reviewed_routes
+    focused_mode = focused(settings)
+    if focused_mode:
+        fallback = 1
     normal_floor = int(low_cfg.get("normal_floor", 0) or 0)
     refill_cfg = hybrid.get("targeted_refill") or {}
     refill_goal = normal_floor
@@ -1477,6 +1481,9 @@ def main() -> int:
     refill_goal += min(int(runtime['discovery'].get('reserve_target', 80)), len(prior_reserve) + reserve_target)
     candidate_target = int(runtime['discovery'].get('candidate_target', 0))
     max_refill_batches = int(refill_cfg.get("registered_source_refill_max_batches", 0) or 0)
+    if focused_mode:
+        # Never widen the news date window or add unrelated sources to fill a quota.
+        refill_goal, candidate_target, max_refill_batches = 1, 0, 0
 
     pre_refill_survivors = unpublished_survivor_count(
         discovered, published_sources, published_ids, report_date
@@ -1600,6 +1607,15 @@ def main() -> int:
     personal['semantic_expansion_candidates'] = sum(bool(x.get('from_semantic_expansion')) for x in discovered)
     survivors.sort(key=lambda x: (-x["ranking_score"], x["source_url"]))
     survivors, editorial_rejections = readable_candidates(survivors, report_date)
+    if focused_mode:
+        routed = []
+        for candidate in survivors:
+            candidate['tracking_routes'] = reviewed_routes(candidate, settings, report_date)
+            if candidate['tracking_routes']:
+                routed.append(candidate)
+            else:
+                editorial_rejections.append((candidate, ['reviewed-content-outside-tracking-rules']))
+        survivors = routed
     for candidate, errors in editorial_rejections:
         decisions.append({
             "candidate_id": candidate["candidate_id"],
@@ -1708,7 +1724,7 @@ def main() -> int:
         canonical_items.append({
             "id": candidate["candidate_id"],
             "topic_ids": candidate.get("topic_ids", [PRIMARY]),
-            **({"navigation_category_ids": collection_category_ids(candidate["meta"], {"id": candidate["source_id"]}, settings)} if settings and settings.get("navigation") else {}),
+            **({"navigation_category_ids": candidate.get('tracking_routes', collection_category_ids(candidate["meta"], {"id": candidate["source_id"]}, settings, report_date))} if settings and settings.get("navigation") else {}),
             "title": reader_title,
             "summary": reader["summary"],
             "quick_impact": stars(candidate["base_ranking_score"]),

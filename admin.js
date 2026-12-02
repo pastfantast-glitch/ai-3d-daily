@@ -1,12 +1,13 @@
-import {categoryStatus,newCategoryVisibility} from './admin-category-state.mjs?v=20261127-focus1';
-import {mountLayoutStorage} from './admin-graph-storage.mjs?v=20261127-focus1';
-import {mountStudio} from './admin-studio.mjs?v=20261127-focus1';
-import {mountGraph} from './admin-graph.js?v=20261127-focus1';
-import {validateGraphDraft,removeCustomCategory} from './admin-graph-model.mjs?v=20261127-focus1';
-import {mountOperations} from './admin-operations.js?v=20261127-focus1';
+import {categoryStatus,newCategoryVisibility} from './admin-category-state.mjs?v=20261202-tracking1';
+import {mountLayoutStorage} from './admin-graph-storage.mjs?v=20261202-tracking1';
+import {mountStudio} from './admin-studio.mjs?v=20261202-tracking1';
+import {mountGraph} from './admin-graph.js?v=20261202-tracking1';
+import {validateGraphDraft,removeCustomCategory} from './admin-graph-model.mjs?v=20261202-tracking1';
+import {mountOperations} from './admin-operations.js?v=20261202-tracking1';
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.116.0?bundle';
-import {validateGraphSettings as validateSettings} from './admin-graph-model.mjs?v=20261127-focus1';
-import {projectSettings,unprojectSettings,categoryItems,BUILTINS} from './category-model.mjs?v=20261127-focus1';
+import {validateGraphSettings as validateSettings} from './admin-graph-model.mjs?v=20261202-tracking1';
+import {projectSettings,unprojectSettings,categoryItems,BUILTINS} from './category-model.mjs?v=20261202-tracking1';
+import {trackingFields,readTracking} from './tracking-rules.mjs?v=20261202';
 import {sourceInventory} from './admin-source-state.mjs';
 const base='https://epumcdxfkcujulqrcjrw.supabase.co',key='sb_publishable_KPadXg3RKth3SGsAuXzebA_OylGgtpf';
 const auth=createClient(base,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
@@ -116,6 +117,7 @@ function openEditor(kind,id=null){
     fields.append(input('base_url','網站首頁',item.base_url,{type:'url'}),input('endpoints','文章列表或 RSS 網址',item.endpoints?.join('\n'),{type:'textarea',help:'每行一個，最多 5 個；與網站首頁相同網域。'}));
     const box=el('fieldset',undefined,'checkboxes');box.append(el('legend','收集到哪些分類'));for(const t of settings.topics){const l=el('label'),i=el('input');i.type='checkbox';i.name='topic_ids';i.value=t.id;i.checked=item.topic_ids?.includes(t.id)||(!id&&BUILTINS.includes(t.id));l.append(i,document.createTextNode(' '+t.name));box.append(l);}fields.append(box);
   }else{
+    fields.append(trackingFields(item.tracking));
     fields.append(input('description','分類說明',item.description,{type:'textarea'}),input('include_terms','收錄關鍵字',item.include_terms?.join('\n'),{type:'textarea',help:'每行一組；符合其中一組即可。既有分類留白時沿用原分類；後續收集仍檢查製作相關性。'}),input('exclude_terms','排除關鍵字',item.exclude_terms?.join('\n'),{type:'textarea'}));
     fields.append(input('order','按鈕排序（數字小的在前）',item.order??settings.topics.length,{type:'number'}));
     for(const [key,label,defaultValue] of [['visible','在導覽列顯示',newCategoryVisibility.visible],['hide_empty','本期沒有文章時隱藏按鈕',newCategoryVisibility.hide_empty]]){const l=el('label'),i=el('input');i.name=key;i.type='checkbox';i.checked=item[key]??defaultValue;l.append(i,document.createTextNode(' '+label));fields.append(l);}
@@ -128,6 +130,7 @@ $('#editor-form').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true
   const f=new FormData(e.target),lines=k=>String(f.get(k)||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),item={id:editing.id||String(f.get('id')).trim(),name:String(f.get('name')).trim(),enabled:editing.id==='ai-3d'||f.has('enabled')};
   if(editing.kind==='source')Object.assign(item,{base_url:String(f.get('base_url')).trim(),endpoints:lines('endpoints'),topic_ids:f.getAll('topic_ids')});
   else Object.assign(item,{description:String(f.get('description')||'').trim(),include_terms:lines('include_terms'),exclude_terms:lines('exclude_terms'),target_items:30,max_age_months:12,visible:f.has('visible'),hide_empty:f.has('hide_empty'),order:Number(f.get('order')),manual_urls:lines('manual_urls'),excluded_urls:lines('excluded_urls'),source_ids:settings.sources.filter(s=>s.topic_ids.includes(editing.id)).map(s=>s.id)});
+  if(editing.kind!=='source'){const rule=readTracking(f);if(rule)item.tracking=rule;}
   const next=structuredClone(settings),list=editing.kind==='source'?next.sources:next.topics,index=list.findIndex(x=>x.id===editing.id);if(index<0)list.push(item);else list[index]=item;
   if(currentView==='graph'){validateGraphDraft(next);settings=next;graphDirty=JSON.stringify(settings)!==JSON.stringify(savedSettings);closeEditor();render();notify('節點設定已加入草稿；請按「儲存收集設定並驗證」。');}else{await save(next);closeEditor();}
 }catch(error){$('#editor-error').textContent=error.message;}finally{busy=false;submit.disabled=false;updateGraph();}};

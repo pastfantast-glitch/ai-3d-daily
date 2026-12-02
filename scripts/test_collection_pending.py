@@ -34,6 +34,16 @@ class Tests(unittest.TestCase):
         result=preview({'id':'x','base_url':'https://example.com','endpoints':['https://example.com']},'2026-11-25',lambda *a,**k:{'status':403})
         self.assertFalse(result['passed']);self.assertIn('403',result['errors'][0])
 
+    def test_navigation_does_not_consume_three_article_samples(self):
+        visited=[]
+        def fetcher(session,url,timeout,**kw):
+            visited.append(url)
+            html=('<nav>'+''.join(f'<a href="/navigation-{i}">navigation {i}</a>' for i in range(6))+'</nav><main><a href="/article-update">Blender release</a></main>') if url.endswith('/index') else '<title>Blender release</title><meta property="article:published_time" content="2026-11-24"><article><p>'+('Blender update details. '*10)+'</p><p>'+('Mesh geometry changes. '*10)+'</p></article>'
+            return {'status':200,'url':url,'final_url':url,'html':html}
+        result=preview({'id':'x','base_url':'https://example.com','endpoints':['https://example.com/index']},'2026-11-25',fetcher)
+        self.assertTrue(result['passed'])
+        self.assertEqual(visited,['https://example.com/index','https://example.com/article-update'])
+
     def test_admission_uses_collector_identity_and_reports_challenge(self):
         from run_daily_collector import collector_http_headers
         runtime=json.loads((Path(__file__).parents[1]/'config/collector-runtime.json').read_text('utf-8'))

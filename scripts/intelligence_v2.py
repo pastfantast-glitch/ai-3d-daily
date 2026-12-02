@@ -281,6 +281,9 @@ def validate_v2_dataset(data, strict_pool=True):
         pool_max = int(cfg['category_pool_max_items'])
         pool_min = int(cfg['category_pool_min_items'])
         daily_min = int(collection['daily_min_items'])
+        from tracking_rules import focused, settings_for
+        if focused(settings_for(data)):
+            daily_min = 1
         daily_max = int(collection['daily_max_items'])
     else:
         metadata = data.get('metadata') or {}

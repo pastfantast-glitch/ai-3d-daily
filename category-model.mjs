@@ -1,4 +1,5 @@
 // Navigation is an editable view of approved articles, never publication authority.
+import {validateTracking} from './tracking-rules.mjs';
 export const BUILTINS=['ai-generation','3d-production','3d-animation','engine-art','emerging-case','blender-dcc'];
 const names=['AI 生成','3D 製作','3D 動作','遊戲引擎','新技術 / Case','Blender / DCC'];
 export function categories(settings){
@@ -11,13 +12,14 @@ export function validateCategories(rows,sources){
  const keys='id,name,description,enabled,visible,hide_empty,order,include_terms,exclude_terms,source_ids,manual_urls,excluded_urls'.split(',').sort().join();
  need(Array.isArray(rows)&&rows.length>=1&&rows.length<=30,'分類數量需為 1–30');
  for(const c of rows){
-  need(c&&Object.keys(c).sort().join()===keys,'分類欄位不正確');
+  need(c&&Object.keys(c).filter(k=>k!=='tracking').sort().join()===keys,'分類欄位不正確');
+  if(c.tracking!==undefined)validateTracking(c.tracking);
   need(typeof c.id==='string'&&/^[a-z0-9][a-z0-9-]{1,47}$/.test(c.id)&&!['top5','ai-3d','history','admin','saved','topics','categories'].includes(c.id)&&!ids.has(c.id),'分類代號需唯一，不能使用保留網址');ids.add(c.id);
   for(const [k,n,empty]of [['name',80,false],['description',500,true]])need(typeof c[k]==='string'&&c[k].length<=n&&(empty||c[k].trim())&&!/[\x00-\x1f]/.test(c[k]),'分類名稱或說明不正確');
   for(const k of ['enabled','visible','hide_empty'])need(typeof c[k]==='boolean','分類開關不正確');
   need(Number.isInteger(c.order)&&c.order>=0&&c.order<=999,'排序需為 0–999');
   for(const k of ['include_terms','exclude_terms'])need(Array.isArray(c[k])&&c[k].length<=30&&c[k].every(s=>typeof s==='string'&&s.trim()&&s.length<=80&&!/[\x00-\x1f]/.test(s)),'關鍵字最多 30 組');
-  need(BUILTINS.includes(c.id)||c.include_terms.length>0,'新增分類需要收錄關鍵字');
+  need(BUILTINS.includes(c.id)||c.include_terms.length>0||c.tracking,'新增分類需要收錄關鍵字或追蹤規則');
   need(Array.isArray(c.source_ids)&&c.source_ids.length<=100&&new Set(c.source_ids).size===c.source_ids.length&&c.source_ids.every(id=>sourceIds.has(id)),'分類連線包含不存在或重複來源');
   for(const k of ['manual_urls','excluded_urls'])need(Array.isArray(c[k])&&c[k].length<=200&&new Set(c[k]).size===c[k].length&&c[k].every(s=>{try{const u=new URL(s);return s.length<=1500&&u.protocol==='https:'&&!u.username&&!u.password&&!u.hash;}catch{return false;}}),'人工分類請填有效、唯一的 HTTPS 原文網址（最多 200 筆）');
   need(!c.manual_urls.some(u=>c.excluded_urls.includes(u)),'同一文章不能同時指定加入與排除');
@@ -36,6 +38,7 @@ export function matchesCategory(item,c,settings){
  if(c.exclude_terms.some(t=>text.includes(t.toLowerCase())))return false;
  // Historic, approved memberships survive a later source pause/disconnection.
  if((item.navigation_category_ids||[]).includes(c.id))return true;
+ if(c.tracking)return false; // New routes never relabel old published articles as news.
  if(!c.include_terms.length&&((item.category||item.primary_category)===c.id||(item.topic_ids||[]).includes(c.id)))return true;
  return c.source_ids.includes(sourceId(item,settings))&&c.include_terms.some(t=>text.includes(t.toLowerCase()));
 }
