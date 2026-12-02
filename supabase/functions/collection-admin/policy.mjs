@@ -1,4 +1,4 @@
-import {validateCategories} from '../../../category-model.mjs';
+import {validateCategories} from '../../../category-model.mjs?v=20261202-tracking2';
 export const REPO='pastfantast-glitch/ai-3d-daily';
 export const SETTINGS='config/collection-admin.json';
 export const ORIGIN='https://pastfantast-glitch.github.io';

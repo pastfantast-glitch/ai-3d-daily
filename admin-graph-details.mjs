@@ -1,4 +1,4 @@
-import {matchesCategory,unprojectSettings} from './category-model.mjs';
+import {matchesCategory,unprojectSettings} from './category-model.mjs?v=20261202-tracking2';
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const labels={awaiting_review:'待審稿',rejected:'待修正',held:'已暫緩',recheck_required:'已審，使用前待複核',date_ineligible:'日期不符',source_unavailable:'來源暫時無法讀取',source_disabled:'來源或主題未啟用',published:'已發布'};
 function link(text,url){const a=el('a',text);try{const u=new URL(url);if(u.protocol!=='https:')return el('span',text);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a;}catch{return el('span',text);}}

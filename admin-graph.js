@@ -1,10 +1,10 @@
-import {BUILTINS} from './category-model.mjs';
-import {saveControl} from './admin-category-state.mjs?v=20261202-tracking1';
-import {axisDrag,layoutDocument,movedNodes,alignedNodes,arrangedNodes} from './admin-graph-layout.mjs?v=20261202-tracking1';
-import {mountGraphTools} from './admin-graph-tools.mjs?v=20261202-tracking1';
-import {connectTopic,moveConnection,connectionState,stageData} from './admin-graph-model.mjs?v=20261202-tracking1';
-import {zoomAt,fitNodes,workspaceState,editHistory,changeSummary} from './admin-graph-workspace.mjs?v=20261202-tracking1';
-import {createGraphDetails} from './admin-graph-details.mjs?v=20261202-tracking1';
+import {BUILTINS} from './category-model.mjs?v=20261202-tracking2';
+import {saveControl} from './admin-category-state.mjs?v=20261202-tracking2';
+import {axisDrag,layoutDocument,movedNodes,alignedNodes,arrangedNodes} from './admin-graph-layout.mjs?v=20261202-tracking2';
+import {mountGraphTools} from './admin-graph-tools.mjs?v=20261202-tracking2';
+import {connectTopic,moveConnection,connectionState,stageData} from './admin-graph-model.mjs?v=20261202-tracking2';
+import {zoomAt,fitNodes,workspaceState,editHistory,changeSummary} from './admin-graph-workspace.mjs?v=20261202-tracking2';
+import {createGraphDetails} from './admin-graph-details.mjs?v=20261202-tracking2';
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const svgEl=tag=>document.createElementNS('http://www.w3.org/2000/svg',tag);
 export function mountGraph({onChange,onEdit,onAdd,onDeleteCategory,onSave,onDiscard,onView,onValidation,onLayoutChange,onLeaveEditor,notify}) {
@@ -155,4 +155,4 @@ export function mountGraph({onChange,onEdit,onAdd,onDeleteCategory,onSave,onDisc
   $('#graph-search').oninput=()=>render();$('#graph-save').onclick=()=>onSave();$('#graph-discard').onclick=()=>onDiscard();$('#graph-add-source').onclick=()=>onAdd('source');$('#graph-add-topic').onclick=()=>onAdd('topic');
   return{update(next){let saved=null;if(storageKey!==next.storageKey){storageKey=next.storageKey;try{saved=workspaceState(JSON.parse(localStorage.getItem(storageKey)));}catch{saved=workspaceState(null);}positions=new Map(saved.positions);zoom=saved.camera.zoom;cameraX=saved.camera.x;cameraY=saved.camera.y;mode=saved.mode;selected=saved.selected;pendingCamera=saved.camera;}data=next;const existing=new Set([...next.settings.sources.map(s=>'source:'+s.id),...next.settings.topics.map(t=>'topic:'+t.id),...stageData(next.operations,next.monitor).map(s=>'stage:'+s.id)]);selection=new Set([...selection].filter(k=>existing.has(k)));if(selected&&!existing.has(selected))selected=null;render();if(historyVersion!==next.version){historyVersion=next.version;history.reset(frame());}else if(!restoring)history.push(frame());historyButtons();if(saved&&viewport.clientWidth){pendingCamera=null;setCamera(saved.camera);}},getLayout:layout,restoreLayout(value){const v=layoutDocument(value);positions=new Map(v.positions);navigation.restore(v.navigation);mode=v.mode;selected=null;selection.clear();selectedWire=null;pendingCamera=null;setCamera(v.camera);render();history.reset(frame());historyButtons();persist();},select,refreshInspector:renderInspector};
 }
-import {trackingLabel} from './tracking-rules.mjs?v=20261202';
+import {trackingLabel} from './tracking-rules.mjs?v=20261202-tracking2';

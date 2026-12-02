@@ -1,5 +1,5 @@
 // Navigation is an editable view of approved articles, never publication authority.
-import {validateTracking} from './tracking-rules.mjs';
+import {validateTracking} from './tracking-rules.mjs?v=20261202-tracking2';
 export const BUILTINS=['ai-generation','3d-production','3d-animation','engine-art','emerging-case','blender-dcc'];
 const names=['AI 生成','3D 製作','3D 動作','遊戲引擎','新技術 / Case','Blender / DCC'];
 export function categories(settings){
