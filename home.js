@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   const reportDate=document.body.dataset.reportDate||document.querySelector('.week-asof')?.textContent.trim()||dateFromNav;
   let controller=null;
   let categoryMain=null,managed=null;
-  try{const mod=await import('./category-navigation.mjs?v=20261127-categories1');managed=await mod.prepareNavigation(nav,reportDate);}catch(error){console.warn('Managed navigation unavailable; retaining verified static categories',error);}
+  try{const mod=await import('./category-navigation.mjs?v=20261202-tracking2');managed=await mod.prepareNavigation(nav,reportDate);}catch(error){console.warn('Managed navigation unavailable; retaining verified static categories',error);}
 
 
   function setActive(category){

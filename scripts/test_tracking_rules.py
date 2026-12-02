@@ -69,4 +69,11 @@ class TrackingTests(unittest.TestCase):
         packet['articles'][0].update(source_title='Tool released',source_published_at='2026-11-30')
         self.assertTrue(review_scope_errors(copies,packet,self.s,DATE))
 
+    def test_fresh_indexes_precede_old_pending_queue_without_dropping_it(self):
+        from run_daily_collector import prioritize_source_links
+        indexed=[('https://example.com/new','New')]
+        queue=[('https://example.com/old','Old')]
+        self.assertEqual(prioritize_source_links(indexed,queue,True),indexed+queue)
+        self.assertEqual(prioritize_source_links(indexed,queue,False),queue+indexed)
+
 if __name__=='__main__':unittest.main()

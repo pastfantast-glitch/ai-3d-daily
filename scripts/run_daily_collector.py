@@ -344,6 +344,12 @@ def extract_links(html: str, base_url: str, domain: str, limit: int) -> list[tup
     return out
 
 
+def prioritize_source_links(indexed, queued, focused_mode=False):
+    # Daily news must not spend its whole body budget revisiting the old queue.
+    # Unvisited pending URLs remain in the continuation ledger.
+    return list(dict(indexed + queued if focused_mode else queued + indexed).items())
+
+
 def extract_pagination_links(html: str, base_url: str, domain: str, limit: int) -> list[str]:
     """Discover bounded same-domain index pagination without treating it as article content."""
     if not html or limit <= 0:
@@ -825,7 +831,13 @@ def source_probe(
     links: list[tuple[str, str]] = []
     seen_links: set[str] = set()
     for result in successes:
-        for url, title in (extract_feed_article_links(result["html"], result["final_url"], domain, max_links) + extract_links(result["html"], result["final_url"], domain, max_links)):
+        from tracking_rules import focused
+        listing_html = result["html"]
+        if focused(collection_settings):
+            listing = BeautifulSoup(listing_html, 'html.parser')
+            for node in listing.select('nav,header,footer,aside'): node.decompose()
+            listing_html = str(listing)
+        for url, title in (extract_feed_article_links(result["html"], result["final_url"], domain, max_links) + extract_links(listing_html, result["final_url"], domain, max_links)):
             if url not in seen_links:
                 seen_links.add(url)
                 links.append((url, title))
@@ -852,7 +864,8 @@ def source_probe(
     # Known published URLs never consume the bounded article fetch budget.
     links = [(url, title) for url, title in links if unpublished_link(url)]
     queued = [(url, title) for url, title in queued if same_registered_domain(url, domain) and unpublished_link(url)]
-    links = list(dict(queued + links).items())
+    from tracking_rules import focused
+    links = prioritize_source_links(links, queued, focused(collection_settings))
     discovered_links = list(links)
     if personal_cfg:
         links, expanded_urls = expand_source_links(links, max_pages, expansion_terms or [], personal_cfg)

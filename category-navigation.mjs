@@ -1,4 +1,4 @@
-import {categories,categoryItems,visibleCategories,validateCategories} from './category-model.mjs';
+import {categories,categoryItems,visibleCategories,validateCategories} from './category-model.mjs?v=20261202-tracking2';
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 export async function prepareNavigation(nav,date){
  const read=async path=>{const r=await fetch(path,{cache:'no-cache',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('分類資料無法讀取');return r.json();};

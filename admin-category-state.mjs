@@ -1,4 +1,4 @@
-import {categories,categoryItems} from './category-model.mjs';
+import {categories,categoryItems} from './category-model.mjs?v=20261202-tracking2';
 
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export const newCategoryVisibility={visible:true,hide_empty:false};

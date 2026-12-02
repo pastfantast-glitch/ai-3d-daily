@@ -1,6 +1,6 @@
-import {validateSettings} from './supabase/functions/collection-admin/policy.mjs?v=20261126-wiring1';
+import {validateSettings} from './supabase/functions/collection-admin/policy.mjs?v=20261202-tracking2';
 
-import {unprojectSettings,BUILTINS} from './category-model.mjs';
+import {unprojectSettings,BUILTINS} from './category-model.mjs?v=20261202-tracking2';
 export function validateGraphSettings(settings,options={}){validateSettings(unprojectSettings(settings),options);return settings;}
 export const validateGraphDraft=settings=>validateGraphSettings(settings,{draft:true});
 
