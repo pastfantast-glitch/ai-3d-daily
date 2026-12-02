@@ -35,3 +35,8 @@ test('batch holds only change the requested existing URLs and preserve others',(
  assert.throws(()=>heldSelection(c,rows,['https://example.com/unknown'],true));
  assert.deepEqual(heldSelection(next,rows,['https://example.com/new'],false),c);
 });
+
+test('focused reserve view never invents quota or stock gap from null targets',()=>{
+ const b=reserveBreakdown({focused_tracking:true,reserve_complete:true,reserve:[],reserve_count:0,daily_target:null,reserve_target:null});
+ assert.equal(b.daily,null);assert.equal(b.target,null);assert.equal(b.gap,null);assert.equal(b.total,0);
+});
