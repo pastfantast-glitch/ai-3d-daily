@@ -1,0 +1,1549 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "release",
+  "source_run_id": 47208750816,
+  "source_head_sha": "35f7b418171d80aeccd485b7b039ff14d0bbcc14",
+  "items": {
+    "80-level-octoputs-modular-movement-drag-and-drop-toolkit-for-unity-04062e110ac65723": {
+      "source_url": "https://80.lv/articles/octoputs-modular-movement-drag-and-drop-toolkit-for-unity",
+      "source_published_at": "2026-12-03",
+      "source_evidence_sha256": "67b231841ff0c5de074e6251bd4d3f823355c7098946d110d9f11f8dde1b9209",
+      "reviewed_on": "2026-12-04",
+      "title": "Octoputs 將 Unity 拖放互動拆成可組合的移動流程",
+      "summary": "Octoputs 把偵測、移動與事件反應分開設定，提供超過 40 種移動修飾器。作者示範卡牌、家具擺放和工廠搬運，可在編輯模式預覽；工具需要 Unity 6。",
+      "analysis_level": "FULL",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p011",
+        "p012",
+        "p013",
+        "p014",
+        "p020",
+        "p021",
+        "p022",
+        "p023",
+        "p024",
+        "p039",
+        "p040",
+        "p041",
+        "p043",
+        "p044",
+        "p045",
+        "p046",
+        "p042",
+        "p052",
+        "p027",
+        "p034"
+      ],
+      "full_analysis": [
+        {
+          "label": "偵測與移動分離",
+          "text": "互動先偵測目標，再決定物件如何移動，最後處理拾取或放下的反應。移動另拆成目標、修飾與寫入三段；彈簧、慣性、網格吸附等修飾器依序執行，可在 Inspector 調整混合程度。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p011",
+            "p012",
+            "p013",
+            "p014",
+            "p020",
+            "p021",
+            "p022",
+            "p023",
+            "p024"
+          ]
+        },
+        {
+          "label": "編輯模式調整手感",
+          "text": "作者可在 Scene View 直接播放移動操作，不必每次進入執行模式；工具另附約 150 種預設與修飾器除錯顯示。工廠範例則以事件啟動搬運程序，沿用相同移動管線處理輸送帶與機械臂。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p039",
+            "p040",
+            "p041",
+            "p043",
+            "p044",
+            "p045",
+            "p046"
+          ]
+        },
+        {
+          "label": "版本與效能邊界",
+          "text": "工具需要 Unity 6，提供完整 C# 原始碼與 15 個範例場景。作者稱大量物件可切換至 Jobs／Burst 批次處理且每幀不配置垃圾記憶體；這是來源描述，文章沒有提供可直接套用到各種專案的效能數值。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p042",
+            "p052"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p011",
+          "p012",
+          "p013",
+          "p014",
+          "p020",
+          "p021",
+          "p022",
+          "p023",
+          "p024",
+          "p039",
+          "p040",
+          "p041",
+          "p043",
+          "p044",
+          "p045",
+          "p046",
+          "p042",
+          "p052",
+          "p027",
+          "p034"
+        ]
+      }
+    },
+    "80-level-rockstar-co-founder-is-developing-new-satirical-open-world-ccd0ed88ae9ea68e": {
+      "source_url": "https://80.lv/articles/rockstar-co-founder-is-developing-new-satirical-open-world-game",
+      "source_published_at": "2026-12-03",
+      "source_evidence_sha256": "831025d392bcb6e53686c481fd12c6ac7b4ac244a5d91d9e97294190e8302e3a",
+      "reviewed_on": "2026-12-04",
+      "title": "Absurd Ventures 與 Smilegate 合作開發諷刺風格開放世界遊戲",
+      "summary": "80 Level 報導，Dan Houser 的團隊正開發以 Absurdaverse 為背景的開放世界動作冒險遊戲，由 Smilegate 發行。該世界觀也延伸至動畫，作品名稱與更多遊戲細節尚未公開。",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p003",
+        "p004",
+        "p005",
+        "p006"
+      ],
+      "full_analysis": [
+        {
+          "label": "跨媒體世界觀",
+          "text": "新作以喜劇諷刺世界 Absurdaverse 為舞台；同一世界已有動畫短片，另有原創動畫影集製作中。文章將遊戲與動畫放在同一個世界觀計畫下介紹。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p003"
+          ]
+        },
+        {
+          "label": "製作分工",
+          "text": "Dan Houser 擔任創意總監與首席編劇，並與長期寫作夥伴合作。主要開發由 Bret Robbins 領導的 Absurd Marin 工作室承擔，發行夥伴為 Smilegate。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p003",
+            "p004",
+            "p005"
+          ]
+        },
+        {
+          "label": "公開資訊範圍",
+          "text": "報導稱專案已進入全面開發，但仍未命名；雙方預計翌年分享旗下合作遊戲的首批詳情。現有內容是製作動態，不能據此判定遊玩系統或上市時間。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p003",
+            "p004",
+            "p006"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p003",
+          "p004",
+          "p005",
+          "p006"
+        ]
+      }
+    },
+    "80-level-early-animation-rigging-test-for-stitch-in-disney-s-lilo-s-888bd871bf4425d2": {
+      "source_url": "https://80.lv/articles/early-animation-rigging-test-for-stitch-in-disney-s-lilo-scratch",
+      "source_published_at": "2026-12-03",
+      "source_evidence_sha256": "5f808ec93857bc4f18120e1fc01300e1fe8e0470bb370f7172123602a1cd3d0a",
+      "reviewed_on": "2026-12-04",
+      "title": "迪士尼公開 Stitch 的 Maya 綁定與早期動畫測試",
+      "summary": "《Lilo & Scratch》的製作團隊分享 Stitch 早期測試：以三維模型延續二維角色設計，並在 Maya 製作變身綁定。短片整合手繪動畫、三維模型與傳統及數位水彩背景。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p003",
+        "p005",
+        "p004",
+        "p006"
+      ],
+      "full_analysis": [
+        {
+          "label": "混合動畫流程",
+          "text": "短片結合手繪動畫、三維模型及水彩背景，水彩部分同時使用傳統與數位方法。公開測試呈現角色從二維設計轉成三維表現的探索。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p001",
+            "p003",
+            "p005"
+          ]
+        },
+        {
+          "label": "綁定與動畫協作",
+          "text": "模型由 Nicole Padilha 製作，Hector Abraham 負責綁定，Henry Sanchez 製作測試動畫。團隊透過 Stitch 變為外星型態的動作，探索後續短片使用的角色控制。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p004",
+            "p005"
+          ]
+        },
+        {
+          "label": "案例的證據界線",
+          "text": "原文確認綁定使用 Maya，也交代燈光由 Roger Lee 負責；但這次公開的是早期測試，未附完整控制器設定或可下載的綁定工程，適合作為製作參考。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p004",
+            "p005",
+            "p006"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p003",
+          "p005",
+          "p004",
+          "p006"
+        ]
+      }
+    },
+    "80-level-it-will-be-easier-for-developers-to-build-with-xbox-ceo-as-c4e690f6f2420df9": {
+      "source_url": "https://80.lv/articles/it-will-be-easier-for-developers-to-build-with-xbox-ceo-asha-sharma-says",
+      "source_published_at": "2026-12-03",
+      "source_evidence_sha256": "0a3936123a416b5703aba64bb6377021abcb641b4a6711320283ab0bce035f4e",
+      "reviewed_on": "2026-12-04",
+      "title": "Xbox 公布開發與測試措施，加入預編譯著色器配送",
+      "summary": "據 80 Level 整理的 Xbox 公告，零售主機可作開發套件，私人測試最多可涵蓋一萬名 PC 與主機玩家。另加入預編譯著色器配送與開發文件，降低開發、測試及上架流程的摩擦。",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p003",
+        "p005",
+        "p004",
+        "p006"
+      ],
+      "full_analysis": [
+        {
+          "label": "開發與測試入口",
+          "text": "報導指出零售 Xbox 主機可作開發套件，私人測試最多一萬人，測試前不必先取得認證；同時取消前置概念審核。這些描述針對開發流程，不能延伸為免除所有正式上市檢查。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p003",
+            "p005"
+          ]
+        },
+        {
+          "label": "著色器配送方式",
+          "text": "Advanced Shader Delivery 讓使用 Xbox PC 應用程式的玩家取得預編譯著色器，以 State Object Database 隨遊戲配送。原文將此作為減少遊戲內編譯等待的措施。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p004"
+          ]
+        },
+        {
+          "label": "導入資訊仍以文件為準",
+          "text": "Build for Xbox 知識庫涵蓋規劃、開發、移植、認證與發布。文章另列 FSR 4.1.2 及 Lite，但沒有給各專案的實測結果；效能收益仍不能只依公告判定。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p004",
+            "p005",
+            "p006"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p003",
+          "p005",
+          "p004",
+          "p006"
+        ]
+      }
+    },
+    "80-level-this-awesome-3d-hollow-knight-fan-art-looks-like-a-2d-artw-9ce9164441255013": {
+      "source_url": "https://80.lv/articles/this-awesome-3d-hollow-knight-fan-art-looks-like-a-2d-artwork",
+      "source_published_at": "2026-12-03",
+      "source_evidence_sha256": "26ebaf95a2c21473c8887b8d96dd5142bf2c7c3ad078aa628ed0cb46c631babf",
+      "reviewed_on": "2026-12-04",
+      "title": "以 Blender 與 Grease Pencil 製作二維感 Hornet 同人場景",
+      "summary": "TheMathewFlames 以 Blender 重現 Hornet 釣魚場景，利用 Grease Pencil 在三維空間加入二維筆觸，搭配誇張視角維持插畫感。來源介紹的是同人創作，並非遊戲官方新增玩法的確認。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p003",
+        "p004",
+        "p005"
+      ],
+      "full_analysis": [
+        {
+          "label": "二維感的製作方法",
+          "text": "原文指出這個場景使用 Blender 與 Grease Pencil，在三維空間內繪製二維元素。角色釣魚的構圖取材自官方直播片段，再以誇張、偏動畫風格的角度重現。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p003",
+            "p004",
+            "p005"
+          ]
+        },
+        {
+          "label": "短期創作案例",
+          "text": "來源以十一月二十七日直播與二十九日作者發表作品的時間，說明場景約在數天內完成。這是單一作者的創作紀錄，不能換算為其他場景的標準工時。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p004"
+          ]
+        },
+        {
+          "label": "同人作品與官方資訊",
+          "text": "直播中的釣魚畫面引發觀眾猜測是否會有小遊戲，文章並未確認這項玩法。可參考的是作品的構圖與二維三維混合表現，不應將觀眾推測當成官方功能。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p003",
+            "p005"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p003",
+          "p004",
+          "p005"
+        ]
+      }
+    },
+    "80-level-this-gpu-powered-water-solver-comes-to-houdini-70ee1f288154eb76": {
+      "source_url": "https://80.lv/articles/this-gpu-powered-water-solver-comes-to-houdini",
+      "source_published_at": "2026-12-03",
+      "source_evidence_sha256": "9e8efdd6a7a8bf7e4184c6c100d60ba6beb9af5ec0b8645612a4b2956df64465",
+      "reviewed_on": "2026-12-04",
+      "title": "HydroFX 2.0 加入稀疏求解器與 Houdini 單節點整合",
+      "summary": "HydroFX 2.0 以稀疏求解器只計算有水的區域，並把 GPU 流體模擬與網格生成帶入 Houdini 的單一 SOP 節點。來源列出 Linux／Windows 支援與多種輸出格式，速度提升仍屬產品方宣稱。",
+      "analysis_level": "FULL",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p006"
+      ],
+      "full_analysis": [
+        {
+          "label": "稀疏模擬與節點整合",
+          "text": "新版稀疏求解器只計算水存在的區域，來源稱同時減少顯示記憶體需求並提供確定性結果。Houdini 外掛以單一 SOP 節點整合相同求解器及 GPU 網格生成，支援 20.5、21 和 22。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p004"
+          ]
+        },
+        {
+          "label": "幾何交換與輸出",
+          "text": "可用 Alembic 或 OBJ 匯入幾何作為發射器、碰撞物或力場，再將粒子、網格及體積以 Alembic、USD、PRT 或 OpenVDB 等格式輸出；也可製作模擬預覽影片，銜接不同後製階段。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p005"
+          ]
+        },
+        {
+          "label": "速度與授權條件",
+          "text": "來源轉述相較 1.5 最高兩倍、相較 1.0 最高四倍的速度，沒有把它當作所有場景的保證。既有有效授權可免費更新；年授權到期後可保留該版本的使用權，並非保證持續取得未來版本。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p003",
+            "p006"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p006"
+        ]
+      }
+    },
+    "cg-channel-reallusion-releases-iclone-8-77-with-voice-performer-fac-bdcdffd5ad4677cc": {
+      "source_url": "https://www.cgchannel.com/2026/12/reallusion-releases-iclone-8-77-with-voice-performer-facial-animation",
+      "source_published_at": "2026-12-03",
+      "source_evidence_sha256": "5a5b444a54081efbb85f5d84cdee809e3ae9a8abb28b740f6456dbb930acad51",
+      "reviewed_on": "2026-12-04",
+      "title": "iClone 8.77 加入語音驅動表情與模型貼圖修補",
+      "summary": "iClone 8.77 的 Voice Performer 可從文字或音訊產生表情動畫，結合語音情緒與表演預設；Texture Brush 則可直接修補角色貼圖。表情預覽免費，但套用動畫與文字轉語音另採點數計費。",
+      "analysis_level": "FULL",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p006",
+        "p007",
+        "p009",
+        "p010",
+        "p011",
+        "p012",
+        "p013",
+        "p015",
+        "p016",
+        "p017",
+        "p018",
+        "p014",
+        "p019",
+        "p020",
+        "p002"
+      ],
+      "full_analysis": [
+        {
+          "label": "語音與表情連動",
+          "text": "Voice Performer 建立在 Audio2Face 技術上，整合 ElevenLabs 文字轉語音。情緒標籤可延伸到表情，搭配十二種表演風格並自動補入台詞間的待機動畫，再透過滑桿及時間軸混合調整。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p006",
+            "p007",
+            "p009",
+            "p010",
+            "p011",
+            "p012",
+            "p013"
+          ]
+        },
+        {
+          "label": "角色貼圖修補",
+          "text": "Texture Brush 可直接在三維角色或二維貼圖視圖繪製，提供繪畫、擦除、模糊、複製與模板筆刷。來源列出顏色、粗糙度、金屬度、法線、透明度及 AO 等通道，也可繪製軟布物理權重。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p015",
+            "p016",
+            "p017",
+            "p018"
+          ]
+        },
+        {
+          "label": "預覽與套用成本不同",
+          "text": "表情可以免費預覽，但套用至角色需使用點數，ElevenLabs 語音生成也採點數計費。文章列出 AI Cloud 訂閱另計費，因此既有 iClone 授權不應被理解為包含無限量語音與表情生成。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p014",
+            "p019",
+            "p020"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p006",
+          "p007",
+          "p009",
+          "p010",
+          "p011",
+          "p012",
+          "p013",
+          "p015",
+          "p016",
+          "p017",
+          "p018",
+          "p014",
+          "p019",
+          "p020",
+          "p002"
+        ]
+      }
+    },
+    "cg-channel-otoy-releases-octanerender-2027-1-2-a58e0bbf90e64266": {
+      "source_url": "https://www.cgchannel.com/2026/11/otoy-releases-octanerender-2027-1-2",
+      "source_published_at": "2026-11-30",
+      "source_evidence_sha256": "e5de0f98e44d5487aac61dc26096003fa83e3914b60fe48adffa2711b0f7972a",
+      "reviewed_on": "2026-12-04",
+      "title": "OctaneRender 2027.1 更新互動渲染、材質與場景交換",
+      "summary": "OctaneRender 2027.1 加入神經渲染、波動光學材質及 SDF 轉網格，並擴充 USD／MaterialX 流程。部分原定功能延後，動畫素描渲染與場景轉 Gaussian Splats 不能視為本版已交付。",
+      "analysis_level": "FULL",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p007",
+        "p008",
+        "p009",
+        "p014",
+        "p015",
+        "p019",
+        "p020",
+        "p030",
+        "p031",
+        "p032",
+        "p033",
+        "p034",
+        "p026",
+        "p037",
+        "p038"
+      ],
+      "full_analysis": [
+        {
+          "label": "互動渲染與材質",
+          "text": "神經渲染建立在既有神經輻射快取上，目標是以較少採樣降低互動視窗雜訊；接近無雜訊的效果是 Otoy 的描述。新的波動光學材質則處理繞射、薄膜干涉與虹彩等微觀表面效果。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p007",
+            "p008",
+            "p009",
+            "p014",
+            "p015"
+          ]
+        },
+        {
+          "label": "資產與場景交換",
+          "text": "SDF 可烘焙為多邊形代理網格，供散布或物理模擬使用；USD 現在可匯出幾何，獨立版的 Stage 編輯器可選擇變體與圖層。MaterialX 也增加自訂分層材質節點，擴展場景整合方式。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p019",
+            "p020",
+            "p030",
+            "p031",
+            "p032",
+            "p033",
+            "p034"
+          ]
+        },
+        {
+          "label": "交付範圍與資源代價",
+          "text": "USD Preview Surface 目前只有有限支援，環境可見性快取降低雜訊時會增加顯示記憶體用量。原定的動畫素描渲染、局部 PBR 材質生成及場景輸出為 splats 延至後續版本，不列入現成功能。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p026",
+            "p031",
+            "p037",
+            "p038"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p007",
+          "p008",
+          "p009",
+          "p014",
+          "p015",
+          "p019",
+          "p020",
+          "p030",
+          "p031",
+          "p032",
+          "p033",
+          "p034",
+          "p026",
+          "p037",
+          "p038"
+        ]
+      }
+    },
+    "cg-channel-chaos-releases-v-ray-7-5-for-blender-3e8b4fc1e44d3f2b": {
+      "source_url": "https://www.cgchannel.com/2026/12/chaos-releases-v-ray-7-5-for-blender",
+      "source_published_at": "2026-12-02",
+      "source_evidence_sha256": "1d564d1f7f7c9dffbf760263b43eced2e8b34f5491aaf6c1e1fa37425dc830e8",
+      "reviewed_on": "2026-12-04",
+      "title": "V-Ray 7.5 for Blender 補入 Enmesh、夜空與圓柱燈",
+      "summary": "V-Ray 7.5 for Blender 加入 Enmesh 表面幾何重複、程序夜空及圓柱區域燈，並增加 Gaussian Splats 渲染設定。報導也提醒免費社群版有功能與解析度限制，重新打光能力尚未獲確認。",
+      "analysis_level": "FULL",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p009",
+        "p012",
+        "p013",
+        "p014",
+        "p004",
+        "p005",
+        "p011",
+        "p017",
+        "p015",
+        "p016",
+        "p018",
+        "p020"
+      ],
+      "full_analysis": [
+        {
+          "label": "表面與燈光生成",
+          "text": "Enmesh 在渲染時沿網格表面生成重複幾何，可用於鎖子甲或網狀表面；夜空系統依地點、日期與時間生成天空，也可手動調整月亮和星光。圓柱燈則模擬霓虹管一類光源。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p009",
+            "p012",
+            "p013",
+            "p014"
+          ]
+        },
+        {
+          "label": "直接在 Blender 工作",
+          "text": "新版整合方式讓 V-Ray 直接在 Blender 三維視窗互動渲染，而非舊版先匯出至獨立渲染器。此版另有 splats 設定；Chaos Scatter 則是先前九月小更新已加入，並非這次才首次提供。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p004",
+            "p005",
+            "p011",
+            "p017"
+          ]
+        },
+        {
+          "label": "體積支援與未確認能力",
+          "text": "來源對 Blender 5.3 體積支援是否特指體積網格節點使用推測語氣，不能當作已確認細節。報導亦未確認 splats 重新打光已加入；免費社群版仍有解析度與功能限制。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p015",
+            "p016",
+            "p018",
+            "p020"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p009",
+          "p012",
+          "p013",
+          "p014",
+          "p004",
+          "p005",
+          "p011",
+          "p017",
+          "p015",
+          "p016",
+          "p018",
+          "p020"
+        ]
+      }
+    },
+    "blender-official-46546-8f1ad13833bde00b": {
+      "source_url": "https://forum.blender.org/t/2026-12-03-pipeline-i-o-module-meeting/46546",
+      "source_published_at": "2026-12-03",
+      "source_evidence_sha256": "d0004905604ba8c52ea7aa00f65d1505d3d6d1a7d78998f69eab049f7ff484c5",
+      "reviewed_on": "2026-12-04",
+      "title": "Blender 管線會議：USD 改善持續進行，FBX 匯出供實驗回饋",
+      "summary": "Blender 十二月三日管線與輸入輸出會議記錄，列出 USD 綁定及區域燈映射改善，以及以 UFBX-write 製作的 C++ FBX 匯出實驗版本。這是開發進度，不代表所有項目都已進入穩定版。",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p006",
+        "p010",
+        "p011",
+        "p007",
+        "p008",
+        "p009"
+      ],
+      "full_analysis": [
+        {
+          "label": "USD 資料映射",
+          "text": "開發紀錄包括將 Blender 綁定的保留體積功能映射到 USD 雙四元數，以及用 USD Light Shaping 支援區域燈。這些工作針對場景交換時的表現對應。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p006"
+          ]
+        },
+        {
+          "label": "FBX 匯入與匯出",
+          "text": "Aras 已恢復以 UFBX-write 實作 C++ FBX 匯出，第一個實驗版本可供回饋；匯入端也持續改善，會議舉出骨骼自動方向相關修改作例子。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p010",
+            "p011"
+          ]
+        },
+        {
+          "label": "開發階段限制",
+          "text": "Python 外掛如何存取非全域 Main 仍在討論，設計工作也收到需要繼續處理的技術回饋。這份會議沒有提供上述項目的正式穩定版交付承諾。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p007",
+            "p008",
+            "p009",
+            "p010"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p006",
+          "p010",
+          "p011",
+          "p007",
+          "p008",
+          "p009"
+        ]
+      }
+    },
+    "blender-official-46547-815c15fe6bb6f65a": {
+      "source_url": "https://forum.blender.org/t/2026-12-03-core-module-meeting/46547",
+      "source_published_at": "2026-12-03",
+      "source_evidence_sha256": "d68905ac9efadd7945c7e563d62a690fd8b51343b7a0a5cb9d819119949b8d5f",
+      "reviewed_on": "2026-12-04",
+      "title": "Blender 核心會議：Linux 記憶體配置器改回 jemalloc",
+      "summary": "Blender 十二月三日核心會議記錄，指出 Linux 記憶體配置器由 TBB proxy 改回 jemalloc，並持續整理記憶體與底層 API。紀錄提到重負載測試優勢，但未列出可量化的加速比例。",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p005",
+        "p006",
+        "p008",
+        "p009",
+        "p010"
+      ],
+      "full_analysis": [
+        {
+          "label": "Linux 配置器更動",
+          "text": "核心團隊將 Linux 記憶體配置器從 TBB proxy 切回 jemalloc。會議也提到曾考慮系統配置器，而 macOS 已使用系統配置器；不同平台並非採用完全相同的方案。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p005"
+          ]
+        },
+        {
+          "label": "底層維護方向",
+          "text": "團隊繼續移除未定型的記憶體配置 API，整理依賴圖標記與低階執行緒 API，並處理 RNA 列舉存取及剩餘 GHash／GSet 使用。這些屬核心程式維護。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p006",
+            "p008",
+            "p009",
+            "p010"
+          ]
+        },
+        {
+          "label": "效能說明的限度",
+          "text": "紀錄稱 jemalloc 在基準測試、尤其重負載測試領先其他選項，但未提供測試數字或完整場景配置。因此不能把這次變更解讀成任何作品都會有固定加速。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p005"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p005",
+          "p006",
+          "p008",
+          "p009",
+          "p010"
+        ]
+      }
+    },
+    "blender-official-46430-0729b2ae5367dcf1": {
+      "source_url": "https://forum.blender.org/t/30-november-2026/46430",
+      "source_published_at": "2026-11-23",
+      "source_evidence_sha256": "653abbecc3a7baab00196b25440054caf5842fed10f1f86673cf7e0c11f375aa",
+      "reviewed_on": "2026-12-04",
+      "title": "Blender 週報整理 OpenPBR、影片編碼與交換格式改動",
+      "summary": "Blender 十一月三十日週報彙整前一週開發提交，包含 OpenPBR BSDF、硬體影片編碼與 glTF 交換改動。原頁來源日期為十一月二十三日，週報標題日期與來源日期分開保留。",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p013",
+        "p028",
+        "p029",
+        "p033",
+        "p041",
+        "p031",
+        "p034",
+        "p035",
+        "p040",
+        "p049",
+        "p050",
+        "p051",
+        "p001"
+      ],
+      "full_analysis": [
+        {
+          "label": "材質與編碼進度",
+          "text": "週報列出完整 MaterialX OpenPBR 節點配置、OpenPBR BSDF 著色器節點與硬體加速影片編碼。這是逐項開發提交的彙整，未在文章中標示每一項對應的正式發行版本。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p013",
+            "p028",
+            "p029",
+            "p033",
+            "p041"
+          ]
+        },
+        {
+          "label": "編輯操作改善",
+          "text": "同一份清單包括圓形化內側邊圈、網格編輯模式的 Loops 選單、記住色彩選擇器類型，以及雙擊編輯 ColorRamp 色標。可據此追蹤日常操作相關的開發方向。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p031",
+            "p034",
+            "p035",
+            "p040"
+          ]
+        },
+        {
+          "label": "交換規格的適用範圍",
+          "text": "glTF 清單分別列出 KHR_node_visibility 匯入與匯出，以及 KHR_gaussian_splats 匯出。不能把這些條目延伸成所有擴充的雙向完整支援；原頁也說明清單只是部分變更。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p013",
+            "p049",
+            "p050",
+            "p051"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p013",
+          "p028",
+          "p029",
+          "p033",
+          "p041",
+          "p031",
+          "p034",
+          "p035",
+          "p040",
+          "p049",
+          "p050",
+          "p051",
+          "p001"
+        ]
+      }
+    },
+    "blendernation-verge3d-now-supports-gaussian-splatting-970223cb086cbc5d": {
+      "source_url": "https://www.blendernation.com/2026/12/03/verge3d-now-supports-gaussian-splatting",
+      "source_published_at": "2026-12-03",
+      "source_evidence_sha256": "27fc9721910fefc15c55564cd7562a2893770de5e24a6aea740ff947b0aaf9cf",
+      "reviewed_on": "2026-12-04",
+      "title": "Verge3D 加入高斯潑濺場景與網路購物車整合",
+      "summary": "Verge3D 4.14 for Blender 可載入 PLY／SPZ splats，並與一般網格共用場景。新版也串接 Shopify 購物車及 Blender 切換節點，但商品設定不能改價，瀏覽器需支援 WebGL 2.0。",
+      "analysis_level": "FULL",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p004",
+        "p005",
+        "p007",
+        "p011",
+        "p015"
+      ],
+      "full_analysis": [
+        {
+          "label": "照片資產與網格共用",
+          "text": "新版可讀取 PLY 或 SPZ 格式的 Gaussian Splats，在 Blender 5.3 以對應點雲物件與一般網格共存。Puzzles 可選取 splat 物件；廠商也將其定位為雲、背景及戶外環境的補充素材。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p004"
+          ]
+        },
+        {
+          "label": "產品設定器串接",
+          "text": "電子商務外掛新增購物車積木，將可設定商品送到 Shopify；Blender 的切換節點可先在視窗預覽選項，再由網頁積木切換。推論上，這使外觀選項能連接商品展示與購物車流程。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p005",
+            "p007"
+          ]
+        },
+        {
+          "label": "價格與平台限制",
+          "text": "Shopify 整合不能讓設定選項改變商品價格，較適合彩色、表面處理或尺寸等外觀選項。新版移除 WebGL 1.0，Apple 裝置需 Safari 15 以上；最低桌面系統列為 macOS 13 和 Windows 10。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p005",
+            "p011",
+            "p015"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p004",
+          "p005",
+          "p007",
+          "p011",
+          "p015"
+        ]
+      }
+    },
+    "blendernation-ef-tools-21-free-browser-based-tools-for-blender-arti-b0dad4e33cad8026": {
+      "source_url": "https://www.blendernation.com/2026/11/29/ef-tools-21-free-browser-based-tools-for-blender-artists",
+      "source_published_at": "2026-11-29",
+      "source_evidence_sha256": "591d6d3e8e5d9b9a0e0a9b16b8aecd49654746a86e8b05137908a928159e6add",
+      "reviewed_on": "2026-12-04",
+      "title": "EF Tools 提供瀏覽器內資產檢查、貼圖與作品拆解工具",
+      "summary": "EF Tools 集合 21 款瀏覽器工具，可處理模型最佳化、PBR 貼圖、Trim Sheet 與作品拆解。來源表示不用帳號、不安裝、檔案不上傳，並允許個人與商業工作使用。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p001",
+        "p009"
+      ],
+      "full_analysis": [
+        {
+          "label": "模型與貼圖處理",
+          "text": "模型最佳化工具結合減面、Draco／Meshopt 壓縮及 WebP 貼圖；程序貼圖工具輸出 PBR 組合與 OpenGL 法線。Trim Sheet 工具另輸出條帶 UV 範圍及多種貼圖通道。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p004"
+          ]
+        },
+        {
+          "label": "資產檢查與交付展示",
+          "text": "Model Inspector 顯示非流形邊、反轉法線、UV 重疊與拉伸，並報告貼圖密度及尺寸。Breakdown Sheet 則把單一模型整理成線框、法線、AO、UV 與貼圖等作品展示。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p005",
+            "p006"
+          ]
+        },
+        {
+          "label": "執行方式與效能未知",
+          "text": "文章說明工具完全在瀏覽器執行、檔案不上傳，且可免費商用；但沒有提供大型資產的容量或速度測試，因此不能把此介紹視為大型製作資料的效能保證。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p001",
+            "p009"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p001",
+          "p009"
+        ]
+      }
+    },
+    "blendernation-collada-dae-import-and-export-for-blender-5-with-beam-aabf4ce8879171d7": {
+      "source_url": "https://www.blendernation.com/2026/12/03/collada-dae-import-and-export-for-blender-5-with-beamng-drive-vehicle-support",
+      "source_published_at": "2026-12-03",
+      "source_evidence_sha256": "7b3b7240919fc9fbaffa9f4059367f6f3d2e10c7300ec56a9a3af0d0725d4790",
+      "reviewed_on": "2026-12-04",
+      "title": "免費 Collada 擴充補回 Blender 5 的 DAE 交換",
+      "summary": "Collada Import/Export 以 Python 移植 Blender 4.5.1 的交換功能，補回 Blender 5 移除的 DAE 匯入匯出。它也支援 BeamNG.drive 車輛資料，但依 jbeam 放置輪子與道具仍是後續計畫。",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p005",
+        "p004",
+        "p007"
+      ],
+      "full_analysis": [
+        {
+          "label": "舊格式交換延續",
+          "text": "擴充保留原有運算子及選項，涵蓋網格法線、UV、頂點色、骨架蒙皮、形狀鍵與動畫，也處理壓縮封裝。其定位是恢復舊工作流的格式交換能力。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "label": "車輛資產匯入",
+          "text": "BeamNG.drive 使用者可從遊戲 ZIP 選擇車輛設定，只匯入該設定使用的零件，並帶入原廠塗裝、分層材質、玻璃及燈光材質；另提供 CDAE 格式讀寫。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p005"
+          ]
+        },
+        {
+          "label": "測試與尚缺功能",
+          "text": "來源稱 CDAE 讀取器已測試遊戲隨附的 6,319 個檔案，但從 jbeam 資料自動放置輪子與道具仍待後續版本。擴充採 GPL-3.0-or-later，提供跨平台純 Python 實作。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p004",
+            "p005",
+            "p007"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p005",
+          "p004",
+          "p007"
+        ]
+      }
+    },
+    "blendernation-free-dlss-5-linker-in-blender-viewport-70d0915455b7f8b8": {
+      "source_url": "https://www.blendernation.com/2026/12/01/free-dlss-5-linker-in-blender-viewport",
+      "source_published_at": "2026-12-01",
+      "source_evidence_sha256": "6127b01be0e1c9772589a226172de520a1a03198fcbd5249919543493b20d07f",
+      "reviewed_on": "2026-12-04",
+      "title": "DLSS 5 Linker 將神經渲染結果帶進 Blender 視窗",
+      "summary": "BlenderNation 介紹 DLSS 5 Linker，可在 Blender 視窗及合成器混合原始影像與神經渲染結果。來源建議用 Eevee 預覽，Cycles 支援仍屬實驗；免費版影片輸出限四秒。",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p005",
+        "p006",
+        "p001",
+        "p003",
+        "p008"
+      ],
+      "full_analysis": [
+        {
+          "label": "視窗與合成器控制",
+          "text": "外掛在側欄提供混合量、處理次數與視窗解析度設定，預設混合量為百分之八十、兩次處理。最終輸出則由合成器節點承接設定，配合單張及動畫渲染命令。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p005",
+            "p006"
+          ]
+        },
+        {
+          "label": "維持原始燈光的調整",
+          "text": "混合設定可保留較多原場景燈光及陰影，再結合 DLSS 5 的處理結果。推論上，這適合比較處理前後的視覺差異，但文章並未證明角色或材質外觀在所有鏡頭都一致。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p001",
+            "p005"
+          ]
+        },
+        {
+          "label": "硬體與免費版限制",
+          "text": "來源列出 Windows、Blender 5.2 與相容 NVIDIA GPU，並指出效果及解析度受顯卡與顯示記憶體影響。Cycles 視窗仍為實驗支援；免費版 MP4 匯出限四秒，付費版才提供無此時長限制及影像序列。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p003",
+            "p008"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p005",
+          "p006",
+          "p001",
+          "p003",
+          "p008"
+        ]
+      }
+    },
+    "blendernation-the-tzusoo-way-blender-org-user-story-on-creatures-th-4c8b71cb8dc65608": {
+      "source_url": "https://www.blendernation.com/2026/12/01/the-tzusoo-way-blender-org-user-story-on-creatures-that-become-living-sculptures",
+      "source_published_at": "2026-12-01",
+      "source_evidence_sha256": "3465654f16c5db00be0669c48baf8c38287bbf4a09d3eccdd6a033dd1da52852",
+      "reviewed_on": "2026-12-04",
+      "title": "TZUSOO 以 Blender 角色連接數位創作與苔蘚雕塑",
+      "summary": "BlenderNation 整理 TZUSOO 的創作訪談：Agarmon 角色先在 Blender 誕生，再與苔蘚專家合作成為活體雕塑，並返回數位世界。工作室以小團隊製作，使用 Kitsu 並參考 Blender Studio 內容。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p007",
+        "p008",
+        "p009",
+        "p004",
+        "p013"
+      ],
+      "full_analysis": [
+        {
+          "label": "數位與實體往返",
+          "text": "藝術家自二〇一八年持續創作數位生物，後與 Independent Garden 合作製作活體苔蘚雕塑，再把擴展後的世界觀帶回 Blender。這是跨媒材創作案例，而非單向輸出模型。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p001",
+            "p007"
+          ]
+        },
+        {
+          "label": "小團隊製作方式",
+          "text": "《The Eight Spirits of Flesh—GAN & TAE》的 Blender 流程由藝術家與工作室兩位夥伴合作完成，團隊使用 Kitsu 並參考 Blender Studio 影片；連展覽草圖也以 Blender 製作。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p008",
+            "p009"
+          ]
+        },
+        {
+          "label": "訪談能支持的範圍",
+          "text": "這篇內容聚焦藝術實踐、團隊與工具使用，完整訪談另談藝術教育及機構。現有正文沒有列出苔蘚培育或雕塑製造參數，不宜把創作故事包裝成可直接複製的製造教學。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p004",
+            "p007",
+            "p013"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p007",
+          "p008",
+          "p009",
+          "p004",
+          "p013"
+        ]
+      }
+    },
+    "3dnchu-cgwcc2026-025502ce7a9d29c4": {
+      "source_url": "https://3dnchu.com/archives/cgwcc2026",
+      "source_published_at": "2026-12-03",
+      "source_evidence_sha256": "9033765ea8f3f0a46d157c98bdc490b9dacdb8154a7c7a23fddeeab4506a204f",
+      "reviewed_on": "2026-12-04",
+      "title": "CGWORLD 十二月六日實體大會公開 Blender、VFX 與 3DGS 議程",
+      "summary": "3D人介紹 CGWORLD 2026 創意大會，預定十二月六日在東京有明免費舉辦，需事先登記。議程包含 Blender 現場角色製作、遊戲雲層與特效、以及 3DGS 在影像製作中的應用。",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p004",
+        "p007",
+        "p020",
+        "p001",
+        "p023"
+      ],
+      "full_analysis": [
+        {
+          "label": "現場製作與技術議程",
+          "text": "Tom 的 Blender 場次將接受觀眾角色提案，在一小時內進行製作並說明操作；另有遊戲場次介紹雲層、大氣、燈光與特效，涉及 Niagara、Houdini 及 EmberGen。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p004",
+            "p007"
+          ]
+        },
+        {
+          "label": "3DGS 製作應用",
+          "text": "Sony 與 Sony PCL 的議程預告涵蓋大範圍空間拍攝、特殊環境對位、資料編輯及 LED 顯示使用，也包含綠幕素材背景合成，焦點放在實際影像流程與現有限制。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p020"
+          ]
+        },
+        {
+          "label": "活動尚未發生",
+          "text": "這是來源標示的推廣性活動預告，不能當成已取得全部講座內容。大會十二月六日於東京有明舉行、參加免費且需事前登記；部分場次時間重疊，需依議程安排。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p001",
+            "p023"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p004",
+          "p007",
+          "p020",
+          "p001",
+          "p023"
+        ]
+      }
+    },
+    "3dnchu-gs-2m-f47d7d033fbccfb6": {
+      "source_url": "https://3dnchu.com/archives/gs-2m",
+      "source_published_at": "2026-12-04",
+      "source_evidence_sha256": "f2f9bded6c8883edde84ec6a646917c88c5204affc89c9d9348a1b0b136fa367",
+      "reviewed_on": "2026-12-04",
+      "title": "歷史參考：GS-2M 以材質感知 3DGS 重建反光物體網格",
+      "summary": "3D人於 2026 年十二月介紹 GS-2M：論文已在同年四月發表，程式更早於 2025 年公開。方法從多視角影像聯合估計形狀與材質，輸出三角網格；研究授權的免費範圍不包含一般商業使用。",
+      "analysis_level": "FULL",
+      "content_kind": "historical",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p004",
+        "p006",
+        "p007",
+        "p008",
+        "p009",
+        "p001",
+        "p010"
+      ],
+      "full_analysis": [
+        {
+          "label": "反光與形狀共同估計",
+          "text": "GS-2M 以 3D Gaussian Splatting 為基礎，同時最佳化與深度、法線品質相關的屬性。它利用不同視角的亮度與顏色變化推估粗糙度，並估計底色及環境光，以降低反射對形狀復原的干擾。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p004",
+            "p006",
+            "p007"
+          ]
+        },
+        {
+          "label": "網格輸出與比較結果",
+          "text": "訓練後整合各視角深度，可輸出帶頂點色的 PLY 三角網格。來源描述合成車輛等資料的比較範例，在部分其他方法產生歪曲或破洞的位置得到較連續表面；這是文中範例，不是對所有素材的保證。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p008",
+            "p009"
+          ]
+        },
+        {
+          "label": "研究成熟度與授權",
+          "text": "物體自身倒影的重現仍有問題；研究實作需 Python、PyTorch 與 CUDA。隨附授權將免費使用限於非商業研究與評估，商用須事前許可；論文四月已發表，不能當成十二月才首次提出的技術。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p001",
+            "p009",
+            "p010"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p004",
+          "p006",
+          "p007",
+          "p008",
+          "p009",
+          "p001",
+          "p010"
+        ]
+      }
+    },
+    "cgworld-jp-202612-cgw338-tr16-e58683ccdcd98d38": {
+      "source_url": "https://cgworld.jp/regular/202612-cgw338-tr16.html",
+      "source_published_at": "2026-12-03",
+      "source_evidence_sha256": "f26dd139cfb0b74e96632be6935fc5925da9fecaf83736ea8fa75562b4873179",
+      "reviewed_on": "2026-12-04",
+      "title": "V-Ray 實作拆解：Proxy、TX 貼圖與跨軟體場景交換",
+      "summary": "CGWORLD 將 2026 年十月號教學重新編輯上網，說明 V-Ray Proxy 分割、TX 貼圖與 vrscene 交換。文章另示範海面與環境霧；這是既有工具的製作教學，不是十二月才推出的功能。",
+      "analysis_level": "FULL",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p005",
+        "p007",
+        "p008",
+        "p009",
+        "p010",
+        "p012",
+        "p013",
+        "p014",
+        "p015",
+        "p016",
+        "p017",
+        "p018",
+        "p019",
+        "p003",
+        "p020",
+        "p024"
+      ],
+      "full_analysis": [
+        {
+          "label": "依模型用途設定 Proxy",
+          "text": "大型且不需大量複製的地形，可關閉實例最佳化，讓 Proxy 切成多個體素；樹木等大量實例則開啟，整體寫成單一體素。搭配桶式渲染，只載入該區域所需資料，以控制記憶體負擔。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p005",
+            "p007",
+            "p008",
+            "p009"
+          ]
+        },
+        {
+          "label": "貼圖與場景交換",
+          "text": "TX 將分塊資料及不同解析度層級保存在同一檔案，依桶區與相機距離取用。vrscene 則保存幾何、材質、燈光、相機與渲染設定，文中示範把 3ds Max 場景帶進 Blender、Maya 或 Houdini。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p010",
+            "p012",
+            "p013",
+            "p014",
+            "p015",
+            "p016",
+            "p017"
+          ]
+        },
+        {
+          "label": "編輯與授權的注意點",
+          "text": "TX 改副檔名可用 Photoshop 開啟，但覆寫會失去分塊及多解析度資料。Vantage 即時視窗示範另需 Vantage 或 V-Ray Collection 授權；因此格式編輯與即時預覽各有不能忽略的條件。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p013",
+            "p018",
+            "p019"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p005",
+          "p007",
+          "p008",
+          "p009",
+          "p010",
+          "p012",
+          "p013",
+          "p014",
+          "p015",
+          "p016",
+          "p017",
+          "p018",
+          "p019",
+          "p003",
+          "p020",
+          "p024"
+        ]
+      }
+    }
+  }
+}
