@@ -106,6 +106,8 @@ def _tier_aware_errors(data, depth):
 
 def validate_with_hybrid(data, strict_pool=True):
     errors = ORIGINAL_VALIDATE(data, strict_pool=strict_pool)
+    from edition_append import append_errors
+    errors.extend(append_errors(data))
     brief_ids = {str(x.get('id')) for x in data.get('items') or [] if _level(x) == 'BRIEF'}
     if brief_ids:
         errors = [

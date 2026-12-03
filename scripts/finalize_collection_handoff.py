@@ -147,6 +147,13 @@ def collector_data_errors(data, *, before_normalization=False):
         assign_homepage_tiers(data['items'], int(homepage['top5']), int(homepage['next10']),
                               load_depth_config().get('top5_policy') or {})
     errors = reader_errors(all_items(data), data["date"]) + topic_errors(data)
+    if data.get('metadata', {}).get('append_edition'):
+        from edition_append import append_errors
+        from daily_release_status import committed_dataset
+        baseline = committed_dataset(ROOT, data['metadata']['append_edition'].get('publish_commit'), data['date'])
+        errors.extend(append_errors(data, baseline))
+        if not baseline:
+            errors.append('append original publish commit is unavailable')
     errors += list(validate_v2_dataset(data, strict_pool=True))
     cfg = load_intelligence_config()
     category_ids = [str(x.get("id", "")).strip() for x in (cfg.get("categories") or [])]

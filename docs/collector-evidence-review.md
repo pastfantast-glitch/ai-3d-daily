@@ -1,5 +1,11 @@
 # 正文證據與 ChatGPT 排程審稿
 
+## 2026-12-03：明確授權的同日追加
+
+站主要求當日補充發布時，先由既有 Collector 的 source_trial 收集證據，依原規則審稿並提交 reserve PR。追加走原本的受控 policy-republish：合併標題同時含日期、`[policy-recollect]` 與 `[append-edition]` 才啟用 `--replace-done --append-done`，不改每日排程或新增 writer。一般排程遇到有效 DONE 仍停止。
+
+追加開始前驗證完整 DONE，固定原 publish commit 及已發布文章的內容指紋。Collector 重新讀取原稿來源、對照既有審稿證據，優先保留原 ID；任何原稿消失、正文不符既有核准或品質退件均停止。標題、摘要、分析、來源日期保持原樣，可依新一期調整排名與分類入口。新稿仍須滿足現行去重、12 個月期限、文案與數量門檻；總數必須增加。handoff 核對原 commit，prepare 再核對內容指紋；只有唯一 Publisher 能更新正式頁面及 DONE。備稿合併與試收都不代表追加已發布。
+
 現有「AI 3D 每日發布」ChatGPT 任務負責讀取 Collector artifact、編修與第二輪來源核對，再以 PR 提交審稿結果。GitHub 不呼叫模型 API，不需要 OpenAI API key 或模型變數；原有 Collector、handoff gate、唯一 Publisher 與品質門檻繼續負責正式資料和部署。
 
 ## 排程審稿交接（2026-11-23 更新）
