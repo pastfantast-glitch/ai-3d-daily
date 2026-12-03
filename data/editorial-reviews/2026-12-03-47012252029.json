@@ -1,0 +1,1014 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "reserve",
+  "source_run_id": 47012252029,
+  "source_head_sha": "610b97a66e61d285a7b7344aeb68a7b43c527de2",
+  "items": {
+    "80-level-an-artist-s-dream-come-true-a-game-where-you-practice-draw-57444aef75e75a61": {
+      "source_url": "https://80.lv/articles/an-artist-s-dream-come-true-a-game-where-you-practice-drawing-human-figures",
+      "source_published_at": "2026-12-02",
+      "source_evidence_sha256": "bc1afefaa75f87f86a5fca5cfa563edc068f5eecea938b532fb0cadcb3d54064",
+      "title": "Figure Drawing Garden：用掃描雕像與可調照明練習人體素描",
+      "summary": "Figure Drawing Garden 以古典與文藝復興雕塑的 3D 掃描作為人體參考，可調整照明並探索社群模型包；80 Level 介紹它如何把素描練習與逐步擴充的虛擬花園結合。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p007"
+      ],
+      "full_analysis": [
+        {
+          "label": "雕像參考加入動態打光",
+          "text": "遊戲提供 3D 掃描雕塑，供比例、姿勢、明暗與透視練習使用；Dynamic Lighting 模式可自行設定照明，讓同一個人體參考呈現不同的陰影關係。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p003"
+          ],
+          "angle": "workflow_or_technical_change"
+        },
+        {
+          "label": "主題模型包擴大練習素材",
+          "text": "除了古典雕像，社群 Modelpacks 還提供動漫、奇幻與科幻題材。練習累積後，虛擬花園會增加雕像並擴大探索範圍；完成的作品也能送到社群 Discord 取得其他繪畫者回饋。",
+          "evidence_refs": [
+            "p004",
+            "p005",
+            "p006"
+          ],
+          "angle": "production_impact"
+        },
+        {
+          "label": "內容屬繪畫練習環境的介紹",
+          "text": "原文展示的是人體參考、照明與練習回饋安排，沒有量測學習成效。文中上市優惠只到 12 月 15 日，不能視為永久價格，也不應把遊戲化回饋直接解讀為已驗證的訓練成果。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p005",
+            "p006",
+            "p007"
+          ],
+          "angle": "test_risk_or_limit"
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p007"
+        ]
+      },
+      "reviewed_on": "2026-12-03"
+    },
+    "80-level-free-browser-based-procedural-toolkit-for-lighting-texturi-ccdd0dd5c2be3c8f": {
+      "source_url": "https://80.lv/articles/free-browser-based-procedural-toolkit-for-lighting-texturing",
+      "source_published_at": "2026-12-02",
+      "source_evidence_sha256": "f723a89f2cd335098f816ad9d3376da3397043f7c0b3681b24b6ff6c858ae13e",
+      "title": "SHAPER：在瀏覽器製作 IES 光型、貼圖與節點材質",
+      "summary": "DNEG 燈光主管 Anthony Cabula 的免費 Chrome 擴充套件 SHAPER 集合 IES 光型、LPE、程序貼圖與材質編輯；材質可輸出 USD、OSL 或 MaterialX，部分功能仍在開發。",
+      "analysis_level": "FULL",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p008",
+        "p009",
+        "p011"
+      ],
+      "full_analysis": [
+        {
+          "label": "從自訂光型延伸到 LPE 與貼圖",
+          "text": "IES SHAPER 可建立光型並即時預覽；ES LPE 產生 RenderMan、Arnold 與 Karma 的 Light Path Expressions，能在內建路徑追蹤視窗測試。TEXTURE SHAPER 另提供超過 50 種預設與非破壞式圖樣編輯。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p004",
+            "p005",
+            "p006"
+          ],
+          "angle": "workflow_or_technical_change"
+        },
+        {
+          "label": "材質圖與模型表面共同編輯",
+          "text": "SHADING SHAPER 把節點材質連到即時貼圖工作區，支援 OBJ、FBX 匯入及模型 UV 上的繪製；完成材質可輸出 USD、OSL、MaterialX，並提供 Unreal Engine、Houdini、Katana、Maya 與 Blender 的輸出預設。",
+          "evidence_refs": [
+            "p008",
+            "p009"
+          ],
+          "angle": "production_impact"
+        },
+        {
+          "label": "已提供工具與未完成計畫須分開看",
+          "text": "NORMAL SHAPER 目前可建立、轉換與輸出法線貼圖，但與 Texture SHAPER 合併仍是未來計畫；節點式 PHOTO SHAPER 也還在開發。作者提到明年的程序建模工具，不能當成目前已可用功能。",
+          "evidence_refs": [
+            "p007",
+            "p009",
+            "p011"
+          ],
+          "angle": "test_risk_or_limit"
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p008",
+          "p009",
+          "p011"
+        ]
+      },
+      "reviewed_on": "2026-12-03"
+    },
+    "80-level-create-expressive-2d-face-animations-in-blender-with-ease-dc98ecfc214e025a": {
+      "source_url": "https://80.lv/articles/create-expressive-2d-face-animations-in-blender-with-ease",
+      "source_published_at": "2026-11-27",
+      "source_evidence_sha256": "aebc69c62f4c2bf936b959fe93103bb0cd2870cc5cf971ae73757346186fe6f6",
+      "title": "Face Picker：用 PNG 表情庫在 Blender 視窗內直接設動畫鍵",
+      "summary": "SouthernShotty 的免費 Face Picker 將編號 PNG 變成 Blender 表情庫，可點縮圖切換並設關鍵影格；簡單模式處理整張臉，進階模式分開控制眼睛與嘴巴。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p004",
+        "p005"
+      ],
+      "full_analysis": [
+        {
+          "label": "表情切換使用圖片序列",
+          "text": "Face Picker 把編號 PNG 轉為可在 3D Viewport 瀏覽與設鍵的表情庫；Simple 模式切換完整表情，Advanced 模式則提供眼睛與嘴巴各自的控制，不需另外建立表情骨架。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p003"
+          ],
+          "angle": "workflow_or_technical_change"
+        },
+        {
+          "label": "示範資產與序列可延伸到其他物件",
+          "text": "工具附示範角色及 25 張起始臉部貼圖，作者也示範增加圖片序列影格來製作過渡或反應；同一種編號 PNG 作法還能用於螢幕顯示與變換招牌。",
+          "evidence_refs": [
+            "p004",
+            "p005"
+          ],
+          "angle": "production_impact"
+        },
+        {
+          "label": "免費工具與選購素材包要分清楚",
+          "text": "超過 300 張動漫、圓形與方形風格的表情，以及可編輯向量檔，屬另外提供的選購素材包。原文描述的是圖片式表情控制，沒有聲稱它能自動產生臉部變形或取代所有角色表情系統。",
+          "evidence_refs": [
+            "p003",
+            "p004"
+          ],
+          "angle": "test_risk_or_limit"
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p005"
+        ]
+      },
+      "reviewed_on": "2026-12-03"
+    },
+    "80-level-this-language-based-puzzle-game-is-hand-painted-in-waterco-b233dce0e28f1bba": {
+      "source_url": "https://80.lv/articles/this-language-based-puzzle-game-is-hand-painted-in-watercolor",
+      "source_published_at": "2026-10-17",
+      "source_evidence_sha256": "5011df32e6311fbd6c5615fa03b9e0106384156b80dda85932e82f8ebd3623e3",
+      "title": "The Land Forgotten 以實體水彩與逐格上色建立解謎遊戲畫面",
+      "summary": "80 Level 介紹開發中的 The Land Forgotten：背景、物件與角色使用實體水彩創作，角色動畫逐格繪製與上色；解謎則將現實語言和數字系統轉化為遊戲線索。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p003",
+        "p004",
+        "p006",
+        "p007",
+        "p010"
+      ],
+      "full_analysis": [
+        {
+          "label": "先做構圖與色稿，再逐格繪製",
+          "text": "創作者先規劃背景、整體構圖與物件配置，再畫多個水彩草稿決定配色。角色先逐格製作動畫，每一格再進行繪畫，讓角色與場景延續實體媒材的表現。",
+          "evidence_refs": [
+            "p003",
+            "p004"
+          ],
+          "angle": "workflow_or_technical_change"
+        },
+        {
+          "label": "語言結構融入道具與謎題",
+          "text": "主角 Qoli 與夥伴 Rat 尋找失落文明並翻譯神祕手稿；現實語言與數字系統被轉化成鑰匙、咒語和藥水材料，文章以蒙古文字系統啟發的鑰匙造形說明設計來源。",
+          "evidence_refs": [
+            "p006",
+            "p007"
+          ],
+          "angle": "production_impact"
+        },
+        {
+          "label": "製作中展示尚未揭露完整整合方法",
+          "text": "報導明確將遊戲標為開發中，並引導讀者加入 Steam 願望清單。原文交代水彩與逐格流程，但沒有說明掃描、引擎材質或資產整合參數，不能據此補寫成完整的遊戲美術管線教學。",
+          "evidence_refs": [
+            "p003",
+            "p004",
+            "p010"
+          ],
+          "angle": "test_risk_or_limit"
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p003",
+          "p004",
+          "p006",
+          "p007",
+          "p010"
+        ]
+      },
+      "reviewed_on": "2026-12-03"
+    },
+    "blender-official-46516-a2f85a5345248861": {
+      "source_url": "https://forum.blender.org/t/2026-12-01-animation-rigging-module-meeting/46516",
+      "source_published_at": "2026-12-01",
+      "source_evidence_sha256": "0fa110eecd613b18d39f2eb6d20ce38efcef85bd46ac03bb53f1a1ac4e60e5f2",
+      "title": "Blender 動畫模組會議：Animation Filter 重構與播放介面命名進度",
+      "summary": "Blender 12 月 1 日 Animation & Rigging 會議記錄列出動畫相關修正，持續推進 Layered Actions 與 Animation Filter 重構，並討論換影格操作的相容性及 Pause 按鈕命名。",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p019",
+        "p022",
+        "p025",
+        "p028",
+        "p029",
+        "p031",
+        "p035",
+        "p037",
+        "p038",
+        "p045",
+        "p051"
+      ],
+      "full_analysis": [
+        {
+          "label": "重構與已列入 Git 的修正分開記錄",
+          "text": "會議目前聚焦 Layered Actions 專案中的 Animation Filter 替換；開發者仍在推進大型 PR 與文件。同份記錄另外列出 FCurve 誤判無效、空 Action 旋轉模式轉換崩潰等 Git 修正。",
+          "evidence_refs": [
+            "p019",
+            "p022",
+            "p025",
+            "p028",
+            "p029",
+            "p035"
+          ],
+          "angle": "workflow_or_technical_change"
+        },
+        {
+          "label": "換影格操作需要顧及舊呼叫方式",
+          "text": "討論指出其他呼叫 frame change operator 的地方，未必預期播放會停止，因此建議新增預設為 False 的 stop_playback 參數來保留相容性。這是會議提出的介面行為安排，並非已發布版本的全面行為變更。",
+          "evidence_refs": [
+            "p037",
+            "p038"
+          ],
+          "angle": "production_impact"
+        },
+        {
+          "label": "介面決議不等於所有工作已完成",
+          "text": "會議決定本次 PR 維持 pause 用詞，按鈕簡化標為 Pause；Animation Filter 與 shape keys 工作則仍列為進行中。因此這篇適合作為開發進度，不能把討論與待合併 PR 全部宣稱為正式版本已提供。",
+          "evidence_refs": [
+            "p028",
+            "p029",
+            "p031",
+            "p045",
+            "p051"
+          ],
+          "angle": "test_risk_or_limit"
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p019",
+          "p022",
+          "p025",
+          "p028",
+          "p029",
+          "p031",
+          "p035",
+          "p037",
+          "p038",
+          "p045",
+          "p051"
+        ]
+      },
+      "reviewed_on": "2026-12-03"
+    },
+    "blendernation-ancient-egypt-decal-pack-50-relief-designs-for-blende-a6c075bda79bce6e": {
+      "source_url": "https://www.blendernation.com/2026/11/30/ancient-egypt-decal-pack-50-relief-designs-for-blender",
+      "source_published_at": "2026-11-30",
+      "source_evidence_sha256": "29c5619f5eaeb2de66d4d85e8ef793af70dc49bfa225060ed01e9ae36f8e3ba6",
+      "title": "Ancient Egypt Decal Pack：50 組浮雕圖樣與 Blender 範例材質",
+      "summary": "3D Tudor 的 Ancient Egypt Decal Pack 提供埃及風格浮雕素材，完整組含 50 種圖樣、300 張 PNG 貼圖與 Blender 範例；個人用與商用方案的授權範圍不同。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p006",
+        "p008",
+        "p009",
+        "p010",
+        "p016",
+        "p017"
+      ],
+      "full_analysis": [
+        {
+          "label": "每個圖樣分成六種貼圖",
+          "text": "完整組的 50 種設計包含動物、符號、翼形人物、徽章與銘文風格面板，每種分別提供顏色、高度、法線、粗糙度、環境遮蔽與不透明度 PNG，合計 300 張圖。",
+          "evidence_refs": [
+            "p001",
+            "p006"
+          ],
+          "angle": "workflow_or_technical_change"
+        },
+        {
+          "label": "原生材質節點搭配三種場景範例",
+          "text": "完整 Blender 專案有標示圖庫、方尖碑、石板與神廟入口範例，使用原生節點控制浮雕深度與中間值，不需安裝插件。原文另示範雕刻印章及 Substance Painter 的手動色彩與高度用法。",
+          "evidence_refs": [
+            "p001",
+            "p008",
+            "p010"
+          ],
+          "angle": "production_impact"
+        },
+        {
+          "label": "素材包不是寺廟套件或筆刷預設",
+          "text": "作者明確說這是浮雕與貼圖資產庫，並非完整神廟套件；示範也不代表附送筆刷或智慧材質。個人用 Gold 與包含付費客戶工作、出貨遊戲的單席 Commercial 授權不同，使用範圍應依方案區分。",
+          "evidence_refs": [
+            "p009",
+            "p010",
+            "p016",
+            "p017"
+          ],
+          "angle": "test_risk_or_limit"
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p006",
+          "p008",
+          "p009",
+          "p010",
+          "p016",
+          "p017"
+        ]
+      },
+      "reviewed_on": "2026-12-03"
+    },
+    "blendernation-makeflow-cad-v1-19-3-free-opencascade-b-rep-solid-mod-66e14f60162754d4": {
+      "source_url": "https://www.blendernation.com/2026/11/30/makeflow-cad-v1-19-3-free-opencascade-b-rep-solid-modeling-beta-for-blender-5-2",
+      "source_published_at": "2026-11-30",
+      "source_evidence_sha256": "f47040c12335c31cc9f1f6ecb66aea3010bd5632bf283ca8bb1b558f0db5687f",
+      "title": "Makeflow CAD 測試版：在 Blender 使用 OpenCASCADE 實體建模",
+      "summary": "Makeflow CAD 1.19.3 是免費 Early Access 擴充，將 OpenCASCADE 的 B-Rep 實體建模引入 Blender 5.2 以上 Windows 64 位元環境，提供毫米工作流、螺紋與 STEP 輸出。",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p005",
+        "p006",
+        "p007",
+        "p008",
+        "p010"
+      ],
+      "full_analysis": [
+        {
+          "label": "毫米實體與直接編輯工具",
+          "text": "插件以 1:1 毫米工作流處理模型，提供數值輸入、軸向吸附與專用 Application Template；B-Rep 工具包含推拉擠出、平面內縮、圓角、倒角、抽殼與刪除特徵後的修補。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p005",
+            "p006"
+          ],
+          "angle": "workflow_or_technical_change"
+        },
+        {
+          "label": "螺紋與模型輸出朝實際零件需求設計",
+          "text": "工具能建立實體 V 形螺紋，並複製配對內螺紋，徑向列印間隙預設 0.20 毫米；另含 M2 至 M10 孔工具、供 Cycles／EEVEE 的網格烘焙，以及送往切片軟體的 STEP 輸出。",
+          "evidence_refs": [
+            "p007",
+            "p008"
+          ],
+          "angle": "production_impact"
+        },
+        {
+          "label": "目前是有平台限制的早期測試版",
+          "text": "原文將 1.19.3 標為 beta，免費版本限 Windows 64 位元與 Blender 5.2 以上。作者仍徵求真實零件的圓角、邊界案例與切片輸出回饋，不能將此公告解讀成所有機械幾何情況都已驗證。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p010"
+          ],
+          "angle": "test_risk_or_limit"
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p005",
+          "p006",
+          "p007",
+          "p008",
+          "p010"
+        ]
+      },
+      "reviewed_on": "2026-12-03"
+    },
+    "blendernation-blockd-block-out-game-levels-on-a-grid-in-blender-5e57551d9d8a2385": {
+      "source_url": "https://www.blendernation.com/2026/11/23/blockd-block-out-game-levels-on-a-grid-in-blender",
+      "source_published_at": "2026-11-23",
+      "source_evidence_sha256": "dc236beecb312a164e4390f3b892fbb9f0dab606cea58d6ef57e92140d98e8aa",
+      "title": "Blockd：依玩家尺寸在 Blender 格線上建立關卡灰盒",
+      "summary": "Blockd 提供可調參數的牆、地板、樓梯與門口等灰盒形狀，依玩家身高、階梯、跳躍和斜坡需求檢查尺寸，並可帶碰撞資料輸出至 Unreal、Unity 或 Godot。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p008",
+        "p009",
+        "p011"
+      ],
+      "full_analysis": [
+        {
+          "label": "在格線與牆面上畫出參數化形狀",
+          "text": "插件提供 20 種形狀，可直接在格線或牆面建立；每個物件保留參數，之後用視窗控制柄改變尺寸。範圍從房間、連接牆到螺旋梯、拱門、掩體與水面。",
+          "evidence_refs": [
+            "p001",
+            "p004",
+            "p005"
+          ],
+          "angle": "workflow_or_technical_change"
+        },
+        {
+          "label": "把可達性與遊戲語意一起標示",
+          "text": "尺寸檢查依玩家身高、步階、跳躍與坡度進行，量規顯示平台屬於可踏上、需跳上或無法到達；十一種顏色標籤區分可行走、掩體、危險與觸發區，也支援帶碰撞輸出。",
+          "evidence_refs": [
+            "p006",
+            "p007",
+            "p008",
+            "p009"
+          ],
+          "angle": "production_impact"
+        },
+        {
+          "label": "版本範圍與促銷日期需要分開看",
+          "text": "原文列出 Blender 4.2 LTS 至 5.3，以及 Windows、macOS、Linux，相容範圍以作者公布內容為準。文內五折活動只到 11 月 26 日，已早於本次收錄日，不能再當成目前仍有效的價格優惠。",
+          "evidence_refs": [
+            "p011"
+          ],
+          "angle": "test_risk_or_limit"
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p008",
+          "p009",
+          "p011"
+        ]
+      },
+      "reviewed_on": "2026-12-03"
+    },
+    "blendernation-blender-on-tablet-the-plan-for-a-first-release-dbd70f385cb60a08": {
+      "source_url": "https://www.blendernation.com/2026/11/24/blender-on-tablet-the-plan-for-a-first-release",
+      "source_published_at": "2026-11-24",
+      "source_evidence_sha256": "c944ec9f79cbac7ac1d35f47bb66f141901ee143c9caaf9fc3554cb15ab801f9",
+      "title": "Blender 平板版規劃：先打通發行與輸入，再逐步推出精簡介面",
+      "summary": "BlenderNation 整理 Blender 平板工作坊的路線，從每日建置、商店部署測試與觸控筆支援，延伸至跨裝置交接與 Compact UI；這是開發規劃，並非完整平板版已正式推出。",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p008",
+        "p009",
+        "p015",
+        "p016",
+        "p018",
+        "p019",
+        "p020"
+      ],
+      "full_analysis": [
+        {
+          "label": "第一階段先讓既有功能能在平板運作",
+          "text": "初期目標包括載入儲存、網路存取與日常建置；一開始仍需連接鍵盤、滑鼠或觸控板才能完整使用。規劃先涵蓋高階 Android 與較新的 iOS 裝置，再改善觸控與筆操作。",
+          "evidence_refs": [
+            "p004",
+            "p005",
+            "p006",
+            "p008",
+            "p009"
+          ],
+          "angle": "workflow_or_technical_change"
+        },
+        {
+          "label": "跨裝置交接與介面隱藏是兩條工作線",
+          "text": "團隊規劃 Continue on device 帶走整份檔案，Send to device 則傳送資料塊及相依內容；Compact UI 探索以視窗為中心，其他編輯器短暫叫出，按鈕依空間折疊成可點開的面板。",
+          "evidence_refs": [
+            "p015",
+            "p016",
+            "p018"
+          ],
+          "angle": "production_impact"
+        },
+        {
+          "label": "尚需處理商店限制與分階段交付",
+          "text": "報導列明商店 GPL 限制已被團隊注意，必要時會考慮替代方案。介面仍在高擬真模型與原型階段，不會從第一版起就最佳化所有工作區；因此不能把路線圖當成已提供的完整功能清單。",
+          "evidence_refs": [
+            "p007",
+            "p019",
+            "p020"
+          ],
+          "angle": "test_risk_or_limit"
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p008",
+          "p009",
+          "p015",
+          "p016",
+          "p018",
+          "p019",
+          "p020"
+        ]
+      },
+      "reviewed_on": "2026-12-03"
+    },
+    "blendernation-metahuman-for-blender-a-free-add-on-with-a-live-metah-d08b04600ba082c3": {
+      "source_url": "https://www.blendernation.com/2026/11/30/metahuman-for-blender-a-free-add-on-with-a-live-metahuman-face-and-body-rig",
+      "source_published_at": "2026-11-30",
+      "source_evidence_sha256": "f38afd20b6aeb0f727313206e2453afbf4f54332a3fab9db520546c54ee2b548",
+      "title": "MetaHuman for Blender：在 Blender 編修臉部控制並回傳 Unreal",
+      "summary": "Ken 的免費開源 MetaHuman for Blender 將 UE5 匯出的角色、臉部與身體 rig 帶入 Blender，提供表情雕刻、修正姿勢、毛髮與 DNA／FBX 輸出；角色本身仍適用 Epic 的授權。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p008",
+        "p009",
+        "p010"
+      ],
+      "full_analysis": [
+        {
+          "label": "匯入角色並保留可操作的表情控制",
+          "text": "Character Assembler 組裝頭身、皮膚眼睛貼圖、各層 LOD 與 rig；臉部可透過 MetaHuman face board 或細部控制器設鍵，皺紋貼圖隨控制變化。這是作者描述的即時 rig 支援。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p003",
+            "p004"
+          ],
+          "angle": "workflow_or_technical_change"
+        },
+        {
+          "label": "編修與回傳涵蓋 DNA、動畫與毛髮",
+          "text": "Expression Editor 可修改靜止臉形、雕刻表情、繪製權重與調整關節，再存成新 DNA。另有肩肘膝的修正姿勢編輯，以及 Unreal groom、角色 FBX 與臉部動畫輸出，附腳本將動畫載回 Unreal。",
+          "evidence_refs": [
+            "p005",
+            "p006",
+            "p007",
+            "p008"
+          ],
+          "angle": "production_impact"
+        },
+        {
+          "label": "版本與獨立專案身分都有明確界線",
+          "text": "需 Blender 4.2 以上，以及 UE5.6 以上透過 MetaHuman Creator 的 Export to DCC 匯出角色。插件為 GPL-3.0-or-later，但 MetaHuman 仍由 Epic 的授權規範；原文也明示專案並非 Epic 或 Blender Foundation 官方背書。",
+          "evidence_refs": [
+            "p009",
+            "p010"
+          ],
+          "angle": "test_risk_or_limit"
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p008",
+          "p009",
+          "p010"
+        ]
+      },
+      "reviewed_on": "2026-12-03"
+    },
+    "blendernation-lepoly-a-3d-asset-manager-from-the-founders-of-sketch-c6e902fa50a68dc5": {
+      "source_url": "https://www.blendernation.com/2026/11/25/lepoly-a-3d-asset-manager-from-the-founders-of-sketchfab?replytocom=1532482",
+      "source_published_at": "2026-11-25",
+      "source_evidence_sha256": "5ca61dcd58349db2939ba43326cd57841a5250e81b6936a78b04f9a3c3e153a3",
+      "title": "lepoly 推出瀏覽器 3D 資產管理，結合版本比較與外觀搜尋",
+      "summary": "Sketchfab 共同創辦人推出 lepoly，將多種 3D 格式、互動預覽、版本視覺差異與分享權限整合進瀏覽器；Blender 整合、API 與 MCP 在這篇報導中仍屬規劃。",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p004",
+        "p005",
+        "p010",
+        "p014",
+        "p016"
+      ],
+      "full_analysis": [
+        {
+          "label": "以資產庫和版本管理為中心",
+          "text": "平台可讀取 glTF、GLB、FBX、OBJ、USDZ、BLEND、STEP 等格式，將檔案放入可搜尋的圖庫與集合。每個資產有互動檢視器，可調燈光、陰影、方向及背景，版本之間則能比較視覺差異。",
+          "evidence_refs": [
+            "p001",
+            "p004",
+            "p005"
+          ],
+          "angle": "workflow_or_technical_change"
+        },
+        {
+          "label": "批次顯示與權限讓團隊共享更一致",
+          "text": "批次上傳可套用場景預設，統一整個資料夾的照明與設定；分享連結或嵌入內容可區分觀看、評論、編輯和下載權限。外觀 AI 搜尋依紅色車輛這類描述找模型，而不只依賴檔名。",
+          "evidence_refs": [
+            "p005"
+          ],
+          "angle": "production_impact"
+        },
+        {
+          "label": "現有上傳能力不代表整合已上線",
+          "text": "報導表示已能上傳 .blend，但 Blender 整合仍在規劃，API 預計後續推出，再接 MCP。免費方案當時為 500 MB 儲存及 100 MB 單檔上限，不能把文中平台提到的較大檔案能力直接套到免費帳號。",
+          "evidence_refs": [
+            "p010",
+            "p014",
+            "p016"
+          ],
+          "angle": "test_risk_or_limit"
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p004",
+          "p005",
+          "p010",
+          "p014",
+          "p016"
+        ]
+      },
+      "reviewed_on": "2026-12-03"
+    },
+    "3dnchu-octahedral-impostors-tutorial-in-three-js-tsl-f5d7c76ed639962e": {
+      "source_url": "https://3dnchu.com/archives/octahedral-impostors-tutorial-in-three-js-tsl",
+      "source_published_at": "2026-12-01",
+      "source_evidence_sha256": "56cdaa3efc8435615caad86e0ad0510824ecc001143cbada52041d366eb5ee6b",
+      "title": "three.js TSL 樹木 Impostor 教學：以八條輪廓帶減少透明區域繪製",
+      "summary": "3D人介紹 Vladislav Kruteniuk 的 Octahedral Impostors 教學，將樹木預烘焙影像、三視角混合與深度校正結合；示範可切換輪廓帶、混合、視差與原網格來比較效果。",
+      "analysis_level": "FULL",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p008",
+        "p009"
+      ],
+      "full_analysis": [
+        {
+          "label": "以三個鄰近視角混合遠景樹木",
+          "text": "範例將 6,265 三角形的樹木轉成 16 三角形卡片，從 64 個方向烘焙影像圖集，再選接近目前視角的三張混合。這是教學範例的幾何數量，不是所有樹木都固定使用的規格。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p003",
+            "p006"
+          ],
+          "angle": "workflow_or_technical_change"
+        },
+        {
+          "label": "輪廓帶與深度分別處理不同浪費",
+          "text": "卡片切成八條水平帶，左右邊界依樹木輪廓調整，每端以四位元記錄；頂點著色器整合三個視角的範圍以減少透明部分繪製。片段階段再利用烘焙深度修正取樣，降低枝幹重影。",
+          "evidence_refs": [
+            "p004",
+            "p005"
+          ],
+          "angle": "production_impact"
+        },
+        {
+          "label": "獨立示範不等於 GTA6 官方實作",
+          "text": "作者說明靈感來自 GTA6 引起的 Impostor 優化討論，但這是自行在 three.js TSL 實作的教學。可用 Strips、Blend、Parallax、Mesh 對照畫面；報導沒有提供跨引擎效能量測，不能直接推定移植後的加速比例。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p008",
+            "p009"
+          ],
+          "angle": "test_risk_or_limit"
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p008",
+          "p009"
+        ]
+      },
+      "reviewed_on": "2026-12-03"
+    },
+    "3dnchu-solidcraft-3232150ba76b92ad": {
+      "source_url": "https://3dnchu.com/archives/solidcraft/comment-page-1",
+      "source_published_at": "2026-10-12",
+      "source_evidence_sha256": "d98ec43ebe5c87072db371d153f4ccab76493e25c11817de291f2b5f7b165b32",
+      "title": "SolidCraft：開源參數式 CAD 結合歷程編輯與 MCP 操作",
+      "summary": "3D人於 2026 年 10 月介紹 SolidCraft，提供草圖拘束、實體建模、歷程編輯與 MCP 代理操作。本文屬近期工具參考；文中 v0.3.1 是當時版本，不能當成今天的最新版本。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p008",
+        "p009",
+        "p012",
+        "p013",
+        "p016",
+        "p017",
+        "p018"
+      ],
+      "full_analysis": [
+        {
+          "label": "以草圖與尺寸驅動建模歷程",
+          "text": "SolidCraft 從 SolveCraft 更名，使用 Rust 開發，支援草圖尺寸拘束、擠出、旋轉、掃掠與圓角等操作；時間軸可編輯、重排、停用或刪除建模步驟，尺寸則能透過含單位的公式與變數管理。",
+          "evidence_refs": [
+            "p001",
+            "p003",
+            "p004",
+            "p005",
+            "p006",
+            "p007",
+            "p008",
+            "p009"
+          ],
+          "angle": "workflow_or_technical_change"
+        },
+        {
+          "label": "MCP 與 CLI 可操作模型並回報狀態",
+          "text": "內建 MCP 讓相容客戶端建立模型、修改參數、量測與輸出，還可連到執行中的桌面程式觀察結果。文中電子設備外殼示範以改變寬度及肉厚重新建立形狀，CLI 也支援建模、量測與影像輸出。",
+          "evidence_refs": [
+            "p012",
+            "p013",
+            "p017"
+          ],
+          "angle": "production_impact"
+        },
+        {
+          "label": "參照零件驗證不等於全面取代 Fusion",
+          "text": "原文記錄開發者以 76 種 Fusion 參照零件比較體積、表面積與拓樸，並報告比較項目吻合；同段也明確說這不保證全面形狀或操作相容。工具仍在早期，官方僅稱可製作簡單零件，v0.3.1 指 10 月 12 日狀態。",
+          "evidence_refs": [
+            "p016",
+            "p018"
+          ],
+          "angle": "test_risk_or_limit"
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p008",
+          "p009",
+          "p012",
+          "p013",
+          "p016",
+          "p017",
+          "p018"
+        ]
+      },
+      "reviewed_on": "2026-12-03"
+    }
+  }
+}
