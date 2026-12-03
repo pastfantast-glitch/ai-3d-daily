@@ -60,3 +60,17 @@ preflight checks remain required. A source trial after DONE is evidence-only; it
 must not be reported as a second successful edition or as a new-policy publish.
 
 Unreal 官方 RSS 於 2026-12-02 試讀回傳 403，維持暫停；Unreal 追蹤先由四個新聞站供稿。Blender 官方入口使用可讀的 code.blender.org，移除回傳 403 的新聞入口。
+
+### Receipt-lag regression
+
+On 2026-12-03 a two-article focused edition passed rendering and public-content
+verification, but the Publisher timed out observing the Pages run. The successful
+Pages run alone did not create DONE. CI subsequently replayed the older
+latest-success date into the homepage while checking the newer canonical dataset.
+Preflight now uses the latest canonical date (including an unfinished candidate)
+and still runs the full prepare, visual and historical gates in isolation.
+Pages waiting also checks the bounded recent-run list when the SHA-filtered query
+has no match, retaining exact workflow-name/SHA matching and completion checks.
+`scripts/test_release_verification.py` covers receipt lag, dynamic-run lookup,
+wrong commits/workflows, failed attempts and malformed responses. This fallback
+does not prove why GitHub's earlier query did not observe the deployment.
