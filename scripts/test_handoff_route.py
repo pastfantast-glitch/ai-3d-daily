@@ -8,6 +8,15 @@ from handoff_route import collector_target, pending_session, route_receipt, veri
 
 
 class HandoffRouteTests(unittest.TestCase):
+    def test_manual_append_requires_explicit_receipt_and_previous_publish_commit(self):
+        run = dict(id=17, head_sha='a'*40, head_branch='main', status='completed', conclusion='success', event='workflow_dispatch')
+        receipt = dict(schema_version=1, source_run_id=17, head_sha='a'*40, date='2026-12-03',
+                       policy_republish=True, append_edition=True, expected_publish_commit='b'*40)
+        self.assertEqual(collector_target(run, receipt), ('2026-12-03', True))
+        for invalid in ({'append_edition': False}, {'append_edition': 'true'}, {'expected_publish_commit': ''}):
+            with self.assertRaises(ValueError): collector_target(run, {**receipt, **invalid})
+        with self.assertRaises(ValueError): collector_target({**run, 'event': 'schedule'}, receipt)
+
     def test_exact_preflight_date_for_delayed_schedule_and_manual_dispatch(self):
         run = dict(id=17, head_sha='a'*40, head_branch='main', status='completed',
                    conclusion='success', event='schedule', created_at='2026-11-08T21:30:00Z')
