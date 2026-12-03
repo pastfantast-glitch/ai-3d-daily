@@ -1,0 +1,632 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "reserve",
+  "source_run_id": 47010626825,
+  "source_head_sha": "b427b8bd99bdf8d9b6eb84d6d428c8f60b6950db",
+  "items": {
+    "80-level-breakdown-stylized-high-speed-car-chase-with-yma-painterly-c068b5a93ac74489": {
+      "source_url": "https://80.lv/articles/breakdown-stylized-high-speed-car-chase-with-yma-painterly-shaders",
+      "source_published_at": "2026-12-02",
+      "source_evidence_sha256": "b6b4958ea356bfba6138a43f7d30cbd37212610f280de882cddea11969df12a8",
+      "title": "油畫風追車短片：用獨立 AOV 分開控制車體拖影與背景抹痕",
+      "summary": "Theodore Daley 拆解以《Bullitt》為靈感的 15 秒追車動畫：以 Cinema 4D、Octane 與 YMA Painterly 建立筆觸，再於 After Effects 分開合成前景車體與背景的速度效果。",
+      "analysis_level": "FULL",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p008",
+        "p009",
+        "p010",
+        "p011",
+        "p028",
+        "p030",
+        "p032",
+        "p033",
+        "p034",
+        "p036",
+        "p037",
+        "p039",
+        "p040",
+        "p042",
+        "p043",
+        "p060",
+        "p062"
+      ],
+      "full_analysis": [
+        {
+          "label": "讓 UV 方向配合筆觸",
+          "text": "作者沿車身線條投射 UV，輪胎則展成可平鋪的矩形；建築維持一致的 UV 尺度，再用 Cinema 4D Cloner 放置帶透明筆刷的面片，讓材質筆觸與輪廓一起形成繪畫感。",
+          "evidence_refs": [
+            "p005",
+            "p006",
+            "p007",
+            "p008",
+            "p009",
+            "p010",
+            "p011"
+          ],
+          "angle": "workflow_or_technical_change"
+        },
+        {
+          "label": "把兩種速度效果分開製作",
+          "text": "車體以低面數外殼頂點產生 Tracer 軌跡，加入細長筆刷面片後輸出 StreakAOV；背景則使用跟隨攝影機的網格與變形雜訊，兩者在 After Effects 分別驅動位移與模糊。",
+          "evidence_refs": [
+            "p030",
+            "p032",
+            "p033",
+            "p034",
+            "p036",
+            "p037",
+            "p039",
+            "p040",
+            "p042",
+            "p043"
+          ],
+          "angle": "production_impact"
+        },
+        {
+          "label": "原生動態模糊不適合這次美術方向",
+          "text": "作者實測原生線性動態模糊後，認為清晰筆觸變成難以閱讀的灰霧，因此改用分層拖影。這是針對油畫風短片的取捨；15 秒製作也刻意避免投入無法服務構圖與節奏的微小模型細節。",
+          "evidence_refs": [
+            "p028",
+            "p060",
+            "p062"
+          ],
+          "angle": "test_risk_or_limit"
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p008",
+          "p009",
+          "p010",
+          "p011",
+          "p028",
+          "p030",
+          "p032",
+          "p033",
+          "p034",
+          "p036",
+          "p037",
+          "p039",
+          "p040",
+          "p042",
+          "p043",
+          "p060",
+          "p062"
+        ]
+      },
+      "reviewed_on": "2026-12-03"
+    },
+    "80-level-steam-s-new-best-selling-game-is-a-classic-style-warhammer-08ace3800416c967": {
+      "source_url": "https://80.lv/articles/steam-s-new-best-selling-game-is-a-classic-style-warhammer-rts",
+      "source_published_at": "2026-12-03",
+      "source_evidence_sha256": "fb06aa7e22af7207b668d828934fd225912b34dcb8f26d3ebd69c893b3f7fe46",
+      "title": "《戰鎚 40,000：戰爭黎明 IV》以傳統 RTS 設計獲得上市前關注",
+      "summary": "80 Level 報導《戰爭黎明 IV》在搶先遊玩期間登上 Steam 暢銷榜，並回歸基地建設與小隊作戰；文中也引用 SteamDB 偵測到的 Unity 技術，提供遊戲產業與引擎應用觀察。",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p010",
+        "p011",
+        "p017",
+        "p019"
+      ],
+      "full_analysis": [
+        {
+          "label": "設計回到基地與小隊管理",
+          "text": "報導指出 KING Art Games 相較前作帶有 MOBA 風格的嘗試，回到基地建設、資源管理、小隊戰鬥與大型會戰；文章並列出戰役、合作及競技多人模式，作為這次產品方向的具體內容。",
+          "evidence_refs": [
+            "p002",
+            "p010",
+            "p011"
+          ],
+          "angle": "workflow_or_technical_change"
+        },
+        {
+          "label": "Unity 技術線索仍需區分證據層級",
+          "text": "文章引用 SteamDB 偵測到 Unity Entities、Burst、IL2CPP 與 NVIDIA DLSS，並稱遊戲以 Unity 製作。這能作為引擎應用的觀察線索，但不是開發團隊公開的效能量測或完整架構拆解。",
+          "evidence_refs": [
+            "p011"
+          ],
+          "angle": "production_impact"
+        },
+        {
+          "label": "搶先遊玩熱度尚不能代表長期留存",
+          "text": "文中接近四萬三千名同時在線玩家的數字屬撰文當時，且包含較早進入遊戲的 Commander Edition 玩家。原文也提醒戰鎚品牌影響力與長期留存仍須觀察，不能只靠首波峰值判定整個 RTS 類型復甦。",
+          "evidence_refs": [
+            "p003",
+            "p017",
+            "p019"
+          ],
+          "angle": "test_risk_or_limit"
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p010",
+          "p011",
+          "p017",
+          "p019"
+        ]
+      },
+      "reviewed_on": "2026-12-03"
+    },
+    "cg-channel-watch-wefxs-spectacular-vfx-breakdown-for-reacher-season-1bfb48c0e2002425": {
+      "source_url": "https://www.cgchannel.com/2026/12/watch-wefxs-spectacular-vfx-breakdown-for-reacher-season-4",
+      "source_published_at": "2026-12-02",
+      "source_evidence_sha256": "73b32a45881ab65dc151cf71b82cca590896d7033ce1ed1018d3849cb1afb5f3",
+      "title": "WeFX 公開《Reacher》第四季特效拆解，展示河流與水下爆炸",
+      "summary": "CG Channel 介紹 WeFX 為《Reacher》第四季製作的 250 個特效鏡頭，涵蓋數位替身、地鐵場景及兩組河流環境；目前公開內容主要呈現畫面成果。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p004",
+        "p005"
+      ],
+      "full_analysis": [
+        {
+          "label": "鏡頭範圍涵蓋替身與場景",
+          "text": "報導列出 WeFX 負責的 250 個特效鏡頭，其中包括六個數位替身、電腦生成的地鐵隧道與列車，以及動作特技相關效果，顯示同一專案同時涉及人物替代與環境製作。",
+          "evidence_refs": [
+            "p001",
+            "p002"
+          ],
+          "angle": "workflow_or_technical_change"
+        },
+        {
+          "label": "兩組河流場景承擔不同動作需求",
+          "text": "拆解中特別突出的河流環境共有兩組：一組呈現角色從橋上跳進湍急河流，另一組處理炸彈引起的大型水下爆炸。兩者提供不同水域動作鏡頭的視覺參考。",
+          "evidence_refs": [
+            "p003",
+            "p004"
+          ],
+          "angle": "production_impact"
+        },
+        {
+          "label": "成果展示尚未揭露製作參數",
+          "text": "原文的技術資訊欄明確表示目前沒有其他資料，因此無法從這篇短報判定使用的模擬軟體、求解器或運算成本。現階段可收錄為特效成果參考，不能包裝成可照做的水體模擬教學。",
+          "evidence_refs": [
+            "p005"
+          ],
+          "angle": "test_risk_or_limit"
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p005"
+        ]
+      },
+      "reviewed_on": "2026-12-03"
+    },
+    "cg-channel-check-out-neat-new-blender-multiphysics-add-on-flo-dynam-a85178286911fe4c": {
+      "source_url": "https://www.cgchannel.com/2026/12/check-out-neat-new-blender-multiphysics-add-on-flo-dynamics",
+      "source_published_at": "2026-12-01",
+      "source_evidence_sha256": "2f72404a7f727a8d31aea64af8f524504ba89e11d3d37ca9f1428cf8271f3484",
+      "title": "Flo-Dynamics 為 Blender 帶來節點式多物理模擬與 USD／VDB 烘焙",
+      "summary": "Flo-Dynamics 將粒子、布料、流體、顆粒與剛體等求解器放進共用節點圖，可與 Geometry Nodes 資料銜接；CG Channel 說明其 GPU 預覽、烘焙輸出及 NVIDIA 顯卡限制。",
+      "analysis_level": "FULL",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p008",
+        "p009",
+        "p010",
+        "p011",
+        "p013",
+        "p014",
+        "p015",
+        "p018",
+        "p020",
+        "p022",
+        "p023"
+      ],
+      "full_analysis": [
+        {
+          "label": "共用節點圖讓不同模擬互相作用",
+          "text": "插件讀取 Geometry Nodes 的幾何、屬性與體積，再輸出點、網格及曲線。原文列出 XPBD、FLIP、MPM、剛體及煙火求解器，並以剛體破壞沙堡、水沖散沙堡示範不同物理效果的互動。",
+          "evidence_refs": [
+            "p008",
+            "p009",
+            "p010",
+            "p011",
+            "p013",
+            "p014",
+            "p015"
+          ],
+          "angle": "workflow_or_technical_change"
+        },
+        {
+          "label": "互動預覽與最終渲染分開處理",
+          "text": "模擬在獨立 GPU 程序執行，可調參後觀看變化；完成後能烘焙為 USD 或 OpenVDB，使網路渲染節點不必各自安裝 Flo-Dynamics。這是原文明確指出的渲染交接方式。",
+          "evidence_refs": [
+            "p018",
+            "p020"
+          ],
+          "angle": "production_impact"
+        },
+        {
+          "label": "導入受 Blender 與 GPU 條件限制",
+          "text": "報導列明相容 Blender 5.2，僅支援 Windows 與 Linux；由於使用 CUDA，需要 NVIDIA GPU，預期 RTX 30 系列及更新顯卡可運作。個人授權與最多五人的團隊授權分別標為 99 與 199 美元，屬報導當時資訊。",
+          "evidence_refs": [
+            "p022",
+            "p023"
+          ],
+          "angle": "test_risk_or_limit"
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p008",
+          "p009",
+          "p010",
+          "p011",
+          "p013",
+          "p014",
+          "p015",
+          "p018",
+          "p020",
+          "p022",
+          "p023"
+        ]
+      },
+      "reviewed_on": "2026-12-03"
+    },
+    "tripo3d-the-red-scarf-claude-code-tripo-godot-d57cd2626e5ba4bc": {
+      "source_url": "https://www.tripo3d.ai/tutorials/the-red-scarf-claude-code-tripo-godot",
+      "source_published_at": "2026-11-17",
+      "source_evidence_sha256": "c609300f2dee917c8023e8b768b88b3d923ab3c638e881b1c1e0ed51fe494586",
+      "title": "The Red Scarf 實作：把 Tripo 資產、Claude Code 與 Godot 測試串成流程",
+      "summary": "Tripo 的 The Red Scarf 教學以 Godot 4.7.2 製作第三人稱頭目戰示範，結合 Claude Code、Tripo CLI 與 Godot MCP；重點在共用場景資料、逐項資產檢查與完整遊玩驗證。",
+      "analysis_level": "FULL",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p004",
+        "p005",
+        "p028",
+        "p029",
+        "p036",
+        "p043",
+        "p048",
+        "p050",
+        "p057",
+        "p058",
+        "p061",
+        "p062",
+        "p063",
+        "p064",
+        "p072",
+        "p073",
+        "p074",
+        "p075",
+        "p076",
+        "p091",
+        "p092",
+        "p093"
+      ],
+      "full_analysis": [
+        {
+          "label": "灰盒與正式場景共用一份配置",
+          "text": "作者以 Node 腳本產生城鎮 SVG，並輸出同一份 JSON 給 Godot 的灰盒、建築與道路配置。之後用 Swap In Models 將碰撞盒換成 Tripo 模型，保持兩種場景的空間配置一致。",
+          "evidence_refs": [
+            "p028",
+            "p029",
+            "p063",
+            "p064"
+          ],
+          "angle": "workflow_or_technical_change"
+        },
+        {
+          "label": "生成後仍有人工與程式檢查",
+          "text": "代表性建築先用相同圖片與面數限制比較模型系列，通過後才批次生成；角色則將圍巾分離以避免不必要的蒙皮權重。匯入後還檢查尺寸、方向、牆面與異常符號，並使用路徑及落點檢查處理移動問題。",
+          "evidence_refs": [
+            "p036",
+            "p043",
+            "p048",
+            "p050",
+            "p057",
+            "p061",
+            "p062",
+            "p072",
+            "p073",
+            "p074",
+            "p075",
+            "p076"
+          ],
+          "angle": "production_impact"
+        },
+        {
+          "label": "案例中的失敗與驗收界線很具體",
+          "text": "作者記錄一次重定向超過五段動畫會失敗，改拆成三個工作；完整遊玩又抓到方向、特效與檢查點重設問題。首次 Windows 輸出為 1.15 GB，移除未用資產並調整法線貼圖壓縮後降至 755.5 MB，屬此專案結果。",
+          "evidence_refs": [
+            "p058",
+            "p091",
+            "p092",
+            "p093"
+          ],
+          "angle": "test_risk_or_limit"
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p004",
+          "p005",
+          "p028",
+          "p029",
+          "p036",
+          "p043",
+          "p048",
+          "p050",
+          "p057",
+          "p058",
+          "p061",
+          "p062",
+          "p063",
+          "p064",
+          "p072",
+          "p073",
+          "p074",
+          "p075",
+          "p076",
+          "p091",
+          "p092",
+          "p093"
+        ]
+      },
+      "reviewed_on": "2026-12-03"
+    },
+    "godot-official-godot-apple-vision-pro-236c4759a856d7c8": {
+      "source_url": "https://godotengine.org/article/godot-apple-vision-pro",
+      "source_published_at": "2026-12-01",
+      "source_evidence_sha256": "abeff130fffb48c750a1ebc7c41b7c03c6b38fc386324b338970d3a9d0857c59",
+      "title": "Godot 4.8 支援 Apple Vision Pro，提供原生 XR 與 RealityKit 路線",
+      "summary": "Godot 官方介紹從 4.8 起在 Apple Vision Pro 執行 XR 專案的方式，包含 Mobile renderer 的沉浸式應用，以及透過 GodotRealityKit 呈現立體視窗，兩條路線仍使用 Godot 引擎。",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p003",
+        "p004",
+        "p006",
+        "p007",
+        "p008",
+        "p009",
+        "p013",
+        "p014",
+        "p016",
+        "p017",
+        "p018",
+        "p019",
+        "p022"
+      ],
+      "full_analysis": [
+        {
+          "label": "沉浸式與立體視窗採不同入口",
+          "text": "官方指出 Godot XR 專案可用 Mobile renderer 在 visionOS 以全沉浸、混合或漸進模式運作；若要讓遊戲以立體視窗與其他應用並存，則使用 GodotRealityKit 插件。",
+          "evidence_refs": [
+            "p001",
+            "p003",
+            "p004",
+            "p006"
+          ],
+          "angle": "workflow_or_technical_change"
+        },
+        {
+          "label": "已有專案與音訊整合可供對照",
+          "text": "文章提供改為 GodotRealityKit 的 DOGWALK 專案，並介紹 PHASE 插件提供 visionOS 及其他 Apple 平台的空間音訊。這些連結可作為現有 Godot 遊戲移植時的官方起點。",
+          "evidence_refs": [
+            "p007",
+            "p008",
+            "p009"
+          ],
+          "angle": "production_impact"
+        },
+        {
+          "label": "選擇路線時須區分渲染與輸入條件",
+          "text": "Godot 自身的 visionOS 渲染已含在 4.8，不需額外插件；立體視窗路線另用 GodotRealityKit。原文把手部追蹤限定在 ImmersiveSpace，也另列視線加捏合、VR2 Sense 與藍牙手把輸入，不能視為所有模式都使用相同操作。",
+          "evidence_refs": [
+            "p013",
+            "p014",
+            "p016",
+            "p017",
+            "p018",
+            "p019",
+            "p022"
+          ],
+          "angle": "test_risk_or_limit"
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p003",
+          "p004",
+          "p006",
+          "p007",
+          "p008",
+          "p009",
+          "p013",
+          "p014",
+          "p016",
+          "p017",
+          "p018",
+          "p019",
+          "p022"
+        ]
+      },
+      "reviewed_on": "2026-12-03"
+    },
+    "blendernation-hueatlas-lite-free-palette-atlas-texturing-for-low-po-30e4059d7db7f2fa": {
+      "source_url": "https://www.blendernation.com/2026/11/22/hueatlas-lite-free-palette-atlas-texturing-for-low-poly-game-kits",
+      "source_published_at": "2026-11-22",
+      "source_evidence_sha256": "2b98de885e7da2378d4c03026dd4cf93784b2dc98121adf55090e16ebd4dfd45",
+      "title": "HueAtlas Lite：以單一調色盤貼圖管理低面數資產配色",
+      "summary": "HueAtlas Lite 是免費 GPL Blender 插件，可把面指定到調色盤色塊，產生材質及帶邊界的圖集；它記錄每個面的色塊對應，讓後續改色不必重新移動 UV。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p008",
+        "p009",
+        "p010"
+      ],
+      "full_analysis": [
+        {
+          "label": "以色塊指派代替手動搬移 UV",
+          "text": "選擇色塊後按 Assign，插件建立精確色彩與 2 像素邊界的調色盤影像，並將材質加入網格。可對多物件編輯模式中的選取面或整個物件指派，也能依色塊反選對應面。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p004",
+            "p005",
+            "p006"
+          ],
+          "angle": "workflow_or_technical_change"
+        },
+        {
+          "label": "配色修改與資產輸出使用同一套資料",
+          "text": "插件記錄各面所用色塊，改色時更新影像而不修改 UV；也能匯入 GIMP 色票、十六進位清單與 JSON 調色盤。作者表示材質可原樣輸出至 glTF，供 Godot、Unity 或 Unreal 使用。",
+          "evidence_refs": [
+            "p003",
+            "p007",
+            "p008"
+          ],
+          "angle": "production_impact"
+        },
+        {
+          "label": "檢查集中在色塊邊界與未指派面",
+          "text": "內建稽核會找出未指派的面及跨越色塊邊界的 UV。原文列明 Blender 4.2 以上可用，並列出 4.2、4.5、5.2、5.3 的測試與儲存庫中的無介面測試套件；這些是作者公布的相容性範圍。",
+          "evidence_refs": [
+            "p009",
+            "p010"
+          ],
+          "angle": "test_risk_or_limit"
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p008",
+          "p009",
+          "p010"
+        ]
+      },
+      "reviewed_on": "2026-12-03"
+    }
+  }
+}
