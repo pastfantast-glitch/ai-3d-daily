@@ -2,6 +2,8 @@
 
 ## 2026-12-03：明確授權的同日追加
 
+審稿補齊後，可在同一個 daily-collector workflow 明確 dispatch `date`、`append_edition=true` 及 `expected_publish_commit=<當日 DONE 的完整 publish SHA>`。僅接受當日、有效 DONE、正確原版本，不能同時啟用 source_trial。Collector 產生的 target artifact 保留追加意圖與原版本 SHA，handoff 核對其來源 run；預設 dispatch 與排程仍不重開 DONE。不要重跑舊 head 的 run 來取得後來合併的審稿。
+
 站主要求當日補充發布時，先由既有 Collector 的 source_trial 收集證據，依原規則審稿並提交 reserve PR。追加走原本的受控 policy-republish：合併標題同時含日期、`[policy-recollect]` 與 `[append-edition]` 才啟用 `--replace-done --append-done`，不改每日排程或新增 writer。一般排程遇到有效 DONE 仍停止。
 
 追加開始前驗證完整 DONE，固定原 publish commit 及已發布文章的內容指紋。Collector 重新讀取原稿來源、對照既有審稿證據，優先保留原 ID；任何原稿消失、正文不符既有核准或品質退件均停止。標題、摘要、分析、來源日期保持原樣，可依新一期調整排名與分類入口。新稿仍須滿足現行去重、12 個月期限、文案與數量門檻；總數必須增加。handoff 核對原 commit，prepare 再核對內容指紋；只有唯一 Publisher 能更新正式頁面及 DONE。備稿合併與試收都不代表追加已發布。

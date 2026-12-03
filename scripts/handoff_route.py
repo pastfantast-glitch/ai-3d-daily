@@ -17,8 +17,10 @@ def collector_target(run, receipt):
             or type(receipt.get('policy_republish')) is not bool):
         raise ValueError('Collector target provenance invalid')
     policy = receipt['policy_republish']
-    if policy and (run.get('event') != 'push' or '[policy-recollect]' not in
-                   str((run.get('head_commit') or {}).get('message', ''))):
+    push_intent = run.get('event') == 'push' and '[policy-recollect]' in str((run.get('head_commit') or {}).get('message', ''))
+    manual_append = (run.get('event') == 'workflow_dispatch' and receipt.get('append_edition') is True
+                     and re.fullmatch(r'[0-9a-f]{40}', str(receipt.get('expected_publish_commit', ''))))
+    if policy and not (push_intent or manual_append):
         raise ValueError('policy republish requires explicit upstream intent')
     return receipt['date'], policy
 
