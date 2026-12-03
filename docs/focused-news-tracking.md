@@ -1,11 +1,20 @@
 # Focused news and tool tracking
 
-The owner approved this scope on 2026-12-02. It replaces broad daily filling for
-future editions; frozen published editions keep their own collection snapshot.
+Status as of 2026-12-03: the owner requested restoring the pre-rollout collection
+and admin settings from commit `25f4f746fc5d0ad87b5b6c2145b4d43f9724979e`.
+The live settings again use the original sources and six navigation categories;
+the tracking editor was removed from the owner UI. The implementation below is
+retained for immutable published snapshots and already approved reserve evidence.
+Do not re-enable the focused configuration as a repair or scheduled task.
+Published articles, receipts, saved layouts and publication-verification fixes
+remain intact. The old pending draft is not restored.
+
+The owner approved the following rollout on 2026-12-02. During that rollout it
+replaced broad daily filling; frozen editions keep their own collection snapshot.
 
 ## Configuration and graph
 
-`config/collection-admin.json` activates four news sources: 80 Level, CG Channel,
+The focused configuration activated four news sources: 80 Level, CG Channel,
 CGWORLD and 3D人. Blender developer news supplements tool tracking. Unreal official remains paused after a 403 preview; the four publications supply Unreal coverage. Other
 sources and previous categories remain stored, paused; no published articles are
 deleted. Three enabled graph categories expose the `tracking` rule in the inline
