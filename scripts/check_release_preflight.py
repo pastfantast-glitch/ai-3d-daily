@@ -1,6 +1,6 @@
 """Replay preparation and rendering in a disposable copy; never publish or fetch.
 
-The latest receipt supplies a real canonical fixture, including its session and
+The latest canonical date supplies a real fixture, including its session and
 decision ledger. Only the isolated fixture's DONE is removed to exercise prepare.
 No credentials, Git metadata, ignored evidence, or new source content is copied.
 """
@@ -46,8 +46,18 @@ def focused_fixture(root, date):
     ledger_path.write_text(json.dumps(ledger,ensure_ascii=False,indent=2)+'\n','utf-8')
 
 
+def fixture_date(root):
+    # Receipts can lag an already rendered candidate after a deployment failure.
+    # All homepage contracts select the latest canonical date: replay that same
+    # date, never replace today's homepage with yesterday's receipt fixture.
+    dates = sorted(p.stem for p in (root / 'data/daily').glob('20??-??-??.json'))
+    if not dates:
+        raise ValueError('No canonical fixture available for release preflight')
+    return dates[-1]
+
+
 def main():
-    date = json.loads((ROOT / 'data/publish/latest-success.json').read_text('utf-8'))['date']
+    date = fixture_date(ROOT)
     names = subprocess.check_output(['git', 'ls-files', '--cached', '--others', '--exclude-standard', '-z'], cwd=ROOT).decode('utf-8').split('\0')
     with tempfile.TemporaryDirectory(prefix='ai3d-release-preflight-') as td:
         root = Path(td)
@@ -60,7 +70,7 @@ def main():
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source, target)
         # Test fixture only. The actual worktree receipt and canonical are untouched.
-        (root / f'data/publish/{date}.done.json').unlink()
+        (root / f'data/publish/{date}.done.json').unlink(missing_ok=True)
         if '--focused-single' in sys.argv:
             focused_fixture(root,date)
         sequence = [('prepare_release_candidate.py', date), ('check_ready_contract.py', date),
