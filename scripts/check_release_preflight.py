@@ -21,8 +21,12 @@ def focused_fixture(root, date):
     path=root/f'data/daily/{date}.json'
     data=json.loads(path.read_text('utf-8'))
     settings=json.loads((ROOT/'scripts/fixtures/focused-collection-admin.json').read_text('utf-8'))
-    item=next(i for i in data['items'] if 'blender.org/' in i['source_url'])
-    item['navigation_category_ids']=['track-blender']
+    enabled={c['id'] for c in settings['navigation'] if c.get('enabled')}
+    item=next((i for i in data['items'] if enabled.intersection(i.get('navigation_category_ids', []))), None)
+    if item is None:
+        # Older broad editions predate explicit tool routes.
+        item=next(i for i in data['items'] if 'blender.org/' in i['source_url'])
+        item['navigation_category_ids']=['track-blender']
     data['items']=[item]; data['topic_items']=[]
     data['metadata']['collection_settings']=settings
     probe=data['metadata']['discovery_coverage']['registered_source_probe']

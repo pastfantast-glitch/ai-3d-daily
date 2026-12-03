@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from check_release_preflight import fixture_date
+from check_release_preflight import fixture_date, focused_fixture
 import wait_for_pages_deployment as pages
 
 SHA = 'a' * 40
@@ -13,6 +13,25 @@ NAME = 'pages build and deployment'
 
 
 class ReleaseVerificationTests(unittest.TestCase):
+    def test_single_article_replay_preserves_a_current_news_route(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            date = '2026-12-03'
+            item = {'id': 'news-a', 'source_url': 'https://cgworld.jp/test', 'navigation_category_ids': ['daily-news']}
+            files = {
+                f'data/daily/{date}.json': {'items': [item], 'metadata': {'discovery_coverage': {'registered_source_probe': {'sources': {}}}}},
+                'assets/visual/manifest.json': {'entries': [{'id': 'news-a'}]},
+                f'assets/visual/{date}/manifest.json': {'entries': [{'id': 'news-a'}]},
+                f'data/candidates/decision-ledger/{date}.json': {'items': [{'decision': 'selected', 'candidate_id': 'news-a'}]},
+            }
+            for name, value in files.items():
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps(value), encoding='utf-8')
+            focused_fixture(root, date)
+            result = json.loads((root / f'data/daily/{date}.json').read_text('utf-8'))
+            self.assertEqual(result['items'], [item])
+
     def test_receipt_lag_does_not_replay_old_homepage(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
