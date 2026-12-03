@@ -6,7 +6,7 @@
   <title>
    AI 生成｜2026-12-03｜AI 3D Daily
   </title>
-  <meta content="2026-12-03 AI 生成 Production Intelligence：AI 3D 生成 / AI 2D 生成 / AI 動作生成，共 0 項可驗證情報。" name="description"/>
+  <meta content="2026-12-03 AI 生成 Production Intelligence：AI 3D 生成 / AI 2D 生成 / AI 動作生成，共 1 項可驗證情報。" name="description"/>
   <link href="../../styles.css?v=20261203-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
   <link href="../../shared-components.css?v=20261203-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
   <link href="../../category.css?v=20261203-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
@@ -59,17 +59,59 @@
    </div>
   </nav>
   <main class="page category-main">
-   <div class="category-empty" role="status">
-    <h1>
-     AI 生成
-    </h1>
-    <p>
-     2026-12-03 暫無符合品質標準的新情報。可以查看其他分類，或搜尋歷史文章。
+   <article class="category-card" data-intel-id="tripo3d-the-red-scarf-claude-code-tripo-godot-d57cd2626e5ba4bc" data-intel-role="card" id="intel-tripo3d-the-red-scarf-claude-code-tripo-godot-d57cd2626e5ba4bc">
+    <div class="category-meta">
+     #20 · ai-3d
+    </div>
+    <h2>
+     The Red Scarf 實作：把 Tripo 資產、Claude Code 與 Godot 測試串成流程
+    </h2>
+    <p class="summary">
+     Tripo 的 The Red Scarf 教學以 Godot 4.7.2 製作第三人稱頭目戰示範，結合 Claude Code、Tripo CLI 與 Godot MCP；重點在共用場景資料、逐項資產檢查與完整遊玩驗證。
     </p>
-    <a href="../../history/">
-     搜尋歷史文章 →
+    <figure class="case-preview" data-intel-id="tripo3d-the-red-scarf-claude-code-tripo-godot-d57cd2626e5ba4bc" data-intel-role="visual" data-visual-id="tripo3d-the-red-scarf-claude-code-tripo-godot-d57cd2626e5ba4bc">
+     <a href="https://www.tripo3d.ai/tutorials/the-red-scarf-claude-code-tripo-godot" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-03/tripo3d-the-red-scarf-claude-code-tripo-godot-d57cd2626e5ba4bc.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">AI 3D</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-full" data-analysis-level="FULL">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body">
+      <h4>
+       灰盒與正式場景共用一份配置
+      </h4>
+      <p>
+       作者以 Node 腳本產生城鎮 SVG，並輸出同一份 JSON 給 Godot 的灰盒、建築與道路配置。之後用 Swap In Models 將碰撞盒換成 Tripo 模型，保持兩種場景的空間配置一致。
+      </p>
+      <h4>
+       生成後仍有人工與程式檢查
+      </h4>
+      <p>
+       代表性建築先用相同圖片與面數限制比較模型系列，通過後才批次生成；角色則將圍巾分離以避免不必要的蒙皮權重。匯入後還檢查尺寸、方向、牆面與異常符號，並使用路徑及落點檢查處理移動問題。
+      </p>
+      <h4>
+       案例中的失敗與驗收界線很具體
+      </h4>
+      <p>
+       作者記錄一次重定向超過五段動畫會失敗，改拆成三個工作；完整遊玩又抓到方向、特效與檢查點重設問題。首次 Windows 輸出為 1.15 GB，移除未用資產並調整法線貼圖壓縮後降至 755.5 MB，屬此專案結果。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.tripo3d.ai/tutorials/the-red-scarf-claude-code-tripo-godot" rel="noopener noreferrer" target="_blank">
+     來源 ↗
     </a>
-   </div>
+   </article>
    <nav aria-label="相鄰分類" class="category-bottom-nav">
     <a href="../blender-dcc/">
      ← Blender / DCC

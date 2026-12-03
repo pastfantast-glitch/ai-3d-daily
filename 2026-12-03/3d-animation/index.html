@@ -6,7 +6,7 @@
   <title>
    3D 動作｜2026-12-03｜AI 3D Daily
   </title>
-  <meta content="2026-12-03 3D 動作 Production Intelligence：3D 動作 / 3D 動作製作流程，共 0 項可驗證情報。" name="description"/>
+  <meta content="2026-12-03 3D 動作 Production Intelligence：3D 動作 / 3D 動作製作流程，共 1 項可驗證情報。" name="description"/>
   <link href="../../styles.css?v=20261203-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
   <link href="../../shared-components.css?v=20261203-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
   <link href="../../category.css?v=20261203-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
@@ -59,17 +59,62 @@
    </div>
   </nav>
   <main class="page category-main">
-   <div class="category-empty" role="status">
-    <h1>
-     3D 動作
-    </h1>
-    <p>
-     2026-12-03 暫無符合品質標準的新情報。可以查看其他分類，或搜尋歷史文章。
+   <article class="category-card" data-intel-id="blender-official-46516-a2f85a5345248861" data-intel-role="card" id="intel-blender-official-46516-a2f85a5345248861">
+    <div class="category-meta">
+     #07 · rigging
+    </div>
+    <h2>
+     Blender 動畫模組會議：Animation Filter 重構與播放介面命名進度
+    </h2>
+    <p class="summary">
+     Blender 12 月 1 日 Animation &amp; Rigging 會議記錄列出動畫相關修正，持續推進 Layered Actions 與 Animation Filter 重構，並討論換影格操作的相容性及 Pause 按鈕命名。
     </p>
-    <a href="../../history/">
-     搜尋歷史文章 →
+    <figure class="case-preview" data-intel-id="blender-official-46516-a2f85a5345248861" data-intel-role="visual" data-visual-id="blender-official-46516-a2f85a5345248861">
+     <a href="https://forum.blender.org/t/2026-12-01-animation-rigging-module-meeting/46516" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-03/blender-official-46516-a2f85a5345248861.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">綁定</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       重構與已列入 Git 的修正分開記錄
+      </h4>
+      <p>
+       會議目前聚焦 Layered Actions 專案中的 Animation Filter 替換；開發者仍在推進大型 PR 與文件。同份記錄另外列出 FCurve 誤判無效、空 Action 旋轉模式轉換崩潰等 Git 修正。
+      </p>
+      <h4>
+       換影格操作需要顧及舊呼叫方式
+      </h4>
+      <p>
+       討論指出其他呼叫 frame change operator 的地方，未必預期播放會停止，因此建議新增預設為 False 的 stop_playback 參數來保留相容性。這是會議提出的介面行為安排，並非已發布版本的全面行為變更。
+      </p>
+      <h4>
+       介面決議不等於所有工作已完成
+      </h4>
+      <p>
+       會議決定本次 PR 維持 pause 用詞，按鈕簡化標為 Pause；Animation Filter 與 shape keys 工作則仍列為進行中。因此這篇適合作為開發進度，不能把討論與待合併 PR 全部宣稱為正式版本已提供。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://forum.blender.org/t/2026-12-01-animation-rigging-module-meeting/46516" rel="noopener noreferrer" target="_blank">
+     來源 ↗
     </a>
-   </div>
+   </article>
    <nav aria-label="相鄰分類" class="category-bottom-nav">
     <a href="../3d-production/">
      ← 3D 製作

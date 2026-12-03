@@ -11,7 +11,7 @@
   <link href="home.css?v=20261203-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
   <link href="home-content.css?v=20261203-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
   <link href="home-components.css?v=20261203-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
-  <meta content="2026-12-03 AI／3D／遊戲美術 Production Intelligence：精選 2 項可驗證的製作工具、流程、動畫、引擎與 DCC 情報。" name="description"/>
+  <meta content="2026-12-03 AI／3D／遊戲美術 Production Intelligence：精選 24 項可驗證的製作工具、流程、動畫、引擎與 DCC 情報。" name="description"/>
  </head>
  <body class="home-page" data-report-date="2026-12-03">
   <header class="home-hero">
@@ -27,7 +27,7 @@
      <span class="week-asof">
       2026-12-03
      </span>
-     ・本期收錄 2 篇
+     ・本期收錄 24 篇
     </p>
     <p class="edition-summary">
      近期更新、製作教學與歷史精選，來源日期逐篇標示。
@@ -89,23 +89,23 @@
      </div>
     </div>
     <div class="top-list">
-     <article class="home-card top-item" data-category="3d-production" data-freshness="recent" data-intel-id="cgworld-jp-01-202612-olmtools-f900127c2237ba0d" data-intel-role="card" data-library-id="cgworld-jp-01-202612-olmtools-f900127c2237ba0d" data-rank="1">
+     <article class="home-card top-item" data-category="engine-art" data-freshness="recent" data-intel-id="80-level-breakdown-stylized-high-speed-car-chase-with-yma-painterly-c068b5a93ac74489" data-intel-role="card" data-library-id="80-level-breakdown-stylized-high-speed-car-chase-with-yma-painterly-c068b5a93ac74489" data-rank="3">
       <div class="top-no">
        01
       </div>
       <div class="top-main">
        <h2>
-        OLM Open Tools 更新報導：AE 新增 UV 換圖與去除抗鋸齒工具
+        油畫風追車短片：用獨立 AOV 分開控制車體拖影與背景抹痕
        </h2>
        <p class="article-date library-meta">
-        3D 製作 · 來源 2026-12-02
+        遊戲引擎 · 來源 2026-12-02
        </p>
        <p class="summary">
-        CGWORLD 在 12 月 2 日報導 OLM Open Tools 的 11 月 12 日更新：新增 OLM UV Map 與 OLM Anti Anti Alias，另更新四款外掛。前者讓 AE 利用 UV 影像更換貼圖，後者把抗鋸齒中間色移除；工具依 Apache-2.0 授權提供。
+        Theodore Daley 拆解以《Bullitt》為靈感的 15 秒追車動畫：以 Cinema 4D、Octane 與 YMA Painterly 建立筆觸，再於 After Effects 分開合成前景車體與背景的速度效果。
        </p>
-       <figure class="case-preview" data-intel-id="cgworld-jp-01-202612-olmtools-f900127c2237ba0d" data-intel-role="visual" data-visual-id="cgworld-jp-01-202612-olmtools-f900127c2237ba0d">
-        <a href="https://cgworld.jp/flashnews/01-202612-OLMTools.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
-         <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/cgworld-jp-01-202612-olmtools-f900127c2237ba0d.jpg"/>
+       <figure class="case-preview" data-intel-id="80-level-breakdown-stylized-high-speed-car-chase-with-yma-painterly-c068b5a93ac74489" data-intel-role="visual" data-visual-id="80-level-breakdown-stylized-high-speed-car-chase-with-yma-painterly-c068b5a93ac74489">
+        <a href="https://80.lv/articles/breakdown-stylized-high-speed-car-chase-with-yma-painterly-shaders" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+         <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/80-level-breakdown-stylized-high-speed-car-chase-with-yma-painterly-c068b5a93ac74489.jpg"/>
         </a>
         <figcaption>
          <span>
@@ -115,58 +115,55 @@
         </figcaption>
        </figure>
        <div class="quick-impact">
-        <span><b class="quick-impact-label">製作流程</b> ★★★★☆</span>
+        <span><b class="quick-impact-label">Shader</b> ★★★★★</span>
        </div>
-       <details class="canonical-analysis canonical-analysis-brief home-full-analysis" data-analysis-level="BRIEF">
+       <details class="canonical-analysis canonical-analysis-full home-full-analysis" data-analysis-level="FULL">
         <summary>
          完整分析
         </summary>
-        <div class="detail-body canonical-analysis-body brief-analysis-body home-analysis-body">
+        <div class="detail-body canonical-analysis-body home-analysis-body">
          <h4>
-          把貼圖調整移到合成階段
+          讓 UV 方向配合筆觸
          </h4>
          <p>
-          OLM UV Map 以先渲染出的 UV 座標影像定位另一圖層的紋理，在 After Effects 內完成映射。報導指出，調整或替換貼圖時因此不必重新渲染原本的 3D 畫面；這不是在 AE 內重新建立三維模型。
+          作者沿車身線條投射 UV，輪胎則展成可平鋪的矩形；建築維持一致的 UV 尺度，再用 Cinema 4D Cloner 放置帶透明筆刷的面片，讓材質筆觸與輪廓一起形成繪畫感。
          </p>
          <h4>
-          清理動畫攝影需要的色彩邊界
+          把兩種速度效果分開製作
          </h4>
          <p>
-          OLM Anti Anti Alias 藉由色階分離去除中間色，把影像轉成指定顏色構成的結果，並可自動偵測使用中的顏色。報導將其用途連到 OLM Color Key 的去背處理，適合關注動畫攝影色彩分離流程的讀者。
+          車體以低面數外殼頂點產生 Tracer 軌跡，加入細長筆刷面片後輸出 StreakAOV；背景則使用跟隨攝影機的網格與變形雜訊，兩者在 After Effects 分別驅動位移與模糊。
          </p>
          <h4>
-          版本與更新日期需分清
+          原生動態模糊不適合這次美術方向
          </h4>
          <p>
-          報導列出的 Windows 相容範圍為 Anti Anti Alias 對應 AE 2022 至 2026，UV Map 對應 AE 2021 至 2026。Apache-2.0 允許商用並附帶改作、再散布條件；實際更新日是 11 月 12 日，12 月 2 日是這篇報導日期。
-         </p>
-         <p class="analysis-level-note">
-          BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+          作者實測原生線性動態模糊後，認為清晰筆觸變成難以閱讀的灰霧，因此改用分層拖影。這是針對油畫風短片的取捨；15 秒製作也刻意避免投入無法服務構圖與節奏的微小模型細節。
          </p>
         </div>
        </details>
-       <a class="source" href="https://cgworld.jp/flashnews/01-202612-OLMTools.html" rel="noopener noreferrer" target="_blank">
+       <a class="source" href="https://80.lv/articles/breakdown-stylized-high-speed-car-chase-with-yma-painterly-shaders" rel="noopener noreferrer" target="_blank">
         來源
        </a>
       </div>
      </article>
-     <article class="home-card top-item" data-category="engine-art" data-freshness="recent" data-intel-id="3dnchu-wcw-snapjump-f6b5d7dd1770cf4a" data-intel-role="card" data-library-id="3dnchu-wcw-snapjump-f6b5d7dd1770cf4a" data-rank="2">
+     <article class="home-card top-item" data-category="emerging-case" data-freshness="recent" data-intel-id="80-level-free-browser-based-procedural-toolkit-for-lighting-texturi-ccdd0dd5c2be3c8f" data-intel-role="card" data-library-id="80-level-free-browser-based-procedural-toolkit-for-lighting-texturi-ccdd0dd5c2be3c8f" data-rank="8">
       <div class="top-no">
        02
       </div>
       <div class="top-main">
        <h2>
-        WCW SnapJump 把相機位置與 GPU 負載寫入截圖，協助 UE5 重現問題
+        SHAPER：在瀏覽器製作 IES 光型、貼圖與節點材質
        </h2>
        <p class="article-date library-meta">
-        遊戲引擎 · 來源 2026-12-01
+        新技術 / Case · 來源 2026-12-02
        </p>
        <p class="summary">
-        3D人於 12 月 1 日報導 WCW SnapJump：UE5 開發者可從截圖回到拍攝座標與視角，並查看當時的 GPU 負載。工具另支援 Redmine 起單，目前以 v0.2.2 Beta、MIT 授權免費提供。
+        DNEG 燈光主管 Anthony Cabula 的免費 Chrome 擴充套件 SHAPER 集合 IES 光型、LPE、程序貼圖與材質編輯；材質可輸出 USD、OSL 或 MaterialX，部分功能仍在開發。
        </p>
-       <figure class="case-preview" data-intel-id="3dnchu-wcw-snapjump-f6b5d7dd1770cf4a" data-intel-role="visual" data-visual-id="3dnchu-wcw-snapjump-f6b5d7dd1770cf4a">
-        <a href="https://3dnchu.com/archives/wcw-snapjump" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
-         <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/3dnchu-wcw-snapjump-f6b5d7dd1770cf4a.jpg"/>
+       <figure class="case-preview" data-intel-id="80-level-free-browser-based-procedural-toolkit-for-lighting-texturi-ccdd0dd5c2be3c8f" data-intel-role="visual" data-visual-id="80-level-free-browser-based-procedural-toolkit-for-lighting-texturi-ccdd0dd5c2be3c8f">
+        <a href="https://80.lv/articles/free-browser-based-procedural-toolkit-for-lighting-texturing" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+         <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/80-level-free-browser-based-procedural-toolkit-for-lighting-texturi-ccdd0dd5c2be3c8f.jpg"/>
         </a>
         <figcaption>
          <span>
@@ -176,37 +173,208 @@
         </figcaption>
        </figure>
        <div class="quick-impact">
-        <span><b class="quick-impact-label">Unreal</b> ★★★★☆</span>
+        <span><b class="quick-impact-label">程序化</b> ★★★★☆</span>
        </div>
-       <details class="canonical-analysis canonical-analysis-brief home-full-analysis" data-analysis-level="BRIEF">
+       <details class="canonical-analysis canonical-analysis-full home-full-analysis" data-analysis-level="FULL">
         <summary>
          完整分析
         </summary>
-        <div class="detail-body canonical-analysis-body brief-analysis-body home-analysis-body">
+        <div class="detail-body canonical-analysis-body home-analysis-body">
          <h4>
-          截圖攜帶重現線索
+          從自訂光型延伸到 LPE 與貼圖
          </h4>
          <p>
-          透過控制台指令或 Blueprint 拍攝時，外掛會把關卡、相機位置與方向、視角，以及 GPU、FPS、GPU 處理時間與記憶體用量寫入 PNG，也可另存同名 JSON。這些資料讓畫面問題與拍攝時的執行環境一起交付。
+          IES SHAPER 可建立光型並即時預覽；ES LPE 產生 RenderMan、Arnold 與 Karma 的 Light Path Expressions，能在內建路徑追蹤視窗測試。TEXTURE SHAPER 另提供超過 50 種預設與非破壞式圖樣編輯。
          </p>
          <h4>
-          從回報連回編輯器與實機
+          材質圖與模型表面共同編輯
          </h4>
          <p>
-          開發者可在 Viewer 點選縮圖回到相同位置；封裝版本則可預先把檢查點加入 DataTable，再以遊戲手把巡查。Viewer 還能指定 Redmine 負責人與父票，附上 PNG 和 JSON 建立問題單。
+          SHADING SHAPER 把節點材質連到即時貼圖工作區，支援 OBJ、FBX 匯入及模型 UV 上的繪製；完成材質可輸出 USD、OSL、MaterialX，並提供 Unreal Engine、Houdini、Katana、Maya 與 Blender 的輸出預設。
          </p>
          <h4>
-          遊戲狀態需自行接入
+          已提供工具與未完成計畫須分開看
          </h4>
          <p>
-          目前公開版為 v0.2.2 Beta，報導列出的引擎範圍是 UE 5.6、5.7、5.8。任務進度或過場播放位置的還原，需要專案自行加入 C++ 或 Blueprint 處理；不能把回到相機位置等同於自動還原完整遊戲狀態。
-         </p>
-         <p class="analysis-level-note">
-          BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+          NORMAL SHAPER 目前可建立、轉換與輸出法線貼圖，但與 Texture SHAPER 合併仍是未來計畫；節點式 PHOTO SHAPER 也還在開發。作者提到明年的程序建模工具，不能當成目前已可用功能。
          </p>
         </div>
        </details>
-       <a class="source" href="https://3dnchu.com/archives/wcw-snapjump" rel="noopener noreferrer" target="_blank">
+       <a class="source" href="https://80.lv/articles/free-browser-based-procedural-toolkit-for-lighting-texturing" rel="noopener noreferrer" target="_blank">
+        來源
+       </a>
+      </div>
+     </article>
+     <article class="home-card top-item" data-category="blender-dcc" data-freshness="recent" data-intel-id="cg-channel-check-out-neat-new-blender-multiphysics-add-on-flo-dynam-a85178286911fe4c" data-intel-role="card" data-library-id="cg-channel-check-out-neat-new-blender-multiphysics-add-on-flo-dynam-a85178286911fe4c" data-rank="11">
+      <div class="top-no">
+       03
+      </div>
+      <div class="top-main">
+       <h2>
+        Flo-Dynamics 為 Blender 帶來節點式多物理模擬與 USD／VDB 烘焙
+       </h2>
+       <p class="article-date library-meta">
+        Blender / DCC · 來源 2026-12-01
+       </p>
+       <p class="summary">
+        Flo-Dynamics 將粒子、布料、流體、顆粒與剛體等求解器放進共用節點圖，可與 Geometry Nodes 資料銜接；CG Channel 說明其 GPU 預覽、烘焙輸出及 NVIDIA 顯卡限制。
+       </p>
+       <figure class="case-preview" data-intel-id="cg-channel-check-out-neat-new-blender-multiphysics-add-on-flo-dynam-a85178286911fe4c" data-intel-role="visual" data-visual-id="cg-channel-check-out-neat-new-blender-multiphysics-add-on-flo-dynam-a85178286911fe4c">
+        <a href="https://www.cgchannel.com/2026/12/check-out-neat-new-blender-multiphysics-add-on-flo-dynamics" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+         <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/cg-channel-check-out-neat-new-blender-multiphysics-add-on-flo-dynam-a85178286911fe4c.jpg"/>
+        </a>
+        <figcaption>
+         <span>
+          SOURCE PREVIEW
+         </span>
+         · Local visual evidence · 點圖開啟原始來源
+        </figcaption>
+       </figure>
+       <div class="quick-impact">
+        <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+       </div>
+       <details class="canonical-analysis canonical-analysis-full home-full-analysis" data-analysis-level="FULL">
+        <summary>
+         完整分析
+        </summary>
+        <div class="detail-body canonical-analysis-body home-analysis-body">
+         <h4>
+          共用節點圖讓不同模擬互相作用
+         </h4>
+         <p>
+          插件讀取 Geometry Nodes 的幾何、屬性與體積，再輸出點、網格及曲線。原文列出 XPBD、FLIP、MPM、剛體及煙火求解器，並以剛體破壞沙堡、水沖散沙堡示範不同物理效果的互動。
+         </p>
+         <h4>
+          互動預覽與最終渲染分開處理
+         </h4>
+         <p>
+          模擬在獨立 GPU 程序執行，可調參後觀看變化；完成後能烘焙為 USD 或 OpenVDB，使網路渲染節點不必各自安裝 Flo-Dynamics。這是原文明確指出的渲染交接方式。
+         </p>
+         <h4>
+          導入受 Blender 與 GPU 條件限制
+         </h4>
+         <p>
+          報導列明相容 Blender 5.2，僅支援 Windows 與 Linux；由於使用 CUDA，需要 NVIDIA GPU，預期 RTX 30 系列及更新顯卡可運作。個人授權與最多五人的團隊授權分別標為 99 與 199 美元，屬報導當時資訊。
+         </p>
+        </div>
+       </details>
+       <a class="source" href="https://www.cgchannel.com/2026/12/check-out-neat-new-blender-multiphysics-add-on-flo-dynamics" rel="noopener noreferrer" target="_blank">
+        來源
+       </a>
+      </div>
+     </article>
+     <article class="home-card top-item" data-category="emerging-case" data-freshness="recent" data-intel-id="3dnchu-octahedral-impostors-tutorial-in-three-js-tsl-f5d7c76ed639962e" data-intel-role="card" data-library-id="3dnchu-octahedral-impostors-tutorial-in-three-js-tsl-f5d7c76ed639962e" data-rank="12">
+      <div class="top-no">
+       04
+      </div>
+      <div class="top-main">
+       <h2>
+        three.js TSL 樹木 Impostor 教學：以八條輪廓帶減少透明區域繪製
+       </h2>
+       <p class="article-date library-meta">
+        新技術 / Case · 來源 2026-12-01
+       </p>
+       <p class="summary">
+        3D人介紹 Vladislav Kruteniuk 的 Octahedral Impostors 教學，將樹木預烘焙影像、三視角混合與深度校正結合；示範可切換輪廓帶、混合、視差與原網格來比較效果。
+       </p>
+       <figure class="case-preview" data-intel-id="3dnchu-octahedral-impostors-tutorial-in-three-js-tsl-f5d7c76ed639962e" data-intel-role="visual" data-visual-id="3dnchu-octahedral-impostors-tutorial-in-three-js-tsl-f5d7c76ed639962e">
+        <a href="https://3dnchu.com/archives/octahedral-impostors-tutorial-in-three-js-tsl" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+         <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/3dnchu-octahedral-impostors-tutorial-in-three-js-tsl-f5d7c76ed639962e.jpg"/>
+        </a>
+        <figcaption>
+         <span>
+          SOURCE PREVIEW
+         </span>
+         · Local visual evidence · 點圖開啟原始來源
+        </figcaption>
+       </figure>
+       <div class="quick-impact">
+        <span><b class="quick-impact-label">製作案例</b> ★★★★☆</span>
+       </div>
+       <details class="canonical-analysis canonical-analysis-full home-full-analysis" data-analysis-level="FULL">
+        <summary>
+         完整分析
+        </summary>
+        <div class="detail-body canonical-analysis-body home-analysis-body">
+         <h4>
+          以三個鄰近視角混合遠景樹木
+         </h4>
+         <p>
+          範例將 6,265 三角形的樹木轉成 16 三角形卡片，從 64 個方向烘焙影像圖集，再選接近目前視角的三張混合。這是教學範例的幾何數量，不是所有樹木都固定使用的規格。
+         </p>
+         <h4>
+          輪廓帶與深度分別處理不同浪費
+         </h4>
+         <p>
+          卡片切成八條水平帶，左右邊界依樹木輪廓調整，每端以四位元記錄；頂點著色器整合三個視角的範圍以減少透明部分繪製。片段階段再利用烘焙深度修正取樣，降低枝幹重影。
+         </p>
+         <h4>
+          獨立示範不等於 GTA6 官方實作
+         </h4>
+         <p>
+          作者說明靈感來自 GTA6 引起的 Impostor 優化討論，但這是自行在 three.js TSL 實作的教學。可用 Strips、Blend、Parallax、Mesh 對照畫面；報導沒有提供跨引擎效能量測，不能直接推定移植後的加速比例。
+         </p>
+        </div>
+       </details>
+       <a class="source" href="https://3dnchu.com/archives/octahedral-impostors-tutorial-in-three-js-tsl" rel="noopener noreferrer" target="_blank">
+        來源
+       </a>
+      </div>
+     </article>
+     <article class="home-card top-item" data-category="ai-generation" data-freshness="older" data-intel-id="tripo3d-the-red-scarf-claude-code-tripo-godot-d57cd2626e5ba4bc" data-intel-role="card" data-library-id="tripo3d-the-red-scarf-claude-code-tripo-godot-d57cd2626e5ba4bc" data-rank="20">
+      <div class="top-no">
+       05
+      </div>
+      <div class="top-main">
+       <h2>
+        The Red Scarf 實作：把 Tripo 資產、Claude Code 與 Godot 測試串成流程
+       </h2>
+       <p class="article-date library-meta">
+        AI 生成 · 來源 2026-11-17
+       </p>
+       <p class="summary">
+        Tripo 的 The Red Scarf 教學以 Godot 4.7.2 製作第三人稱頭目戰示範，結合 Claude Code、Tripo CLI 與 Godot MCP；重點在共用場景資料、逐項資產檢查與完整遊玩驗證。
+       </p>
+       <figure class="case-preview" data-intel-id="tripo3d-the-red-scarf-claude-code-tripo-godot-d57cd2626e5ba4bc" data-intel-role="visual" data-visual-id="tripo3d-the-red-scarf-claude-code-tripo-godot-d57cd2626e5ba4bc">
+        <a href="https://www.tripo3d.ai/tutorials/the-red-scarf-claude-code-tripo-godot" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+         <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/tripo3d-the-red-scarf-claude-code-tripo-godot-d57cd2626e5ba4bc.jpg"/>
+        </a>
+        <figcaption>
+         <span>
+          SOURCE PREVIEW
+         </span>
+         · Local visual evidence · 點圖開啟原始來源
+        </figcaption>
+       </figure>
+       <div class="quick-impact">
+        <span><b class="quick-impact-label">AI 3D</b> ★★★☆☆</span>
+       </div>
+       <details class="canonical-analysis canonical-analysis-full home-full-analysis" data-analysis-level="FULL">
+        <summary>
+         完整分析
+        </summary>
+        <div class="detail-body canonical-analysis-body home-analysis-body">
+         <h4>
+          灰盒與正式場景共用一份配置
+         </h4>
+         <p>
+          作者以 Node 腳本產生城鎮 SVG，並輸出同一份 JSON 給 Godot 的灰盒、建築與道路配置。之後用 Swap In Models 將碰撞盒換成 Tripo 模型，保持兩種場景的空間配置一致。
+         </p>
+         <h4>
+          生成後仍有人工與程式檢查
+         </h4>
+         <p>
+          代表性建築先用相同圖片與面數限制比較模型系列，通過後才批次生成；角色則將圍巾分離以避免不必要的蒙皮權重。匯入後還檢查尺寸、方向、牆面與異常符號，並使用路徑及落點檢查處理移動問題。
+         </p>
+         <h4>
+          案例中的失敗與驗收界線很具體
+         </h4>
+         <p>
+          作者記錄一次重定向超過五段動畫會失敗，改拆成三個工作；完整遊玩又抓到方向、特效與檢查點重設問題。首次 Windows 輸出為 1.15 GB，移除未用資產並調整法線貼圖壓縮後降至 755.5 MB，屬此專案結果。
+         </p>
+        </div>
+       </details>
+       <a class="source" href="https://www.tripo3d.ai/tutorials/the-red-scarf-claude-code-tripo-godot" rel="noopener noreferrer" target="_blank">
         來源
        </a>
       </div>
@@ -265,9 +433,1073 @@
      </select>
     </div>
     <p aria-live="polite" id="today-result-count" role="status">
-     本期共 2 篇
+     本期共 24 篇
     </p>
     <div class="more-grid">
+     <article class="home-card more-card" data-category="3d-production" data-freshness="recent" data-intel-id="cgworld-jp-01-202612-olmtools-f900127c2237ba0d" data-intel-role="card" data-library-id="cgworld-jp-01-202612-olmtools-f900127c2237ba0d" data-rank="1">
+      <h4>
+       OLM Open Tools 更新報導：AE 新增 UV 換圖與去除抗鋸齒工具
+      </h4>
+      <p class="article-date library-meta">
+       3D 製作 · 來源 2026-12-02
+      </p>
+      <p class="summary">
+       CGWORLD 在 12 月 2 日報導 OLM Open Tools 的 11 月 12 日更新：新增 OLM UV Map 與 OLM Anti Anti Alias，另更新四款外掛。前者讓 AE 利用 UV 影像更換貼圖，後者把抗鋸齒中間色移除；工具依 Apache-2.0 授權提供。
+      </p>
+      <figure class="case-preview" data-intel-id="cgworld-jp-01-202612-olmtools-f900127c2237ba0d" data-intel-role="visual" data-visual-id="cgworld-jp-01-202612-olmtools-f900127c2237ba0d">
+       <a href="https://cgworld.jp/flashnews/01-202612-OLMTools.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/cgworld-jp-01-202612-olmtools-f900127c2237ba0d.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact">
+       <span><b class="quick-impact-label">製作流程</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief home-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body home-analysis-body">
+        <h4>
+         把貼圖調整移到合成階段
+        </h4>
+        <p>
+         OLM UV Map 以先渲染出的 UV 座標影像定位另一圖層的紋理，在 After Effects 內完成映射。報導指出，調整或替換貼圖時因此不必重新渲染原本的 3D 畫面；這不是在 AE 內重新建立三維模型。
+        </p>
+        <h4>
+         清理動畫攝影需要的色彩邊界
+        </h4>
+        <p>
+         OLM Anti Anti Alias 藉由色階分離去除中間色，把影像轉成指定顏色構成的結果，並可自動偵測使用中的顏色。報導將其用途連到 OLM Color Key 的去背處理，適合關注動畫攝影色彩分離流程的讀者。
+        </p>
+        <h4>
+         版本與更新日期需分清
+        </h4>
+        <p>
+         報導列出的 Windows 相容範圍為 Anti Anti Alias 對應 AE 2022 至 2026，UV Map 對應 AE 2021 至 2026。Apache-2.0 允許商用並附帶改作、再散布條件；實際更新日是 11 月 12 日，12 月 2 日是這篇報導日期。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source" href="https://cgworld.jp/flashnews/01-202612-OLMTools.html" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </article>
+     <article class="home-card more-card" data-category="engine-art" data-freshness="recent" data-intel-id="3dnchu-wcw-snapjump-f6b5d7dd1770cf4a" data-intel-role="card" data-library-id="3dnchu-wcw-snapjump-f6b5d7dd1770cf4a" data-rank="2">
+      <h4>
+       WCW SnapJump 把相機位置與 GPU 負載寫入截圖，協助 UE5 重現問題
+      </h4>
+      <p class="article-date library-meta">
+       遊戲引擎 · 來源 2026-12-01
+      </p>
+      <p class="summary">
+       3D人於 12 月 1 日報導 WCW SnapJump：UE5 開發者可從截圖回到拍攝座標與視角，並查看當時的 GPU 負載。工具另支援 Redmine 起單，目前以 v0.2.2 Beta、MIT 授權免費提供。
+      </p>
+      <figure class="case-preview" data-intel-id="3dnchu-wcw-snapjump-f6b5d7dd1770cf4a" data-intel-role="visual" data-visual-id="3dnchu-wcw-snapjump-f6b5d7dd1770cf4a">
+       <a href="https://3dnchu.com/archives/wcw-snapjump" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/3dnchu-wcw-snapjump-f6b5d7dd1770cf4a.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact">
+       <span><b class="quick-impact-label">Unreal</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief home-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body home-analysis-body">
+        <h4>
+         截圖攜帶重現線索
+        </h4>
+        <p>
+         透過控制台指令或 Blueprint 拍攝時，外掛會把關卡、相機位置與方向、視角，以及 GPU、FPS、GPU 處理時間與記憶體用量寫入 PNG，也可另存同名 JSON。這些資料讓畫面問題與拍攝時的執行環境一起交付。
+        </p>
+        <h4>
+         從回報連回編輯器與實機
+        </h4>
+        <p>
+         開發者可在 Viewer 點選縮圖回到相同位置；封裝版本則可預先把檢查點加入 DataTable，再以遊戲手把巡查。Viewer 還能指定 Redmine 負責人與父票，附上 PNG 和 JSON 建立問題單。
+        </p>
+        <h4>
+         遊戲狀態需自行接入
+        </h4>
+        <p>
+         目前公開版為 v0.2.2 Beta，報導列出的引擎範圍是 UE 5.6、5.7、5.8。任務進度或過場播放位置的還原，需要專案自行加入 C++ 或 Blueprint 處理；不能把回到相機位置等同於自動還原完整遊戲狀態。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source" href="https://3dnchu.com/archives/wcw-snapjump" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </article>
+     <article class="home-card more-card" data-category="3d-production" data-freshness="recent" data-intel-id="80-level-an-artist-s-dream-come-true-a-game-where-you-practice-draw-57444aef75e75a61" data-intel-role="card" data-library-id="80-level-an-artist-s-dream-come-true-a-game-where-you-practice-draw-57444aef75e75a61" data-rank="4">
+      <h4>
+       Figure Drawing Garden：用掃描雕像與可調照明練習人體素描
+      </h4>
+      <p class="article-date library-meta">
+       3D 製作 · 來源 2026-12-02
+      </p>
+      <p class="summary">
+       Figure Drawing Garden 以古典與文藝復興雕塑的 3D 掃描作為人體參考，可調整照明並探索社群模型包；80 Level 介紹它如何把素描練習與逐步擴充的虛擬花園結合。
+      </p>
+      <figure class="case-preview" data-intel-id="80-level-an-artist-s-dream-come-true-a-game-where-you-practice-draw-57444aef75e75a61" data-intel-role="visual" data-visual-id="80-level-an-artist-s-dream-come-true-a-game-where-you-practice-draw-57444aef75e75a61">
+       <a href="https://80.lv/articles/an-artist-s-dream-come-true-a-game-where-you-practice-drawing-human-figures" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/80-level-an-artist-s-dream-come-true-a-game-where-you-practice-draw-57444aef75e75a61.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact">
+       <span><b class="quick-impact-label">製作流程</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief home-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body home-analysis-body">
+        <h4>
+         雕像參考加入動態打光
+        </h4>
+        <p>
+         遊戲提供 3D 掃描雕塑，供比例、姿勢、明暗與透視練習使用；Dynamic Lighting 模式可自行設定照明，讓同一個人體參考呈現不同的陰影關係。
+        </p>
+        <h4>
+         主題模型包擴大練習素材
+        </h4>
+        <p>
+         除了古典雕像，社群 Modelpacks 還提供動漫、奇幻與科幻題材。練習累積後，虛擬花園會增加雕像並擴大探索範圍；完成的作品也能送到社群 Discord 取得其他繪畫者回饋。
+        </p>
+        <h4>
+         內容屬繪畫練習環境的介紹
+        </h4>
+        <p>
+         原文展示的是人體參考、照明與練習回饋安排，沒有量測學習成效。文中上市優惠只到 12 月 15 日，不能視為永久價格，也不應把遊戲化回饋直接解讀為已驗證的訓練成果。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source" href="https://80.lv/articles/an-artist-s-dream-come-true-a-game-where-you-practice-drawing-human-figures" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </article>
+     <article class="home-card more-card" data-category="emerging-case" data-freshness="recent" data-intel-id="cg-channel-watch-wefxs-spectacular-vfx-breakdown-for-reacher-season-1bfb48c0e2002425" data-intel-role="card" data-library-id="cg-channel-watch-wefxs-spectacular-vfx-breakdown-for-reacher-season-1bfb48c0e2002425" data-rank="5">
+      <h4>
+       WeFX 公開《Reacher》第四季特效拆解，展示河流與水下爆炸
+      </h4>
+      <p class="article-date library-meta">
+       新技術 / Case · 來源 2026-12-02
+      </p>
+      <p class="summary">
+       CG Channel 介紹 WeFX 為《Reacher》第四季製作的 250 個特效鏡頭，涵蓋數位替身、地鐵場景及兩組河流環境；目前公開內容主要呈現畫面成果。
+      </p>
+      <figure class="case-preview" data-intel-id="cg-channel-watch-wefxs-spectacular-vfx-breakdown-for-reacher-season-1bfb48c0e2002425" data-intel-role="visual" data-visual-id="cg-channel-watch-wefxs-spectacular-vfx-breakdown-for-reacher-season-1bfb48c0e2002425">
+       <a href="https://www.cgchannel.com/2026/12/watch-wefxs-spectacular-vfx-breakdown-for-reacher-season-4" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/cg-channel-watch-wefxs-spectacular-vfx-breakdown-for-reacher-season-1bfb48c0e2002425.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact">
+       <span><b class="quick-impact-label">製作案例</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief home-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body home-analysis-body">
+        <h4>
+         鏡頭範圍涵蓋替身與場景
+        </h4>
+        <p>
+         報導列出 WeFX 負責的 250 個特效鏡頭，其中包括六個數位替身、電腦生成的地鐵隧道與列車，以及動作特技相關效果，顯示同一專案同時涉及人物替代與環境製作。
+        </p>
+        <h4>
+         兩組河流場景承擔不同動作需求
+        </h4>
+        <p>
+         拆解中特別突出的河流環境共有兩組：一組呈現角色從橋上跳進湍急河流，另一組處理炸彈引起的大型水下爆炸。兩者提供不同水域動作鏡頭的視覺參考。
+        </p>
+        <h4>
+         成果展示尚未揭露製作參數
+        </h4>
+        <p>
+         原文的技術資訊欄明確表示目前沒有其他資料，因此無法從這篇短報判定使用的模擬軟體、求解器或運算成本。現階段可收錄為特效成果參考，不能包裝成可照做的水體模擬教學。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source" href="https://www.cgchannel.com/2026/12/watch-wefxs-spectacular-vfx-breakdown-for-reacher-season-4" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </article>
+     <article class="home-card more-card" data-category="emerging-case" data-freshness="recent" data-intel-id="80-level-steam-s-new-best-selling-game-is-a-classic-style-warhammer-08ace3800416c967" data-intel-role="card" data-library-id="80-level-steam-s-new-best-selling-game-is-a-classic-style-warhammer-08ace3800416c967" data-rank="6">
+      <h4>
+       《戰鎚 40,000：戰爭黎明 IV》以傳統 RTS 設計獲得上市前關注
+      </h4>
+      <p class="article-date library-meta">
+       新技術 / Case · 來源 2026-12-03
+      </p>
+      <p class="summary">
+       80 Level 報導《戰爭黎明 IV》在搶先遊玩期間登上 Steam 暢銷榜，並回歸基地建設與小隊作戰；文中也引用 SteamDB 偵測到的 Unity 技術，提供遊戲產業與引擎應用觀察。
+      </p>
+      <figure class="case-preview" data-intel-id="80-level-steam-s-new-best-selling-game-is-a-classic-style-warhammer-08ace3800416c967" data-intel-role="visual" data-visual-id="80-level-steam-s-new-best-selling-game-is-a-classic-style-warhammer-08ace3800416c967">
+       <a href="https://80.lv/articles/steam-s-new-best-selling-game-is-a-classic-style-warhammer-rts" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/80-level-steam-s-new-best-selling-game-is-a-classic-style-warhammer-08ace3800416c967.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact">
+       <span><b class="quick-impact-label">製作案例</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief home-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body home-analysis-body">
+        <h4>
+         設計回到基地與小隊管理
+        </h4>
+        <p>
+         報導指出 KING Art Games 相較前作帶有 MOBA 風格的嘗試，回到基地建設、資源管理、小隊戰鬥與大型會戰；文章並列出戰役、合作及競技多人模式，作為這次產品方向的具體內容。
+        </p>
+        <h4>
+         Unity 技術線索仍需區分證據層級
+        </h4>
+        <p>
+         文章引用 SteamDB 偵測到 Unity Entities、Burst、IL2CPP 與 NVIDIA DLSS，並稱遊戲以 Unity 製作。這能作為引擎應用的觀察線索，但不是開發團隊公開的效能量測或完整架構拆解。
+        </p>
+        <h4>
+         搶先遊玩熱度尚不能代表長期留存
+        </h4>
+        <p>
+         文中接近四萬三千名同時在線玩家的數字屬撰文當時，且包含較早進入遊戲的 Commander Edition 玩家。原文也提醒戰鎚品牌影響力與長期留存仍須觀察，不能只靠首波峰值判定整個 RTS 類型復甦。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source" href="https://80.lv/articles/steam-s-new-best-selling-game-is-a-classic-style-warhammer-rts" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </article>
+     <article class="home-card more-card" data-category="3d-animation" data-freshness="recent" data-intel-id="blender-official-46516-a2f85a5345248861" data-intel-role="card" data-library-id="blender-official-46516-a2f85a5345248861" data-rank="7">
+      <h4>
+       Blender 動畫模組會議：Animation Filter 重構與播放介面命名進度
+      </h4>
+      <p class="article-date library-meta">
+       3D 動作 · 來源 2026-12-01
+      </p>
+      <p class="summary">
+       Blender 12 月 1 日 Animation &amp; Rigging 會議記錄列出動畫相關修正，持續推進 Layered Actions 與 Animation Filter 重構，並討論換影格操作的相容性及 Pause 按鈕命名。
+      </p>
+      <figure class="case-preview" data-intel-id="blender-official-46516-a2f85a5345248861" data-intel-role="visual" data-visual-id="blender-official-46516-a2f85a5345248861">
+       <a href="https://forum.blender.org/t/2026-12-01-animation-rigging-module-meeting/46516" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/blender-official-46516-a2f85a5345248861.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact">
+       <span><b class="quick-impact-label">綁定</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief home-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body home-analysis-body">
+        <h4>
+         重構與已列入 Git 的修正分開記錄
+        </h4>
+        <p>
+         會議目前聚焦 Layered Actions 專案中的 Animation Filter 替換；開發者仍在推進大型 PR 與文件。同份記錄另外列出 FCurve 誤判無效、空 Action 旋轉模式轉換崩潰等 Git 修正。
+        </p>
+        <h4>
+         換影格操作需要顧及舊呼叫方式
+        </h4>
+        <p>
+         討論指出其他呼叫 frame change operator 的地方，未必預期播放會停止，因此建議新增預設為 False 的 stop_playback 參數來保留相容性。這是會議提出的介面行為安排，並非已發布版本的全面行為變更。
+        </p>
+        <h4>
+         介面決議不等於所有工作已完成
+        </h4>
+        <p>
+         會議決定本次 PR 維持 pause 用詞，按鈕簡化標為 Pause；Animation Filter 與 shape keys 工作則仍列為進行中。因此這篇適合作為開發進度，不能把討論與待合併 PR 全部宣稱為正式版本已提供。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source" href="https://forum.blender.org/t/2026-12-01-animation-rigging-module-meeting/46516" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </article>
+     <article class="home-card more-card" data-category="blender-dcc" data-freshness="recent" data-intel-id="blendernation-ancient-egypt-decal-pack-50-relief-designs-for-blende-a6c075bda79bce6e" data-intel-role="card" data-library-id="blendernation-ancient-egypt-decal-pack-50-relief-designs-for-blende-a6c075bda79bce6e" data-rank="9">
+      <h4>
+       Ancient Egypt Decal Pack：50 組浮雕圖樣與 Blender 範例材質
+      </h4>
+      <p class="article-date library-meta">
+       Blender / DCC · 來源 2026-11-30
+      </p>
+      <p class="summary">
+       3D Tudor 的 Ancient Egypt Decal Pack 提供埃及風格浮雕素材，完整組含 50 種圖樣、300 張 PNG 貼圖與 Blender 範例；個人用與商用方案的授權範圍不同。
+      </p>
+      <figure class="case-preview" data-intel-id="blendernation-ancient-egypt-decal-pack-50-relief-designs-for-blende-a6c075bda79bce6e" data-intel-role="visual" data-visual-id="blendernation-ancient-egypt-decal-pack-50-relief-designs-for-blende-a6c075bda79bce6e">
+       <a href="https://www.blendernation.com/2026/11/30/ancient-egypt-decal-pack-50-relief-designs-for-blender" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/blendernation-ancient-egypt-decal-pack-50-relief-designs-for-blende-a6c075bda79bce6e.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact">
+       <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief home-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body home-analysis-body">
+        <h4>
+         每個圖樣分成六種貼圖
+        </h4>
+        <p>
+         完整組的 50 種設計包含動物、符號、翼形人物、徽章與銘文風格面板，每種分別提供顏色、高度、法線、粗糙度、環境遮蔽與不透明度 PNG，合計 300 張圖。
+        </p>
+        <h4>
+         原生材質節點搭配三種場景範例
+        </h4>
+        <p>
+         完整 Blender 專案有標示圖庫、方尖碑、石板與神廟入口範例，使用原生節點控制浮雕深度與中間值，不需安裝插件。原文另示範雕刻印章及 Substance Painter 的手動色彩與高度用法。
+        </p>
+        <h4>
+         素材包不是寺廟套件或筆刷預設
+        </h4>
+        <p>
+         作者明確說這是浮雕與貼圖資產庫，並非完整神廟套件；示範也不代表附送筆刷或智慧材質。個人用 Gold 與包含付費客戶工作、出貨遊戲的單席 Commercial 授權不同，使用範圍應依方案區分。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source" href="https://www.blendernation.com/2026/11/30/ancient-egypt-decal-pack-50-relief-designs-for-blender" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </article>
+     <article class="home-card more-card" data-category="blender-dcc" data-freshness="recent" data-intel-id="blendernation-makeflow-cad-v1-19-3-free-opencascade-b-rep-solid-mod-66e14f60162754d4" data-intel-role="card" data-library-id="blendernation-makeflow-cad-v1-19-3-free-opencascade-b-rep-solid-mod-66e14f60162754d4" data-rank="10">
+      <h4>
+       Makeflow CAD 測試版：在 Blender 使用 OpenCASCADE 實體建模
+      </h4>
+      <p class="article-date library-meta">
+       Blender / DCC · 來源 2026-11-30
+      </p>
+      <p class="summary">
+       Makeflow CAD 1.19.3 是免費 Early Access 擴充，將 OpenCASCADE 的 B-Rep 實體建模引入 Blender 5.2 以上 Windows 64 位元環境，提供毫米工作流、螺紋與 STEP 輸出。
+      </p>
+      <figure class="case-preview" data-intel-id="blendernation-makeflow-cad-v1-19-3-free-opencascade-b-rep-solid-mod-66e14f60162754d4" data-intel-role="visual" data-visual-id="blendernation-makeflow-cad-v1-19-3-free-opencascade-b-rep-solid-mod-66e14f60162754d4">
+       <a href="https://www.blendernation.com/2026/11/30/makeflow-cad-v1-19-3-free-opencascade-b-rep-solid-modeling-beta-for-blender-5-2" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/blendernation-makeflow-cad-v1-19-3-free-opencascade-b-rep-solid-mod-66e14f60162754d4.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact">
+       <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief home-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body home-analysis-body">
+        <h4>
+         毫米實體與直接編輯工具
+        </h4>
+        <p>
+         插件以 1:1 毫米工作流處理模型，提供數值輸入、軸向吸附與專用 Application Template；B-Rep 工具包含推拉擠出、平面內縮、圓角、倒角、抽殼與刪除特徵後的修補。
+        </p>
+        <h4>
+         螺紋與模型輸出朝實際零件需求設計
+        </h4>
+        <p>
+         工具能建立實體 V 形螺紋，並複製配對內螺紋，徑向列印間隙預設 0.20 毫米；另含 M2 至 M10 孔工具、供 Cycles／EEVEE 的網格烘焙，以及送往切片軟體的 STEP 輸出。
+        </p>
+        <h4>
+         目前是有平台限制的早期測試版
+        </h4>
+        <p>
+         原文將 1.19.3 標為 beta，免費版本限 Windows 64 位元與 Blender 5.2 以上。作者仍徵求真實零件的圓角、邊界案例與切片輸出回饋，不能將此公告解讀成所有機械幾何情況都已驗證。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source" href="https://www.blendernation.com/2026/11/30/makeflow-cad-v1-19-3-free-opencascade-b-rep-solid-modeling-beta-for-blender-5-2" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </article>
+     <article class="home-card more-card" data-category="3d-production" data-freshness="older" data-intel-id="blendernation-hueatlas-lite-free-palette-atlas-texturing-for-low-po-30e4059d7db7f2fa" data-intel-role="card" data-library-id="blendernation-hueatlas-lite-free-palette-atlas-texturing-for-low-po-30e4059d7db7f2fa" data-rank="13">
+      <h4>
+       HueAtlas Lite：以單一調色盤貼圖管理低面數資產配色
+      </h4>
+      <p class="article-date library-meta">
+       3D 製作 · 來源 2026-11-22
+      </p>
+      <p class="summary">
+       HueAtlas Lite 是免費 GPL Blender 插件，可把面指定到調色盤色塊，產生材質及帶邊界的圖集；它記錄每個面的色塊對應，讓後續改色不必重新移動 UV。
+      </p>
+      <figure class="case-preview" data-intel-id="blendernation-hueatlas-lite-free-palette-atlas-texturing-for-low-po-30e4059d7db7f2fa" data-intel-role="visual" data-visual-id="blendernation-hueatlas-lite-free-palette-atlas-texturing-for-low-po-30e4059d7db7f2fa">
+       <a href="https://www.blendernation.com/2026/11/22/hueatlas-lite-free-palette-atlas-texturing-for-low-poly-game-kits" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/blendernation-hueatlas-lite-free-palette-atlas-texturing-for-low-po-30e4059d7db7f2fa.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact">
+       <span><b class="quick-impact-label">製作流程</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief home-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body home-analysis-body">
+        <h4>
+         以色塊指派代替手動搬移 UV
+        </h4>
+        <p>
+         選擇色塊後按 Assign，插件建立精確色彩與 2 像素邊界的調色盤影像，並將材質加入網格。可對多物件編輯模式中的選取面或整個物件指派，也能依色塊反選對應面。
+        </p>
+        <h4>
+         配色修改與資產輸出使用同一套資料
+        </h4>
+        <p>
+         插件記錄各面所用色塊，改色時更新影像而不修改 UV；也能匯入 GIMP 色票、十六進位清單與 JSON 調色盤。作者表示材質可原樣輸出至 glTF，供 Godot、Unity 或 Unreal 使用。
+        </p>
+        <h4>
+         檢查集中在色塊邊界與未指派面
+        </h4>
+        <p>
+         內建稽核會找出未指派的面及跨越色塊邊界的 UV。原文列明 Blender 4.2 以上可用，並列出 4.2、4.5、5.2、5.3 的測試與儲存庫中的無介面測試套件；這些是作者公布的相容性範圍。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source" href="https://www.blendernation.com/2026/11/22/hueatlas-lite-free-palette-atlas-texturing-for-low-poly-game-kits" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </article>
+     <article class="home-card more-card" data-category="blender-dcc" data-freshness="recent" data-intel-id="blendernation-metahuman-for-blender-a-free-add-on-with-a-live-metah-d08b04600ba082c3" data-intel-role="card" data-library-id="blendernation-metahuman-for-blender-a-free-add-on-with-a-live-metah-d08b04600ba082c3" data-rank="14">
+      <h4>
+       MetaHuman for Blender：在 Blender 編修臉部控制並回傳 Unreal
+      </h4>
+      <p class="article-date library-meta">
+       Blender / DCC · 來源 2026-11-30
+      </p>
+      <p class="summary">
+       Ken 的免費開源 MetaHuman for Blender 將 UE5 匯出的角色、臉部與身體 rig 帶入 Blender，提供表情雕刻、修正姿勢、毛髮與 DNA／FBX 輸出；角色本身仍適用 Epic 的授權。
+      </p>
+      <figure class="case-preview" data-intel-id="blendernation-metahuman-for-blender-a-free-add-on-with-a-live-metah-d08b04600ba082c3" data-intel-role="visual" data-visual-id="blendernation-metahuman-for-blender-a-free-add-on-with-a-live-metah-d08b04600ba082c3">
+       <a href="https://www.blendernation.com/2026/11/30/metahuman-for-blender-a-free-add-on-with-a-live-metahuman-face-and-body-rig" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/blendernation-metahuman-for-blender-a-free-add-on-with-a-live-metah-d08b04600ba082c3.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact">
+       <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief home-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body home-analysis-body">
+        <h4>
+         匯入角色並保留可操作的表情控制
+        </h4>
+        <p>
+         Character Assembler 組裝頭身、皮膚眼睛貼圖、各層 LOD 與 rig；臉部可透過 MetaHuman face board 或細部控制器設鍵，皺紋貼圖隨控制變化。這是作者描述的即時 rig 支援。
+        </p>
+        <h4>
+         編修與回傳涵蓋 DNA、動畫與毛髮
+        </h4>
+        <p>
+         Expression Editor 可修改靜止臉形、雕刻表情、繪製權重與調整關節，再存成新 DNA。另有肩肘膝的修正姿勢編輯，以及 Unreal groom、角色 FBX 與臉部動畫輸出，附腳本將動畫載回 Unreal。
+        </p>
+        <h4>
+         版本與獨立專案身分都有明確界線
+        </h4>
+        <p>
+         需 Blender 4.2 以上，以及 UE5.6 以上透過 MetaHuman Creator 的 Export to DCC 匯出角色。插件為 GPL-3.0-or-later，但 MetaHuman 仍由 Epic 的授權規範；原文也明示專案並非 Epic 或 Blender Foundation 官方背書。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source" href="https://www.blendernation.com/2026/11/30/metahuman-for-blender-a-free-add-on-with-a-live-metahuman-face-and-body-rig" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </article>
+     <article class="home-card more-card" data-category="engine-art" data-freshness="recent" data-intel-id="godot-official-godot-apple-vision-pro-236c4759a856d7c8" data-intel-role="card" data-library-id="godot-official-godot-apple-vision-pro-236c4759a856d7c8" data-rank="15" hidden="">
+      <h4>
+       Godot 4.8 支援 Apple Vision Pro，提供原生 XR 與 RealityKit 路線
+      </h4>
+      <p class="article-date library-meta">
+       遊戲引擎 · 來源 2026-12-01
+      </p>
+      <p class="summary">
+       Godot 官方介紹從 4.8 起在 Apple Vision Pro 執行 XR 專案的方式，包含 Mobile renderer 的沉浸式應用，以及透過 GodotRealityKit 呈現立體視窗，兩條路線仍使用 Godot 引擎。
+      </p>
+      <figure class="case-preview" data-intel-id="godot-official-godot-apple-vision-pro-236c4759a856d7c8" data-intel-role="visual" data-visual-id="godot-official-godot-apple-vision-pro-236c4759a856d7c8">
+       <a href="https://godotengine.org/article/godot-apple-vision-pro" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/godot-official-godot-apple-vision-pro-236c4759a856d7c8.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact">
+       <span><b class="quick-impact-label">引擎工具</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief home-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body home-analysis-body">
+        <h4>
+         沉浸式與立體視窗採不同入口
+        </h4>
+        <p>
+         官方指出 Godot XR 專案可用 Mobile renderer 在 visionOS 以全沉浸、混合或漸進模式運作；若要讓遊戲以立體視窗與其他應用並存，則使用 GodotRealityKit 插件。
+        </p>
+        <h4>
+         已有專案與音訊整合可供對照
+        </h4>
+        <p>
+         文章提供改為 GodotRealityKit 的 DOGWALK 專案，並介紹 PHASE 插件提供 visionOS 及其他 Apple 平台的空間音訊。這些連結可作為現有 Godot 遊戲移植時的官方起點。
+        </p>
+        <h4>
+         選擇路線時須區分渲染與輸入條件
+        </h4>
+        <p>
+         Godot 自身的 visionOS 渲染已含在 4.8，不需額外插件；立體視窗路線另用 GodotRealityKit。原文把手部追蹤限定在 ImmersiveSpace，也另列視線加捏合、VR2 Sense 與藍牙手把輸入，不能視為所有模式都使用相同操作。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source" href="https://godotengine.org/article/godot-apple-vision-pro" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </article>
+     <article class="home-card more-card" data-category="blender-dcc" data-freshness="recent" data-intel-id="80-level-create-expressive-2d-face-animations-in-blender-with-ease-dc98ecfc214e025a" data-intel-role="card" data-library-id="80-level-create-expressive-2d-face-animations-in-blender-with-ease-dc98ecfc214e025a" data-rank="16" hidden="">
+      <h4>
+       Face Picker：用 PNG 表情庫在 Blender 視窗內直接設動畫鍵
+      </h4>
+      <p class="article-date library-meta">
+       Blender / DCC · 來源 2026-11-27
+      </p>
+      <p class="summary">
+       SouthernShotty 的免費 Face Picker 將編號 PNG 變成 Blender 表情庫，可點縮圖切換並設關鍵影格；簡單模式處理整張臉，進階模式分開控制眼睛與嘴巴。
+      </p>
+      <figure class="case-preview" data-intel-id="80-level-create-expressive-2d-face-animations-in-blender-with-ease-dc98ecfc214e025a" data-intel-role="visual" data-visual-id="80-level-create-expressive-2d-face-animations-in-blender-with-ease-dc98ecfc214e025a">
+       <a href="https://80.lv/articles/create-expressive-2d-face-animations-in-blender-with-ease" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/80-level-create-expressive-2d-face-animations-in-blender-with-ease-dc98ecfc214e025a.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact">
+       <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief home-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body home-analysis-body">
+        <h4>
+         表情切換使用圖片序列
+        </h4>
+        <p>
+         Face Picker 把編號 PNG 轉為可在 3D Viewport 瀏覽與設鍵的表情庫；Simple 模式切換完整表情，Advanced 模式則提供眼睛與嘴巴各自的控制，不需另外建立表情骨架。
+        </p>
+        <h4>
+         示範資產與序列可延伸到其他物件
+        </h4>
+        <p>
+         工具附示範角色及 25 張起始臉部貼圖，作者也示範增加圖片序列影格來製作過渡或反應；同一種編號 PNG 作法還能用於螢幕顯示與變換招牌。
+        </p>
+        <h4>
+         免費工具與選購素材包要分清楚
+        </h4>
+        <p>
+         超過 300 張動漫、圓形與方形風格的表情，以及可編輯向量檔，屬另外提供的選購素材包。原文描述的是圖片式表情控制，沒有聲稱它能自動產生臉部變形或取代所有角色表情系統。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source" href="https://80.lv/articles/create-expressive-2d-face-animations-in-blender-with-ease" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </article>
+     <article class="home-card more-card" data-category="blender-dcc" data-freshness="older" data-intel-id="blendernation-blender-on-tablet-the-plan-for-a-first-release-dbd70f385cb60a08" data-intel-role="card" data-library-id="blendernation-blender-on-tablet-the-plan-for-a-first-release-dbd70f385cb60a08" data-rank="17" hidden="">
+      <h4>
+       Blender 平板版規劃：先打通發行與輸入，再逐步推出精簡介面
+      </h4>
+      <p class="article-date library-meta">
+       Blender / DCC · 來源 2026-11-24
+      </p>
+      <p class="summary">
+       BlenderNation 整理 Blender 平板工作坊的路線，從每日建置、商店部署測試與觸控筆支援，延伸至跨裝置交接與 Compact UI；這是開發規劃，並非完整平板版已正式推出。
+      </p>
+      <figure class="case-preview" data-intel-id="blendernation-blender-on-tablet-the-plan-for-a-first-release-dbd70f385cb60a08" data-intel-role="visual" data-visual-id="blendernation-blender-on-tablet-the-plan-for-a-first-release-dbd70f385cb60a08">
+       <a href="https://www.blendernation.com/2026/11/24/blender-on-tablet-the-plan-for-a-first-release" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/blendernation-blender-on-tablet-the-plan-for-a-first-release-dbd70f385cb60a08.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact">
+       <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief home-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body home-analysis-body">
+        <h4>
+         第一階段先讓既有功能能在平板運作
+        </h4>
+        <p>
+         初期目標包括載入儲存、網路存取與日常建置；一開始仍需連接鍵盤、滑鼠或觸控板才能完整使用。規劃先涵蓋高階 Android 與較新的 iOS 裝置，再改善觸控與筆操作。
+        </p>
+        <h4>
+         跨裝置交接與介面隱藏是兩條工作線
+        </h4>
+        <p>
+         團隊規劃 Continue on device 帶走整份檔案，Send to device 則傳送資料塊及相依內容；Compact UI 探索以視窗為中心，其他編輯器短暫叫出，按鈕依空間折疊成可點開的面板。
+        </p>
+        <h4>
+         尚需處理商店限制與分階段交付
+        </h4>
+        <p>
+         報導列明商店 GPL 限制已被團隊注意，必要時會考慮替代方案。介面仍在高擬真模型與原型階段，不會從第一版起就最佳化所有工作區；因此不能把路線圖當成已提供的完整功能清單。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source" href="https://www.blendernation.com/2026/11/24/blender-on-tablet-the-plan-for-a-first-release" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </article>
+     <article class="home-card more-card" data-category="blender-dcc" data-freshness="older" data-intel-id="blendernation-blockd-block-out-game-levels-on-a-grid-in-blender-5e57551d9d8a2385" data-intel-role="card" data-library-id="blendernation-blockd-block-out-game-levels-on-a-grid-in-blender-5e57551d9d8a2385" data-rank="18" hidden="">
+      <h4>
+       Blockd：依玩家尺寸在 Blender 格線上建立關卡灰盒
+      </h4>
+      <p class="article-date library-meta">
+       Blender / DCC · 來源 2026-11-23
+      </p>
+      <p class="summary">
+       Blockd 提供可調參數的牆、地板、樓梯與門口等灰盒形狀，依玩家身高、階梯、跳躍和斜坡需求檢查尺寸，並可帶碰撞資料輸出至 Unreal、Unity 或 Godot。
+      </p>
+      <figure class="case-preview" data-intel-id="blendernation-blockd-block-out-game-levels-on-a-grid-in-blender-5e57551d9d8a2385" data-intel-role="visual" data-visual-id="blendernation-blockd-block-out-game-levels-on-a-grid-in-blender-5e57551d9d8a2385">
+       <a href="https://www.blendernation.com/2026/11/23/blockd-block-out-game-levels-on-a-grid-in-blender" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/blendernation-blockd-block-out-game-levels-on-a-grid-in-blender-5e57551d9d8a2385.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact">
+       <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief home-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body home-analysis-body">
+        <h4>
+         在格線與牆面上畫出參數化形狀
+        </h4>
+        <p>
+         插件提供 20 種形狀，可直接在格線或牆面建立；每個物件保留參數，之後用視窗控制柄改變尺寸。範圍從房間、連接牆到螺旋梯、拱門、掩體與水面。
+        </p>
+        <h4>
+         把可達性與遊戲語意一起標示
+        </h4>
+        <p>
+         尺寸檢查依玩家身高、步階、跳躍與坡度進行，量規顯示平台屬於可踏上、需跳上或無法到達；十一種顏色標籤區分可行走、掩體、危險與觸發區，也支援帶碰撞輸出。
+        </p>
+        <h4>
+         版本範圍與促銷日期需要分開看
+        </h4>
+        <p>
+         原文列出 Blender 4.2 LTS 至 5.3，以及 Windows、macOS、Linux，相容範圍以作者公布內容為準。文內五折活動只到 11 月 26 日，已早於本次收錄日，不能再當成目前仍有效的價格優惠。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source" href="https://www.blendernation.com/2026/11/23/blockd-block-out-game-levels-on-a-grid-in-blender" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </article>
+     <article class="home-card more-card" data-category="emerging-case" data-freshness="recent" data-intel-id="3dnchu-orochi5-free-399e7ecb9705a2b6" data-intel-role="card" data-library-id="3dnchu-orochi5-free-399e7ecb9705a2b6" data-rank="19" hidden="">
+      <h4>
+       OROCHI5 預定 12 月 15 日免費開放 Windows 版，主機版仍需另約
+      </h4>
+      <p class="article-date library-meta">
+       新技術 / Case · 來源 2026-12-01
+      </p>
+      <p class="summary">
+       3D人於 12 月 1 日報導，AHIRU 預定在 2026 年 12 月 15 日開放 OROCHI5 Windows 版。依報導，使用者註冊並同意條款後可用於商業製作，Steam 銷售不另收引擎費或營收權利金；主機平台與付費中介軟體另計。
+      </p>
+      <figure class="case-preview" data-intel-id="3dnchu-orochi5-free-399e7ecb9705a2b6" data-intel-role="visual" data-visual-id="3dnchu-orochi5-free-399e7ecb9705a2b6">
+       <a href="https://3dnchu.com/archives/orochi5-free" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/3dnchu-orochi5-free-399e7ecb9705a2b6.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact">
+       <span><b class="quick-impact-label">製作案例</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief home-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body home-analysis-body">
+        <h4>
+         Windows 製作環境的開放範圍
+        </h4>
+        <p>
+         OROCHI5 提供材質編輯、視覺化程式設計、效能分析與除錯功能，也支援 GPU 驅動渲染。開發環境列為 Windows 10／11、C++ 與 Visual Studio 2022 以上；這次宣布的是 Windows 版一般公開計畫。
+        </p>
+        <h4>
+         商業使用與發行成本
+        </h4>
+        <p>
+         報導表示，個人與法人都能在註冊並接受條款後使用 Windows 版，商業與非商業用途皆涵蓋。對 Steam 發行而言，公告的變化是免收引擎使用費及營收權利金，不代表遊戲製作的所有外部費用都已包含。
+        </p>
+        <h4>
+         免費開放不等於開源或全平台免費
+        </h4>
+        <p>
+         來源明確指出引擎原始碼依條款原則上不公開；Nintendo Switch、PlayStation、Xbox 等非 Windows 平台仍須個別付費契約，付費中介軟體也需另外簽約。12 月 15 日是預定開放日，本篇不宣稱已可下載正式免費版。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source" href="https://3dnchu.com/archives/orochi5-free" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </article>
+     <article class="home-card more-card" data-category="emerging-case" data-freshness="older" data-intel-id="blendernation-lepoly-a-3d-asset-manager-from-the-founders-of-sketch-c6e902fa50a68dc5" data-intel-role="card" data-library-id="blendernation-lepoly-a-3d-asset-manager-from-the-founders-of-sketch-c6e902fa50a68dc5" data-rank="21" hidden="">
+      <h4>
+       lepoly 推出瀏覽器 3D 資產管理，結合版本比較與外觀搜尋
+      </h4>
+      <p class="article-date library-meta">
+       新技術 / Case · 來源 2026-11-25
+      </p>
+      <p class="summary">
+       Sketchfab 共同創辦人推出 lepoly，將多種 3D 格式、互動預覽、版本視覺差異與分享權限整合進瀏覽器；Blender 整合、API 與 MCP 在這篇報導中仍屬規劃。
+      </p>
+      <figure class="case-preview" data-intel-id="blendernation-lepoly-a-3d-asset-manager-from-the-founders-of-sketch-c6e902fa50a68dc5" data-intel-role="visual" data-visual-id="blendernation-lepoly-a-3d-asset-manager-from-the-founders-of-sketch-c6e902fa50a68dc5">
+       <a href="https://www.blendernation.com/2026/11/25/lepoly-a-3d-asset-manager-from-the-founders-of-sketchfab?replytocom=1532482" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/blendernation-lepoly-a-3d-asset-manager-from-the-founders-of-sketch-c6e902fa50a68dc5.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact">
+       <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief home-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body home-analysis-body">
+        <h4>
+         以資產庫和版本管理為中心
+        </h4>
+        <p>
+         平台可讀取 glTF、GLB、FBX、OBJ、USDZ、BLEND、STEP 等格式，將檔案放入可搜尋的圖庫與集合。每個資產有互動檢視器，可調燈光、陰影、方向及背景，版本之間則能比較視覺差異。
+        </p>
+        <h4>
+         批次顯示與權限讓團隊共享更一致
+        </h4>
+        <p>
+         批次上傳可套用場景預設，統一整個資料夾的照明與設定；分享連結或嵌入內容可區分觀看、評論、編輯和下載權限。外觀 AI 搜尋依紅色車輛這類描述找模型，而不只依賴檔名。
+        </p>
+        <h4>
+         現有上傳能力不代表整合已上線
+        </h4>
+        <p>
+         報導表示已能上傳 .blend，但 Blender 整合仍在規劃，API 預計後續推出，再接 MCP。免費方案當時為 500 MB 儲存及 100 MB 單檔上限，不能把文中平台提到的較大檔案能力直接套到免費帳號。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source" href="https://www.blendernation.com/2026/11/25/lepoly-a-3d-asset-manager-from-the-founders-of-sketchfab?replytocom=1532482" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </article>
+     <article class="home-card more-card" data-category="engine-art" data-freshness="older" data-intel-id="3dnchu-s-a-m-solo-animation-mode-ue5-b48fa767ab4e3b16" data-intel-role="card" data-library-id="3dnchu-s-a-m-solo-animation-mode-ue5-b48fa767ab4e3b16" data-rank="22" hidden="">
+      <h4>
+       S.A.M 為 UE 動畫製作提供隔離視圖，保留 Sequencer 工作流程
+      </h4>
+      <p class="article-date library-meta">
+       遊戲引擎 · 來源 2026-07-19
+      </p>
+      <p class="summary">
+       這篇 2026 年 7 月 19 日的工具介紹說明 S.A.M（Solo Animation Mode）：UE 5.7／5.8 的免費 Editor Utility Widget，可隔離角色與 Actor、調整工作照明與剪影顯示，協助動畫師在複雜場景中檢查動作。
+      </p>
+      <figure class="case-preview" data-intel-id="3dnchu-s-a-m-solo-animation-mode-ue5-b48fa767ab4e3b16" data-intel-role="visual" data-visual-id="3dnchu-s-a-m-solo-animation-mode-ue5-b48fa767ab4e3b16">
+       <a href="https://3dnchu.com/archives/s-a-m-solo-animation-mode-ue5" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/3dnchu-s-a-m-solo-animation-mode-ue5-b48fa767ab4e3b16.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact">
+       <span><b class="quick-impact-label">Unreal</b> ★★★☆☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief home-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body home-analysis-body">
+        <h4>
+         隔離角色而保留時間軸流程
+        </h4>
+        <p>
+         S.A.M 可一鍵隔離選取的角色或 Actor，也能依 Actor Tag 對整組物件進行隔離。來源說明它維持 Sequencer 工作流程，並支援 Skeletal Mesh、Static Mesh、Animation Actor 與 Spawnable Actor 等不同物件類型。
+        </p>
+        <h4>
+         用獨立照明與剪影檢查動作
+        </h4>
+        <p>
+         工具會建立臨時相機、燈光與環境，並提供跟隨相機的方向光；Keep Lights 則可保留原場景燈光。動畫師也能切換剪影模式、更改背景與剪影顏色，或隱藏 Sprite 與相機圖示，減少檢視畫面中的干擾。
+        </p>
+        <h4>
+         確認引擎版本與還原操作
+        </h4>
+        <p>
+         來源列出的相容版本為 UE 5.7／5.8，安裝方式是把工具資料夾複製到專案。結束隔離時，Restore 會移除臨時產生的 Actor 並還原場景；Blueprint 結構可供擴充。文中未提供其他引擎版本的測試結果。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source" href="https://3dnchu.com/archives/s-a-m-solo-animation-mode-ue5" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </article>
+     <article class="home-card more-card" data-category="emerging-case" data-freshness="older" data-intel-id="3dnchu-solidcraft-3232150ba76b92ad" data-intel-role="card" data-library-id="3dnchu-solidcraft-3232150ba76b92ad" data-rank="23" hidden="">
+      <h4>
+       SolidCraft：開源參數式 CAD 結合歷程編輯與 MCP 操作
+      </h4>
+      <p class="article-date library-meta">
+       新技術 / Case · 來源 2026-10-12
+      </p>
+      <p class="summary">
+       3D人於 2026 年 10 月介紹 SolidCraft，提供草圖拘束、實體建模、歷程編輯與 MCP 代理操作。本文屬近期工具參考；文中 v0.3.1 是當時版本，不能當成今天的最新版本。
+      </p>
+      <figure class="case-preview" data-intel-id="3dnchu-solidcraft-3232150ba76b92ad" data-intel-role="visual" data-visual-id="3dnchu-solidcraft-3232150ba76b92ad">
+       <a href="https://3dnchu.com/archives/solidcraft/comment-page-1" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/3dnchu-solidcraft-3232150ba76b92ad.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact">
+       <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief home-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body home-analysis-body">
+        <h4>
+         以草圖與尺寸驅動建模歷程
+        </h4>
+        <p>
+         SolidCraft 從 SolveCraft 更名，使用 Rust 開發，支援草圖尺寸拘束、擠出、旋轉、掃掠與圓角等操作；時間軸可編輯、重排、停用或刪除建模步驟，尺寸則能透過含單位的公式與變數管理。
+        </p>
+        <h4>
+         MCP 與 CLI 可操作模型並回報狀態
+        </h4>
+        <p>
+         內建 MCP 讓相容客戶端建立模型、修改參數、量測與輸出，還可連到執行中的桌面程式觀察結果。文中電子設備外殼示範以改變寬度及肉厚重新建立形狀，CLI 也支援建模、量測與影像輸出。
+        </p>
+        <h4>
+         參照零件驗證不等於全面取代 Fusion
+        </h4>
+        <p>
+         原文記錄開發者以 76 種 Fusion 參照零件比較體積、表面積與拓樸，並報告比較項目吻合；同段也明確說這不保證全面形狀或操作相容。工具仍在早期，官方僅稱可製作簡單零件，v0.3.1 指 10 月 12 日狀態。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source" href="https://3dnchu.com/archives/solidcraft/comment-page-1" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </article>
+     <article class="home-card more-card" data-category="emerging-case" data-freshness="older" data-intel-id="80-level-this-language-based-puzzle-game-is-hand-painted-in-waterco-b233dce0e28f1bba" data-intel-role="card" data-library-id="80-level-this-language-based-puzzle-game-is-hand-painted-in-waterco-b233dce0e28f1bba" data-rank="24" hidden="">
+      <h4>
+       The Land Forgotten 以實體水彩與逐格上色建立解謎遊戲畫面
+      </h4>
+      <p class="article-date library-meta">
+       新技術 / Case · 來源 2026-10-17
+      </p>
+      <p class="summary">
+       80 Level 介紹開發中的 The Land Forgotten：背景、物件與角色使用實體水彩創作，角色動畫逐格繪製與上色；解謎則將現實語言和數字系統轉化為遊戲線索。
+      </p>
+      <figure class="case-preview" data-intel-id="80-level-this-language-based-puzzle-game-is-hand-painted-in-waterco-b233dce0e28f1bba" data-intel-role="visual" data-visual-id="80-level-this-language-based-puzzle-game-is-hand-painted-in-waterco-b233dce0e28f1bba">
+       <a href="https://80.lv/articles/this-language-based-puzzle-game-is-hand-painted-in-watercolor" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="assets/visual/2026-12-03/80-level-this-language-based-puzzle-game-is-hand-painted-in-waterco-b233dce0e28f1bba.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact">
+       <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief home-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body home-analysis-body">
+        <h4>
+         先做構圖與色稿，再逐格繪製
+        </h4>
+        <p>
+         創作者先規劃背景、整體構圖與物件配置，再畫多個水彩草稿決定配色。角色先逐格製作動畫，每一格再進行繪畫，讓角色與場景延續實體媒材的表現。
+        </p>
+        <h4>
+         語言結構融入道具與謎題
+        </h4>
+        <p>
+         主角 Qoli 與夥伴 Rat 尋找失落文明並翻譯神祕手稿；現實語言與數字系統被轉化成鑰匙、咒語和藥水材料，文章以蒙古文字系統啟發的鑰匙造形說明設計來源。
+        </p>
+        <h4>
+         製作中展示尚未揭露完整整合方法
+        </h4>
+        <p>
+         報導明確將遊戲標為開發中，並引導讀者加入 Steam 願望清單。原文交代水彩與逐格流程，但沒有說明掃描、引擎材質或資產整合參數，不能據此補寫成完整的遊戲美術管線教學。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source" href="https://80.lv/articles/this-language-based-puzzle-game-is-hand-painted-in-watercolor" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </article>
     </div>
     <p hidden="" id="today-empty">
      沒有符合的情報，請調整搜尋或篩選條件。

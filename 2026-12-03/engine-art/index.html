@@ -6,7 +6,7 @@
   <title>
    遊戲引擎｜2026-12-03｜AI 3D Daily
   </title>
-  <meta content="2026-12-03 遊戲引擎 Production Intelligence：遊戲引擎 / 引擎端美術內容，共 1 項可驗證情報。" name="description"/>
+  <meta content="2026-12-03 遊戲引擎 Production Intelligence：遊戲引擎 / 引擎端美術內容，共 4 項可驗證情報。" name="description"/>
   <link href="../../styles.css?v=20261203-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
   <link href="../../shared-components.css?v=20261203-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
   <link href="../../category.css?v=20261203-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
@@ -112,6 +112,171 @@
      </div>
     </details>
     <a class="source" href="https://3dnchu.com/archives/wcw-snapjump" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="80-level-breakdown-stylized-high-speed-car-chase-with-yma-painterly-c068b5a93ac74489" data-intel-role="card" id="intel-80-level-breakdown-stylized-high-speed-car-chase-with-yma-painterly-c068b5a93ac74489">
+    <div class="category-meta">
+     #03 · shader
+    </div>
+    <h2>
+     油畫風追車短片：用獨立 AOV 分開控制車體拖影與背景抹痕
+    </h2>
+    <p class="summary">
+     Theodore Daley 拆解以《Bullitt》為靈感的 15 秒追車動畫：以 Cinema 4D、Octane 與 YMA Painterly 建立筆觸，再於 After Effects 分開合成前景車體與背景的速度效果。
+    </p>
+    <figure class="case-preview" data-intel-id="80-level-breakdown-stylized-high-speed-car-chase-with-yma-painterly-c068b5a93ac74489" data-intel-role="visual" data-visual-id="80-level-breakdown-stylized-high-speed-car-chase-with-yma-painterly-c068b5a93ac74489">
+     <a href="https://80.lv/articles/breakdown-stylized-high-speed-car-chase-with-yma-painterly-shaders" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-03/80-level-breakdown-stylized-high-speed-car-chase-with-yma-painterly-c068b5a93ac74489.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Shader</b> ★★★★★</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-full" data-analysis-level="FULL">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body">
+      <h4>
+       讓 UV 方向配合筆觸
+      </h4>
+      <p>
+       作者沿車身線條投射 UV，輪胎則展成可平鋪的矩形；建築維持一致的 UV 尺度，再用 Cinema 4D Cloner 放置帶透明筆刷的面片，讓材質筆觸與輪廓一起形成繪畫感。
+      </p>
+      <h4>
+       把兩種速度效果分開製作
+      </h4>
+      <p>
+       車體以低面數外殼頂點產生 Tracer 軌跡，加入細長筆刷面片後輸出 StreakAOV；背景則使用跟隨攝影機的網格與變形雜訊，兩者在 After Effects 分別驅動位移與模糊。
+      </p>
+      <h4>
+       原生動態模糊不適合這次美術方向
+      </h4>
+      <p>
+       作者實測原生線性動態模糊後，認為清晰筆觸變成難以閱讀的灰霧，因此改用分層拖影。這是針對油畫風短片的取捨；15 秒製作也刻意避免投入無法服務構圖與節奏的微小模型細節。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://80.lv/articles/breakdown-stylized-high-speed-car-chase-with-yma-painterly-shaders" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="godot-official-godot-apple-vision-pro-236c4759a856d7c8" data-intel-role="card" id="intel-godot-official-godot-apple-vision-pro-236c4759a856d7c8">
+    <div class="category-meta">
+     #15 · tools
+    </div>
+    <h2>
+     Godot 4.8 支援 Apple Vision Pro，提供原生 XR 與 RealityKit 路線
+    </h2>
+    <p class="summary">
+     Godot 官方介紹從 4.8 起在 Apple Vision Pro 執行 XR 專案的方式，包含 Mobile renderer 的沉浸式應用，以及透過 GodotRealityKit 呈現立體視窗，兩條路線仍使用 Godot 引擎。
+    </p>
+    <figure class="case-preview" data-intel-id="godot-official-godot-apple-vision-pro-236c4759a856d7c8" data-intel-role="visual" data-visual-id="godot-official-godot-apple-vision-pro-236c4759a856d7c8">
+     <a href="https://godotengine.org/article/godot-apple-vision-pro" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-03/godot-official-godot-apple-vision-pro-236c4759a856d7c8.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">引擎工具</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       沉浸式與立體視窗採不同入口
+      </h4>
+      <p>
+       官方指出 Godot XR 專案可用 Mobile renderer 在 visionOS 以全沉浸、混合或漸進模式運作；若要讓遊戲以立體視窗與其他應用並存，則使用 GodotRealityKit 插件。
+      </p>
+      <h4>
+       已有專案與音訊整合可供對照
+      </h4>
+      <p>
+       文章提供改為 GodotRealityKit 的 DOGWALK 專案，並介紹 PHASE 插件提供 visionOS 及其他 Apple 平台的空間音訊。這些連結可作為現有 Godot 遊戲移植時的官方起點。
+      </p>
+      <h4>
+       選擇路線時須區分渲染與輸入條件
+      </h4>
+      <p>
+       Godot 自身的 visionOS 渲染已含在 4.8，不需額外插件；立體視窗路線另用 GodotRealityKit。原文把手部追蹤限定在 ImmersiveSpace，也另列視線加捏合、VR2 Sense 與藍牙手把輸入，不能視為所有模式都使用相同操作。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://godotengine.org/article/godot-apple-vision-pro" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="3dnchu-s-a-m-solo-animation-mode-ue5-b48fa767ab4e3b16" data-intel-role="card" id="intel-3dnchu-s-a-m-solo-animation-mode-ue5-b48fa767ab4e3b16">
+    <div class="category-meta">
+     #22 · unreal
+    </div>
+    <h2>
+     S.A.M 為 UE 動畫製作提供隔離視圖，保留 Sequencer 工作流程
+    </h2>
+    <p class="summary">
+     這篇 2026 年 7 月 19 日的工具介紹說明 S.A.M（Solo Animation Mode）：UE 5.7／5.8 的免費 Editor Utility Widget，可隔離角色與 Actor、調整工作照明與剪影顯示，協助動畫師在複雜場景中檢查動作。
+    </p>
+    <figure class="case-preview" data-intel-id="3dnchu-s-a-m-solo-animation-mode-ue5-b48fa767ab4e3b16" data-intel-role="visual" data-visual-id="3dnchu-s-a-m-solo-animation-mode-ue5-b48fa767ab4e3b16">
+     <a href="https://3dnchu.com/archives/s-a-m-solo-animation-mode-ue5" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-03/3dnchu-s-a-m-solo-animation-mode-ue5-b48fa767ab4e3b16.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Unreal</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       隔離角色而保留時間軸流程
+      </h4>
+      <p>
+       S.A.M 可一鍵隔離選取的角色或 Actor，也能依 Actor Tag 對整組物件進行隔離。來源說明它維持 Sequencer 工作流程，並支援 Skeletal Mesh、Static Mesh、Animation Actor 與 Spawnable Actor 等不同物件類型。
+      </p>
+      <h4>
+       用獨立照明與剪影檢查動作
+      </h4>
+      <p>
+       工具會建立臨時相機、燈光與環境，並提供跟隨相機的方向光；Keep Lights 則可保留原場景燈光。動畫師也能切換剪影模式、更改背景與剪影顏色，或隱藏 Sprite 與相機圖示，減少檢視畫面中的干擾。
+      </p>
+      <h4>
+       確認引擎版本與還原操作
+      </h4>
+      <p>
+       來源列出的相容版本為 UE 5.7／5.8，安裝方式是把工具資料夾複製到專案。結束隔離時，Restore 會移除臨時產生的 Actor 並還原場景；Blueprint 結構可供擴充。文中未提供其他引擎版本的測試結果。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://3dnchu.com/archives/s-a-m-solo-animation-mode-ue5" rel="noopener noreferrer" target="_blank">
      來源 ↗
     </a>
    </article>
