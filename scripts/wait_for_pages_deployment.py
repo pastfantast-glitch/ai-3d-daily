@@ -53,18 +53,22 @@ def github_json(repository: str, path: str, timeout: int) -> dict:
 
 def latest_pages_run(repository: str, publish_sha: str, workflow_name: str, timeout: int):
     query = urlencode({"head_sha": publish_sha, "per_page": 100})
-    data = github_json(repository, f"/actions/runs?{query}", timeout)
-    runs = data.get("workflow_runs")
-    if not isinstance(runs, list):
-        raise ValueError("malformed workflow_runs response")
-    matches = [
-        run for run in runs
-        if str(run.get("head_sha", "")).strip() == publish_sha
-        and str(run.get("name", "")).strip() == workflow_name
-    ]
-    if not matches:
-        return None
-    return max(matches, key=lambda run: (int(run.get("id", 0) or 0), int(run.get("run_attempt", 1) or 1)))
+    # Dynamic Pages runs may be absent from the filtered search while visible
+    # in the repository run list. Bound the fallback and still require an exact
+    # publish SHA and workflow name; another deployment is never sufficient.
+    for path in (f"/actions/runs?{query}", "/actions/runs?per_page=100"):
+        data = github_json(repository, path, timeout)
+        runs = data.get("workflow_runs")
+        if not isinstance(runs, list):
+            raise ValueError("malformed workflow_runs response")
+        matches = [
+            run for run in runs
+            if str(run.get("head_sha", "")).strip() == publish_sha
+            and str(run.get("name", "")).strip() == workflow_name
+        ]
+        if matches:
+            return max(matches, key=lambda run: (int(run.get("id", 0) or 0), int(run.get("run_attempt", 1) or 1)))
+    return None
 
 
 def main() -> int:
