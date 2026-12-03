@@ -1349,6 +1349,13 @@ def main() -> int:
     hybrid = effective_hybrid(load_hybrid_config(), settings)
     report_date = current_date(runtime)
     replace_done = "--replace-done" in set(sys.argv[2:])
+    append_done = "--append-done" in set(sys.argv[2:])
+    if append_done and not replace_done:
+        raise SystemExit('Append requires the controlled policy-republish route')
+    append_base = append_manifest = None
+    if append_done:
+        from edition_append import load_base
+        append_base, append_manifest = load_base(ROOT, report_date)
 
     done = ROOT / "data" / "publish" / f"{report_date}.done.json"
     done_verified = done.exists() and str(load_json(done).get("state", "")).upper() == "DONE"
@@ -1361,6 +1368,8 @@ def main() -> int:
         print(f"COLLECTOR POLICY RECOLLECT: replacing {report_date} canonical/private artifacts; DONE/public surfaces remain untouched until canonical republish")
         override_path = EDITORIAL_OVERRIDE_DIR / f"{report_date}.json"
         if override_path.exists():
+            if append_done:
+                raise SystemExit('Append cannot be combined with an editorial repair override')
             return run_editorial_repair(report_date, runtime, override_path)
 
     preference_weights, personal = load_owner_preferences(personal_cfg)
@@ -1430,6 +1439,9 @@ def main() -> int:
     backlog_checked = 0
     from editorial_reserve import reserve_seeds
     seeds = reserve_seeds(ROOT, report_date, (hybrid.get('discovery_source_pool') or {}).get('sources') or [])
+    if append_base:
+        from edition_append import retained_seeds
+        seeds = retained_seeds(append_base, list(source_map.values())) + seeds
     prior_reserve = retained_entries((backlog.get('items') or []) + seeds, report_date, published_sources,
         int((hybrid.get('rolling_backlog') or {}).get('max_age_days', 180)))
     prior_reserve = list({entry['source_url']: entry for entry in prior_reserve}.values())[:int((hybrid.get('rolling_backlog') or {}).get('max_items', 240))]
@@ -1619,6 +1631,9 @@ def main() -> int:
     personal['ranking_adjusted_count'] = apply_candidate_personalization(survivors, preference_weights, personal_cfg)
     personal['semantic_expansion_candidates'] = sum(bool(x.get('from_semantic_expansion')) for x in discovered)
     survivors.sort(key=lambda x: (-x["ranking_score"], x["source_url"]))
+    if append_base:
+        from edition_append import recheck_retained
+        recheck_retained(survivors, append_base, ROOT)
     survivors, editorial_rejections = readable_candidates(survivors, report_date)
     if focused_mode:
         routed = []
@@ -1639,6 +1654,9 @@ def main() -> int:
             "editorial_errors": errors,
         })
     maximum = int(intel["collection"]["daily_max_items"])
+    if append_base:
+        from edition_append import pin_retained
+        survivors = pin_retained(survivors, append_base, maximum)
     from topic_contract import select_topics
     selected_items, topic_selected, overflow = select_topics(survivors, settings, maximum)
 
@@ -1762,6 +1780,9 @@ def main() -> int:
 
     topic_items = canonical_items[len(selected_items):]
     canonical_items = canonical_items[:len(selected_items)]
+    if append_base:
+        from edition_append import preserve_copy
+        preserve_copy(canonical_items + topic_items, append_base)
     for item in topic_items:
         item['homepage_tier'] = 'category_only'
     from normalize_registry_identity import assign_homepage_tiers, load_depth_config
@@ -1834,6 +1855,7 @@ def main() -> int:
         "admission_policy_effective_date": intel["admission_policy_effective_date"],
         "collector_runtime": TRACKING_SOURCE,
         "policy_recollect": replace_done,
+        **({'append_edition': append_manifest} if append_manifest else {}),
         "discovery_windows": list(intel["collection"]["discovery_windows"]),
         "analysis_level_counts": {
             "FULL": sum(i["analysis_level"] == "FULL" for i in canonical_items),
@@ -1881,6 +1903,11 @@ def main() -> int:
     }
 
     max_backlog = int((hybrid.get("rolling_backlog") or {}).get("max_items", 240))
+    if append_base:
+        from edition_append import append_errors
+        errors = append_errors(daily, append_base)
+        if errors:
+            raise SystemExit('; '.join(errors))
     backlog_items = reserve_output(overflow, retry_reserve, prior_reserve, report_date, max_backlog, held=held_reserve_urls)
     backlog_out = {
         "schema_version": 1,

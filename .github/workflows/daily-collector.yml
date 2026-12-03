@@ -259,9 +259,12 @@ jobs:
         env:
           DATE: ${{ steps.preflight.outputs.date }}
           COLLECTOR_REVIEW_PACKET: ${{ runner.temp }}/collector-review.json
+          APPEND_EDITION: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[append-edition]') }}
         run: |
           if [ "${{ steps.preflight.outputs.policy_recollect }}" = "true" ]; then
-            python scripts/run_daily_collector.py "$DATE" --replace-done
+            args=(--replace-done)
+            if [ "$APPEND_EDITION" = "true" ]; then args+=(--append-done); fi
+            python scripts/run_daily_collector.py "$DATE" "${args[@]}"
           else
             python scripts/run_daily_collector.py "$DATE"
           fi

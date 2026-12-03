@@ -28,6 +28,7 @@ def focused_fixture(root, date):
         item=next(i for i in data['items'] if 'blender.org/' in i['source_url'])
         item['navigation_category_ids']=['track-blender']
     data['items']=[item]; data['topic_items']=[]
+    data['metadata'].pop('append_edition', None)  # Synthetic subset is not an append.
     data['metadata']['collection_settings']=settings
     probe=data['metadata']['discovery_coverage']['registered_source_probe']
     plan=registered_source_probe_plan(date,effective_hybrid(load_hybrid_config(),settings))
