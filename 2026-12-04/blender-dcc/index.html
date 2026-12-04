@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Blender / DCC｜2026-12-04｜AI 3D Daily
+  </title>
+  <meta content="2026-12-04 Blender / DCC Production Intelligence：Blender / DCC 工具與工作流 / Blender Tips，共 9 項可驗證情報。" name="description"/>
+  <link href="../../styles.css?v=20261204-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../shared-components.css?v=20261204-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../category.css?v=20261204-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+ </head>
+ <body class="category-page" data-category="blender-dcc" data-report-date="2026-12-04">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../../2026-12-03/blender-dcc/">
+       ←
+      </a>
+      <span>
+       2026-12-04
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link" href="../#top">
+     TOP5
+    </a>
+    <a class="global-category-link" data-category="ai-generation" href="../ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link" data-category="3d-production" href="../3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="../3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link" data-category="engine-art" href="../engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link" data-category="emerging-case" href="../emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link is-active" data-category="blender-dcc" href="../blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page category-main">
+   <article class="category-card" data-intel-id="blender-official-46547-815c15fe6bb6f65a" data-intel-role="card" id="intel-blender-official-46547-815c15fe6bb6f65a">
+    <div class="category-meta">
+     #07 · blender
+    </div>
+    <h2>
+     Blender 核心會議：Linux 記憶體配置器改回 jemalloc
+    </h2>
+    <p class="summary">
+     Blender 十二月三日核心會議記錄，指出 Linux 記憶體配置器由 TBB proxy 改回 jemalloc，並持續整理記憶體與底層 API。紀錄提到重負載測試優勢，但未列出可量化的加速比例。
+    </p>
+    <figure class="case-preview" data-intel-id="blender-official-46547-815c15fe6bb6f65a" data-intel-role="visual" data-visual-id="blender-official-46547-815c15fe6bb6f65a">
+     <a href="https://forum.blender.org/t/2026-12-03-core-module-meeting/46547" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-04/blender-official-46547-815c15fe6bb6f65a.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       Linux 配置器更動
+      </h4>
+      <p>
+       核心團隊將 Linux 記憶體配置器從 TBB proxy 切回 jemalloc。會議也提到曾考慮系統配置器，而 macOS 已使用系統配置器；不同平台並非採用完全相同的方案。
+      </p>
+      <h4>
+       底層維護方向
+      </h4>
+      <p>
+       團隊繼續移除未定型的記憶體配置 API，整理依賴圖標記與低階執行緒 API，並處理 RNA 列舉存取及剩餘 GHash／GSet 使用。這些屬核心程式維護。
+      </p>
+      <h4>
+       效能說明的限度
+      </h4>
+      <p>
+       紀錄稱 jemalloc 在基準測試、尤其重負載測試領先其他選項，但未提供測試數字或完整場景配置。因此不能把這次變更解讀成任何作品都會有固定加速。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://forum.blender.org/t/2026-12-03-core-module-meeting/46547" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="blendernation-collada-dae-import-and-export-for-blender-5-with-beam-aabf4ce8879171d7" data-intel-role="card" id="intel-blendernation-collada-dae-import-and-export-for-blender-5-with-beam-aabf4ce8879171d7">
+    <div class="category-meta">
+     #08 · blender
+    </div>
+    <h2>
+     免費 Collada 擴充補回 Blender 5 的 DAE 交換
+    </h2>
+    <p class="summary">
+     Collada Import/Export 以 Python 移植 Blender 4.5.1 的交換功能，補回 Blender 5 移除的 DAE 匯入匯出。它也支援 BeamNG.drive 車輛資料，但依 jbeam 放置輪子與道具仍是後續計畫。
+    </p>
+    <figure class="case-preview" data-intel-id="blendernation-collada-dae-import-and-export-for-blender-5-with-beam-aabf4ce8879171d7" data-intel-role="visual" data-visual-id="blendernation-collada-dae-import-and-export-for-blender-5-with-beam-aabf4ce8879171d7">
+     <a href="https://www.blendernation.com/2026/12/03/collada-dae-import-and-export-for-blender-5-with-beamng-drive-vehicle-support" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-04/blendernation-collada-dae-import-and-export-for-blender-5-with-beam-aabf4ce8879171d7.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       舊格式交換延續
+      </h4>
+      <p>
+       擴充保留原有運算子及選項，涵蓋網格法線、UV、頂點色、骨架蒙皮、形狀鍵與動畫，也處理壓縮封裝。其定位是恢復舊工作流的格式交換能力。
+      </p>
+      <h4>
+       車輛資產匯入
+      </h4>
+      <p>
+       BeamNG.drive 使用者可從遊戲 ZIP 選擇車輛設定，只匯入該設定使用的零件，並帶入原廠塗裝、分層材質、玻璃及燈光材質；另提供 CDAE 格式讀寫。
+      </p>
+      <h4>
+       測試與尚缺功能
+      </h4>
+      <p>
+       來源稱 CDAE 讀取器已測試遊戲隨附的 6,319 個檔案，但從 jbeam 資料自動放置輪子與道具仍待後續版本。擴充採 GPL-3.0-or-later，提供跨平台純 Python 實作。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.blendernation.com/2026/12/03/collada-dae-import-and-export-for-blender-5-with-beamng-drive-vehicle-support" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="blendernation-ef-tools-21-free-browser-based-tools-for-blender-arti-b0dad4e33cad8026" data-intel-role="card" id="intel-blendernation-ef-tools-21-free-browser-based-tools-for-blender-arti-b0dad4e33cad8026">
+    <div class="category-meta">
+     #09 · blender
+    </div>
+    <h2>
+     EF Tools 提供瀏覽器內資產檢查、貼圖與作品拆解工具
+    </h2>
+    <p class="summary">
+     EF Tools 集合 21 款瀏覽器工具，可處理模型最佳化、PBR 貼圖、Trim Sheet 與作品拆解。來源表示不用帳號、不安裝、檔案不上傳，並允許個人與商業工作使用。
+    </p>
+    <figure class="case-preview" data-intel-id="blendernation-ef-tools-21-free-browser-based-tools-for-blender-arti-b0dad4e33cad8026" data-intel-role="visual" data-visual-id="blendernation-ef-tools-21-free-browser-based-tools-for-blender-arti-b0dad4e33cad8026">
+     <a href="https://www.blendernation.com/2026/11/29/ef-tools-21-free-browser-based-tools-for-blender-artists" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-04/blendernation-ef-tools-21-free-browser-based-tools-for-blender-arti-b0dad4e33cad8026.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       模型與貼圖處理
+      </h4>
+      <p>
+       模型最佳化工具結合減面、Draco／Meshopt 壓縮及 WebP 貼圖；程序貼圖工具輸出 PBR 組合與 OpenGL 法線。Trim Sheet 工具另輸出條帶 UV 範圍及多種貼圖通道。
+      </p>
+      <h4>
+       資產檢查與交付展示
+      </h4>
+      <p>
+       Model Inspector 顯示非流形邊、反轉法線、UV 重疊與拉伸，並報告貼圖密度及尺寸。Breakdown Sheet 則把單一模型整理成線框、法線、AO、UV 與貼圖等作品展示。
+      </p>
+      <h4>
+       執行方式與效能未知
+      </h4>
+      <p>
+       文章說明工具完全在瀏覽器執行、檔案不上傳，且可免費商用；但沒有提供大型資產的容量或速度測試，因此不能把此介紹視為大型製作資料的效能保證。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.blendernation.com/2026/11/29/ef-tools-21-free-browser-based-tools-for-blender-artists" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cg-channel-otoy-releases-octanerender-2027-1-2-a58e0bbf90e64266" data-intel-role="card" id="intel-cg-channel-otoy-releases-octanerender-2027-1-2-a58e0bbf90e64266">
+    <div class="category-meta">
+     #10 · other-dcc
+    </div>
+    <h2>
+     OctaneRender 2027.1 更新互動渲染、材質與場景交換
+    </h2>
+    <p class="summary">
+     OctaneRender 2027.1 加入神經渲染、波動光學材質及 SDF 轉網格，並擴充 USD／MaterialX 流程。部分原定功能延後，動畫素描渲染與場景轉 Gaussian Splats 不能視為本版已交付。
+    </p>
+    <figure class="case-preview" data-intel-id="cg-channel-otoy-releases-octanerender-2027-1-2-a58e0bbf90e64266" data-intel-role="visual" data-visual-id="cg-channel-otoy-releases-octanerender-2027-1-2-a58e0bbf90e64266">
+     <a href="https://www.cgchannel.com/2026/11/otoy-releases-octanerender-2027-1-2" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE CARD preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-04/cg-channel-otoy-releases-octanerender-2027-1-2-a58e0bbf90e64266.svg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE CARD
+      </span>
+      · Generated source card · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">其他 DCC</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-full" data-analysis-level="FULL">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body">
+      <h4>
+       互動渲染與材質
+      </h4>
+      <p>
+       神經渲染建立在既有神經輻射快取上，目標是以較少採樣降低互動視窗雜訊；接近無雜訊的效果是 Otoy 的描述。新的波動光學材質則處理繞射、薄膜干涉與虹彩等微觀表面效果。
+      </p>
+      <h4>
+       資產與場景交換
+      </h4>
+      <p>
+       SDF 可烘焙為多邊形代理網格，供散布或物理模擬使用；USD 現在可匯出幾何，獨立版的 Stage 編輯器可選擇變體與圖層。MaterialX 也增加自訂分層材質節點，擴展場景整合方式。
+      </p>
+      <h4>
+       交付範圍與資源代價
+      </h4>
+      <p>
+       USD Preview Surface 目前只有有限支援，環境可見性快取降低雜訊時會增加顯示記憶體用量。原定的動畫素描渲染、局部 PBR 材質生成及場景輸出為 splats 延至後續版本，不列入現成功能。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.cgchannel.com/2026/11/otoy-releases-octanerender-2027-1-2" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cg-channel-chaos-releases-v-ray-7-5-for-blender-3e8b4fc1e44d3f2b" data-intel-role="card" id="intel-cg-channel-chaos-releases-v-ray-7-5-for-blender-3e8b4fc1e44d3f2b">
+    <div class="category-meta">
+     #11 · blender
+    </div>
+    <h2>
+     V-Ray 7.5 for Blender 補入 Enmesh、夜空與圓柱燈
+    </h2>
+    <p class="summary">
+     V-Ray 7.5 for Blender 加入 Enmesh 表面幾何重複、程序夜空及圓柱區域燈，並增加 Gaussian Splats 渲染設定。報導也提醒免費社群版有功能與解析度限制，重新打光能力尚未獲確認。
+    </p>
+    <figure class="case-preview" data-intel-id="cg-channel-chaos-releases-v-ray-7-5-for-blender-3e8b4fc1e44d3f2b" data-intel-role="visual" data-visual-id="cg-channel-chaos-releases-v-ray-7-5-for-blender-3e8b4fc1e44d3f2b">
+     <a href="https://www.cgchannel.com/2026/12/chaos-releases-v-ray-7-5-for-blender" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-04/cg-channel-chaos-releases-v-ray-7-5-for-blender-3e8b4fc1e44d3f2b.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-full" data-analysis-level="FULL">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body">
+      <h4>
+       表面與燈光生成
+      </h4>
+      <p>
+       Enmesh 在渲染時沿網格表面生成重複幾何，可用於鎖子甲或網狀表面；夜空系統依地點、日期與時間生成天空，也可手動調整月亮和星光。圓柱燈則模擬霓虹管一類光源。
+      </p>
+      <h4>
+       直接在 Blender 工作
+      </h4>
+      <p>
+       新版整合方式讓 V-Ray 直接在 Blender 三維視窗互動渲染，而非舊版先匯出至獨立渲染器。此版另有 splats 設定；Chaos Scatter 則是先前九月小更新已加入，並非這次才首次提供。
+      </p>
+      <h4>
+       體積支援與未確認能力
+      </h4>
+      <p>
+       來源對 Blender 5.3 體積支援是否特指體積網格節點使用推測語氣，不能當作已確認細節。報導亦未確認 splats 重新打光已加入；免費社群版仍有解析度與功能限制。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.cgchannel.com/2026/12/chaos-releases-v-ray-7-5-for-blender" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="80-level-this-gpu-powered-water-solver-comes-to-houdini-70ee1f288154eb76" data-intel-role="card" id="intel-80-level-this-gpu-powered-water-solver-comes-to-houdini-70ee1f288154eb76">
+    <div class="category-meta">
+     #16 · houdini
+    </div>
+    <h2>
+     HydroFX 2.0 加入稀疏求解器與 Houdini 單節點整合
+    </h2>
+    <p class="summary">
+     HydroFX 2.0 以稀疏求解器只計算有水的區域，並把 GPU 流體模擬與網格生成帶入 Houdini 的單一 SOP 節點。來源列出 Linux／Windows 支援與多種輸出格式，速度提升仍屬產品方宣稱。
+    </p>
+    <figure class="case-preview" data-intel-id="80-level-this-gpu-powered-water-solver-comes-to-houdini-70ee1f288154eb76" data-intel-role="visual" data-visual-id="80-level-this-gpu-powered-water-solver-comes-to-houdini-70ee1f288154eb76">
+     <a href="https://80.lv/articles/this-gpu-powered-water-solver-comes-to-houdini" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-04/80-level-this-gpu-powered-water-solver-comes-to-houdini-70ee1f288154eb76.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Houdini</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-full" data-analysis-level="FULL">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body">
+      <h4>
+       稀疏模擬與節點整合
+      </h4>
+      <p>
+       新版稀疏求解器只計算水存在的區域，來源稱同時減少顯示記憶體需求並提供確定性結果。Houdini 外掛以單一 SOP 節點整合相同求解器及 GPU 網格生成，支援 20.5、21 和 22。
+      </p>
+      <h4>
+       幾何交換與輸出
+      </h4>
+      <p>
+       可用 Alembic 或 OBJ 匯入幾何作為發射器、碰撞物或力場，再將粒子、網格及體積以 Alembic、USD、PRT 或 OpenVDB 等格式輸出；也可製作模擬預覽影片，銜接不同後製階段。
+      </p>
+      <h4>
+       速度與授權條件
+      </h4>
+      <p>
+       來源轉述相較 1.5 最高兩倍、相較 1.0 最高四倍的速度，沒有把它當作所有場景的保證。既有有效授權可免費更新；年授權到期後可保留該版本的使用權，並非保證持續取得未來版本。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://80.lv/articles/this-gpu-powered-water-solver-comes-to-houdini" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cgworld-jp-202612-cgw338-tr16-e58683ccdcd98d38" data-intel-role="card" id="intel-cgworld-jp-202612-cgw338-tr16-e58683ccdcd98d38">
+    <div class="category-meta">
+     #17 · other-dcc
+    </div>
+    <h2>
+     V-Ray 實作拆解：Proxy、TX 貼圖與跨軟體場景交換
+    </h2>
+    <p class="summary">
+     CGWORLD 將 2026 年十月號教學重新編輯上網，說明 V-Ray Proxy 分割、TX 貼圖與 vrscene 交換。文章另示範海面與環境霧；這是既有工具的製作教學，不是十二月才推出的功能。
+    </p>
+    <figure class="case-preview" data-intel-id="cgworld-jp-202612-cgw338-tr16-e58683ccdcd98d38" data-intel-role="visual" data-visual-id="cgworld-jp-202612-cgw338-tr16-e58683ccdcd98d38">
+     <a href="https://cgworld.jp/regular/202612-cgw338-tr16.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-04/cgworld-jp-202612-cgw338-tr16-e58683ccdcd98d38.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">其他 DCC</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-full" data-analysis-level="FULL">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body">
+      <h4>
+       依模型用途設定 Proxy
+      </h4>
+      <p>
+       大型且不需大量複製的地形，可關閉實例最佳化，讓 Proxy 切成多個體素；樹木等大量實例則開啟，整體寫成單一體素。搭配桶式渲染，只載入該區域所需資料，以控制記憶體負擔。
+      </p>
+      <h4>
+       貼圖與場景交換
+      </h4>
+      <p>
+       TX 將分塊資料及不同解析度層級保存在同一檔案，依桶區與相機距離取用。vrscene 則保存幾何、材質、燈光、相機與渲染設定，文中示範把 3ds Max 場景帶進 Blender、Maya 或 Houdini。
+      </p>
+      <h4>
+       編輯與授權的注意點
+      </h4>
+      <p>
+       TX 改副檔名可用 Photoshop 開啟，但覆寫會失去分塊及多解析度資料。Vantage 即時視窗示範另需 Vantage 或 V-Ray Collection 授權；因此格式編輯與即時預覽各有不能忽略的條件。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://cgworld.jp/regular/202612-cgw338-tr16.html" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="blendernation-free-dlss-5-linker-in-blender-viewport-70d0915455b7f8b8" data-intel-role="card" id="intel-blendernation-free-dlss-5-linker-in-blender-viewport-70d0915455b7f8b8">
+    <div class="category-meta">
+     #19 · blender
+    </div>
+    <h2>
+     DLSS 5 Linker 將神經渲染結果帶進 Blender 視窗
+    </h2>
+    <p class="summary">
+     BlenderNation 介紹 DLSS 5 Linker，可在 Blender 視窗及合成器混合原始影像與神經渲染結果。來源建議用 Eevee 預覽，Cycles 支援仍屬實驗；免費版影片輸出限四秒。
+    </p>
+    <figure class="case-preview" data-intel-id="blendernation-free-dlss-5-linker-in-blender-viewport-70d0915455b7f8b8" data-intel-role="visual" data-visual-id="blendernation-free-dlss-5-linker-in-blender-viewport-70d0915455b7f8b8">
+     <a href="https://www.blendernation.com/2026/12/01/free-dlss-5-linker-in-blender-viewport" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-04/blendernation-free-dlss-5-linker-in-blender-viewport-70d0915455b7f8b8.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       視窗與合成器控制
+      </h4>
+      <p>
+       外掛在側欄提供混合量、處理次數與視窗解析度設定，預設混合量為百分之八十、兩次處理。最終輸出則由合成器節點承接設定，配合單張及動畫渲染命令。
+      </p>
+      <h4>
+       維持原始燈光的調整
+      </h4>
+      <p>
+       混合設定可保留較多原場景燈光及陰影，再結合 DLSS 5 的處理結果。推論上，這適合比較處理前後的視覺差異，但文章並未證明角色或材質外觀在所有鏡頭都一致。
+      </p>
+      <h4>
+       硬體與免費版限制
+      </h4>
+      <p>
+       來源列出 Windows、Blender 5.2 與相容 NVIDIA GPU，並指出效果及解析度受顯卡與顯示記憶體影響。Cycles 視窗仍為實驗支援；免費版 MP4 匯出限四秒，付費版才提供無此時長限制及影像序列。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.blendernation.com/2026/12/01/free-dlss-5-linker-in-blender-viewport" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="blendernation-the-tzusoo-way-blender-org-user-story-on-creatures-th-4c8b71cb8dc65608" data-intel-role="card" id="intel-blendernation-the-tzusoo-way-blender-org-user-story-on-creatures-th-4c8b71cb8dc65608">
+    <div class="category-meta">
+     #20 · blender
+    </div>
+    <h2>
+     TZUSOO 以 Blender 角色連接數位創作與苔蘚雕塑
+    </h2>
+    <p class="summary">
+     BlenderNation 整理 TZUSOO 的創作訪談：Agarmon 角色先在 Blender 誕生，再與苔蘚專家合作成為活體雕塑，並返回數位世界。工作室以小團隊製作，使用 Kitsu 並參考 Blender Studio 內容。
+    </p>
+    <figure class="case-preview" data-intel-id="blendernation-the-tzusoo-way-blender-org-user-story-on-creatures-th-4c8b71cb8dc65608" data-intel-role="visual" data-visual-id="blendernation-the-tzusoo-way-blender-org-user-story-on-creatures-th-4c8b71cb8dc65608">
+     <a href="https://www.blendernation.com/2026/12/01/the-tzusoo-way-blender-org-user-story-on-creatures-that-become-living-sculptures" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-04/blendernation-the-tzusoo-way-blender-org-user-story-on-creatures-th-4c8b71cb8dc65608.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       數位與實體往返
+      </h4>
+      <p>
+       藝術家自二〇一八年持續創作數位生物，後與 Independent Garden 合作製作活體苔蘚雕塑，再把擴展後的世界觀帶回 Blender。這是跨媒材創作案例，而非單向輸出模型。
+      </p>
+      <h4>
+       小團隊製作方式
+      </h4>
+      <p>
+       《The Eight Spirits of Flesh—GAN &amp; TAE》的 Blender 流程由藝術家與工作室兩位夥伴合作完成，團隊使用 Kitsu 並參考 Blender Studio 影片；連展覽草圖也以 Blender 製作。
+      </p>
+      <h4>
+       訪談能支持的範圍
+      </h4>
+      <p>
+       這篇內容聚焦藝術實踐、團隊與工具使用，完整訪談另談藝術教育及機構。現有正文沒有列出苔蘚培育或雕塑製造參數，不宜把創作故事包裝成可直接複製的製造教學。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.blendernation.com/2026/12/01/the-tzusoo-way-blender-org-user-story-on-creatures-that-become-living-sculptures" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <nav aria-label="相鄰分類" class="category-bottom-nav">
+    <a href="../emerging-case/">
+     ← 新技術 / Case
+    </a>
+    <a href="../#top">
+     TOP5
+    </a>
+    <a href="../ai-generation/">
+     AI 生成 →
+    </a>
+   </nav>
+  </main>
+  <script defer="" src="../../archive-nav-state.js?v=20261204-r1-workspace-v18-focused-tracking">
+  </script>
+ </body>
+</html>
