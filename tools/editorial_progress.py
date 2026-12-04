@@ -228,21 +228,33 @@ def agenda(workdir, date, root=ROOT):
         try:
             state, _, _ = load(session)
             row = {'session': str(session), **summary(state), 'updated_at': state.get('updated_at'),
-                   'artifact_validity': 'must_check_official_api'}
+                   'artifact_validity': 'must_check_official_api',
+                   'review_file_authority': 'local_checkout_only_verify_current_main'}
+            scope_path = session/'scope.json'
+            if scope_path.exists():
+                scope = json.loads(scope_path.read_text(encoding='utf-8'))
+                ids = scope.get('ids')
+                if not isinstance(ids, list) or not ids or len(set(ids)) != len(ids) or any(i not in state['items'] for i in ids):
+                    raise ReviewError('invalid supplement scope; inspect original packet')
+                row['scope_counts'] = {k: sum(state['items'][i]['state'] == k for i in ids)
+                                       for k in ('pending', 'draft', 'approved', 'excluded')}
+            pending = row.get('scope_counts', row['counts'])['pending']
             same_run = [r for r in reviews if r['source_run_id'] == state['source_run_id']]
             if state['date'] != date:
                 action, priority = 'diagnose_old_date_only', 9
             elif state.get('blocked_reason'):
                 action, priority = 'resolve_recorded_blocker', 1
-            elif same_run:
-                supplement = len(same_run) == 1 and same_run[0].get('purpose') == 'reserve' and not same_run[0].get('supplements')
-                action, priority = ('check_single_reserve_supplement', 3) if supplement and row['counts']['pending'] else ('follow_merged_batch', 8)
             elif row['submission_url']:
                 action, priority = 'follow_existing_pr', 1
+            elif same_run:
+                supplement = len(same_run) == 1 and same_run[0].get('purpose') == 'reserve' and not same_run[0].get('supplements')
+                action, priority = ('check_single_reserve_supplement', 3) if supplement and pending else ('verify_existing_batch_on_main', 1)
             elif row['needs_submission']:
                 action, priority = 'submit_approved_subset_first', 0
             elif row['counts']['draft']:
                 action, priority = 'resume_second_source_pass', 2
+            elif row.get('scope_counts') and not pending:
+                action, priority = 'scope_complete_no_approved', 8
             else:
                 action, priority = 'resume_pending_review', 4
             row.update(action=action, priority=priority)

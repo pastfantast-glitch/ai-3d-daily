@@ -1,5 +1,7 @@
 ## 2026-12-04：接續優先與備稿規劃
 
+agenda 讀取的是本機 checkout，不能把出現的 review 檔直接宣稱為「已合併」。已有 submission URL 優先查同一 PR，再確認 current main；補交另外列 scope_counts，完整原 packet 中不在補交範圍的文章不算本批待處理。
+
 每日任務在原有 list 之外執行 `python tools/editorial_progress.py agenda --workdir <固定目錄> --date YYYY-MM-DD`。此唯讀計畫先列已核准未交接、既有 PR、待第二輪核對，再列尚未處理稿件；同時掃描 supplements。已合併 release 不可補交，原 reserve 只有一次補交例外。跨日僅診斷；本機檔案不證明 artifact 仍有效，仍先查官方 API、原 run、PR 與 current main。已有 DONE 不重開日報，接續核准未發布稿進備稿。
 
 規劃備稿 40 篇（20 篇／天的兩天緩衝），優先工具、教學及製作案例，不改現行發布門檻、每日 target 30、來源中立與唯一 Publisher。這是庫存目標，不是填充篇數的要求。新聞來源超過七日顯示時效提醒，不把新聞轉成教學；下一次 Collector 仍重新擷取並比對原 hash、日期、去重及品質，無法取用的稿不算本次可發布。
