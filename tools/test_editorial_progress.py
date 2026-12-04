@@ -23,6 +23,18 @@ class Tests(unittest.TestCase):
         state['submission_url'] = 'https://github.com/pastfantast-glitch/ai-3d-daily/pull/123'
         self.assertFalse(progress.summary(state)['needs_submission'])
 
+    def test_agenda_prioritizes_handoff_and_does_not_reopen_merged_release(self):
+        self.draft_then_approve()
+        row = progress.agenda(self.root, DATE, self.root)[0]
+        self.assertEqual(row['action'], 'submit_approved_subset_first')
+        self.assertEqual(row['artifact_validity'], 'must_check_official_api')
+        review_dir = self.root/'data/editorial-reviews'
+        review_dir.mkdir(parents=True)
+        data = progress.export_review(self.session, 'release')
+        (review_dir/f'{DATE}.json').write_text(json.dumps(data), encoding='utf-8')
+        self.assertEqual(progress.agenda(self.root, DATE, self.root)[0]['action'], 'follow_merged_batch')
+        self.assertEqual(progress.agenda(self.root, '2099-01-01', self.root)[0]['action'], 'diagnose_old_date_only')
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

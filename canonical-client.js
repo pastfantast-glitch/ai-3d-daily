@@ -1,3 +1,4 @@
+import {annotatePurpose} from './reader-content.mjs?v=20261204-supply1';
 import(new URL('./preference.js?v=20260915-cloudsync-r6',import.meta.url).href).catch(err=>console.warn('Preference feedback unavailable',err));
 
 const LEGACY_20260823_RULES=[
@@ -37,6 +38,7 @@ export function renderCanonicalAnalysis(card,record){
   const details=card.querySelector('details');
   const body=details?.querySelector('.detail-body');
   if(!record||!details||!body)return false;
+  annotatePurpose(card,record,reportDate());
   const level=String(record.analysis_level||'FULL').toUpperCase();
   details.dataset.analysisLevel=level;
   details.classList.add('canonical-analysis');

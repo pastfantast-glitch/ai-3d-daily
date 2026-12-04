@@ -217,6 +217,42 @@ def export_review(session, purpose):
     return data
 
 
+def agenda(workdir, date, root=ROOT):
+    """Read-only continuation plan. Remote artifact/PR checks remain mandatory."""
+    from editorial_review import read_review_file
+    reviews = [read_review_file(p) for p in (root/'data/editorial-reviews').glob('20*.json')]
+    result = []
+    sessions = list(workdir.glob('20*-*/progress.json')) + list((workdir/'supplements').glob('20*-*/progress.json'))
+    for checkpoint in sessions:
+        session = checkpoint.parent
+        try:
+            state, _, _ = load(session)
+            row = {'session': str(session), **summary(state), 'updated_at': state.get('updated_at'),
+                   'artifact_validity': 'must_check_official_api'}
+            same_run = [r for r in reviews if r['source_run_id'] == state['source_run_id']]
+            if state['date'] != date:
+                action, priority = 'diagnose_old_date_only', 9
+            elif state.get('blocked_reason'):
+                action, priority = 'resolve_recorded_blocker', 1
+            elif same_run:
+                supplement = len(same_run) == 1 and same_run[0].get('purpose') == 'reserve' and not same_run[0].get('supplements')
+                action, priority = ('check_single_reserve_supplement', 3) if supplement and row['counts']['pending'] else ('follow_merged_batch', 8)
+            elif row['submission_url']:
+                action, priority = 'follow_existing_pr', 1
+            elif row['needs_submission']:
+                action, priority = 'submit_approved_subset_first', 0
+            elif row['counts']['draft']:
+                action, priority = 'resume_second_source_pass', 2
+            else:
+                action, priority = 'resume_pending_review', 4
+            row.update(action=action, priority=priority)
+        except (OSError, ValueError, KeyError, TypeError):
+            row = {'session': str(session), 'action': 'checkpoint_unreadable', 'priority': 1,
+                   'next_step': 'Inspect original artifact and PR; do not overwrite the checkpoint'}
+        result.append(row)
+    return sorted(result, key=lambda r: (r['priority'], r.get('updated_at', ''), r['session']))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
@@ -226,6 +262,9 @@ def main():
     init.add_argument('--run-json', type=Path, required=True)
     listing = sub.add_parser('list')
     listing.add_argument('--workdir', type=Path, required=True)
+    planning = sub.add_parser('agenda')
+    planning.add_argument('--workdir', type=Path, required=True)
+    planning.add_argument('--date', required=True)
     status = sub.add_parser('status')
     status.add_argument('session', type=Path)
     status.add_argument('--require-handoff', action='store_true',
@@ -247,7 +286,9 @@ def main():
     export.add_argument('--purpose', choices=('release', 'reserve'), required=True)
     args = parser.parse_args()
     try:
-        if args.command == 'list':
+        if args.command == 'agenda':
+            result = agenda(args.workdir, args.date)
+        elif args.command == 'list':
             result = []
             for session in sorted(args.workdir.glob('20*-*')):
                 if not session.is_dir():

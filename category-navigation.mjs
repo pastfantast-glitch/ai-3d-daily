@@ -1,3 +1,4 @@
+import {annotatePurpose} from './reader-content.mjs?v=20261204-supply1';
 import {categories,categoryItems,visibleCategories,validateCategories} from './category-model.mjs?v=20261202-tracking2';
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 export async function prepareNavigation(nav,date){
@@ -24,7 +25,7 @@ export async function prepareNavigation(nav,date){
   const draw=()=>{list.replaceChildren();const query=search.value.trim().toLowerCase(),found=matches.filter(i=>[i.title,i.summary,i.subcategory].join(' ').toLowerCase().includes(query));
    for(const item of found.slice(0,limit)){let card=templates.get(item.id)?.cloneNode(true);
     if(!card){card=el('article',undefined,'home-card more-card');card.dataset.intelRole='card';card.dataset.intelId=item.id;card.dataset.libraryId=item.id;card.append(el('h2',item.title),el('p',item.summary,'summary'),el('p',`來源日期 ${item.source_published_at||'待核對'}`,'article-date'));const a=el('a','原始來源');a.href=item.source_url;a.target='_blank';a.rel='noopener noreferrer';card.append(a);const d=el('details'),s=el('summary','完整分析');d.append(s);for(const b of item.full_analysis||[])d.append(el('h4',b.label),el('p',b.text));card.append(d);}
-    card.hidden=false;card.removeAttribute('id');card.querySelector('.top-no')?.remove();card.classList.remove('top-item');card.classList.add('more-card');for(const d of card.querySelectorAll('details'))d.open=false;list.append(card);
+    annotatePurpose(card,item,date);card.hidden=false;card.removeAttribute('id');card.querySelector('.top-no')?.remove();card.classList.remove('top-item');card.classList.add('more-card');for(const d of card.querySelectorAll('details'))d.open=false;list.append(card);
    }
    empty.hidden=found.length>0;more.hidden=found.length<=limit;count.textContent=`顯示 ${Math.min(limit,found.length)}／${found.length} 篇`;
   };

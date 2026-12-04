@@ -1,3 +1,4 @@
+import {isReviewFile,reviewAgenda,reservePlan,sourcePerformance} from './supply-plan.mjs';
 import {urlKey,reserveInventory,recoveryAdvice,sourceMatch} from './supply.mjs';
 export const CONTROL_PATH='config/editorial-selection.json';
 const site='https://pastfantast-glitch.github.io/ai-3d-daily/';
@@ -44,7 +45,7 @@ export async function operations(github,publicRuns,now=new Date()){
  try{
   const directory=await github(`/contents/data/editorial-reviews?ref=${head}`);
   const cutoff=new Date(date+'T00:00:00Z');cutoff.setUTCDate(cutoff.getUTCDate()-180);
-  const paths=directory.filter(x=>x.type==='file'&&/^20\d{2}-\d{2}-\d{2}(?:-[1-9]\d*)?\.json$/.test(x.name)&&x.name.slice(0,10)<=date&&x.name.slice(0,10)>=cutoff.toISOString().slice(0,10)).map(x=>'data/editorial-reviews/'+x.name);
+  const paths=directory.filter(x=>x.type==='file'&&isReviewFile(x.name)&&x.name.slice(0,10)<=date&&x.name.slice(0,10)>=cutoff.toISOString().slice(0,10)).map(x=>'data/editorial-reviews/'+x.name);
   if(paths.length>500)throw Error('review_inventory_limit');
   for(let i=0;i<paths.length;i+=6)reviewFiles.push(...(await Promise.all(paths.slice(i,i+6).map(p=>file(p)))).map(x=>x.data).filter(Boolean));
  }catch(e){if(e.message!=='repository_404'){reviewComplete=false;issues.push('審稿備稿索引讀取不完整；庫存數量暫不可確認。');}}
@@ -66,15 +67,19 @@ export async function operations(github,publicRuns,now=new Date()){
  const activeCategories=(settings.navigation||[]).filter(c=>c.enabled);
  const focused=activeCategories.length>0&&activeCategories.every(c=>c.tracking);
  const target=focused?null:(settings.topics.find(x=>x.id==='ai-3d')?.target_items||30);
+ const agenda=reviewAgenda(queue,reviewFiles,date);queue.splice(0,queue.length,...agenda.rows);
+ const reserve_plan=reservePlan(reserve,{complete:reviewComplete,date});
  const reviewed=reviewFiles.filter(x=>x.date===date);
- const review_progress={date,source_run_id:usableMonitor?.source_run_id||reviewed[0]?.source_run_id||null,merged_approved:new Set(reviewed.flatMap(x=>Object.values(x.items||{}).filter(r=>r.review?.approved===true).map(r=>urlKey(r.source_url)))).size,awaiting:queue.filter(x=>x.state==='awaiting_review').length,local_progress:'unknown',note:'只列已合併核准與 Collector 紀錄；本機草稿及未合併 PR 進度未取得。'};
+ const review_progress={date,ready_to_resume:reviewComplete?agenda.ready:null,requires_refresh:agenda.refresh,first_blocker:reviewComplete?agenda.first_blocker:'審稿索引未完整取得',next_step:reviewComplete?agenda.next_step:'先恢復審稿索引讀取，不將缺項視為零。',last_collector_at:monitor?.observed_at||null,source_run_id:usableMonitor?.source_run_id||reviewed[0]?.source_run_id||null,merged_approved:new Set(reviewed.flatMap(x=>Object.values(x.items||{}).filter(r=>r.review?.approved===true).map(r=>urlKey(r.source_url)))).size,awaiting:queue.filter(x=>x.state==='awaiting_review').length,local_progress:'unknown',note:'只列已合併核准與 Collector 紀錄；本機草稿及未合併 PR 進度未取得。'};
  const diagnostic=(await file(`data/ops/handoff/${date}.json`)).data;
  const recovery=recoveryAdvice(state,runs,diagnostic);
  if(state==='HANDOFF_FAILED'&&diagnostic?.reason)issues.unshift(diagnostic.reason);
  const published_items=state==='DONE'?[...(canonical.items||[]),...(canonical.topic_items||[])].map(x=>({id:x.id,navigation_category_ids:x.navigation_category_ids,category:x.category,subcategory:x.subcategory,homepage_tier:x.homepage_tier,title:x.title,summary:x.summary,full_analysis:x.full_analysis,source_url:x.source_url,source_id:x.source_id,topic_ids:x.topic_ids,source_date:x.source_published_at||x.source_date||'',state:'published'})):[];
  const source_supply=settings.sources.map(s=>({source_id:s.id,name:s.name,...(usableMonitor?.sources?.[s.id]||{}),published:state==='DONE'?published_items.filter(x=>sourceMatch(x.source_url,settings.sources)?.id===s.id).length:null,reserve:reviewComplete?reserve.filter(x=>x.source_id===s.id&&x.state==='recheck_required').length:null}));
+ const source_performance=sourcePerformance(settings,monitor,reviewFiles,reserve,queue,state==='DONE'?published_items:null,date,reviewComplete);
  const supply=usableMonitor?.counts||canonical?.metadata?.content_supply||null;
  return{date,checked_at:now.toISOString(),head_sha:head,state,issues,latest_date:latest?.date||null,daily_url:state==='DONE'?receipt.daily_url:null,publish_commit:state==='DONE'?receipt.publish_commit_sha:null,counts:supply?{...supply,published:state==='DONE'?canonical.items.length:null}:null,
- queue,reserve,published_items,review_progress,recovery,source_supply,coverage:settings.sources.map(s=>({...s,...(monitor?.source_coverage?.[s.id]||monitor?.sources?.[s.id]||{status:'unknown'}),checked_on:monitor?.source_coverage?.[s.id]?.checked_on||((monitor?.sources?.[s.id]?.status&&monitor.sources[s.id].status!=='not-scheduled')?monitor.date:null)})),intake,intake_sha:intakeFile.sha,queue_overflow:monitor?.queue_overflow||0,reserve_complete:reviewComplete,focused_tracking:focused,reserve_target:focused?null:target*2,daily_target:target,reserve_count:eligible,reserve_days:focused||eligible===null?null:Math.round(eligible/target*10)/10,queue_date:monitor?.date||ledger?.date||null,queue_complete:!!monitor&&monitor.queue_complete!==false,monitor_date:monitor?.date||null,sources:monitor?.sources||{},runs:runs.map(r=>({id:r.id,name:r.name,status:r.status,conclusion:r.conclusion,url:r.html_url})),
+ publication_snapshot:{date:canonical?.date||null,counts:canonical?.metadata?.content_supply||null},collector_snapshot:{date:monitor?.date||null,observed_at:monitor?.observed_at||null,counts:monitor?.counts||null},reserve_plan,source_performance,
+ queue,reserve,published_items,review_progress,recovery,source_supply,coverage:settings.sources.map(s=>({...s,...(monitor?.source_coverage?.[s.id]||monitor?.sources?.[s.id]||{status:'unknown'}),checked_on:monitor?.source_coverage?.[s.id]?.checked_on||((monitor?.sources?.[s.id]?.status&&monitor.sources[s.id].status!=='not-scheduled')?monitor.date:null)})),intake,intake_sha:intakeFile.sha,queue_overflow:monitor?.queue_overflow||0,reserve_complete:reviewComplete,focused_tracking:focused,reserve_target:focused?null:reserve_plan.target,daily_target:target,reserve_count:eligible,reserve_days:focused||eligible===null?null:Math.round(eligible/reserve_plan.base_daily*10)/10,queue_date:monitor?.date||ledger?.date||null,queue_complete:!!monitor&&monitor.queue_complete!==false,monitor_date:monitor?.date||null,sources:monitor?.sources||{},runs:runs.map(r=>({id:r.id,name:r.name,status:r.status,conclusion:r.conclusion,url:r.html_url})),
  source_run_url:usableMonitor?`https://github.com/pastfantast-glitch/ai-3d-daily/actions/runs/${usableMonitor.source_run_id}`:null,controls_sha:files[5].sha,controls:controls||{schema_version:1,held_urls:[]},credential_expires_on:'2026-12-18'};
 }

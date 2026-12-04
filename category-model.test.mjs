@@ -111,3 +111,11 @@ test('graph source ordering does not falsely report tracking settings awaiting d
  context.publicState.settings.navigation.find(c=>c.id===id).tracking.lookback_days=0;
  assert.match(categoryStatus(id,context).homepage,/等待部署/);
 });
+
+import {contentPurpose} from './reader-content.mjs';
+test('older news never becomes a tutorial and software mentions do not invent compatibility',()=>{
+ const p=contentPurpose({title:'Blender 更新',content_kind:'news',source_published_at:'2026-11-01'},'2026-12-04');assert.equal(p.kind,'news');assert.match(p.timing,/較早新聞/);assert.deepEqual(p.tools,['Blender']);
+ assert.equal(contentPurpose({title:'更新',source_published_at:'2026-12-04'},'2026-12-04').kind,'reference');
+ assert.equal(contentPurpose({content_kind:'practice',source_published_at:'2026-03-01'},'2026-12-04').kind,'historical');
+ assert.equal(contentPurpose({source_published_at:'2026-02-30'},'2026-12-04').kind,'unknown');
+});

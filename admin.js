@@ -1,9 +1,9 @@
 import {categoryStatus,newCategoryVisibility} from './admin-category-state.mjs?v=20261202-status';
 import {mountLayoutStorage} from './admin-graph-storage.mjs?v=20261202-tracking2';
-import {mountStudio} from './admin-studio.mjs?v=20261202-reserve';
+import {mountStudio} from './admin-studio.mjs?v=20261204-supply1';
 import {mountGraph} from './admin-graph.js?v=20261203-restored';
 import {validateGraphDraft,removeCustomCategory} from './admin-graph-model.mjs?v=20261202-tracking2';
-import {mountOperations} from './admin-operations.js?v=20261202-tracking2';
+import {mountOperations} from './admin-operations.js?v=20261204-supply1';
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.116.0?bundle';
 import {validateGraphSettings as validateSettings} from './admin-graph-model.mjs?v=20261202-tracking2';
 import {projectSettings,unprojectSettings,categoryItems,BUILTINS} from './category-model.mjs?v=20261202-tracking2';
