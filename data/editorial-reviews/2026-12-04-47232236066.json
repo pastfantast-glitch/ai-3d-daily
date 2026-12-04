@@ -1,0 +1,864 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "reserve",
+  "source_run_id": 47232236066,
+  "source_head_sha": "75f96e859b1ae4bf3095a6369fca41f665e77b53",
+  "items": {
+    "80-level-how-to-fake-water-ripples-waves-using-blender-s-geometry-n-76159d404b2078ba": {
+      "source_url": "https://80.lv/articles/how-to-fake-water-ripples-waves-using-blender-s-geometry-nodes",
+      "source_published_at": "2026-07-03",
+      "source_evidence_sha256": "f1a9f607019e5534ea3202641827c11e8c067fd2a152a06e9c066b32833ff99f",
+      "reviewed_on": "2026-12-04",
+      "title": "Blender 幾何節點水波教學：以高度場近似漣漪",
+      "summary": "這篇 2026 年七月教學以幾何節點製作水面漣漪與波浪，核心是高度場波動方程求解。作者將它定位為低成本視覺效果，水面只向下位移且不守恆體積，不能當作真實流體模擬。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p001"
+      ],
+      "full_analysis": [
+        {
+          "label": "幾何節點求解",
+          "text": "作者以幾何節點搭建高度場波動方程求解，讓水面產生漣漪與波浪；來源特別說明此方法不依賴著色器，而是另一種水面效果製作路徑。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "label": "視覺效果的取向",
+          "text": "作者認為這套設定成本低且能完成所需效果，但也坦承不寫實。推論上，它的參考價值是以簡化水面變化服務畫面，而非提供完整液體行為。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p001",
+            "p003"
+          ]
+        },
+        {
+          "label": "物理限制與後續計畫",
+          "text": "水面只向下位移，而且沒有體積守恆，因此不是完整流體模擬。作者計畫改善自然感並發布後續內容；這項改善在本篇仍屬計畫，不能列為已完成。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p003"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p001"
+        ]
+      }
+    },
+    "cg-channel-chaos-releases-v-ray-7-5-for-3ds-max-with-new-ai-feature-4191373c5bc29a2b": {
+      "source_url": "https://www.cgchannel.com/2026/11/chaos-releases-v-ray-7-5-for-3ds-max-with-new-ai-features",
+      "source_published_at": "2026-11-08",
+      "source_evidence_sha256": "97f92d0ae2f91da9e851138f561d1e11b83b926cc9a69b8e4a17c6adf8731351",
+      "reviewed_on": "2026-12-04",
+      "title": "V-Ray 7.5 for 3ds Max 增加原生燈光與體積處理",
+      "summary": "V-Ray 7.5 for 3ds Max 加入原生聚光燈、圓柱燈及實驗性體積物件，並支援 tyFlow 的體積資料。新版也有實驗性 AI 助理；部分燈光控制限 CPU，外部 AI 串接則須區分原生與第三方 MCP。",
+      "analysis_level": "FULL",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p015",
+        "p016",
+        "p018",
+        "p019",
+        "p020",
+        "p006",
+        "p007",
+        "p008",
+        "p021",
+        "p005",
+        "p011",
+        "p012",
+        "p017",
+        "p001"
+      ],
+      "full_analysis": [
+        {
+          "label": "燈光與體積入口",
+          "text": "原生聚光燈不必再由平面或圓盤燈調整而來，圓柱燈則模擬燈管。實驗性 VRayVolume 可在 3ds Max 視窗匯入及渲染 OpenVDB 與模擬快取，另有資料取樣節點和體積材質。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p015",
+            "p016",
+            "p018",
+            "p019",
+            "p020"
+          ]
+        },
+        {
+          "label": "資料與參考圖輔助",
+          "text": "新版直接支援 tyFlow Zenith 的煙火體積資料。AI 助理除技術問答外，可依參考圖推薦 Cosmos 資產，Sky Match 則建議 HDRI 與 LUT，協助尋找接近參考畫面的天空配置。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p006",
+            "p007",
+            "p008",
+            "p021"
+          ]
+        },
+        {
+          "label": "實驗功能與平台差異",
+          "text": "AI 助理與體積物件都被來源標為實驗性；聚光燈部分控制僅 CPU 渲染支援。原生 V-Ray MCP 只在 SketchUp 與 Rhino 版提供，3ds Max 版是相容第三方 MCP，不能混稱為原生同等支援。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p005",
+            "p011",
+            "p012",
+            "p017",
+            "p019"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p015",
+          "p016",
+          "p018",
+          "p019",
+          "p020",
+          "p006",
+          "p007",
+          "p008",
+          "p021",
+          "p005",
+          "p011",
+          "p012",
+          "p017",
+          "p001"
+        ]
+      }
+    },
+    "cg-channel-you-can-now-use-v-ray-free-for-commercial-work-in-blende-f429449c0c3cecb0": {
+      "source_url": "https://www.cgchannel.com/2026/04/you-can-now-use-v-ray-free-for-commercial-work-in-blender",
+      "source_published_at": "2026-04-14",
+      "source_evidence_sha256": "3e55eefa7acdc69552667f8c9653abdfce0d211fbffa923248ac2e1d2f4c6d41",
+      "reviewed_on": "2026-12-04",
+      "title": "歷史參考：V-Ray for Blender 免費社群版的輸出與農場限制",
+      "summary": "CG Channel 在 2026 年四月介紹 V-Ray for Blender 社群版，當時可免費商用，但限制輸出尺寸、位元深度及農場整合。這是該時點的版本與授權紀錄，不能直接替代今日產品條款。",
+      "analysis_level": "BRIEF",
+      "content_kind": "historical",
+      "evidence_refs": [
+        "p006",
+        "p007",
+        "p008",
+        "p009",
+        "p023",
+        "p024",
+        "p026"
+      ],
+      "full_analysis": [
+        {
+          "label": "輸出能力的邊界",
+          "text": "四月報導列出最大輸出為 2,560 × 2,560 像素，僅支援八位元格式，無法輸出 EXR 或三十二位元 TIFF。免費商用因此不等於具有付費版全部影像交付能力。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p006",
+            "p007"
+          ]
+        },
+        {
+          "label": "本機與管線差異",
+          "text": "當時社群版無法匯出 vrscene 給其他 V-Ray 版本渲染，也不支援分散式或無介面批次渲染。推論上，這些條件會影響需要跨軟體交換或農場處理的製作安排。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p008",
+            "p009"
+          ]
+        },
+        {
+          "label": "授權期限與時間標示",
+          "text": "來源記錄每次社群授權為九十天，可填簡短問卷續期，並需要註冊帳號下載。上述條件來自 2026 年四月報導，實際導入仍應以當時可取得的最新官方條款確認。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p023",
+            "p024",
+            "p026"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p006",
+          "p007",
+          "p008",
+          "p009",
+          "p023",
+          "p024",
+          "p026"
+        ]
+      }
+    },
+    "blendernation-uniedge-remesher-geometry-node-a00d188c2c18816a": {
+      "source_url": "https://www.blendernation.com/2026/12/02/uniedge-remesher-geometry-node",
+      "source_published_at": "2026-12-02",
+      "source_evidence_sha256": "1d4be7d231f635b2bf0da5c0cfad7fc0874785fdc5a4a1e8bbec97a80d3414ff",
+      "reviewed_on": "2026-12-04",
+      "title": "UniEdge Remesher 以幾何節點重新分布網格頂點",
+      "summary": "UniEdge Remesher 透過幾何節點產生較均勻的頂點密度，提供網格與 Poisson 等分布模式，並轉移材質、UV、頂點色和權重。它可作程序處理的基礎，來源未提供動畫變形品質測試。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p004",
+        "p005",
+        "p006"
+      ],
+      "full_analysis": [
+        {
+          "label": "頂點分布模式",
+          "text": "工具將網格重建為均勻的頂點密度，提供格狀拓撲及 Poisson 分布；來源將後者定位為適合有機形體的選項，用於後續幾何操作與程序流程。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p001",
+            "p002"
+          ]
+        },
+        {
+          "label": "保留既有屬性",
+          "text": "重建後會轉移材質、UV、頂點色、權重及其他屬性。推論上，這能降低重新分布頂點後重建外觀資料的負擔，但文章沒有量化轉移誤差。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p004",
+            "p005"
+          ]
+        },
+        {
+          "label": "用途與採購界線",
+          "text": "來源列出 Gumroad 售價為 4.50 歐元並包含未來更新；正文沒有角色關節變形或邊流測試，因此均勻頂點分布不應直接等同適合動畫的角色重拓撲。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p006"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p004",
+          "p005",
+          "p006"
+        ]
+      }
+    },
+    "blendernation-emboss-deboss-text-tool-stamp-raised-or-engraved-text-b82ac1cf19a0ab52": {
+      "source_url": "https://www.blendernation.com/2026/11/29/emboss-deboss-text-tool-stamp-raised-or-engraved-text-onto-any-face-of-a-model-in-blender-ready-to-print",
+      "source_published_at": "2026-11-29",
+      "source_evidence_sha256": "bc279fc61820b4fc9b4c4af5fa89af10285d5a85cec61ffb30ee7014962fd7ee",
+      "reviewed_on": "2026-12-04",
+      "title": "Blender 文字壓印工具整合對齊、布林與列印標記",
+      "summary": "Emboss & Deboss Text Tool 可將名字、零件編號或版本文字壓印到模型表面，自動對齊選取面並執行布林。字高與深度以毫米設定，也能保留文字為可調整物件；強曲面及細小字仍有限制。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p007",
+        "p009"
+      ],
+      "full_analysis": [
+        {
+          "label": "選面後建立文字",
+          "text": "在編輯模式選取表面，輸入文字並選擇凸起或凹刻，工具會對齊該面、按毫米設定尺寸，再將文字合併到模型。也可讓工具使用朝上的面作為目標。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p001",
+            "p002"
+          ]
+        },
+        {
+          "label": "布林與編修選項",
+          "text": "外掛整合文字轉換、旋轉、深度設定與精確布林求解，之後焊接及填補留下的開口。文字可烘焙進網格，也可保留為獨立物件搭配布林修改器繼續移動。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p003",
+            "p007"
+          ]
+        },
+        {
+          "label": "曲面與列印解析度",
+          "text": "來源說明平面或緩曲面效果最佳，強曲面應縮短文字；過細字體可能超出印表機噴嘴能力。工具需 Blender 4.2 以上，不能把自動修補解讀為所有尺寸都能列印。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p009"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p007",
+          "p009"
+        ]
+      }
+    },
+    "3dnchu-inkform-v1-0-188b690b12344d37": {
+      "source_url": "https://3dnchu.com/archives/inkform-v1-0",
+      "source_published_at": "2026-03-21",
+      "source_evidence_sha256": "061d9fdf08021d08939bab1289243cabec01999f1bd372b13bbd7c6f3132a0c3",
+      "reviewed_on": "2026-12-04",
+      "title": "歷史參考：Inkform 將 Grease Pencil 筆畫轉成三維網格",
+      "summary": "2026 年三月介紹的免費 Inkform 1.0，可把 Grease Pencil 筆畫轉為管狀、帶狀或填滿網格，再透過重建、旋轉及布林建立造型。工具支援 Blender 5.0 以上，提供毫米場景設定以配合列印流程。",
+      "analysis_level": "BRIEF",
+      "content_kind": "historical",
+      "evidence_refs": [
+        "p001",
+        "p004",
+        "p006",
+        "p007",
+        "p005",
+        "p009",
+        "p010",
+        "p002",
+        "p003",
+        "p011"
+      ],
+      "full_analysis": [
+        {
+          "label": "筆畫轉換方式",
+          "text": "筆畫可轉成管狀或帶狀網格，封閉筆畫則可填成平面並加入厚度；旋轉工具以三維游標為軸，把筆畫輪廓旋轉成花瓶、罐子等立體造型。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p004",
+            "p006",
+            "p007"
+          ]
+        },
+        {
+          "label": "合併與切割造型",
+          "text": "Tube to Remesh 以體素重建把多條筆畫整合成連續形體；Path Indent 沿筆畫在表面切出凹痕，Cutout 則改成完整切穿，可用同一筆畫概念處理不同造型需求。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p005",
+            "p009",
+            "p010"
+          ]
+        },
+        {
+          "label": "版本與列印準備",
+          "text": "來源列出 Blender 5.0 以上支援及毫米場景設定，並表示可免費取得。這些功能提供幾何與尺度準備，但正文未提供列印機參數或實體列印驗證，不能保證每個轉換結果都可直接列印。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p011"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p004",
+          "p006",
+          "p007",
+          "p005",
+          "p009",
+          "p010",
+          "p002",
+          "p003",
+          "p011"
+        ]
+      }
+    },
+    "cgworld-jp-02-2611-autodesk-flow-studio-cb758b9d7b8afcba": {
+      "source_url": "https://cgworld.jp/flashnews/02-2611-autodesk-flow-studio.html",
+      "source_published_at": "2026-11-27",
+      "source_evidence_sha256": "f5ec4943e9db2b9a14ae77a0f7d75c093bbd5c2f19c6be77ef6dc283e2ddef38",
+      "reviewed_on": "2026-12-04",
+      "title": "Flow Studio 十二月十七日講座將示範動捕與模型生成",
+      "summary": "Autodesk 預告十二月十七日舉辦 Flow Studio 功能介紹線上講座，說明 2026 年更新，包括 AI 動作捕捉、Wonder 3D 模型生成及三維場景編輯。內容包含實演與既有功能介紹，尚非課後實測報告。",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p002"
+      ],
+      "full_analysis": [
+        {
+          "label": "預定示範內容",
+          "text": "活動將介紹 AI 動作捕捉、Wonder 3D 模型生成，以及支援三維場景編輯與影像生成的 3D Editor 與 Canvas。來源表示會用實演說明這些功能的使用方式。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p001"
+          ]
+        },
+        {
+          "label": "初次接觸的學習入口",
+          "text": "講座也會概述既有功能，讓第一次接觸 Flow Studio 的使用者參加。對象列有角色動畫製作者、AI 影像創作者及 CG、動畫和遊戲開發學生，可作為認識工具的活動入口。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p001",
+            "p002"
+          ]
+        },
+        {
+          "label": "活動預告的證據範圍",
+          "text": "原文是十二月十七日活動的事前介紹，所稱動捕精度改善未附量化結果。本稿只整理預定議程，不把尚未觀看的實演當成已驗證的效果或可直接套用的完整教學。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p001",
+            "p002"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002"
+        ]
+      }
+    },
+    "cgworld-jp-01-202611-houdini-introcop-5eed9119993e0721": {
+      "source_url": "https://cgworld.jp/flashnews/01-202611-Houdini-IntroCOP.html",
+      "source_published_at": "2026-11-30",
+      "source_evidence_sha256": "951774087c3cf14f241512cadd09d7648a773e523e2fc9528eb61123cd10f044",
+      "reviewed_on": "2026-12-04",
+      "title": "SideFX 三十堂 Copernicus 教學串起貼圖、材質與模擬",
+      "summary": "CGWORLD 介紹 SideFX 的三十堂 Houdini 22 Copernicus 入門課程，涵蓋幾何光柵化、程序貼圖、Solaris 材質交換與模擬，並提供工程檔。課程在十一月三日公開，報導日期為十一月三十日。",
+      "analysis_level": "FULL",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p004",
+        "p005"
+      ],
+      "full_analysis": [
+        {
+          "label": "從資料型態到影像處理",
+          "text": "前段課程說明 Cable 的多資料傳遞、Type Info 的資料解讀，以及解析度與體素大小對應。後續用 Rasterize Geometry 將深度、位置、法線及自訂屬性轉為影像，再處理 UV 空間與區域遮罩。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "label": "貼圖連接材質製作",
+          "text": "中段以 SDF、文字及雜訊建立程序貼圖，透過記錄 UV 島相鄰關係處理接縫，再以 Preview Material 檢視與 ROP Image 輸出。課程也示範將材質送到 Solaris，使用 Karma 渲染。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p004"
+          ]
+        },
+        {
+          "label": "學習範圍與版本條件",
+          "text": "課程以 Houdini 22 為基礎，後段才延伸至二維流體、Pyro 體積影像化、精靈圖表與貼圖烘焙。這是三十堂教學的範圍介紹，不能將涵蓋的模擬主題誤當成單一節點即可完成的功能承諾。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p001",
+            "p005"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p005"
+        ]
+      }
+    },
+    "cgworld-jp-01-202611-coyote-houdini-1774bdc4b3bb4bc6": {
+      "source_url": "https://cgworld.jp/flashnews/01-202611-Coyote-Houdini.html",
+      "source_published_at": "2026-11-14",
+      "source_evidence_sha256": "8cbd0508f2fb6d40fe8880683aaa1c2b69b5dcaea841ad75f510d8f8db9f7da6",
+      "reviewed_on": "2026-12-04",
+      "title": "Houdini 預切碎片交給 Niagara，以渲染目標與 WPO 即時驅動",
+      "summary": "COYOTE VFX 的流程先在 Houdini 切分網格並輸出碎片資料，再由 Niagara 計算移動、旋轉與簡易碰撞。結果寫入兩張渲染目標，材質以 WPO 驅動網格，與預先錄製動畫的 VAT 不同。",
+      "analysis_level": "FULL",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p008",
+        "p001",
+        "p003"
+      ],
+      "full_analysis": [
+        {
+          "label": "碎片與識別資料",
+          "text": "案例以 Voronoi Fracture 切割網格，逐片設定識別碼及讀取模擬結果的 UV，再把碎片中心、位置與碰撞半徑整理為點資料，透過 Labs Niagara ROP 輸出可供外掛讀取的快取。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p004",
+            "p005"
+          ]
+        },
+        {
+          "label": "粒子驅動整體網格",
+          "text": "Niagara 為每片產生粒子並施加衝擊、重力與距離場碰撞，再將位置及旋轉寫到兩個渲染目標。材質讀取對應資料，以 WPO 移動各片頂點，讓整體網格呈現即時破碎運動。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p006",
+            "p007",
+            "p008"
+          ]
+        },
+        {
+          "label": "碰撞與環境範圍",
+          "text": "來源將碰撞定位為簡易處理，使用 GPU Distance Field，而非宣稱完整剛體解算。驗證環境為 Houdini 22.0.368、SideFXLabs 22.0、UE 5.8.2；此範例並未證明其他版本或任意場景都相容。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p001",
+            "p006"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p008",
+          "p001",
+          "p003"
+        ]
+      }
+    },
+    "cgworld-jp-01-202611-houdini-cop-vdb-7da1cbb1fd0fe70c": {
+      "source_url": "https://cgworld.jp/flashnews/01-202611-Houdini-COP-VDB.html",
+      "source_published_at": "2026-11-26",
+      "source_evidence_sha256": "ce57dad9cc082cf15af5f85eeb6b02d750f880e09d0f84648af652c76ab6fdf9",
+      "reviewed_on": "2026-12-04",
+      "title": "Houdini 教學拆解二維 SDF 轉 VDB 的參照與啟用流程",
+      "summary": "Susuki 的教學由 VDB 窄帶距離資料出發，說明先準備參照網格、找出葉節點範圍，再啟用並轉寫二維 SDF。文章區分記憶體啟用區與距離窄帶，也提醒轉換後角落可能仍需重算距離。",
+      "analysis_level": "FULL",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p004",
+        "p005"
+      ],
+      "full_analysis": [
+        {
+          "label": "參照網格與稀疏資料",
+          "text": "VDB 只在表面附近窄帶保留精確距離，其餘位置用固定值降低記憶體需求。二維轉三維之前先建立參照 VDB，提供體素大小及空間變換，不必先填入完成形狀的距離資訊。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "label": "先定位再啟用與寫入",
+          "text": "Layer to VDB Leaf Points 找到需要的葉節點位置，此時尚未啟用體素或轉寫距離。之後由 VDB Activate from Points 啟用區域，再用 VDB from Layer 取樣二維圖層，把距離寫進三維體素。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p004",
+            "p005"
+          ]
+        },
+        {
+          "label": "授權與距離精度限制",
+          "text": "Pyro Configure 需要 DOP 層級授權，Core 版不能使用該方法；來源另列 SOP 建空網格的替代路徑。葉節點擴張不等於建立窄帶，二維距離與 Z 邊界取最大值後，角落也可能需要重新計算精確距離。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p003",
+            "p004",
+            "p005"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p004",
+          "p005"
+        ]
+      }
+    },
+    "cgworld-jp-01-202611-hdue-6d9927956854cfbe": {
+      "source_url": "https://cgworld.jp/flashnews/01-202611-hdUE.html",
+      "source_published_at": "2026-11-11",
+      "source_evidence_sha256": "d8ce8c15641f13031e21cbac3c3323768fbf821b642c29f3ef9a63192b321909",
+      "reviewed_on": "2026-12-04",
+      "title": "hdUE 概念實證讓 Solaris 透過 Hydra 使用 Unreal 渲染",
+      "summary": "hdUE 將 Unreal Engine 接到 OpenUSD Hydra，讓 Houdini Solaris 或 usdview 使用 Lumen 與路徑追蹤器檢視場景。專案以 MIT 開源，但目前限 Windows x64 概念實證，實例與體積等功能尚未完成。",
+      "analysis_level": "FULL",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p004",
+        "p005"
+      ],
+      "full_analysis": [
+        {
+          "label": "在 USD 工作流內看 UE 結果",
+          "text": "hdUE 把 UE 作為 Hydra 渲染委派，讓 Solaris 等應用程式直接檢視 UE 結果。來源說明可減少另行匯出場景的步驟，並在 Lumen 與路徑追蹤器之間切換，處理燈光及材質外觀開發。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "label": "貼圖與材質互通",
+          "text": "Solaris 可選擇 hdUE 渲染器，反映 Copernicus 產生的貼圖修改。工具支援 MaterialX Standard Surface 與 OpenPBR，轉換至 UE Substrate，也可從 USD 場景參照預先 Cook 的原生資產。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p004"
+          ]
+        },
+        {
+          "label": "概念實證與依賴授權",
+          "text": "實例、體積等 Hydra 功能仍未實作，部分材質更新與資產功能也有限制。環境需 Windows x64 與 UE 原始碼；hdUE 自身的 MIT 授權不涵蓋所有外部依賴，導入仍須分別核對其授權。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p003",
+            "p004",
+            "p005"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p005"
+        ]
+      }
+    },
+    "cgworld-jp-02-2609-rizomuv-078aa76c9ed33f92": {
+      "source_url": "https://cgworld.jp/flashnews/02-2609-rizomuv.html",
+      "source_published_at": "2026-10-08",
+      "source_evidence_sha256": "58f85413d8cafd2e7dfb9329971e8ae714e95991e3c59ea2443a5e4c3a0f81d5",
+      "reviewed_on": "2026-12-04",
+      "title": "RizomUV 2027 整合版面配置、貼圖密度與無介面自動化",
+      "summary": "這篇 2026 年十月的 RizomUV 2027 介紹涵蓋可保存的工作區、場景列表、貼圖密度控制及 Python 自動化。工具可無介面執行腳本；來源的最高五倍加速特指大型 UV 島的 Optimize，並非所有操作。",
+      "analysis_level": "FULL",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p003",
+        "p005",
+        "p016",
+        "p018",
+        "p019",
+        "p020",
+        "p024",
+        "p010",
+        "p011",
+        "p027"
+      ],
+      "full_analysis": [
+        {
+          "label": "工作區與場景整理",
+          "text": "面板可停駐、分離或移到另一螢幕，工作區與工具列設定能存成預設並還原。Scene Outliner 則列出匯入物件、材質和多邊形群組，可從列表選取或分配到群組與圖塊。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p003",
+            "p005",
+            "p016",
+            "p018"
+          ]
+        },
+        {
+          "label": "密度與流程自動化",
+          "text": "Density 與 Protect 貼圖可由 AO 生成，調整可見區與凹處的貼圖分配；密度筆刷也可即時影響 UV。無介面模式能執行 Python 腳本，並以命令記錄及 RizomUVLink 銜接其他製作工具。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p019",
+            "p020",
+            "p024"
+          ]
+        },
+        {
+          "label": "加速宣稱的適用範圍",
+          "text": "原文的最高五倍速度針對大型 UV 島的 Optimize，不能概括為整套流程的固定提升。來源另列十五天試用；評估時可對照自己的大型 UV 島與現行處理結果，這是依文中範圍提出的測試建議。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p010",
+            "p011",
+            "p027"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p003",
+          "p005",
+          "p016",
+          "p018",
+          "p019",
+          "p020",
+          "p024",
+          "p010",
+          "p011",
+          "p027"
+        ]
+      }
+    }
+  }
+}
