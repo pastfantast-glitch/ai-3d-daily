@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "reserve",
+  "source_run_id": 47232236066,
+  "source_head_sha": "75f96e859b1ae4bf3095a6369fca41f665e77b53",
+  "items": {
+    "80-level-take-a-look-at-this-hippo-in-water-sim-made-with-hydrofx-86df828f373a3515": {
+      "source_url": "https://80.lv/articles/take-a-look-at-this-hippo-in-water-sim-made-with-hydrofx",
+      "source_published_at": "2026-03-31",
+      "source_evidence_sha256": "1aeb9a5ce4be02de3466e3851fe877b6dba64c2001beb5dedf393a4ff85840c5",
+      "reviewed_on": "2026-12-04",
+      "title": "歷史參考：河馬水花案例以 HydroFX 模擬、Houdini 建網格與 Blender 渲染",
+      "summary": "2026 年三月的 Jeremy White 河馬案例，將泡沫、氣泡與飛濺放在同一個 GPU 加速系統模擬，再用 Houdini 處理網格與沙地互動，最後在 Blender 完成外觀開發與渲染。",
+      "analysis_level": "BRIEF",
+      "content_kind": "historical",
+      "evidence_refs": [
+        "p002",
+        "p003"
+      ],
+      "full_analysis": [
+        {
+          "label": "同系統處理水面細節",
+          "text": "報導指出，河馬場景以 HydroFX 的 GPU 加速 FLIP 求解器製作，泡沫、氣泡與飛濺一起模擬；這項描述限於作者分享的此一案例，不能推成所有流體工具的比較結果。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "label": "把模擬與成像分工",
+          "text": "作者將網格及額外沙地互動交給 Houdini，外觀開發與最終渲染則在 Blender 完成。這份案例可供理解跨軟體分工，原文並未表示所有環節都由 HydroFX 單獨完成。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p003"
+          ]
+        },
+        {
+          "label": "技術深度仍需另讀拆解",
+          "text": "本文只摘要製作分工並連結作者的技術文章，沒有列出粒子數、顯卡、耗時或節點參數。因此不能從這份證據承諾效能數字，也不能視為可直接重現效果的完整教學。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p003"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003"
+        ]
+      }
+    },
+    "blendernation-cg-cookie-cyber-sale-inner-circle-core-and-superhive-226da475376c0eb2": {
+      "source_url": "https://www.blendernation.com/2026/11/29/cg-cookie-cyber-sale-inner-circle-core-and-superhive-courses",
+      "source_published_at": "2026-11-29",
+      "source_evidence_sha256": "06dff3db897054d91ce9fe6e233f4e113f6283789643604e47fadcd502981bbc",
+      "reviewed_on": "2026-12-04",
+      "title": "CG Cookie 建模課程從參考圖規劃起手：保留試錯與中途工程檔",
+      "summary": "BlenderNation 介紹 The Modeller’s Journey：以四件物件逐步練習建模，先在參考圖上用 Grease Pencil 規劃形狀，再展示修改與重做過程。原文促銷已於十二月二日結束，這裡收錄課程方法而非限時價格。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p006",
+        "p008",
+        "p001",
+        "p002",
+        "p009"
+      ],
+      "full_analysis": [
+        {
+          "label": "先畫出形狀規劃，再編輯網格",
+          "text": "課程讓 Chris Bailey 先在參考圖上用 Grease Pencil 標示關鍵形狀，再開始網格操作；四個練習由水瓶、望遠鏡到手持無線電及飛行員頭盔，難度逐步增加。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p006",
+            "p008"
+          ]
+        },
+        {
+          "label": "用中途工程檔追蹤決策",
+          "text": "原文列出五十七課、約九點五小時，以及參考照片、規劃圖和二十二份中途 .blend 檔，並保留走錯方向與重建過程。這些素材讓學習者能對照不同階段，而不只觀看最後成品。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p008"
+          ]
+        },
+        {
+          "label": "區分課程內容與已過期促銷",
+          "text": "文中說課程使用原版 Blender 5.2 LTS、沒有外掛；水瓶單元需免費帳號才能觀看。文章的折扣截止日為十二月二日，已不能當成當前優惠，也未提供課程成效的獨立測試。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p008",
+            "p009"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p006",
+          "p008",
+          "p001",
+          "p002",
+          "p009"
+        ]
+      }
+    },
+    "cgworld-jp-2611-mouse-kameyama-8f527b0a32342e5f": {
+      "source_url": "https://cgworld.jp/special-feature/2611-mouse-kameyama.html",
+      "source_published_at": "2026-11-25",
+      "source_evidence_sha256": "cdca7adcdf9812a25171f7aeb6c0498d48b76e5f732dbb2a805be8e8b797885c",
+      "reviewed_on": "2026-12-04",
+      "title": "亀山陽平分享 Blender 服裝皺褶做法：以 Shape Key 配合骨架姿勢",
+      "summary": "CGWORLD 訪問亀山陽平，介紹劇場版追加映像的個人製作。他先用布料模擬取得皺褶，再把服裝 Shape Key 與骨架姿勢連動；原文也指出非預期姿勢可能造成變形。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p011",
+        "p012",
+        "p013",
+        "p005"
+      ],
+      "full_analysis": [
+        {
+          "label": "先模擬皺褶，再建立姿勢連動",
+          "text": "原文的 Blender 流程是在角色上放置簡單模型，以擺好的姿勢執行布料模擬取得皺褶，再在服裝網格建立 Shape Key，利用驅動器配合骨架；不是宣稱每一格都即時計算布料。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p011"
+          ]
+        },
+        {
+          "label": "針對鏡頭需要調整輪廓",
+          "text": "案例調整了抬手時肩膀與腰帶上方的布料堆積，也處理扭身時的皺褶變化；目標是符合影片風格的皺褶與輪廓，提供角色製作者一個具體的姿勢修形案例。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p012",
+            "p013"
+          ]
+        },
+        {
+          "label": "非預期姿勢仍可能變形",
+          "text": "作者明確提到非預期姿勢可能造成扭曲；他也表示獨自完成約五十個追加鏡頭時，背景與道具細節無法充分打磨。這是特定作品的經驗，不代表此方法可直接涵蓋所有動作。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p005",
+            "p013"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p011",
+          "p012",
+          "p013",
+          "p005"
+        ]
+      }
+    },
+    "cgworld-jp-2610-mouse-platinumgames-866680daa27426d2": {
+      "source_url": "https://cgworld.jp/special-feature/2610-mouse-platinumgames.html",
+      "source_published_at": "2026-10-30",
+      "source_evidence_sha256": "4993e74564c26d8aff48c4facc717ddfd5e0b65d65cbf2a06aae7c245822f956",
+      "reviewed_on": "2026-12-04",
+      "title": "白金工作室的動作製作：先手付測試手感，再導入動態捕捉",
+      "summary": "CGWORLD 訪談介紹白金工作室以 MotionBuilder 製作手付暫定動畫，放入遊戲試玩並反覆調整，方向確定後才加入動態捕捉。製作環境也依職種負荷分級，支援引擎與多套 DCC 同時運作。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p010",
+        "p012",
+        "p014",
+        "p015",
+        "p018",
+        "p019",
+        "p021"
+      ],
+      "full_analysis": [
+        {
+          "label": "用手付原型決定動作方向",
+          "text": "動畫師先在 MotionBuilder 以手付方式快速製作可判斷操作感的動作，放入遊戲實際操作，再回軟體調整；方向確定後才用動態捕捉資料完成細節，而非一開始就依賴完整捕捉。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p010",
+            "p012"
+          ]
+        },
+        {
+          "label": "捕捉與工作站配合迭代需求",
+          "text": "簡易捕捉使用 Xsens MVN，可在會議室由少數人收錄；工作站則依職種負荷分級，重視遊戲引擎和多套 DCC 同時使用的餘裕，而非只追求單一軟體的峰值速度。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p012",
+            "p014",
+            "p015",
+            "p018"
+          ]
+        },
+        {
+          "label": "一小時是個案，不是交付保證",
+          "text": "原文說有些動作最快約一小時便能進入遊戲，並非全部鏡頭的固定工時。文章也指出角色、場景與特效會改變負荷，硬體由內部測試後選定；不能將訪談經驗當成通用效能基準。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p012",
+            "p019",
+            "p021"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p010",
+          "p012",
+          "p014",
+          "p015",
+          "p018",
+          "p019",
+          "p021"
+        ]
+      }
+    },
+    "cgworld-jp-202603-endeavor-pro9300-anima-865ccb4ad36f5dac": {
+      "source_url": "https://cgworld.jp/special-feature/202603-Endeavor-Pro9300-ANIMA.html",
+      "source_published_at": "2026-03-27",
+      "source_evidence_sha256": "0b87d4ad1ed383c48ea2a562028ba0e286441618998bf414dc4e02ee942bdd9a",
+      "reviewed_on": "2026-12-04",
+      "title": "歷史參考｜ANIMA 的 2026 合成工作站案例：先查顯存瓶頸再選硬體",
+      "summary": "CGWORLD 的 2026 年三月訪談記錄 ANIMA 的燈光與合成流程：依素材選用 After Effects 或 Nuke，利用效能紀錄確認顯存壓力，再配置 GPU 與記憶體。文中的採購經驗不等於獨立效能評測。",
+      "analysis_level": "BRIEF",
+      "content_kind": "historical",
+      "evidence_refs": [
+        "p011",
+        "p012",
+        "p007",
+        "p014"
+      ],
+      "full_analysis": [
+        {
+          "label": "依素材與分工選擇合成流程",
+          "text": "ANIMA 讓同一位藝術家負責燈光與合成；二維素材較多時常用 After Effects，全 CG 等三維要素較多時偏向 Nuke。訪談也記錄一個改用 Blender EEVEE 處理場景的案例。",
+          "angle": "workflow_or_technical_change",
+          "evidence_refs": [
+            "p011",
+            "p012"
+          ]
+        },
+        {
+          "label": "以紀錄找出顯存與記憶體需求",
+          "text": "團隊持續記錄舊機效能，發現顯存容量是重要瓶頸；Deep Compositing 素材含深度資訊、資料量較大，因而配置一百二十八 GB 記憶體。這些是該工作流程的採購依據。",
+          "angle": "production_impact",
+          "evidence_refs": [
+            "p007",
+            "p012"
+          ]
+        },
+        {
+          "label": "新機實測與預期效益要分開",
+          "text": "訪談末段指出受訪者仍準備測試新機的 Nuke 與合成重打光表現；相關加速不能當成已完成的量測結果。CPU 選擇也考量既有渲染農場及大樓電力，不能直接套用到所有個人工作站。",
+          "angle": "test_risk_or_limit",
+          "evidence_refs": [
+            "p007",
+            "p014"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p011",
+          "p012",
+          "p007",
+          "p014"
+        ]
+      }
+    }
+  },
+  "supplements": "data/editorial-reviews/2026-12-04-47232236066.json"
+}
