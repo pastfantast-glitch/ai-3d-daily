@@ -32,8 +32,24 @@ class Tests(unittest.TestCase):
         review_dir.mkdir(parents=True)
         data = progress.export_review(self.session, 'release')
         (review_dir/f'{DATE}.json').write_text(json.dumps(data), encoding='utf-8')
-        self.assertEqual(progress.agenda(self.root, DATE, self.root)[0]['action'], 'follow_merged_batch')
+        self.assertEqual(progress.agenda(self.root, DATE, self.root)[0]['action'], 'verify_existing_batch_on_main')
+        progress.change(self.session, 2, 'submission', url='https://github.com/pastfantast-glitch/ai-3d-daily/pull/123')
+        row = progress.agenda(self.root, DATE, self.root)[0]
+        self.assertEqual(row['action'], 'follow_existing_pr')
+        self.assertEqual(row['review_file_authority'], 'local_checkout_only_verify_current_main')
         self.assertEqual(progress.agenda(self.root, '2099-01-01', self.root)[0]['action'], 'diagnose_old_date_only')
+
+    def test_agenda_supplement_scope_does_not_count_unrelated_articles(self):
+        packet = copy.deepcopy(self.packet)
+        packet['articles'].append({**self.a, 'id': 'unrelated'})
+        packet['source_run_id'] = 124
+        session = progress.initialize(self.root/'supplements', packet, {**self.run, 'id': 124})
+        progress.change(session, 0, 'exclude', cid='fixture', reason='not enough evidence')
+        (session/'scope.json').write_text(json.dumps({'ids': ['fixture']}), encoding='utf-8')
+        row = next(r for r in progress.agenda(self.root, DATE, self.root) if r['source_run_id'] == 124)
+        self.assertEqual(row['counts']['pending'], 1)
+        self.assertEqual(row['scope_counts'], {'pending': 0, 'draft': 0, 'approved': 0, 'excluded': 1})
+        self.assertEqual(row['action'], 'scope_complete_no_approved')
 
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
