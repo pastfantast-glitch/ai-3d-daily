@@ -1,4 +1,4 @@
-import {settingsImpact,mergeSettings,batchSources,sourceHealth,reserveBreakdown} from './admin-studio-model.mjs?v=20261202-reserve';
+import {settingsImpact,mergeSettings,batchSources,sourceHealth,reserveBreakdown} from './admin-studio-model.mjs?v=20261204-supply1';
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const titles={overview:'發布概況',queue:'待審稿與退件',reserve:'備稿管理',sources:'來源管理',topics:'分類與分頁',history:'修改紀錄',validation:'設定驗證與影響',account:'帳號設定'};
 const statusNames={ACTIVE:'已生效',SAVED:'已儲存待驗證',VALIDATING:'驗證中',PASSED:'驗證通過，待套用',FAILED:'驗證失敗',UNKNOWN:'驗證狀態未知',STALE:'遠端版本已改變'};

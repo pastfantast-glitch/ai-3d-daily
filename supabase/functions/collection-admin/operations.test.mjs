@@ -47,3 +47,30 @@ test('failed review inventory is unknown, not zero available reserve',async()=>{
 });
 test('missing Actions is unknown; skipped is not genuine; active publisher wins',async()=>{const github=repo({});const now=new Date('2026-11-19T00:00:00Z');assert.equal((await operations(github,async()=>{throw Error('rate limit');},now)).state,'UNKNOWN');assert.equal((await operations(github,async()=>[{name:'Autonomous daily Collector',status:'completed',conclusion:'skipped'}],now)).state,'NOT_STARTED');assert.equal((await operations(github,async()=>[{name:'Canonical intelligence publish',status:'in_progress'}],now)).state,'PUBLISHING');});
 test('published rows are hidden and holds remain manageable without a current queue',async()=>{const files={'config/editorial-selection.json':{schema_version:1,held_urls:['https://example.com/hold']},'data/candidates/rolling-backlog.json':{items:[{id:'used',source_url:'https://example.com/used'},{id:'old',source_url:'https://example.com/old',source_published_at:'2024-01-01'}]},'data/candidates/published-registry-snapshot.json':{published_sources:[{id:'used',source_url:'https://example.com/used'}]}};const r=await operations(repo(files),async()=>[],new Date('2026-11-19T00:00:00Z'));assert.equal(r.queue[0].state,'held');assert.equal(r.reserve.length,1);assert.equal(r.reserve[0].state,'date_ineligible');assert.equal(r.reserve_count,0);});
+
+import {isReviewFile,reviewAgenda,reservePlan,sourcePerformance} from './supply-plan.mjs';
+test('supplement filenames and resumed review limits stay aligned with Python contract',()=>{
+ assert.equal(isReviewFile('2026-12-04-123-supplement.json'),true);assert.equal(isReviewFile('2026-12-04-supplement.json'),false);
+ const q=[{source_url:'https://example.com/a',state:'awaiting_review',evidence_date:date,source_run_id:123}];
+ assert.equal(reviewAgenda(q,[],date).ready,1);
+ const batch={source_run_id:123,purpose:'reserve'};assert.equal(reviewAgenda(q,[batch],date).rows[0].review_action,'review_supplement');
+ assert.equal(reviewAgenda(q,[batch,{...batch,supplements:'parent'}],date).rows[0].review_action,'submission_limit');
+ assert.equal(reviewAgenda(q,[{...batch,purpose:'release'}],date).ready,0);
+ assert.equal(reviewAgenda(q,[],'2026-11-20').rows[0].review_action,'refresh_evidence');
+});
+test('reserve planning separates approved inventory, reusable practice and unverified future publication',()=>{
+ const rows=[{state:'recheck_required',approved:true,content_kind:'practice'},{state:'recheck_required',approved:true,content_kind:'news',source_date:'2026-11-01'},{state:'held',approved:true}];
+ const p=reservePlan(rows,{complete:true,date});assert.equal(p.target,40);assert.equal(p.pending_recheck,2);assert.equal(p.gap,38);assert.equal(p.practical,1);assert.equal(p.aging_news,1);assert.equal(p.verified_for_next_release,null);
+ assert.equal(reservePlan(rows,{complete:false,date}).gap,null);
+});
+test('source advice distinguishes repeated inaccessible sources from unreviewed yield',()=>{
+ const settings={sources:[{id:'x',name:'Example',base_url:'https://example.com/'}]},history=Array.from({length:3},(_,i)=>({date,source_run_id:i+1,sources:{x:{status:'blocked',candidates_found:0,evidence_extracted:0}}}));
+ const rows=sourcePerformance(settings,{yield_history:history},[],[],[],null,date,true);assert.equal(rows[0].status,'repair_source');assert.equal(rows[0].published_today,null);assert.equal(rows[0].failures,3);
+ assert.equal(sourcePerformance(settings,null,[],[],[],null,date,false)[0].approved_30d,null);
+});
+test('merged supplement changes live inventory without rewriting published snapshot',async()=>{
+ const row={source_url:'https://example.com/supplement',source_published_at:date,content_kind:'practice',review:{approved:true}};
+ const files={'config/collection-admin.json':{topics:[{id:'ai-3d',enabled:true}],sources:[{id:'example',base_url:'https://example.com/',enabled:true,topic_ids:['ai-3d']}]},[`data/editorial-reviews/${date}-456-supplement.json`]:{date,purpose:'reserve',source_run_id:456,items:{x:row}},[`data/daily/${date}.json`]:{date,metadata:{content_supply:{approved_reserve:0}}}};
+ const base=repo(files),gh=async p=>p.startsWith('/contents/data/editorial-reviews?')?[{type:'file',name:date+'-456-supplement.json'}]:base(p);
+ const result=await operations(gh,async()=>[],new Date(date+'T00:00:00Z'));assert.equal(result.reserve_count,1);assert.equal(result.publication_snapshot.counts.approved_reserve,0);assert.equal(result.reserve_plan.target,40);
+});

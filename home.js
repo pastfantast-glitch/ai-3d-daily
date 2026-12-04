@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   const reportDate=document.body.dataset.reportDate||document.querySelector('.week-asof')?.textContent.trim()||dateFromNav;
   let controller=null;
   let categoryMain=null,managed=null;
-  try{const mod=await import('./category-navigation.mjs?v=20261202-tracking2');managed=await mod.prepareNavigation(nav,reportDate);}catch(error){console.warn('Managed navigation unavailable; retaining verified static categories',error);}
+  try{const mod=await import('./category-navigation.mjs?v=20261204-supply1');managed=await mod.prepareNavigation(nav,reportDate);}catch(error){console.warn('Managed navigation unavailable; retaining verified static categories',error);}
 
 
   function setActive(category){
@@ -271,16 +271,10 @@ document.addEventListener('DOMContentLoaded',async()=>{
     if(!response.ok)throw new Error('canonical unavailable');
     const data=await response.json();
     if(data.date!==date||!Array.isArray(data.items))throw new Error('edition mismatch');
-    const labels={news:'新消息（近 7 日來源）',practice:'近期實作／參考',historical:'歷史精選',unknown:'日期待核對'};
-    const counts={news:0,practice:0,historical:0,unknown:0};let sameDay=0;
+    const {contentPurpose,contentLabels:labels}=await import('./reader-content.mjs?v=20261204-supply1');
+    const counts=Object.fromEntries(Object.keys(labels).map(k=>[k,0]));let sameDay=0;
     data.items.forEach(item=>{
-      const dates=[item.source_published_at];
-      const match=(item.source_url||'').match(/\/(20\d{2})\/(\d{2})(?:\/|$)/);
-      if(match){const end=new Date(Date.UTC(Number(match[1]),Number(match[2]),0));dates.push(end.toISOString().slice(0,10));}
-      const valid=dates.filter(d=>/^20\d{2}-\d{2}-\d{2}$/.test(d||'')).sort();
-      const source=valid[0];const age=source?(Date.parse(date)-Date.parse(source))/86400000:NaN;
-      const news=/發布|更新|推出|發表|新研究|release|launch|announc/i.test(item.title||'');
-      const kind=!Number.isFinite(age)||age<0?'unknown':age>180?'historical':item.content_kind==='historical'?'historical':age<=7&&(item.content_kind==='news'||(!item.content_kind&&news))?'news':'practice';
+      const {kind,source}=contentPurpose(item,date);
       counts[kind]++;if(source===date)sameDay++;
       const row=document.querySelector(`[data-library-id="${CSS.escape(item.id)}"]`);
       if(row){row.dataset.contentKind=kind;const tag=document.createElement('span');tag.className='content-kind';tag.textContent=` · ${labels[kind]}`;row.querySelector('.library-meta')?.append(tag);}
@@ -294,7 +288,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     if(intro)intro.textContent=`本期有 ${sameDay} 篇來源發布於同日。收錄不代表事件發生於當日。`;
     library.dispatchEvent(new Event('content-kind-ready'));
     const explanation=document.createElement('p');explanation.className='library-meta';
-    explanation.textContent='新消息依近 7 日來源日期及標題更新訊號分類；其他近 180 日內容列為實作／參考。超過 180 日列為歷史精選，請留意原始年份與版本。';
+    explanation.textContent='新聞與工具／教學沿用審稿分類；較早新聞不會自動變成教學。超過 180 日標示歷史參考，逐篇保留來源日期與年份。';
     mix.after(explanation);
   }catch(error){console.warn('Content mix unavailable',error);}
 });
