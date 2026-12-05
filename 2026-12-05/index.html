@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   AI／3D／遊戲美術 Production Intelligence — 2026-12-05
+  </title>
+  <link href="../styles.css?v=20261205-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../shared-components.css?v=20261205-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../daily.css?v=20261205-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../shared-components.css?v=20261205-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <meta content="2026-12-05 Production Intelligence 日報：以可驗證來源整理 AI、3D 製作、動畫、遊戲引擎與 Blender／DCC 情報。" name="description"/>
+ </head>
+ <body class="archive-page" data-next="" data-previous="2026-12-04" data-report-date="2026-12-05">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../2026-12-04/">
+       ←
+      </a>
+      <span>
+       2026-12-05
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link is-active" href="#top">
+     TOP5
+    </a>
+    <a class="global-category-link" data-category="ai-generation" href="ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link" data-category="3d-production" href="3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link" data-category="engine-art" href="engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link" data-category="emerging-case" href="emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link" data-category="blender-dcc" href="blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page daily-main">
+   <section class="block" id="top">
+    <div class="block-head">
+     <div>
+      <span>
+       2026-12-05
+      </span>
+      <h2>
+       TOP5
+      </h2>
+     </div>
+    </div>
+    <article class="news daily-card daily-card-top" data-intel-id="cg-channel-chaos-releases-v-ray-7-5-for-3ds-max-with-new-ai-feature-4191373c5bc29a2b" data-intel-role="card">
+     <div class="news-rank">
+      01
+     </div>
+     <div class="news-main">
+      <div class="meta">
+       <span class="pill">
+        other-dcc
+       </span>
+      </div>
+      <h3>
+       V-Ray 7.5 for 3ds Max 增加原生燈光與體積處理
+      </h3>
+      <p class="summary">
+       V-Ray 7.5 for 3ds Max 加入原生聚光燈、圓柱燈及實驗性體積物件，並支援 tyFlow 的體積資料。新版也有實驗性 AI 助理；部分燈光控制限 CPU，外部 AI 串接則須區分原生與第三方 MCP。
+      </p>
+      <figure class="case-preview daily-visual" data-intel-id="cg-channel-chaos-releases-v-ray-7-5-for-3ds-max-with-new-ai-feature-4191373c5bc29a2b" data-intel-role="visual" data-visual-id="cg-channel-chaos-releases-v-ray-7-5-for-3ds-max-with-new-ai-feature-4191373c5bc29a2b">
+       <a href="https://www.cgchannel.com/2026/11/chaos-releases-v-ray-7-5-for-3ds-max-with-new-ai-features" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-05/cg-channel-chaos-releases-v-ray-7-5-for-3ds-max-with-new-ai-feature-4191373c5bc29a2b.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact daily-impact">
+       <span><b class="quick-impact-label">其他 DCC</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-full daily-full-analysis" data-analysis-level="FULL">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body daily-analysis-body">
+        <h4>
+         燈光與體積入口
+        </h4>
+        <p>
+         原生聚光燈不必再由平面或圓盤燈調整而來，圓柱燈則模擬燈管。實驗性 VRayVolume 可在 3ds Max 視窗匯入及渲染 OpenVDB 與模擬快取，另有資料取樣節點和體積材質。
+        </p>
+        <h4>
+         資料與參考圖輔助
+        </h4>
+        <p>
+         新版直接支援 tyFlow Zenith 的煙火體積資料。AI 助理除技術問答外，可依參考圖推薦 Cosmos 資產，Sky Match 則建議 HDRI 與 LUT，協助尋找接近參考畫面的天空配置。
+        </p>
+        <h4>
+         實驗功能與平台差異
+        </h4>
+        <p>
+         AI 助理與體積物件都被來源標為實驗性；聚光燈部分控制僅 CPU 渲染支援。原生 V-Ray MCP 只在 SketchUp 與 Rhino 版提供，3ds Max 版是相容第三方 MCP，不能混稱為原生同等支援。
+        </p>
+       </div>
+      </details>
+      <a class="source daily-source" href="https://www.cgchannel.com/2026/11/chaos-releases-v-ray-7-5-for-3ds-max-with-new-ai-features" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </div>
+    </article>
+    <article class="news daily-card daily-card-top" data-intel-id="cgworld-jp-01-202611-houdini-introcop-5eed9119993e0721" data-intel-role="card">
+     <div class="news-rank">
+      02
+     </div>
+     <div class="news-main">
+      <div class="meta">
+       <span class="pill">
+        case-study
+       </span>
+      </div>
+      <h3>
+       SideFX 三十堂 Copernicus 教學串起貼圖、材質與模擬
+      </h3>
+      <p class="summary">
+       CGWORLD 介紹 SideFX 的三十堂 Houdini 22 Copernicus 入門課程，涵蓋幾何光柵化、程序貼圖、Solaris 材質交換與模擬，並提供工程檔。課程在十一月三日公開，報導日期為十一月三十日。
+      </p>
+      <figure class="case-preview daily-visual" data-intel-id="cgworld-jp-01-202611-houdini-introcop-5eed9119993e0721" data-intel-role="visual" data-visual-id="cgworld-jp-01-202611-houdini-introcop-5eed9119993e0721">
+       <a href="https://cgworld.jp/flashnews/01-202611-Houdini-IntroCOP.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-05/cgworld-jp-01-202611-houdini-introcop-5eed9119993e0721.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact daily-impact">
+       <span><b class="quick-impact-label">製作案例</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-full daily-full-analysis" data-analysis-level="FULL">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body daily-analysis-body">
+        <h4>
+         從資料型態到影像處理
+        </h4>
+        <p>
+         前段課程說明 Cable 的多資料傳遞、Type Info 的資料解讀，以及解析度與體素大小對應。後續用 Rasterize Geometry 將深度、位置、法線及自訂屬性轉為影像，再處理 UV 空間與區域遮罩。
+        </p>
+        <h4>
+         貼圖連接材質製作
+        </h4>
+        <p>
+         中段以 SDF、文字及雜訊建立程序貼圖，透過記錄 UV 島相鄰關係處理接縫，再以 Preview Material 檢視與 ROP Image 輸出。課程也示範將材質送到 Solaris，使用 Karma 渲染。
+        </p>
+        <h4>
+         學習範圍與版本條件
+        </h4>
+        <p>
+         課程以 Houdini 22 為基礎，後段才延伸至二維流體、Pyro 體積影像化、精靈圖表與貼圖烘焙。這是三十堂教學的範圍介紹，不能將涵蓋的模擬主題誤當成單一節點即可完成的功能承諾。
+        </p>
+       </div>
+      </details>
+      <a class="source daily-source" href="https://cgworld.jp/flashnews/01-202611-Houdini-IntroCOP.html" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </div>
+    </article>
+    <article class="news daily-card daily-card-top" data-intel-id="cgworld-jp-02-2609-rizomuv-078aa76c9ed33f92" data-intel-role="card">
+     <div class="news-rank">
+      03
+     </div>
+     <div class="news-main">
+      <div class="meta">
+       <span class="pill">
+        production-workflow
+       </span>
+      </div>
+      <h3>
+       RizomUV 2027 整合版面配置、貼圖密度與無介面自動化
+      </h3>
+      <p class="summary">
+       這篇 2026 年十月的 RizomUV 2027 介紹涵蓋可保存的工作區、場景列表、貼圖密度控制及 Python 自動化。工具可無介面執行腳本；來源的最高五倍加速特指大型 UV 島的 Optimize，並非所有操作。
+      </p>
+      <figure class="case-preview daily-visual" data-intel-id="cgworld-jp-02-2609-rizomuv-078aa76c9ed33f92" data-intel-role="visual" data-visual-id="cgworld-jp-02-2609-rizomuv-078aa76c9ed33f92">
+       <a href="https://cgworld.jp/flashnews/02-2609-rizomuv.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-05/cgworld-jp-02-2609-rizomuv-078aa76c9ed33f92.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact daily-impact">
+       <span><b class="quick-impact-label">製作流程</b> ★★★☆☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-full daily-full-analysis" data-analysis-level="FULL">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body daily-analysis-body">
+        <h4>
+         工作區與場景整理
+        </h4>
+        <p>
+         面板可停駐、分離或移到另一螢幕，工作區與工具列設定能存成預設並還原。Scene Outliner 則列出匯入物件、材質和多邊形群組，可從列表選取或分配到群組與圖塊。
+        </p>
+        <h4>
+         密度與流程自動化
+        </h4>
+        <p>
+         Density 與 Protect 貼圖可由 AO 生成，調整可見區與凹處的貼圖分配；密度筆刷也可即時影響 UV。無介面模式能執行 Python 腳本，並以命令記錄及 RizomUVLink 銜接其他製作工具。
+        </p>
+        <h4>
+         加速宣稱的適用範圍
+        </h4>
+        <p>
+         原文的最高五倍速度針對大型 UV 島的 Optimize，不能概括為整套流程的固定提升。來源另列十五天試用；評估時可對照自己的大型 UV 島與現行處理結果，這是依文中範圍提出的測試建議。
+        </p>
+       </div>
+      </details>
+      <a class="source daily-source" href="https://cgworld.jp/flashnews/02-2609-rizomuv.html" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </div>
+    </article>
+    <article class="news daily-card daily-card-top" data-intel-id="cgworld-jp-01-202611-hdue-6d9927956854cfbe" data-intel-role="card">
+     <div class="news-rank">
+      04
+     </div>
+     <div class="news-main">
+      <div class="meta">
+       <span class="pill">
+        houdini
+       </span>
+      </div>
+      <h3>
+       hdUE 概念實證讓 Solaris 透過 Hydra 使用 Unreal 渲染
+      </h3>
+      <p class="summary">
+       hdUE 將 Unreal Engine 接到 OpenUSD Hydra，讓 Houdini Solaris 或 usdview 使用 Lumen 與路徑追蹤器檢視場景。專案以 MIT 開源，但目前限 Windows x64 概念實證，實例與體積等功能尚未完成。
+      </p>
+      <figure class="case-preview daily-visual" data-intel-id="cgworld-jp-01-202611-hdue-6d9927956854cfbe" data-intel-role="visual" data-visual-id="cgworld-jp-01-202611-hdue-6d9927956854cfbe">
+       <a href="https://cgworld.jp/flashnews/01-202611-hdUE.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-05/cgworld-jp-01-202611-hdue-6d9927956854cfbe.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact daily-impact">
+       <span><b class="quick-impact-label">Houdini</b> ★★★☆☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-full daily-full-analysis" data-analysis-level="FULL">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body daily-analysis-body">
+        <h4>
+         在 USD 工作流內看 UE 結果
+        </h4>
+        <p>
+         hdUE 把 UE 作為 Hydra 渲染委派，讓 Solaris 等應用程式直接檢視 UE 結果。來源說明可減少另行匯出場景的步驟，並在 Lumen 與路徑追蹤器之間切換，處理燈光及材質外觀開發。
+        </p>
+        <h4>
+         貼圖與材質互通
+        </h4>
+        <p>
+         Solaris 可選擇 hdUE 渲染器，反映 Copernicus 產生的貼圖修改。工具支援 MaterialX Standard Surface 與 OpenPBR，轉換至 UE Substrate，也可從 USD 場景參照預先 Cook 的原生資產。
+        </p>
+        <h4>
+         概念實證與依賴授權
+        </h4>
+        <p>
+         實例、體積等 Hydra 功能仍未實作，部分材質更新與資產功能也有限制。環境需 Windows x64 與 UE 原始碼；hdUE 自身的 MIT 授權不涵蓋所有外部依賴，導入仍須分別核對其授權。
+        </p>
+       </div>
+      </details>
+      <a class="source daily-source" href="https://cgworld.jp/flashnews/01-202611-hdUE.html" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </div>
+    </article>
+    <article class="news daily-card daily-card-top" data-intel-id="cgworld-jp-01-202611-coyote-houdini-1774bdc4b3bb4bc6" data-intel-role="card">
+     <div class="news-rank">
+      05
+     </div>
+     <div class="news-main">
+      <div class="meta">
+       <span class="pill">
+        houdini
+       </span>
+      </div>
+      <h3>
+       Houdini 預切碎片交給 Niagara，以渲染目標與 WPO 即時驅動
+      </h3>
+      <p class="summary">
+       COYOTE VFX 的流程先在 Houdini 切分網格並輸出碎片資料，再由 Niagara 計算移動、旋轉與簡易碰撞。結果寫入兩張渲染目標，材質以 WPO 驅動網格，與預先錄製動畫的 VAT 不同。
+      </p>
+      <figure class="case-preview daily-visual" data-intel-id="cgworld-jp-01-202611-coyote-houdini-1774bdc4b3bb4bc6" data-intel-role="visual" data-visual-id="cgworld-jp-01-202611-coyote-houdini-1774bdc4b3bb4bc6">
+       <a href="https://cgworld.jp/flashnews/01-202611-Coyote-Houdini.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-05/cgworld-jp-01-202611-coyote-houdini-1774bdc4b3bb4bc6.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact daily-impact">
+       <span><b class="quick-impact-label">Houdini</b> ★★★☆☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-full daily-full-analysis" data-analysis-level="FULL">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body daily-analysis-body">
+        <h4>
+         碎片與識別資料
+        </h4>
+        <p>
+         案例以 Voronoi Fracture 切割網格，逐片設定識別碼及讀取模擬結果的 UV，再把碎片中心、位置與碰撞半徑整理為點資料，透過 Labs Niagara ROP 輸出可供外掛讀取的快取。
+        </p>
+        <h4>
+         粒子驅動整體網格
+        </h4>
+        <p>
+         Niagara 為每片產生粒子並施加衝擊、重力與距離場碰撞，再將位置及旋轉寫到兩個渲染目標。材質讀取對應資料，以 WPO 移動各片頂點，讓整體網格呈現即時破碎運動。
+        </p>
+        <h4>
+         碰撞與環境範圍
+        </h4>
+        <p>
+         來源將碰撞定位為簡易處理，使用 GPU Distance Field，而非宣稱完整剛體解算。驗證環境為 Houdini 22.0.368、SideFXLabs 22.0、UE 5.8.2；此範例並未證明其他版本或任意場景都相容。
+        </p>
+       </div>
+      </details>
+      <a class="source daily-source" href="https://cgworld.jp/flashnews/01-202611-Coyote-Houdini.html" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </div>
+    </article>
+   </section>
+   <section class="block daily-more" id="more">
+    <div class="block-head">
+     <div>
+      <span>
+       2026-12-05
+      </span>
+      <h2>
+       當日其他資訊
+      </h2>
+     </div>
+    </div>
+    <article class="daily-card daily-card-more category-news" data-intel-id="blendernation-uniedge-remesher-geometry-node-a00d188c2c18816a" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       procedural
+      </span>
+     </div>
+     <h3>
+      UniEdge Remesher 以幾何節點重新分布網格頂點
+     </h3>
+     <p class="summary">
+      UniEdge Remesher 透過幾何節點產生較均勻的頂點密度，提供網格與 Poisson 等分布模式，並轉移材質、UV、頂點色和權重。它可作程序處理的基礎，來源未提供動畫變形品質測試。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="blendernation-uniedge-remesher-geometry-node-a00d188c2c18816a" data-intel-role="visual" data-visual-id="blendernation-uniedge-remesher-geometry-node-a00d188c2c18816a">
+      <a href="https://www.blendernation.com/2026/12/02/uniedge-remesher-geometry-node" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-05/blendernation-uniedge-remesher-geometry-node-a00d188c2c18816a.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">程序化</b> ★★★★☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        頂點分布模式
+       </h4>
+       <p>
+        工具將網格重建為均勻的頂點密度，提供格狀拓撲及 Poisson 分布；來源將後者定位為適合有機形體的選項，用於後續幾何操作與程序流程。
+       </p>
+       <h4>
+        保留既有屬性
+       </h4>
+       <p>
+        重建後會轉移材質、UV、頂點色、權重及其他屬性。推論上，這能降低重新分布頂點後重建外觀資料的負擔，但文章沒有量化轉移誤差。
+       </p>
+       <h4>
+        用途與採購界線
+       </h4>
+       <p>
+        來源列出 Gumroad 售價為 4.50 歐元並包含未來更新；正文沒有角色關節變形或邊流測試，因此均勻頂點分布不應直接等同適合動畫的角色重拓撲。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://www.blendernation.com/2026/12/02/uniedge-remesher-geometry-node" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="blendernation-emboss-deboss-text-tool-stamp-raised-or-engraved-text-b82ac1cf19a0ab52" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       blender
+      </span>
+     </div>
+     <h3>
+      Blender 文字壓印工具整合對齊、布林與列印標記
+     </h3>
+     <p class="summary">
+      Emboss &amp; Deboss Text Tool 可將名字、零件編號或版本文字壓印到模型表面，自動對齊選取面並執行布林。字高與深度以毫米設定，也能保留文字為可調整物件；強曲面及細小字仍有限制。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="blendernation-emboss-deboss-text-tool-stamp-raised-or-engraved-text-b82ac1cf19a0ab52" data-intel-role="visual" data-visual-id="blendernation-emboss-deboss-text-tool-stamp-raised-or-engraved-text-b82ac1cf19a0ab52">
+      <a href="https://www.blendernation.com/2026/11/29/emboss-deboss-text-tool-stamp-raised-or-engraved-text-onto-any-face-of-a-model-in-blender-ready-to-print" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-05/blendernation-emboss-deboss-text-tool-stamp-raised-or-engraved-text-b82ac1cf19a0ab52.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        選面後建立文字
+       </h4>
+       <p>
+        在編輯模式選取表面，輸入文字並選擇凸起或凹刻，工具會對齊該面、按毫米設定尺寸，再將文字合併到模型。也可讓工具使用朝上的面作為目標。
+       </p>
+       <h4>
+        布林與編修選項
+       </h4>
+       <p>
+        外掛整合文字轉換、旋轉、深度設定與精確布林求解，之後焊接及填補留下的開口。文字可烘焙進網格，也可保留為獨立物件搭配布林修改器繼續移動。
+       </p>
+       <h4>
+        曲面與列印解析度
+       </h4>
+       <p>
+        來源說明平面或緩曲面效果最佳，強曲面應縮短文字；過細字體可能超出印表機噴嘴能力。工具需 Blender 4.2 以上，不能把自動修補解讀為所有尺寸都能列印。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://www.blendernation.com/2026/11/29/emboss-deboss-text-tool-stamp-raised-or-engraved-text-onto-any-face-of-a-model-in-blender-ready-to-print" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="blendernation-cg-cookie-cyber-sale-inner-circle-core-and-superhive-226da475376c0eb2" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       blender
+      </span>
+     </div>
+     <h3>
+      CG Cookie 建模課程從參考圖規劃起手：保留試錯與中途工程檔
+     </h3>
+     <p class="summary">
+      BlenderNation 介紹 The Modeller’s Journey：以四件物件逐步練習建模，先在參考圖上用 Grease Pencil 規劃形狀，再展示修改與重做過程。原文促銷已於十二月二日結束，這裡收錄課程方法而非限時價格。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="blendernation-cg-cookie-cyber-sale-inner-circle-core-and-superhive-226da475376c0eb2" data-intel-role="visual" data-visual-id="blendernation-cg-cookie-cyber-sale-inner-circle-core-and-superhive-226da475376c0eb2">
+      <a href="https://www.blendernation.com/2026/11/29/cg-cookie-cyber-sale-inner-circle-core-and-superhive-courses" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-05/blendernation-cg-cookie-cyber-sale-inner-circle-core-and-superhive-226da475376c0eb2.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        先畫出形狀規劃，再編輯網格
+       </h4>
+       <p>
+        課程讓 Chris Bailey 先在參考圖上用 Grease Pencil 標示關鍵形狀，再開始網格操作；四個練習由水瓶、望遠鏡到手持無線電及飛行員頭盔，難度逐步增加。
+       </p>
+       <h4>
+        用中途工程檔追蹤決策
+       </h4>
+       <p>
+        原文列出五十七課、約九點五小時，以及參考照片、規劃圖和二十二份中途 .blend 檔，並保留走錯方向與重建過程。這些素材讓學習者能對照不同階段，而不只觀看最後成品。
+       </p>
+       <h4>
+        區分課程內容與已過期促銷
+       </h4>
+       <p>
+        文中說課程使用原版 Blender 5.2 LTS、沒有外掛；水瓶單元需免費帳號才能觀看。文章的折扣截止日為十二月二日，已不能當成當前優惠，也未提供課程成效的獨立測試。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://www.blendernation.com/2026/11/29/cg-cookie-cyber-sale-inner-circle-core-and-superhive-courses" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="cgworld-jp-02-2611-autodesk-flow-studio-cb758b9d7b8afcba" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       mocap
+      </span>
+     </div>
+     <h3>
+      Flow Studio 十二月十七日講座將示範動捕與模型生成
+     </h3>
+     <p class="summary">
+      Autodesk 預告十二月十七日舉辦 Flow Studio 功能介紹線上講座，說明 2026 年更新，包括 AI 動作捕捉、Wonder 3D 模型生成及三維場景編輯。內容包含實演與既有功能介紹，尚非課後實測報告。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="cgworld-jp-02-2611-autodesk-flow-studio-cb758b9d7b8afcba" data-intel-role="visual" data-visual-id="cgworld-jp-02-2611-autodesk-flow-studio-cb758b9d7b8afcba">
+      <a href="https://cgworld.jp/flashnews/02-2611-autodesk-flow-studio.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-05/cgworld-jp-02-2611-autodesk-flow-studio-cb758b9d7b8afcba.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">動作捕捉</b> ★★★☆☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        預定示範內容
+       </h4>
+       <p>
+        活動將介紹 AI 動作捕捉、Wonder 3D 模型生成，以及支援三維場景編輯與影像生成的 3D Editor 與 Canvas。來源表示會用實演說明這些功能的使用方式。
+       </p>
+       <h4>
+        初次接觸的學習入口
+       </h4>
+       <p>
+        講座也會概述既有功能，讓第一次接觸 Flow Studio 的使用者參加。對象列有角色動畫製作者、AI 影像創作者及 CG、動畫和遊戲開發學生，可作為認識工具的活動入口。
+       </p>
+       <h4>
+        活動預告的證據範圍
+       </h4>
+       <p>
+        原文是十二月十七日活動的事前介紹，所稱動捕精度改善未附量化結果。本稿只整理預定議程，不把尚未觀看的實演當成已驗證的效果或可直接套用的完整教學。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://cgworld.jp/flashnews/02-2611-autodesk-flow-studio.html" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="cgworld-jp-01-202611-houdini-cop-vdb-7da1cbb1fd0fe70c" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       houdini
+      </span>
+     </div>
+     <h3>
+      Houdini 教學拆解二維 SDF 轉 VDB 的參照與啟用流程
+     </h3>
+     <p class="summary">
+      Susuki 的教學由 VDB 窄帶距離資料出發，說明先準備參照網格、找出葉節點範圍，再啟用並轉寫二維 SDF。文章區分記憶體啟用區與距離窄帶，也提醒轉換後角落可能仍需重算距離。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="cgworld-jp-01-202611-houdini-cop-vdb-7da1cbb1fd0fe70c" data-intel-role="visual" data-visual-id="cgworld-jp-01-202611-houdini-cop-vdb-7da1cbb1fd0fe70c">
+      <a href="https://cgworld.jp/flashnews/01-202611-Houdini-COP-VDB.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-05/cgworld-jp-01-202611-houdini-cop-vdb-7da1cbb1fd0fe70c.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">Houdini</b> ★★★☆☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-full daily-full-analysis" data-analysis-level="FULL">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body daily-analysis-body">
+       <h4>
+        參照網格與稀疏資料
+       </h4>
+       <p>
+        VDB 只在表面附近窄帶保留精確距離，其餘位置用固定值降低記憶體需求。二維轉三維之前先建立參照 VDB，提供體素大小及空間變換，不必先填入完成形狀的距離資訊。
+       </p>
+       <h4>
+        先定位再啟用與寫入
+       </h4>
+       <p>
+        Layer to VDB Leaf Points 找到需要的葉節點位置，此時尚未啟用體素或轉寫距離。之後由 VDB Activate from Points 啟用區域，再用 VDB from Layer 取樣二維圖層，把距離寫進三維體素。
+       </p>
+       <h4>
+        授權與距離精度限制
+       </h4>
+       <p>
+        Pyro Configure 需要 DOP 層級授權，Core 版不能使用該方法；來源另列 SOP 建空網格的替代路徑。葉節點擴張不等於建立窄帶，二維距離與 Z 邊界取最大值後，角落也可能需要重新計算精確距離。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://cgworld.jp/flashnews/01-202611-Houdini-COP-VDB.html" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="cgworld-jp-2611-mouse-kameyama-8f527b0a32342e5f" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       case-study
+      </span>
+     </div>
+     <h3>
+      亀山陽平分享 Blender 服裝皺褶做法：以 Shape Key 配合骨架姿勢
+     </h3>
+     <p class="summary">
+      CGWORLD 訪問亀山陽平，介紹劇場版追加映像的個人製作。他先用布料模擬取得皺褶，再把服裝 Shape Key 與骨架姿勢連動；原文也指出非預期姿勢可能造成變形。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="cgworld-jp-2611-mouse-kameyama-8f527b0a32342e5f" data-intel-role="visual" data-visual-id="cgworld-jp-2611-mouse-kameyama-8f527b0a32342e5f">
+      <a href="https://cgworld.jp/special-feature/2611-mouse-kameyama.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-05/cgworld-jp-2611-mouse-kameyama-8f527b0a32342e5f.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        先模擬皺褶，再建立姿勢連動
+       </h4>
+       <p>
+        原文的 Blender 流程是在角色上放置簡單模型，以擺好的姿勢執行布料模擬取得皺褶，再在服裝網格建立 Shape Key，利用驅動器配合骨架；不是宣稱每一格都即時計算布料。
+       </p>
+       <h4>
+        針對鏡頭需要調整輪廓
+       </h4>
+       <p>
+        案例調整了抬手時肩膀與腰帶上方的布料堆積，也處理扭身時的皺褶變化；目標是符合影片風格的皺褶與輪廓，提供角色製作者一個具體的姿勢修形案例。
+       </p>
+       <h4>
+        非預期姿勢仍可能變形
+       </h4>
+       <p>
+        作者明確提到非預期姿勢可能造成扭曲；他也表示獨自完成約五十個追加鏡頭時，背景與道具細節無法充分打磨。這是特定作品的經驗，不代表此方法可直接涵蓋所有動作。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://cgworld.jp/special-feature/2611-mouse-kameyama.html" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="cg-channel-you-can-now-use-v-ray-free-for-commercial-work-in-blende-f429449c0c3cecb0" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       blender
+      </span>
+     </div>
+     <h3>
+      歷史參考：V-Ray for Blender 免費社群版的輸出與農場限制
+     </h3>
+     <p class="summary">
+      CG Channel 在 2026 年四月介紹 V-Ray for Blender 社群版，當時可免費商用，但限制輸出尺寸、位元深度及農場整合。這是該時點的版本與授權紀錄，不能直接替代今日產品條款。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="cg-channel-you-can-now-use-v-ray-free-for-commercial-work-in-blende-f429449c0c3cecb0" data-intel-role="visual" data-visual-id="cg-channel-you-can-now-use-v-ray-free-for-commercial-work-in-blende-f429449c0c3cecb0">
+      <a href="https://www.cgchannel.com/2026/04/you-can-now-use-v-ray-free-for-commercial-work-in-blender" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-05/cg-channel-you-can-now-use-v-ray-free-for-commercial-work-in-blende-f429449c0c3cecb0.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">Blender</b> ★★★☆☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        輸出能力的邊界
+       </h4>
+       <p>
+        四月報導列出最大輸出為 2,560 × 2,560 像素，僅支援八位元格式，無法輸出 EXR 或三十二位元 TIFF。免費商用因此不等於具有付費版全部影像交付能力。
+       </p>
+       <h4>
+        本機與管線差異
+       </h4>
+       <p>
+        當時社群版無法匯出 vrscene 給其他 V-Ray 版本渲染，也不支援分散式或無介面批次渲染。推論上，這些條件會影響需要跨軟體交換或農場處理的製作安排。
+       </p>
+       <h4>
+        授權期限與時間標示
+       </h4>
+       <p>
+        來源記錄每次社群授權為九十天，可填簡短問卷續期，並需要註冊帳號下載。上述條件來自 2026 年四月報導，實際導入仍應以當時可取得的最新官方條款確認。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://www.cgchannel.com/2026/04/you-can-now-use-v-ray-free-for-commercial-work-in-blender" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="80-level-take-a-look-at-this-hippo-in-water-sim-made-with-hydrofx-86df828f373a3515" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       case-study
+      </span>
+     </div>
+     <h3>
+      歷史參考：河馬水花案例以 HydroFX 模擬、Houdini 建網格與 Blender 渲染
+     </h3>
+     <p class="summary">
+      2026 年三月的 Jeremy White 河馬案例，將泡沫、氣泡與飛濺放在同一個 GPU 加速系統模擬，再用 Houdini 處理網格與沙地互動，最後在 Blender 完成外觀開發與渲染。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="80-level-take-a-look-at-this-hippo-in-water-sim-made-with-hydrofx-86df828f373a3515" data-intel-role="visual" data-visual-id="80-level-take-a-look-at-this-hippo-in-water-sim-made-with-hydrofx-86df828f373a3515">
+      <a href="https://80.lv/articles/take-a-look-at-this-hippo-in-water-sim-made-with-hydrofx" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-05/80-level-take-a-look-at-this-hippo-in-water-sim-made-with-hydrofx-86df828f373a3515.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        同系統處理水面細節
+       </h4>
+       <p>
+        報導指出，河馬場景以 HydroFX 的 GPU 加速 FLIP 求解器製作，泡沫、氣泡與飛濺一起模擬；這項描述限於作者分享的此一案例，不能推成所有流體工具的比較結果。
+       </p>
+       <h4>
+        把模擬與成像分工
+       </h4>
+       <p>
+        作者將網格及額外沙地互動交給 Houdini，外觀開發與最終渲染則在 Blender 完成。這份案例可供理解跨軟體分工，原文並未表示所有環節都由 HydroFX 單獨完成。
+       </p>
+       <h4>
+        技術深度仍需另讀拆解
+       </h4>
+       <p>
+        本文只摘要製作分工並連結作者的技術文章，沒有列出粒子數、顯卡、耗時或節點參數。因此不能從這份證據承諾效能數字，也不能視為可直接重現效果的完整教學。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://80.lv/articles/take-a-look-at-this-hippo-in-water-sim-made-with-hydrofx" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="80-level-how-to-fake-water-ripples-waves-using-blender-s-geometry-n-76159d404b2078ba" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       blender
+      </span>
+     </div>
+     <h3>
+      Blender 幾何節點水波教學：以高度場近似漣漪
+     </h3>
+     <p class="summary">
+      這篇 2026 年七月教學以幾何節點製作水面漣漪與波浪，核心是高度場波動方程求解。作者將它定位為低成本視覺效果，水面只向下位移且不守恆體積，不能當作真實流體模擬。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="80-level-how-to-fake-water-ripples-waves-using-blender-s-geometry-n-76159d404b2078ba" data-intel-role="visual" data-visual-id="80-level-how-to-fake-water-ripples-waves-using-blender-s-geometry-n-76159d404b2078ba">
+      <a href="https://80.lv/articles/how-to-fake-water-ripples-waves-using-blender-s-geometry-nodes" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-05/80-level-how-to-fake-water-ripples-waves-using-blender-s-geometry-n-76159d404b2078ba.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">Blender</b> ★★★☆☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        幾何節點求解
+       </h4>
+       <p>
+        作者以幾何節點搭建高度場波動方程求解，讓水面產生漣漪與波浪；來源特別說明此方法不依賴著色器，而是另一種水面效果製作路徑。
+       </p>
+       <h4>
+        視覺效果的取向
+       </h4>
+       <p>
+        作者認為這套設定成本低且能完成所需效果，但也坦承不寫實。推論上，它的參考價值是以簡化水面變化服務畫面，而非提供完整液體行為。
+       </p>
+       <h4>
+        物理限制與後續計畫
+       </h4>
+       <p>
+        水面只向下位移，而且沒有體積守恆，因此不是完整流體模擬。作者計畫改善自然感並發布後續內容；這項改善在本篇仍屬計畫，不能列為已完成。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://80.lv/articles/how-to-fake-water-ripples-waves-using-blender-s-geometry-nodes" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="cgworld-jp-2610-mouse-platinumgames-866680daa27426d2" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       case-study
+      </span>
+     </div>
+     <h3>
+      白金工作室的動作製作：先手付測試手感，再導入動態捕捉
+     </h3>
+     <p class="summary">
+      CGWORLD 訪談介紹白金工作室以 MotionBuilder 製作手付暫定動畫，放入遊戲試玩並反覆調整，方向確定後才加入動態捕捉。製作環境也依職種負荷分級，支援引擎與多套 DCC 同時運作。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="cgworld-jp-2610-mouse-platinumgames-866680daa27426d2" data-intel-role="visual" data-visual-id="cgworld-jp-2610-mouse-platinumgames-866680daa27426d2">
+      <a href="https://cgworld.jp/special-feature/2610-mouse-platinumgames.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-05/cgworld-jp-2610-mouse-platinumgames-866680daa27426d2.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        用手付原型決定動作方向
+       </h4>
+       <p>
+        動畫師先在 MotionBuilder 以手付方式快速製作可判斷操作感的動作，放入遊戲實際操作，再回軟體調整；方向確定後才用動態捕捉資料完成細節，而非一開始就依賴完整捕捉。
+       </p>
+       <h4>
+        捕捉與工作站配合迭代需求
+       </h4>
+       <p>
+        簡易捕捉使用 Xsens MVN，可在會議室由少數人收錄；工作站則依職種負荷分級，重視遊戲引擎和多套 DCC 同時使用的餘裕，而非只追求單一軟體的峰值速度。
+       </p>
+       <h4>
+        一小時是個案，不是交付保證
+       </h4>
+       <p>
+        原文說有些動作最快約一小時便能進入遊戲，並非全部鏡頭的固定工時。文章也指出角色、場景與特效會改變負荷，硬體由內部測試後選定；不能將訪談經驗當成通用效能基準。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://cgworld.jp/special-feature/2610-mouse-platinumgames.html" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+   </section>
+  </main>
+  <script src="../daily.js?v=20261205-r1-workspace-v18-focused-tracking">
+  </script>
+  <script defer="" src="../archive-nav-state.js?v=20261205-r1-workspace-v18-focused-tracking">
+  </script>
+ </body>
+</html>
