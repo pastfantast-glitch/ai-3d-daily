@@ -1,0 +1,895 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "release",
+  "source_run_id": 47717706093,
+  "source_head_sha": "dba83c4e6d33992d0c2da391a3795e686b837e89",
+  "items": {
+    "80-level-3dcoat-dev-launches-new-tool-to-convert-cad-models-into-po-bc09b12757bdbca0": {
+      "source_url": "https://80.lv/articles/3dcoat-dev-launches-new-tool-to-convert-cad-models-into-polygon-meshes",
+      "source_published_at": "2026-11-21",
+      "source_evidence_sha256": "bcd6962f78156c48116e284aabca8e87be344df893d56e4f94c06ce77785b099",
+      "reviewed_on": "2026-12-07",
+      "analysis_level": "BRIEF",
+      "title": "CADQuader 測試版：將 STEP／IGES 轉為四邊面，支援 Blender 往返",
+      "summary": "Pilgway 推出仍在開發中的 CADQuader 測試版，可把 STEP、IGES 模型轉成四邊面網格，保留銳邊並為圓形特徵建立環線；Blender 橋接可往返編修。來源為 11 月 21 日消息，免費測試的儲存與匯出權限限前 30 天。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p005"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "從 CAD 曲面轉為可編修網格",
+          "text": "工具針對 STEP 與 IGES 提供依形狀選擇的生成方法，能自動辨識並保留銳角、銳邊，也可在圓形特徵周圍建立環線。原生專案使用 .quader 格式，模型可匯出 OBJ。",
+          "evidence_refs": [
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "Blender 往返保留資料",
+          "text": "專用橋接讓生成網格送入 Blender 編修後再傳回，來源列出的保留資料包含多邊形、位置、比例、UV、法線與銳邊。這項功能連結 CAD 轉網格與後續 DCC 編修階段。",
+          "evidence_refs": [
+            "p003"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "測試授權與成熟度限制",
+          "text": "文章明示產品仍在積極開發，免費註冊測試提供 30 天完整存取，包含儲存與匯出；期限後仍可檢視及生成網格，但儲存、匯出需授權。不能將測試版視為無期限免費輸出工具。",
+          "evidence_refs": [
+            "p001",
+            "p005"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p005"
+        ]
+      }
+    },
+    "80-level-this-blender-tool-lets-you-sculpt-directly-along-curves-on-05ba9b0a0ef07aee": {
+      "source_url": "https://80.lv/articles/this-blender-tool-lets-you-sculpt-directly-along-curves-on-3d-surfaces",
+      "source_published_at": "2026-11-27",
+      "source_evidence_sha256": "b067bcb9d6a4305b7e1ef71d538318d519aeaf577d74a11df9388698fe079ee2",
+      "reviewed_on": "2026-12-07",
+      "analysis_level": "BRIEF",
+      "title": "Curve Sculpt 3D：沿模型表面曲線施加 Blender 雕刻筆刷",
+      "summary": "Curve Sculpt 3D 可在網格表面繪製曲線，調整控制點、形狀與壓力後套用雕刻筆刷；曲線能保留並重用，適合刻線、凹槽與凸起接縫。這是 11 月 27 日介紹的早期外掛，要求 Blender 5.2 以上。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p006"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "曲線貼合立體表面",
+          "text": "Blender 原有 Curve Stroke 在畫面平面繪製曲線，此外掛則讓曲線沿網格表面包覆形體，並能從不同角度編輯。選好筆刷、調整曲線控制點與壓力後，按 Enter 才沿曲線施加筆刷。",
+          "evidence_refs": [
+            "p003",
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "保留路徑反覆調整刻紋",
+          "text": "已繪製曲線可以重用、修改或更換筆刷，不必每次重新開始。文章列出的用途包含乾淨的面板刻線、凹槽、凸起接縫、成排凸點及複雜圖案，重點是沿可編輯路徑控制雕刻位置。",
+          "evidence_refs": [
+            "p001",
+            "p004"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "沿用雕刻效能限制",
+          "text": "工具使用 Blender 內建筆刷，效能仍取決於筆刷、模型複雜度與筆觸長度。作者說明外掛處於早期階段，需 Blender 5.2 或更新版本，不能從可重用曲線推論它會消除大型模型的雕刻負擔。",
+          "evidence_refs": [
+            "p005",
+            "p006"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p001"
+        ]
+      }
+    },
+    "blendernation-rainbow-glass-in-blender-5-3-the-new-dispersion-slide-83c619287f71e5e1": {
+      "source_url": "https://www.blendernation.com/2026/12/04/rainbow-glass-in-blender-5-3-the-new-dispersion-slider-in-principled-bsdf",
+      "source_published_at": "2026-12-04",
+      "source_evidence_sha256": "81c670f9dd7d7c4ec03fb649cabf2a360497944aeefb74655ffb2893c6ab9e01",
+      "reviewed_on": "2026-12-07",
+      "analysis_level": "BRIEF",
+      "title": "Blender 5.3 玻璃色散教學：用 Principled BSDF 調整寶石光譜",
+      "summary": "PIXXO 3D 以切面寶石與棚拍 HDRI 示範 Blender 5.3 的原生色散控制。Transmission 面板的 Dispersion Scale、Abbe Number 僅在 Cycles 生效，可搭配折射率調整光譜分離；代價是色散材質需要更多取樣才能降低雜訊。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "色散納入標準材質節點",
+          "text": "文章對照過去堆疊玻璃材質、拆分 RGB 或自製稜鏡節點群組的方法，指出 Blender 5.3 可直接在 Principled BSDF 的 Transmission 面板控制色散，示範從簡單切面寶石與 HDRI 開始。",
+          "evidence_refs": [
+            "p001",
+            "p002"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "用折射率與阿貝數控制外觀",
+          "text": "來源引用手冊，色散量約為 Dispersion Scale 除以 Abbe Number；較低阿貝數搭配較高折射率會有更寬光譜。範例使用折射率 2.4、阿貝數 20，並以一般玻璃約 1.5 的折射率作對照。",
+          "evidence_refs": [
+            "p002"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "限定 Cycles 且增加取樣負擔",
+          "text": "這兩項色散控制只在 Cycles 生效。由於渲染器隨機取樣可見光波長，色散材質需要更多取樣；教學藉由提高取樣數觀察寶石雜訊減少，不能把光譜效果視為沒有渲染成本。",
+          "evidence_refs": [
+            "p002",
+            "p003"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003"
+        ]
+      }
+    },
+    "blendernation-cg-general-a-diagnostic-add-on-that-finds-whats-wrong-c6283d05e2743e05": {
+      "source_url": "https://www.blendernation.com/2026/12/06/cg-general-a-diagnostic-add-on-that-finds-whats-wrong-with-your-scene-before-you-render-it",
+      "source_published_at": "2026-12-06",
+      "source_evidence_sha256": "fe7a30dec54e45ccf6c479d0beed06d68f8de247e2ff992d13d464bace7e3f25",
+      "reviewed_on": "2026-12-07",
+      "analysis_level": "BRIEF",
+      "title": "CG General 場景診斷：先找幾何與燈光問題，再由使用者決定修正",
+      "summary": "CG General 為 Blender 提供渲染前診斷：Triage 約有 98 項檢查，涵蓋效能、幾何、材質、燈光與場景整理；Lighting Doctor 則渲染並分析場景，提出附理由的調整建議。診斷結果不會自行套用，兩種工具的 AI 與帳號需求也不同。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p003",
+        "p004",
+        "p005"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "將問題對應到物件與成本",
+          "text": "Triage 不只籠統提示效能問題，文章舉例會列出杯子的細分層級、畫面占比，以及渲染時面數從 1,032 增至 66,048。結果依嚴重度排序，讓具體幾何負擔與次要提醒分開顯示。",
+          "evidence_refs": [
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "燈光建議保留人工決策",
+          "text": "Lighting Doctor 會渲染並分析場景，針對哪盞燈、角度與距離提出附理由的修正。每條建議都有 Apply 或 Skip，診斷和實際改動分成兩步，使用者決定是否採用。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p004"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "區分本機檢查與 AI 分析",
+          "text": "文章指出 Lighting Doctor 使用 AI，而 Superhive 上的獨立 Triage 版本完全在本機運作、不需帳號也不使用 AI。其他專門診斷工具仍在開發，不能把完整套件與獨立版本的條件混為一談。",
+          "evidence_refs": [
+            "p004",
+            "p005"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p003",
+          "p004",
+          "p005",
+          "p002"
+        ]
+      }
+    },
+    "blendernation-simpler-a-free-open-source-rendering-app-built-on-ble-9ac6e08e8f92c877": {
+      "source_url": "https://www.blendernation.com/2026/12/06/simpler-a-free-open-source-rendering-app-built-on-blender-and-cycles",
+      "source_published_at": "2026-12-06",
+      "source_evidence_sha256": "9b1108736d60a7b74ea466d0a944a823c27c23ee764a5ee4f5b54e624369e241",
+      "reviewed_on": "2026-12-07",
+      "analysis_level": "BRIEF",
+      "title": "Simpler：以 Blender 與 Cycles 為核心的建築靜態渲染工具",
+      "summary": "Simpler 是免費、採 GPL 授權的 Windows 應用程式，將 Blender 5.2 與 Cycles 包在較精簡的介面及單一安裝程式中，聚焦建築、室內與景觀靜態圖。它提供模型匯入、材質批次調整、環境天候與植被工具，並保留即時佈景和最終路徑追蹤的分工。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p007"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "佈景與最終渲染分工",
+          "text": "場景搭建使用即時視圖，最終影像由 Cycles 路徑追蹤產生。文章列出 FBX、OBJ、glTF／GLB、USD 匯入與材質批次修正，定位是讓不熟 Blender 的使用者製作擬真靜態圖。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "整合景觀與環境元素",
+          "text": "內建物理天空、雲雨雪、海洋與焦散，以及地形、散佈和可重用生態系統。素材庫列有超過 400 個模型與 100 種植物，並整合 Poly Haven；特殊材質涵蓋水、位移、季節植被與體積效果。",
+          "evidence_refs": [
+            "p004",
+            "p005",
+            "p006"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "平台與規劃功能界線",
+          "text": "文章定位此工具為 Windows 上的靜態渲染應用，並非取代 Blender。SketchUp .skp 匯入列為 1.79.3 待加入項目，連接 Claude Desktop 的 MCP 則仍為 Simpler 2.0 開發內容，不能當作現有可用功能。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p007"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p007"
+        ]
+      }
+    },
+    "blendernation-fixing-ugly-deformations-with-corrective-bones-in-ble-41f50dcabee98809": {
+      "source_url": "https://www.blendernation.com/2026/12/05/fixing-ugly-deformations-with-corrective-bones-in-blender-and-rigify",
+      "source_published_at": "2026-12-05",
+      "source_evidence_sha256": "e1b7fc11e68628e780f43f31b465fab34ac40bd7dd14f348a5362f602ba969d2",
+      "reviewed_on": "2026-12-07",
+      "analysis_level": "BRIEF",
+      "title": "用修正骨骼保住彎曲體積：Blender／Rigify 關節變形教學",
+      "summary": "Pierrick Picaut 示範以修正骨骼改善手指、手肘與膝蓋彎曲時的塌陷，並把設定放進 Rigify meta rig 供其他角色沿用。方法結合半量旋轉跟隨及旋轉轉縮放，重點在可重用的關節修正設定，而非替單一角色製作形狀鍵。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "半量跟隨再轉換為縮放",
+          "text": "示範先將修正骨骼設為關節第一根骨骼的子物件，再用影響量 0.5 的 Copy Transform 或 Copy Rotation 跟隨下一根骨骼的一半運動。Transformation 約束把旋轉轉為縮放，以補償關節彎曲的體積損失。",
+          "evidence_refs": [
+            "p002"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "把修正規則放進 meta rig",
+          "text": "同一設定以啟用 Deform 的 basic_super_copy 加入 Rigify meta rig，讓一個角色作為其他角色的樣板。來源將這種可重用骨骼設定，與屬於單一角色的形狀鍵修正作對照。",
+          "evidence_refs": [
+            "p001",
+            "p002"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "示範是課程節選",
+          "text": "文章明示影片取自 Advanced Rigify 課程，並提供 Crimson Ronin、Kibalis 與 mannequin 免費骨架連結。正文說明關節修正的構成，但未列各關節的完整轉換範圍，不能據此假設所有角色共用一組縮放數值。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p004"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004"
+        ]
+      }
+    },
+    "blendernation-mesh-saver-export-assets-directly-to-your-game-engine-1ef6234e04a569b9": {
+      "source_url": "https://www.blendernation.com/2026/12/05/mesh-saver-export-assets-directly-to-your-game-engine",
+      "source_published_at": "2026-12-05",
+      "source_evidence_sha256": "019984ac0212046a07ad940a5588372e716fa631677d7a3997b2ce99a77867b8",
+      "reviewed_on": "2026-12-07",
+      "analysis_level": "BRIEF",
+      "title": "Mesh Saver：把同一個 Blender 檔案中的網格批次各自匯出",
+      "summary": "免費外掛 Mesh Saver 可將 .blend 中的每個網格輸出成獨立資產檔，集中處理移到原點、命名與匯出等重複步驟。支援 GLB、glTF、FBX、OBJ、USD、STL，也可附加帶碰撞體的 Godot 場景；需要 Blender 4.2 以上。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "批次代辦逐物件匯出步驟",
+          "text": "文章描述手動流程需逐一選取網格、移至原點、設定匯出選項與檔名，完成後再移回。Mesh Saver 把這套動作一次套用到多個網格，輸出方式是每個網格各一個檔案。",
+          "evidence_refs": [
+            "p001",
+            "p002"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "局部更新與 Godot 場景輸出",
+          "text": "選取少數網格時只重新匯出選取項目，沒有選取則匯出全部。除了六種模型格式，工具還能在各份輸出旁建立帶碰撞體的 Godot 場景，將模型匯出和引擎場景準備接在同一步驟中。",
+          "evidence_refs": [
+            "p003"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "注意未選取即全量匯出",
+          "text": "外掛要求 Blender 4.2 以上，採 Gumroad 免費下載、自由付費方式。操作上沒有選取物件並非不執行，而是匯出全部；這項選取規則會影響本次輸出的資產範圍。",
+          "evidence_refs": [
+            "p003",
+            "p004"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004"
+        ]
+      }
+    },
+    "blendernation-there-is-more-to-lighting-b386872b5692f80b": {
+      "source_url": "https://www.blendernation.com/2026/12/05/there-is-more-to-lighting",
+      "source_published_at": "2026-12-05",
+      "source_evidence_sha256": "0787cc09328baea44ccc9f2078042802d6b09a800501f4fdcacfdccf76ccd05b",
+      "reviewed_on": "2026-12-07",
+      "analysis_level": "BRIEF",
+      "title": "Blender 場景燈光思考：用光源尺寸、色溫與方向安排視覺重點",
+      "summary": "Jed Bradford 分享場景照明經驗，將燈光視為敘事與構圖的一部分，而不只是把模型照亮。文章從光源尺寸、Blackbody 色溫、逆光與側光談起，再連結場景內合理光源及曝光調整，適合檢視材質已完成卻仍缺乏情緒與層次的畫面。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p007",
+        "p009",
+        "p011",
+        "p013"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "把光源尺寸與色溫分開控制",
+          "text": "作者以小光源的高反差陰影及大型漫射光的柔和感作對照，並透過 Blackbody 節點的 Kelvin 值控制光色。他將暖、冷色與不同情緒相連，這是文章的創作取向，不是所有場景都必須遵守的色彩公式。",
+          "evidence_refs": [
+            "p004",
+            "p005"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "用照射方向凸顯形體與材質",
+          "text": "文中偏好逆光呈現輪廓與形體，並以掠過表面的側光強調紋理；下方打光則被用於不安或戲劇化人像。作者也要求場景內燈光有合理來源，離開鏡頭的光源仍應能在情境上解釋。",
+          "evidence_refs": [
+            "p007",
+            "p009",
+            "p010",
+            "p011"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "保留曝光取捨與作者情境",
+          "text": "文章建議先用真實光源數值建立關係，再藉曝光調整畫面亮度，並以日光下街燈不明顯作對照。文末強調選擇照亮或隱藏的部分；這些屬作者的照明經驗，不能據此宣稱一組曝光值適用所有場景。",
+          "evidence_refs": [
+            "p013",
+            "p014",
+            "p015"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p007",
+          "p009",
+          "p011",
+          "p013",
+          "p010",
+          "p014",
+          "p015"
+        ]
+      }
+    },
+    "3dnchu-mk-ssdm-plus-1-0-b079fcbdf79d46bf": {
+      "source_url": "https://3dnchu.com/archives/mk-ssdm-plus-1-0",
+      "source_published_at": "2026-12-04",
+      "source_evidence_sha256": "52be5b3bba9f630006961fd7d6b3c8e324426ec57faaad45b70a1f3e205f1b5d",
+      "reviewed_on": "2026-12-07",
+      "analysis_level": "BRIEF",
+      "title": "MK SSDM Plus 1.0：以螢幕空間位移增添 UE5 表面凹凸與接觸陰影",
+      "summary": "MK SSDM Plus 1.0 在 Unreal Engine 材質中加入 MK_SSDM_Height 節點，以高度資訊產生螢幕空間凹凸與接觸陰影，不額外增加幾何。支援靜態、骨架網格與地景，包含輪廓處理、RVT 地景及四段品質預設；看不見的表面與遠距離效果仍有限制。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p010",
+        "p015",
+        "p016",
+        "p017"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "從材質高度輸入建立效果",
+          "text": "外掛讀取高度圖等資料，在螢幕空間計算表面位移與接觸陰影，材質入口是專用 MK_SSDM_Height 節點。它不需新增幾何，也不必修改引擎原始碼，可用 Launcher 安裝的引擎執行。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p004",
+            "p017"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "依畫面條件控制細節成本",
+          "text": "效果可用於靜態網格、骨架網格與地景，含 RVT 地景支援及考量 TAA／TSR 的深度、速度輸出。淡出可依距離、角度與畫面大小調整，另有 Low 至 Epic 四段品質預設供選擇。",
+          "evidence_refs": [
+            "p005",
+            "p007",
+            "p008",
+            "p009",
+            "p010"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "螢幕外資訊與版本界線",
+          "text": "螢幕空間方法無法呈現相機不可見處的細節，遠距離凹凸也會減弱；負載受畫面覆蓋率及品質影響。來源列 UE 5.8／5.9，並註明 5.9 尚待正式發布；1.1 的遠距離與效能改善亦屬規劃。",
+          "evidence_refs": [
+            "p015",
+            "p016",
+            "p017"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p010",
+          "p015",
+          "p016",
+          "p017",
+          "p008",
+          "p009"
+        ]
+      }
+    },
+    "3dnchu-flo-dynamics-1-0-14e33733bcfc41d5": {
+      "source_url": "https://3dnchu.com/archives/flo-dynamics-1-0",
+      "source_published_at": "2026-12-04",
+      "source_evidence_sha256": "b9afe4f86da5752bd8338669d85293434754e6fc129096262ab291aee945c88e",
+      "reviewed_on": "2026-12-07",
+      "analysis_level": "BRIEF",
+      "title": "Flo-Dynamics 1.0：在 Blender 節點圖中串接多種 GPU 物理模擬",
+      "summary": "Flo-Dynamics 1.0 將粒子、布料、柔體、液體、MPM 與剛體等模擬放入同一節點圖，支援 Geometry Nodes 資料交換與 USD／OpenVDB 烘焙。這套從 VFX 工作室內部工具發展而來的外掛使用 NVIDIA GPU，免費示範版可試用節點與求解器，但有輸出限制。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p008",
+        "p011",
+        "p013",
+        "p018",
+        "p020",
+        "p022"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "同圖連接不同物理現象",
+          "text": "框架在同一節點圖中串接多種物理模擬，文章舉例包含液體沖垮砂製結構、黏性液體附著布料，以及破碎物產生粉塵。求解在 Blender 之外的獨立程序執行，節點內可透過場與程式碼細調參數。",
+          "evidence_refs": [
+            "p009",
+            "p012",
+            "p015",
+            "p016"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "與幾何節點交換結果",
+          "text": "外掛能和 Geometry Nodes 交換幾何、屬性及體積資料，並收錄超過 160 組預建節點設定。完整版本可將模擬結果烘焙為 USD 或 OpenVDB，提供把模擬資料帶入後續製作流程的輸出方式。",
+          "evidence_refs": [
+            "p011",
+            "p013",
+            "p014",
+            "p022"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "硬體支援及示範版邊界",
+          "text": "環境限 64 位元 Windows／Linux，需支援 CUDA 的 NVIDIA GPU 與 550 以上驅動，建議 RTX 30 系列起；不支援 AMD、Intel、Apple GPU 或 macOS。免費示範版不限規模與期限，但不可烘焙 USD／OpenVDB，輸出限幾何。",
+          "evidence_refs": [
+            "p017",
+            "p018",
+            "p019",
+            "p020",
+            "p022"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p008",
+          "p011",
+          "p013",
+          "p018",
+          "p020",
+          "p022",
+          "p009",
+          "p012",
+          "p015",
+          "p016",
+          "p014",
+          "p017",
+          "p019"
+        ]
+      }
+    },
+    "3dnchu-illugen-2-1-3281908c232402c5": {
+      "source_url": "https://3dnchu.com/archives/illugen-2-1",
+      "source_published_at": "2026-12-05",
+      "source_evidence_sha256": "be7f911082ee8ca0a845e1ca0dc4b9313acda9860c3780e6c61cbe09fc37131f",
+      "reviewed_on": "2026-12-07",
+      "analysis_level": "BRIEF",
+      "title": "IlluGen 2.1：自訂像素處理節點，並加入破壞與布料素材生成",
+      "summary": "JangaFX 的 IlluGen 2.1 讓使用者以類 GLSL 程式碼建立 Pixel Processor 節點，擴充遊戲 VFX 紋理與圖案生成；同時加入剛體及應力破壞、蓬鬆布料與縫線工具。更新也分離渲染器和材質，支援同圖多網格、多材質組合。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p009",
+        "p010",
+        "p014"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "用程式碼擴充既有節點圖",
+          "text": "Pixel Processor 在內建編輯器中以類 GLSL 語言定義輸入、輸出與介面參數，於 GPU 執行逐像素處理並連接既有節點。支援自動編譯與即時預覽，來源列出的用途含特殊模糊、複雜圖案與光線步進。",
+          "evidence_refs": [
+            "p004",
+            "p014"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "布料形狀與縫線一起生成",
+          "text": "Padded Cloth 從遮罩建立坐墊或絎縫式膨起布料，輸出可包含無縫紋理、UV 與幾何；Stitches 則依導引形狀及高度資訊產生沿表面的縫線。另有 Remesh、Simplify 節點重建與減少網格面數。",
+          "evidence_refs": [
+            "p009",
+            "p010",
+            "p011"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "模擬規模與成本可觀測",
+          "text": "文章對 Box3D 剛體系統列出的互動上限是七個物理體；應力破壞則在負荷超過條件後解除碎片連結。效能面板新增 CPU 處理時間及逐節點 VRAM 用量，提供檢視複雜圖成本的資料。",
+          "evidence_refs": [
+            "p005",
+            "p006",
+            "p012"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p009",
+          "p010",
+          "p014",
+          "p011",
+          "p012"
+        ]
+      }
+    },
+    "3dnchu-jflow-v1-0-0c90f0fd5f795ff0": {
+      "source_url": "https://3dnchu.com/archives/jflow-v1-0",
+      "source_published_at": "2026-12-04",
+      "source_evidence_sha256": "8b6b1a5e3ddb7d0135d15e1e752b846dbb8cc687cfb587f1df8621eab6d40bf8",
+      "reviewed_on": "2026-12-07",
+      "analysis_level": "BRIEF",
+      "title": "JFlow 1.0：Blender 即時火煙模擬，支援多家 GPU 與遊戲引擎輸出",
+      "summary": "BeFX Studios 於 12 月 3 日推出 JFlow 首個正式版，讓 Blender 播放時間軸時直接預覽火焰、煙霧與爆炸，無須先烘焙。它採稀疏網格與獨立模擬引擎，可輸出 VDB 或遊戲用精靈圖集，並支援 Windows／Linux 的 Vulkan GPU 與 Apple Silicon。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p004",
+        "p012",
+        "p014",
+        "p016",
+        "p018",
+        "p019"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "獨立求解器、Blender 內操作",
+          "text": "JFlow Engine 在 Blender 之外的程序負責模擬，但啟動及操作仍在 Blender 中完成。稀疏網格不需固定模擬域，來源也列出可互動調整發射器，以及利用 JEL 腳本逐體素控制模擬。",
+          "evidence_refs": [
+            "p004",
+            "p005",
+            "p007",
+            "p014"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "體積渲染與遊戲特效兩種出口",
+          "text": "模擬結果可烘焙 VDB 交給 Cycles 渲染，也提供不用預先烘焙的 Flipbook 與 JFlow Render。遊戲端支援面向 Unity／Unreal 的精靈圖集，並可生成 Unreal 材質與 Niagara 發射器。",
+          "evidence_refs": [
+            "p012",
+            "p013",
+            "p016",
+            "p017"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "硬體後端與產品分界",
+          "text": "Windows／Linux x64 需支援 Vulkan 的 NVIDIA、AMD 或 Intel GPU，macOS 則列 Apple Silicon／Metal；CPU 模擬也支援但較慢。JFlow 雖源自 VDBLab 2.0 開發，實際以獨立產品發布，並可與 VDBLab 1.x 並存。",
+          "evidence_refs": [
+            "p015",
+            "p018",
+            "p019",
+            "p020"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p004",
+          "p012",
+          "p014",
+          "p016",
+          "p018",
+          "p019",
+          "p005",
+          "p007",
+          "p013",
+          "p017",
+          "p015",
+          "p020"
+        ]
+      }
+    }
+  }
+}
