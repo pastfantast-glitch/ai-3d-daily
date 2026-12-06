@@ -1,0 +1,947 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-06",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "release",
+  "source_run_id": 47584138270,
+  "source_head_sha": "ff3ca69d3d3dbeca7ece0fae1c725f302d8d2887",
+  "items": {
+    "80-level-give-your-models-more-detail-with-this-extensive-fastener-7b1e2f8bd4801348": {
+      "source_url": "https://80.lv/articles/give-your-models-more-detail-with-this-extensive-fastener-library",
+      "source_published_at": "2026-12-05",
+      "source_evidence_sha256": "9b0ac0a88c8fb6a0a43bf57c4763046e0e41aeb10bd62e852fb667d7157438d2",
+      "reviewed_on": "2026-12-06",
+      "analysis_level": "BRIEF",
+      "title": "螺絲素材庫以真實尺寸支援 Blender 與 Maya 硬表面建模",
+      "summary": "Richie's Nuts 提供 636 個網格，涵蓋 309 種緊固件與 38 種設計，依 CAD 參考建立實際公制尺寸；搭配表面點選、成排塗放與沿邊放置工具。支援 Maya 2022 起及 Blender 4.2 起版本，已測試平台為 Windows。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p003",
+        "p004",
+        "p005"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "依規格建立螺紋與細節",
+          "text": "素材涵蓋 M3 至 M10，依 CAD 參考保留尺寸與螺距，並非把同一模型等比例縮放；網格具有四邊形拓撲與展開 UV，最多提供詳細、簡化及僅頭部三種細節層級。",
+          "evidence_refs": [
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "直接沿表面或選邊放置",
+          "text": "內附放置工具可將緊固件點到模型表面、塗放一整排，或沿每條選取邊自動排列；樞紐設在頭部下方，這些設計把零件尺寸與落點對齊納入同一套操作。",
+          "evidence_refs": [
+            "p003",
+            "p004"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "跨平台支援仍有測試差異",
+          "text": "報導列出 Maya 2022 以上與 Blender 4.2 以上版本，並附十四頁圖解手冊；Windows 已經測試，macOS 與 Linux 則僅表示應可運作，授權另分獨立製作者與工作室方案。",
+          "evidence_refs": [
+            "p005",
+            "p006"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p003",
+          "p004",
+          "p005",
+          "p006"
+        ]
+      }
+    },
+    "80-level-blender-gets-new-node-based-multiphysics-simulation-framew-343a6a6e6fdba70e": {
+      "source_url": "https://80.lv/articles/blender-gets-new-node-based-multiphysics-simulation-framework",
+      "source_published_at": "2026-12-01",
+      "source_evidence_sha256": "8ea1c30cd68d86b07149613a8031b33fa52f6df983ff4a2fc6e6ff790a85b52b",
+      "reviewed_on": "2026-12-06",
+      "analysis_level": "BRIEF",
+      "title": "Blender 多物理模擬框架整合粒子、流體與破壞效果",
+      "summary": "Flo-Dynamics 將布料、軟體、流體、煙火與剛體破壞放進同一節點圖，共用點與屬性，並提供超過 160 組設定。它以獨立程序在 GPU 上運算，要求 NVIDIA 顯示卡及 Blender 5.2 以上；免費示範版無法烘焙 USD 或 OpenVDB。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p013",
+        "p014"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "跨求解器共用資料",
+          "text": "同一張圖可組合粒子、沙雪、布料、軟體、液體及煙火，模擬共用點與屬性；藝術家以資料控制效果，在 Blender 視窗預覽後可把結果匯出為 USD 或 OpenVDB。",
+          "evidence_refs": [
+            "p002",
+            "p005",
+            "p006",
+            "p007",
+            "p008",
+            "p009",
+            "p011"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "從內部製作用途擴展",
+          "text": "工具最初用於 Rebel Unit 內部製作，公開版提供超過 160 組預設；報導描述模擬在獨立 GPU 程序執行，使參數調整與視窗預覽可以相互配合，未提供量化效能測試。",
+          "evidence_refs": [
+            "p003"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "平台與示範版輸出限制",
+          "text": "使用環境須為 NVIDIA GPU、64 位元 Windows 或 Linux，以及 Blender 5.2 以上。免費示範包含所有節點、求解器與範例且不限規模，但無法烘焙 USD 或 OpenVDB，輸出也只含幾何。",
+          "evidence_refs": [
+            "p013",
+            "p014"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p013",
+          "p014",
+          "p005",
+          "p006",
+          "p007",
+          "p008",
+          "p009",
+          "p011"
+        ]
+      }
+    },
+    "80-level-free-fan-made-hatchling-character-rig-from-outer-wilds-9cc902ae8599c359": {
+      "source_url": "https://80.lv/articles/free-fan-made-hatchling-character-rig-from-outer-wilds",
+      "source_published_at": "2026-12-04",
+      "source_evidence_sha256": "b7ca79f2b5b8b834412af3490e87a779d335816b71aad1adeb27cc6541f63226",
+      "reviewed_on": "2026-12-06",
+      "analysis_level": "BRIEF",
+      "title": "免費 Hatchling 動畫綁定提供太空服與噴射背包火焰控制",
+      "summary": "Thomas Godechot 公開以《Outer Wilds》角色為靈感的全身 Maya 綁定，採矩陣式設計，提供多套服裝與可動畫化的噴射背包火焰。這是初期角色動畫資產，非遊戲就緒模型；僅允許個人非商業使用與修改，不得轉售或重新散布檔案。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p004",
+        "p005"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "矩陣綁定搭配服裝切換",
+          "text": "綁定支援 Maya 2020 以上版本，以輕量矩陣設定控制全身角色；服裝選項包含無服裝、日常裝與太空服，噴射背包火焰也可加入動畫，適合觀察角色與附件的表演控制。",
+          "evidence_refs": [
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "分清已交付與後續資源",
+          "text": "作者負責角色再設計、建模與綁定，展示動畫由 Mario Latcher 製作；翻譯器等道具、貼圖、姿勢庫與選取器仍列為後續功能，不能將完整演示需求視為已全部提供。",
+          "evidence_refs": [
+            "p003",
+            "p004"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "非商業與初期版本限制",
+          "text": "作者允許個人非商業用途修改並分享渲染或動畫，但禁止重新上傳、散布或販售綁定檔。來源也明示可能有錯誤及缺漏，且它是動畫綁定，並非可直接放入遊戲的資產。",
+          "evidence_refs": [
+            "p004",
+            "p005"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p004",
+          "p005"
+        ]
+      }
+    },
+    "80-level-netflix-s-animation-supervisor-shared-a-behind-the-scenes-528115c55558eb80": {
+      "source_url": "https://80.lv/articles/netflix-s-animation-supervisor-shared-a-behind-the-scenes-look-at-steps",
+      "source_published_at": "2026-12-04",
+      "source_evidence_sha256": "5878623f47366a981f0412f7a4d8ed057be89c7b1253cdd6bf71b1bf6782b800",
+      "reviewed_on": "2026-12-06",
+      "analysis_level": "BRIEF",
+      "title": "《Steps》動畫師以親自拍攝的表演參考塑造角色動作",
+      "summary": "Abby Boyce 分享《Steps》角色 Priscilla 的動畫製作：先拍攝自己演出的手勢與表情，再以此建立動作初稿，逐步修整成流暢表演。另一段走廊舞蹈使用 Serena McCall 的演出作參考，並結合特效、色彩變化與動態鏡頭。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p002",
+        "p004",
+        "p006"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "先表演再建立動作初稿",
+          "text": "Boyce 自己演出角色的誇張手勢與表情，拍下真人參考；展示片段把動作初稿建立在這些演出之上，再經修整階段讓動作更自然流暢，呈現參考到成片的銜接。",
+          "evidence_refs": [
+            "p002",
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "依鏡頭需求安排不同演出",
+          "text": "分享包含角色欺負 Lilith LeGrand，以及舞會上與王子交談的兩場戲；走廊段落另以 Serena McCall 的舞蹈作參考，同時配合複雜編舞、特效、色彩與鏡頭運動。",
+          "evidence_refs": [
+            "p005",
+            "p006"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "幕後展示未揭露完整技術管線",
+          "text": "這篇案例說明真人表演如何支援動作初稿與修整，但未交代動畫軟體、綁定配置或動作捕捉流程；可確認的是拍攝參考與表演設計，不能據此認定使用了自動動作轉換。",
+          "evidence_refs": [
+            "p002",
+            "p004",
+            "p006"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p004",
+          "p006",
+          "p005"
+        ]
+      }
+    },
+    "tripo3d-tripo-agentic-canvas-tutorial-9be70391768d2d69": {
+      "source_url": "https://www.tripo3d.ai/zh/tutorials/tripo-agentic-canvas-tutorial",
+      "source_published_at": "2026-12-04",
+      "source_evidence_sha256": "92c9e6b7d1242a39427953dd70ccaedcd7689b126a8df96ebddf4fd9b3fea96f",
+      "reviewed_on": "2026-12-06",
+      "analysis_level": "BRIEF",
+      "title": "Tripo 智能畫布教學串接建模、檢查與批次輸出",
+      "summary": "Tripo 的八節課程示範從參考圖搭建節點工作流，調整模型後儲存並複用，也可讓多個輸入共用建模與貼圖流程。教學涵蓋 Blender 與列印輸出，但展示中的網格修復仍有殘留問題，不能把執行成功當作模型已通過檢查。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p021",
+        "p025",
+        "p029",
+        "p034",
+        "p035"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "用連線傳遞中間結果",
+          "text": "節點代表各項處理步驟，連線將上游輸出送往下游；操作者可以改參數後只重新執行相關步驟。控制模式適合先檢查生成視圖，再決定是否繼續建模，途中也能停止並編輯節點。",
+          "evidence_refs": [
+            "p013",
+            "p014",
+            "p017",
+            "p019"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "保留流程並套用多個資產",
+          "text": "工作流可保存、複製到新專案並更換輸入；批次示例讓不同飲料包裝參考共用建模及貼圖步驟，各自產生結果。教學仍要求逐一比對輸出與參考，必要時調整個別資產。",
+          "evidence_refs": [
+            "p025",
+            "p026",
+            "p029",
+            "p030",
+            "p031",
+            "p032"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "網格修復報告可能仍有問題",
+          "text": "AI 3D Lab 可檢查封閉網格與孔洞，但演示中的修復報告仍指出一項網格問題；匯出則分為 DCC 編輯與列印路徑，多色檔案及 Bambu Studio 選項另受產品格式與匯出限制規範。",
+          "evidence_refs": [
+            "p021",
+            "p033",
+            "p034",
+            "p035"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p021",
+          "p025",
+          "p029",
+          "p034",
+          "p035",
+          "p013",
+          "p014",
+          "p017",
+          "p019",
+          "p026",
+          "p030",
+          "p031",
+          "p032",
+          "p033"
+        ]
+      }
+    },
+    "tripo3d-tripo-h3-5-e8c7b7c46f5fcc11": {
+      "source_url": "https://www.tripo3d.ai/zh/blog/tripo-h3-5",
+      "source_published_at": "2026-11-25",
+      "source_evidence_sha256": "6c7197d1f192ef5d62f4a571849da48b3a815ae617cec24b513f910a6c6675de",
+      "reviewed_on": "2026-12-06",
+      "analysis_level": "BRIEF",
+      "title": "Tripo H3.5 預覽版強化高面數生成與列印檢查流程",
+      "summary": "Tripo 在十一月二十五日介紹 H3.5 Preview，支援圖片或文字生成最高五百萬面三角網格，並串接列印檢查與修復。官方遊戲資產流程仍包含重拓撲、UV 與貼圖整理；免費帳號可生成與查看，匯出需要付費方案。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p003",
+        "p023",
+        "p029"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "依列印尺寸檢查網格",
+          "text": "列印流程先設定目標尺寸，再檢查薄壁、水密性、孔洞與非流形邊；修復後需重新檢查。模型可輸出 STL、3MF 或 OBJ，或送往支援的切片軟體，匯出保留選定尺寸。",
+          "evidence_refs": [
+            "p017",
+            "p018",
+            "p019",
+            "p020"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "高精度模型作為後續製作起點",
+          "text": "官方把高面數角色、武器與道具定位為 DCC 流程起點；其遊戲製作示例包含重拓撲、UV 與貼圖，再送至 Maya、Blender 或 Unreal。角色的綁定與動畫仍在網格準備後進行。",
+          "evidence_refs": [
+            "p012",
+            "p023",
+            "p024"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "預覽費用與拓撲取向有別",
+          "text": "公告列出預覽期生成為三十積分、附加設定另計，自動修復十積分，列印檢查免費；免費使用者匯出須付費方案。官方另將低面數、適合引擎與綁定的拓撲需求指向 P 系列。",
+          "evidence_refs": [
+            "p026",
+            "p029",
+            "p033"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p003",
+          "p023",
+          "p029",
+          "p017",
+          "p018",
+          "p019",
+          "p020",
+          "p012",
+          "p024",
+          "p026",
+          "p033"
+        ]
+      }
+    },
+    "tripo3d-tripo-studio-mcp-3a80aebc9ce56b54": {
+      "source_url": "https://www.tripo3d.ai/zh/blog/tripo-studio-mcp",
+      "source_published_at": "2026-11-27",
+      "source_evidence_sha256": "7e7f3853efe6c546f80a818704b974027fd09b801eb6b89adb6e7789393db60d",
+      "reviewed_on": "2026-12-06",
+      "analysis_level": "BRIEF",
+      "title": "Tripo Studio MCP 以帳號授權串接生成、網格與動畫工具",
+      "summary": "Tripo Studio MCP 讓相容智能體透過對話調用模型生成、貼圖、網格與動畫功能，使用 Studio 個人帳號及原有積分池。它不需另外建立 API 金鑰，但不支援團隊帳號；生成資產不會出現在網頁素材庫，下載連結也有時效。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p027",
+        "p029",
+        "p032"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "帳號授權接入遠端工具",
+          "text": "官方伺服器以第三方授權連接 Studio 個人帳號，供支援遠端 MCP 與相應授權流程的客戶端使用。功能涵蓋文字或圖片生成、智慧網格、UV、貼圖與綁定動畫，不需另開 API 計費。",
+          "evidence_refs": [
+            "p002",
+            "p005",
+            "p019",
+            "p027"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "生成與場景組裝各有工具負責",
+          "text": "示例先透過 Tripo 分離參考圖主體並生成帶貼圖模型，再以另外的 Blender MCP 匯入及布置場景；Roblox 案例也把道具生成、程式開發、場景編輯與試玩分配到不同工具。",
+          "evidence_refs": [
+            "p021",
+            "p022",
+            "p025",
+            "p041"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "積分與資產保存另有界線",
+          "text": "MCP 任務共用 Studio 積分，但網頁提供的免費試用次數與免費重試額度不適用；團隊帳號目前不支援。模型不進入網頁素材庫，短效下載連結過期後需重新取得，應自行保存所需檔案。",
+          "evidence_refs": [
+            "p027",
+            "p029",
+            "p031",
+            "p032"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p027",
+          "p029",
+          "p032",
+          "p005",
+          "p019",
+          "p021",
+          "p022",
+          "p025",
+          "p041",
+          "p031"
+        ]
+      }
+    },
+    "tripo3d-agentic-canvas-game-character-9cf83fd5c306031e": {
+      "source_url": "https://www.tripo3d.ai/zh/tutorials/agentic-canvas-game-character",
+      "source_published_at": "2026-10-29",
+      "source_evidence_sha256": "e4a310a2eeeb2feeea8c0776ef07a101571700c8352c40c3072834335009319c",
+      "reviewed_on": "2026-12-06",
+      "analysis_level": "BRIEF",
+      "title": "Tripo 角色教學：拆分生成、局部換頭，再以帶骨骼 FBX 匯入 Unreal",
+      "summary": "這篇 10 月 29 日的實作教學以參考圖建立角色，使用 Agentic Canvas 的 Control 模式逐步檢查生成結果。各部件透過 AI 3D Lab 組裝，再用 Element Extraction 與 Smart Mesh 替換頭部，最後加入 Rigging 並匯出帶骨骼 FBX；案例展示角色在 Unreal Engine 中運行。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p003",
+        "p019",
+        "p029",
+        "p039",
+        "p040",
+        "p042",
+        "p043",
+        "p045"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "部件生成與局部替換",
+          "text": "教學先生成分離的角色部件，再把模型與概念圖接到 AI 3D Lab 組裝。換頭時另開 Element Extraction 分支，生成帶貼圖 Smart Mesh 後接回角色，保留已完成部分。",
+          "evidence_refs": [
+            "p028",
+            "p029",
+            "p030",
+            "p037",
+            "p039",
+            "p040"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "綁定後交接遊戲引擎",
+          "text": "角色組裝完成後新增 Rigging 節點產生骨骼，案例以 FBX with skeleton 匯出以便後續添加動畫，並展示 Unreal Engine 效果。畫布可保存，供下一個角色復用或回頭修改。",
+          "evidence_refs": [
+            "p042",
+            "p043",
+            "p045",
+            "p047"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "確認計畫與生成成本",
+          "text": "Control 模式會在關鍵步驟暫停檢查；查看計畫本身不扣點，確認並開始生成才扣點。教學選擇 Low-poly，但未提供多邊形數或引擎效能測試，不能把示範直接當作效能驗收。",
+          "evidence_refs": [
+            "p019",
+            "p025",
+            "p026",
+            "p057"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p003",
+          "p019",
+          "p029",
+          "p039",
+          "p040",
+          "p042",
+          "p043",
+          "p045",
+          "p028",
+          "p030",
+          "p037",
+          "p047",
+          "p025",
+          "p026",
+          "p057"
+        ]
+      }
+    },
+    "tripo3d-tripo-dcc-bridge-for-blender-69721be479fb3bf9": {
+      "source_url": "https://www.tripo3d.ai/zh/blog/tripo-dcc-bridge-for-blender",
+      "source_published_at": "2026-02-09",
+      "source_evidence_sha256": "17dfd3947b021be664d68340cf9724af3764a1a6f8bc6787522765c26d50c517",
+      "reviewed_on": "2026-12-06",
+      "analysis_level": "BRIEF",
+      "title": "歷史參考：2026 年 Tripo 到 Blender 的直接傳送設定",
+      "summary": "這份 2026 年二月指南介紹 Tripo3D Blender Bridge，讓瀏覽器生成的模型直接送入 Blender，並列出附加元件安裝、網站啟用與動畫選取步驟。文件要求 Blender 4.1.0 以上，但連線僅辨識第一個啟動的實例，多開可能發生連接埠衝突。",
+      "content_kind": "historical",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p008",
+        "p010",
+        "p012",
+        "p013",
+        "p016"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "瀏覽器與附加元件直接連接",
+          "text": "指南要求將下載的 ZIP 由 Blender 偏好設定安裝而不先解壓，再啟用附加元件，於側欄確認面板並從 Tripo Studio 啟動連接。模型可直接送入場景，減少手動下載再匯入的步驟。",
+          "evidence_refs": [
+            "p001",
+            "p008",
+            "p009",
+            "p010",
+            "p011",
+            "p012"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "模型與動畫傳送各有設定",
+          "text": "要送出動畫時，需先在匯出面板選取要傳送的動畫再按 Send；文件亦列出 UV 打包關閉、頂點色匯出關閉、樞紐置於底部中央等設定，便於核對當時橋接流程的輸出條件。",
+          "evidence_refs": [
+            "p004",
+            "p005",
+            "p006",
+            "p013",
+            "p014"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "版本與多實例連線限制",
+          "text": "這是 2026 年歷史指南，列出 Blender 4.1.0 以上及指定 Chromium 瀏覽器版本；它只能辨識首個啟動的 Blender，多開可能占用同一連接埠，更新後連不上則需重啟並重新啟用附加元件。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p016",
+            "p018"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p008",
+          "p010",
+          "p012",
+          "p013",
+          "p016",
+          "p009",
+          "p011",
+          "p004",
+          "p005",
+          "p006",
+          "p014",
+          "p003",
+          "p018"
+        ]
+      }
+    },
+    "tripo3d-tripo-dcc-bridge-for-maya-23bd6b498865ca9b": {
+      "source_url": "https://www.tripo3d.ai/zh/blog/tripo-dcc-bridge-for-maya",
+      "source_published_at": "2026-03-19",
+      "source_evidence_sha256": "2a7620aa3c1230495ee12213d751b4e0e42d0ecc1b1b4450d7c73f9b05265918",
+      "reviewed_on": "2026-12-06",
+      "analysis_level": "BRIEF",
+      "title": "歷史參考：2026 年 Tripo 到 Maya 的橋接與單位排查",
+      "summary": "2026 年三月的 Tripo Maya Bridge 指南介紹瀏覽器模型直接傳入 Maya 的設定，要求 Maya 2022 以上及 Python 3 版 PyMEL。文件說明工具架入口、單一實例連接與模型尺寸排查，並建議每個模型只傳送一個動畫。",
+      "content_kind": "historical",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p007",
+        "p010",
+        "p013",
+        "p018"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "安裝後從網站啟用連接",
+          "text": "指南以將 install.mel 拖入 Maya 視窗完成安裝，接著從工具架找到插件，再由 Tripo Studio 的 DCC Bridge 按鈕啟動 Maya 連線；產生的模型可直接送入場景，不必另外下載再匯入。",
+          "evidence_refs": [
+            "p002",
+            "p005",
+            "p006",
+            "p007",
+            "p008",
+            "p011"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "動畫數量與比例需要對照",
+          "text": "傳送動畫前需在匯出面板選取動畫，文件因 Maya 的處理方式建議每個模型只匯出一段；若模型進入場景後特別大，指南指向工作單位設定，將線性單位設為公尺處理比例問題。",
+          "evidence_refs": [
+            "p009",
+            "p010",
+            "p017",
+            "p018"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "相容版本與連接實例有要求",
+          "text": "這份 2026 年歷史說明要求 Maya 2022 以上及 Python 3 版 PyMEL；連接只識別第一個 Maya 實例。遇到連接埠占用時需確認僅開一個實例，插件找不到則先查版本與 Python 環境。",
+          "evidence_refs": [
+            "p003",
+            "p013",
+            "p015",
+            "p016"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p007",
+          "p010",
+          "p013",
+          "p018",
+          "p005",
+          "p006",
+          "p008",
+          "p011",
+          "p009",
+          "p017",
+          "p015",
+          "p016"
+        ]
+      }
+    },
+    "tripo3d-tripo-dcc-bridge-for-unity-265530bc60ef0a1a": {
+      "source_url": "https://www.tripo3d.ai/zh/blog/tripo-dcc-bridge-for-unity",
+      "source_published_at": "2026-03-05",
+      "source_evidence_sha256": "d758308d828f8f37eadb0223ec535dd8e54f95f8021906e147464f5c871d8fc3",
+      "reviewed_on": "2026-12-06",
+      "analysis_level": "BRIEF",
+      "title": "2026 年歷史參考：Tripo Unity Bridge 安裝、模型傳輸與材質排錯",
+      "summary": "這篇 2026 年 3 月的歷史參考介紹 Unity Bridge，將 Tripo Studio 模型直接送入 Unity 編輯器。教學要求 Unity 2021.3 LTS 以上，以 Package Manager 載入 package.json，再啟動 Bridge 面板並於網站啟用連線；另說明 URP／HDRP 紫色材質、單一 Unity 實例與編輯器模式的限制。",
+      "content_kind": "historical",
+      "evidence_refs": [
+        "p001",
+        "p003",
+        "p011",
+        "p013",
+        "p015",
+        "p016",
+        "p021",
+        "p027",
+        "p029",
+        "p032",
+        "p034"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "從瀏覽器送入編輯器",
+          "text": "插件透過 Package Manager 的 Add package from disk 載入 package.json，開啟 Tools → Tripo Bridge 後服務自動啟動。網站端啟用 Unity 插件，再從模型匯出選單使用 Send to Unity。",
+          "evidence_refs": [
+            "p011",
+            "p012",
+            "p013",
+            "p015",
+            "p016",
+            "p021",
+            "p022",
+            "p023"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "動畫傳輸與材質修復",
+          "text": "帶動畫模型需先在 Studio 生成動畫，再於匯出面板選取後傳送。若出現紫色材質，原文建議確認 URP／HDRP 選項，或改用對應 Lit 著色器並檢查渲染管線資源設定。",
+          "evidence_refs": [
+            "p024",
+            "p027",
+            "p029",
+            "p030"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "歷史版本的連線限制",
+          "text": "這份 2026 年教學記載，傳輸只支援 Unity 編輯器模式，不能在播放模式使用，且只識別第一個啟動的 Unity 實例。傳送期間須維持 Bridge 服務運行，不能關閉面板或 Unity。",
+          "evidence_refs": [
+            "p017",
+            "p018",
+            "p020",
+            "p032",
+            "p034"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p003",
+          "p011",
+          "p013",
+          "p015",
+          "p016",
+          "p021",
+          "p027",
+          "p029",
+          "p032",
+          "p034",
+          "p012",
+          "p022",
+          "p023",
+          "p024",
+          "p030",
+          "p017",
+          "p018",
+          "p020"
+        ]
+      }
+    },
+    "godot-official-godot-foundation-receives-donation-of-console-portin-cf75505112846acc": {
+      "source_url": "https://godotengine.org/article/godot-foundation-receives-donation-of-console-porting-technology-from-w4-games",
+      "source_published_at": "2026-12-04",
+      "source_evidence_sha256": "ee78a8b147099b58bad2de05eb6aa44743314c5047822cd8b137805a66ba36d7",
+      "reviewed_on": "2026-12-06",
+      "analysis_level": "BRIEF",
+      "title": "Godot 基金會接收主機移植技術，規劃向授權開發者免費提供",
+      "summary": "W4 Games 將商用主機移植技術、原始碼與相關工具移交 Godot 基金會，規劃讓符合主機廠商資格的開發者免費使用。基金會將維護匯出範本，計畫於 2027 年推出；PlayStation 5 與 Xbox Series 支援在規劃內，Switch 仍在推進中。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p004",
+        "p005"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "移植工具與維護責任轉移",
+          "text": "捐贈包含完整技術的原始碼、工具及基礎設施；基金會將接手匯出範本的維護與改善，並提供原始碼。這項變動影響的是 Godot 到主機平台的移植支援，不是新的遊戲編輯器版本。",
+          "evidence_refs": [
+            "p002",
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "移除工具授權費並保留專業服務",
+          "text": "基金會表示免除移植軟體授權費可讓更多 Godot 開發者接觸主機市場；W4 Games 仍是建議的企業服務夥伴，提供工程支援、顧問與客製化，免費工具與額外服務各有角色。",
+          "evidence_refs": [
+            "p003",
+            "p006"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "仍須平台資格且尚未正式推出",
+          "text": "工具只開放給已取得相關主機廠商授權的開發者，MIT 授權亦排除受其他授權約束的部分。專案仍在交接期，預計 2027 年推出；Nintendo Switch 支援尚在爭取，不能當成已可取得。",
+          "evidence_refs": [
+            "p001",
+            "p004",
+            "p005"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p004",
+          "p005",
+          "p003",
+          "p006"
+        ]
+      }
+    }
+  }
+}
