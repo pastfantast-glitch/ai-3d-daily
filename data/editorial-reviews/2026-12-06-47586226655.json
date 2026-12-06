@@ -1,0 +1,709 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-06",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "reserve",
+  "source_run_id": 47586226655,
+  "source_head_sha": "dc90ba8e505157d306e829f26db525fd5fe8d313",
+  "items": {
+    "80-level-check-out-this-awesome-vfx-breakdown-of-a-helicopter-takin-9f6ebdf56a8d84ea": {
+      "source_url": "https://80.lv/articles/check-out-this-awesome-vfx-breakdown-of-a-helicopter-taking-off",
+      "source_published_at": "2026-11-27",
+      "source_evidence_sha256": "8154b684b805f08fbf1471fecf130f756f3b2a610fe6190e95d1ba5d05f3ddd7",
+      "reviewed_on": "2026-12-06",
+      "analysis_level": "BRIEF",
+      "title": "Nine Lives 夜間直升機鏡頭拆解：Blender、Houdini 與 Cycles 的煙霧及燈光搭配",
+      "summary": "Oleg Mendelson 的 Nine Lives 以貓走向停機坪、直升機夜間起飛構成鏡頭。來源介紹 Blender 與 Houdini 的建模、構圖和煙霧流程，機身下方雲霧使用 Pyro 模擬，最後以 Cycles 渲染；貓是購入的現成資產，其餘場景製作、布光及渲染由作者完成。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p004"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "煙霧與最終渲染分工",
+          "text": "來源記載作者使用 Blender 與 Houdini 建立資產、安排構圖及製作煙霧效果，直升機下方的雲霧以 Pyro 模擬，最後交由 Cycles 渲染；文章沒有列出模擬解析度或節點參數。",
+          "evidence_refs": [
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "夜景依靠反射與毛髮受光",
+          "text": "停機坪信標光在黑色貓毛上勾勒單根毛髮，機身金屬反射與鏡頭晃動共同構成寫實效果。這份拆解的可觀察重點是光線、表面反射及攝影機表現，而非僅有煙霧模擬。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p004"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "現成資產與教學深度",
+          "text": "來源明確區分貓是購買的現成資產，其餘場景由作者製作、布光和渲染。文章只提供流程與幕後展示，未交代購入資產授權條款、渲染時間或可重現參數，不能當作完整製作規格。",
+          "evidence_refs": [
+            "p001",
+            "p003",
+            "p004"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004"
+        ]
+      }
+    },
+    "80-level-making-solidia-a-solid-modeling-blender-add-on-for-hard-su-e8a98b168838423b": {
+      "source_url": "https://80.lv/articles/making-solidia-a-solid-modeling-blender-add-on-for-hard-surface-design",
+      "source_published_at": "2026-12-04",
+      "source_evidence_sha256": "496fb2922e67e1885245edb4c796570dad542091e153b7426f29580ca1225bcc",
+      "reviewed_on": "2026-12-06",
+      "analysis_level": "BRIEF",
+      "title": "Solidia 硬表面實作：在 Blender 以精確實體建模，再轉四邊面網格",
+      "summary": "開發者 Eduardo Bartali 拆解 NKZ Solidia 的 Blender 工作流程：從草圖與可編輯尺寸建立實體，利用圓角、布林與 Move Feature 修改零件，再以 Flux 重拓撲輸出網格。工具於 12 月 4 日進入 Early Access；Adapt 引擎仍屬實驗性，複雜零件的重拓撲亦列為後續改善項目。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p002",
+        "p007",
+        "p014",
+        "p017",
+        "p021",
+        "p022",
+        "p029",
+        "p033",
+        "p034",
+        "p035",
+        "p043",
+        "p044"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "尺寸與特徵直接修改",
+          "text": "Solidia 將精確實體保留在 Blender 場景內，支援修改模型上的尺寸、對齊吸附與實體布林。Move Feature 可移動孔洞、凸台與凹槽，曲線壓印則把投影交線變成可再擠出或倒角的邊。",
+          "evidence_refs": [
+            "p007",
+            "p016",
+            "p017",
+            "p022",
+            "p027",
+            "p029"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "實體設計交接網格",
+          "text": "Flux 重拓撲引擎依實體邊界與圓角安排四邊面流向，另提供孔洞環線、支撐線與壓印導引。這將精確零件設計與後續網格交付串接，但文中是開發者介紹，並非獨立品質評測。",
+          "evidence_refs": [
+            "p002",
+            "p033",
+            "p034",
+            "p036"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "Early Access 與實驗引擎",
+          "text": "來源明列 Adapt 為實驗性密度調整引擎；工具仍在 Early Access，複雜零件重拓撲與草圖尺寸控制仍有改進計畫。爆炸圖與裝配功能屬 1.0 之後的構想，不能視為目前已提供。",
+          "evidence_refs": [
+            "p035",
+            "p043",
+            "p044",
+            "p045"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p007",
+          "p014",
+          "p017",
+          "p021",
+          "p022",
+          "p029",
+          "p033",
+          "p034",
+          "p035",
+          "p043",
+          "p044",
+          "p016",
+          "p027",
+          "p036",
+          "p045"
+        ]
+      }
+    },
+    "tripo3d-import-3d-models-into-unity-439474f19e01ee14": {
+      "source_url": "https://www.tripo3d.ai/zh/tutorials/import-3d-models-into-unity",
+      "source_published_at": "2026-12-01",
+      "source_evidence_sha256": "7a732baa7bb15f1a08141174076e55f2b555bd1e50399a1012ba28bdcd07e53e",
+      "reviewed_on": "2026-12-06",
+      "analysis_level": "BRIEF",
+      "title": "Unity 寶箱匯入教學：整理 FBX、打包 URP 金屬度／光滑度並校正尺寸",
+      "summary": "以 Unity 6.6 URP、Blender 4.5 與 Photoshop 2020 為環境，教學示範將寶箱模型及 PBR 貼圖送進 Unity。重點包括解包圖片、從粗糙度轉換光滑度並存入 Alpha、設定 URP Lit 材質，以及以參考立方體區分資產匯入縮放與個別實例縮放問題。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p002",
+        "p013",
+        "p025",
+        "p047",
+        "p051",
+        "p056",
+        "p065",
+        "p073"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "材質資料按 URP 通道整理",
+          "text": "教學把粗糙度反相為光滑度，複製到金屬度紋理的 Alpha；Metallic 讀取紅色通道。資料貼圖停用 sRGB 並保留輸入 Alpha，法線設為 Normal Map，本例的 DirectX 法線另翻轉綠色通道。",
+          "evidence_refs": [
+            "p044",
+            "p047",
+            "p050",
+            "p051"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "以量測修正縮放後製成預製件",
+          "text": "在模型旁放已知尺寸立方體，先檢查來源單位與 Convert Units，再調整資產 Scale Factor；只有單一實例異常時則查自身和父物件縮放。確認尺寸、貼地與軸心後，再保存為可重用預製件。",
+          "evidence_refs": [
+            "p065",
+            "p073",
+            "p074",
+            "p075"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "切換著色器需重查插槽",
+          "text": "本文的通道配置以 URP Lit 為準，內建 Standard、HDRP Lit 及自訂著色器可能不同。套入 Sunbell 場景的風格化著色器後，要重新檢查紋理插槽與受光；骨架角色套用變換前也需先確認綁定要求。",
+          "evidence_refs": [
+            "p031",
+            "p059",
+            "p080"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p013",
+          "p025",
+          "p047",
+          "p051",
+          "p056",
+          "p065",
+          "p073",
+          "p044",
+          "p050",
+          "p074",
+          "p075",
+          "p031",
+          "p059",
+          "p080"
+        ]
+      }
+    },
+    "tripo3d-polycount-guide-8365e90cf297f217": {
+      "source_url": "https://www.tripo3d.ai/zh/tutorials/polycount-guide",
+      "source_published_at": "2026-12-01",
+      "source_evidence_sha256": "9ce17913c2029e2bad652340c1e1a15ade83bdd78305954ef9f8df6f995fc568",
+      "reviewed_on": "2026-12-06",
+      "analysis_level": "BRIEF",
+      "title": "遊戲面數預算教學：統一三角面口徑，以鏡頭距離與實機測試決定 LOD",
+      "summary": "這份教學把多邊形預算拆成最低設備、目標幀率、最近鏡頭與同屏資產數量，再於 Blender 檢查三角面並回引擎量測。範例角色在 Tripo 與 Blender 均為 6,795 個三角面，但頂點數因匯出拆分而不同；LOD 需看切換輪廓，不能僅用總面數判斷效能。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p002",
+        "p007",
+        "p008",
+        "p009",
+        "p025",
+        "p029",
+        "p042"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "以三角面比較同一資產",
+          "text": "比較模型時應使用相同元件與 LOD，四邊面或多邊面需查看 Triangles 而非只看 Faces。若匯出時套用細分或減面修改器，要以引擎實際匯入的網格再核對預算。",
+          "evidence_refs": [
+            "p006",
+            "p010",
+            "p038"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "輪廓保留與 LOD 轉換",
+          "text": "教學將玩家最近鏡頭可見的缺口與外形保留為幾何，淺木紋及划痕改用法線烘焙。LOD 依螢幕占比配置，讓攝影機穿過切換點；輪廓突然縮小時，恢復輪廓邊或延後切換。",
+          "evidence_refs": [
+            "p021",
+            "p025",
+            "p026",
+            "p041",
+            "p043"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "面數降低不保證幀率提升",
+          "text": "原文要求固定設備、品質設定與鏡頭比較幀時間；Unreal 可用 stat unit 與 stat RHI，Unity 則用 Profiler 查 CPU／GPU。若減面改善很小，再檢查陰影、透明材質、紋理記憶體與繪製呼叫。",
+          "evidence_refs": [
+            "p031",
+            "p042"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p007",
+          "p008",
+          "p009",
+          "p025",
+          "p029",
+          "p042",
+          "p006",
+          "p010",
+          "p038",
+          "p021",
+          "p026",
+          "p041",
+          "p043",
+          "p031"
+        ]
+      }
+    },
+    "tripo3d-the-red-scarf-claude-code-tripo-godot-d68bc54742c5ec9d": {
+      "source_url": "https://www.tripo3d.ai/zh/tutorials/the-red-scarf-claude-code-tripo-godot",
+      "source_published_at": "2026-11-17",
+      "source_evidence_sha256": "efac797b6fb95ae6a43ae593a6506d3e5607700559611461738a134306cc6a6b",
+      "reviewed_on": "2026-12-06",
+      "analysis_level": "BRIEF",
+      "title": "The Red Scarf 製作案例：共享關卡資料、分批生成資產與完整 Boss 戰測試",
+      "summary": "這個 Godot 4.7.2 案例以 Claude Code 協助規劃及 GDScript、Tripo CLI 生成資產，並用 Godot MCP 執行與檢查遊戲。作者讓 SVG 小鎮概念圖與可玩灰盒共用 JSON 布局，先測試代表性建築，再批次製作；角色、程序化圍巾與完整戰鬥流程各有檢查步驟。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p004",
+        "p005",
+        "p016",
+        "p022",
+        "p023",
+        "p028",
+        "p038",
+        "p041",
+        "p051",
+        "p064"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "布局資料驅動灰盒與成品",
+          "text": "Node 腳本產生參數化小鎮 SVG，同時匯出 Godot 使用的 JSON。Godot 工具腳本先生成帶碰撞灰盒，再以 Swap In Models 換入同位置資產，讓概念布局與正式模型共用一份資料。",
+          "evidence_refs": [
+            "p022",
+            "p023",
+            "p046",
+            "p047"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "代表性資產先行測試",
+          "text": "作者先以超市模型比較生成系列，再為建築、角色及有機造形分配不同模型與面數預算。圍巾獨立處理以避免多餘蒙皮權重，後續改為程序化網格支援垂落、抓取與纏繞。",
+          "evidence_refs": [
+            "p028",
+            "p032",
+            "p033",
+            "p034",
+            "p035",
+            "p038",
+            "p041",
+            "p051"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "保留失敗紀錄與整段驗收",
+          "text": "案例曾遇到一次重定向超過五個動畫失敗、圍巾法線翻轉，以及完整試玩才發現的檢查點重置問題。作者以拆小批次、修正網格及從菜單到結局的回歸檢查處理，並明示模型選擇不是通用排名。",
+          "evidence_refs": [
+            "p036",
+            "p042",
+            "p052",
+            "p064",
+            "p065"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p004",
+          "p005",
+          "p016",
+          "p022",
+          "p023",
+          "p028",
+          "p038",
+          "p041",
+          "p051",
+          "p064",
+          "p046",
+          "p047",
+          "p032",
+          "p033",
+          "p034",
+          "p035",
+          "p036",
+          "p042",
+          "p052",
+          "p065"
+        ]
+      }
+    },
+    "tripo3d-maya-retopology-quad-draw-b1709ad53c7a8896": {
+      "source_url": "https://www.tripo3d.ai/zh/tutorials/maya-retopology-quad-draw",
+      "source_published_at": "2026-11-27",
+      "source_evidence_sha256": "059ce9a4bfb3e6b87ac67376a99d5dd16dd7088d912fe1f2528afc772b39b4b2",
+      "reviewed_on": "2026-12-06",
+      "analysis_level": "BRIEF",
+      "title": "Maya Quad Draw 實作：從木箱結構邊到嘴唇與眼瞼環線",
+      "summary": "Tripo 的 Maya 2023 教學提供木箱與頭部練習檔，透過 Make Live 將高模設為參考，再以 Quad Draw 建立獨立低模。木箱優先保留輪廓轉折，臉部先規劃嘴唇、眼瞼與鼻底環線；收尾包含接縫焊接、眨眼與張嘴測試，並提醒重拓撲不保證保留原有 UV。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p002",
+        "p015",
+        "p021",
+        "p031",
+        "p037",
+        "p043",
+        "p047",
+        "p053"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "沿高模表面手動建面",
+          "text": "先啟用參考模型的 Make Live，再於 Quad Draw 放點、建立四邊面。教學以 Tab 拖曳邊界延伸、Ctrl 插入環線、Shift 鬆弛頂點；新網格與高模獨立，並以側視角檢查 Offset 間距。",
+          "evidence_refs": [
+            "p021",
+            "p024",
+            "p025",
+            "p027"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "依輪廓與變形配置面數",
+          "text": "木箱練習將幾何預算放在轉角、梁與凸起鉚釘，淺木紋改由法線烘焙表現。頭部練習沿眼瞼與嘴唇配置連續環線，臉頰逐漸放寬間距，避免密集環線直接接到狹長面。",
+          "evidence_refs": [
+            "p031",
+            "p037",
+            "p038"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "焊接、姿勢與 UV 檢查",
+          "text": "完成後要回到基礎網格確認對稱接縫焊接，再以初步綁定的眨眼、張嘴檢查眼瞼閉合與嘴角塌陷。頂點及面重建後，原 UV 未必對應，需另行檢查並視需要重投射或烘焙。",
+          "evidence_refs": [
+            "p047",
+            "p053"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p015",
+          "p021",
+          "p031",
+          "p037",
+          "p043",
+          "p047",
+          "p053",
+          "p024",
+          "p025",
+          "p027",
+          "p038"
+        ]
+      }
+    },
+    "tripo3d-game-ready-prop-p-2-7435dce2ddb894bb": {
+      "source_url": "https://www.tripo3d.ai/zh/tutorials/game-ready-prop-p-2",
+      "source_published_at": "2026-10-14",
+      "source_evidence_sha256": "b4571ee2d233122e1feeac4c8ebc72d5e1f728d76ca2543053bd2aede027699d",
+      "reviewed_on": "2026-12-06",
+      "analysis_level": "BRIEF",
+      "title": "Tripo P2.0 寶箱製作：修補網格、共用 UV 材質變體與 Unreal 開合互動",
+      "summary": "此工作流程先以 Smart Mesh P2.0 生成寶箱，局部修復底面後建立 Smart UV，再於 Blender 拆分箱蓋、Substance 3D Painter 烘焙材質 ID，製作三種共用 UV 的外觀。Unreal 階段加入材質實例、LOD、獨立碰撞與 Timeline 開合，並逐步列出需要手動檢查的限制。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p003",
+        "p019",
+        "p022",
+        "p023",
+        "p026",
+        "p044",
+        "p052",
+        "p064",
+        "p068",
+        "p072",
+        "p079",
+        "p082"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "修補網格後才固定 UV",
+          "text": "案例以 Edit Mesh 選取底部破洞及周圍表面重新生成，確認接縫與輪廓後才展開 UV。Painter 使用單材質繪製網格，另以顏色 ID 源網格烘焙分區；兩者幾何、位置與縮放必須一致。",
+          "evidence_refs": [
+            "p022",
+            "p023",
+            "p024",
+            "p025",
+            "p050",
+            "p051",
+            "p052"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "共用圖集與受控箱蓋互動",
+          "text": "三種外觀維持幾何與 UV 不變，以材質實例替換貼圖。箱蓋軸心置於後方鉸鏈，Unreal 中用 Timeline 在開關旋轉間插值；接近觸發器只啟用互動，玩家按 E 才切換開合。",
+          "evidence_refs": [
+            "p044",
+            "p064",
+            "p068",
+            "p081",
+            "p082",
+            "p084"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "生成設定不等於運行預算",
+          "text": "原文強調 7K 生成設定不等於 7,000 個引擎三角面，所列 LOD 數也不是箱蓋與箱體組合總量。共用材質仍可能有多次繪製呼叫；碰撞需另建並測試空腔、活動箱蓋與玩家交互。",
+          "evidence_refs": [
+            "p021",
+            "p070",
+            "p073",
+            "p078",
+            "p079",
+            "p080",
+            "p085"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p003",
+          "p019",
+          "p022",
+          "p023",
+          "p026",
+          "p044",
+          "p052",
+          "p064",
+          "p068",
+          "p072",
+          "p079",
+          "p082",
+          "p024",
+          "p025",
+          "p050",
+          "p051",
+          "p081",
+          "p084",
+          "p021",
+          "p070",
+          "p073",
+          "p078",
+          "p080",
+          "p085"
+        ]
+      }
+    },
+    "godot-official-release-candidate-godot-4-8-rc-2-8914cad332bd9537": {
+      "source_url": "https://godotengine.org/article/release-candidate-godot-4-8-rc-2",
+      "source_published_at": "2026-12-04",
+      "source_evidence_sha256": "0331c8075da8b83e96a04d967cd3da436dd998c76bb0dc9738a188a5160d0d0c",
+      "reviewed_on": "2026-12-06",
+      "analysis_level": "BRIEF",
+      "title": "Godot 4.8 RC 2 修復回歸問題：升級前留意 PackedScene metadata 與 .NET 10",
+      "summary": "Godot 於 12 月 4 日發布 4.8 RC 2，官方列出 19 位貢獻者提交的 28 項修正，重點包含新場景的 3D 編輯器攝影機、執行中實例化的拖尾及 Game view 快捷鍵。這仍是候選測試版；使用 PackedScene metadata 的場景須先移除相關資料，.NET 版本則要求 10.0 以上。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p011",
+        "p012",
+        "p025",
+        "p036",
+        "p041",
+        "p042",
+        "p045"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "修正場景與執行中編輯問題",
+          "text": "本版修正新建場景未重設 3D 編輯器攝影機位置、遊戲執行中實例化造成拖尾頓挫，以及 Game view 快捷鍵回歸；遠端快捷鍵改為只有選取 Game view 時才處理。",
+          "evidence_refs": [
+            "p011",
+            "p012",
+            "p025",
+            "p027"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "專案升級的資料與環境調整",
+          "text": "官方撤回 PackedScene metadata 支援，使用該功能的場景在升至 RC 2 前須移除這些資料。.NET 建置的最低版本由 .NET 8 提升至 10；C# 專案應把此環境需求列入升級檢查。",
+          "evidence_refs": [
+            "p018",
+            "p040",
+            "p041",
+            "p045"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "候選版本仍以回歸驗證為主",
+          "text": "RC 階段聚焦沒有替代方案的重大回歸，並非表示已修復全部既知問題。官方提醒這仍是預發布軟體，應以備份或版本控制保留專案，測試原先可運作的 4.x 功能是否出現退化。",
+          "evidence_refs": [
+            "p042",
+            "p043",
+            "p044",
+            "p047"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p011",
+          "p012",
+          "p025",
+          "p036",
+          "p041",
+          "p042",
+          "p045",
+          "p027",
+          "p018",
+          "p040",
+          "p043",
+          "p044",
+          "p047"
+        ]
+      }
+    }
+  }
+}
