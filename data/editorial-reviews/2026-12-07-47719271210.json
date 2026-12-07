@@ -1,0 +1,600 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "reserve",
+  "source_run_id": 47719271210,
+  "source_head_sha": "5c80e70b284f19980f1691393d5b59d850e511f9",
+  "items": {
+    "tripo3d-text-to-3d-troubleshooting-guide-e34c7416083ad1cf": {
+      "source_url": "https://www.tripo3d.ai/zh/tutorials/text-to-3d-troubleshooting-guide",
+      "source_published_at": "2026-12-03",
+      "source_evidence_sha256": "615e495c4e3f35f0cbfda2481d883b960c86e1cbb1e145a6df58a515e6c794d6",
+      "reviewed_on": "2026-12-07",
+      "analysis_level": "BRIEF",
+      "title": "文生 3D 排錯：把提示詞拆成可檢查需求，再分辨重生與修網格",
+      "summary": "Tripo 的教學以寶箱、騎士與推車，將提示詞拆成主體、部件材質、風格及用途，並從相同角度比較生成結果。指南不只改描述，也區分缺少零件時重新生成、局部孔洞時保留模型修補，以及匯出後材質變白時的貼圖與路徑檢查。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p002",
+        "p006",
+        "p054",
+        "p066",
+        "p067",
+        "p069",
+        "p070"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "把用途轉為可見且可驗收的條件",
+          "text": "寶箱範例把箱蓋形狀、鐵箍數量、鎖的位置與材質分別寫清楚；展示用途則化為平底。排錯時保留其他描述，只改有問題的部件，再從同角度比較；綁定角色與列印擺件也使用不同姿勢及支撐條件。",
+          "evidence_refs": [
+            "p010",
+            "p012",
+            "p032",
+            "p034",
+            "p036",
+            "p054",
+            "p055"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "區分生成錯誤、幾何缺陷與材質遺失",
+          "text": "缺輪子的推車先補明數量與位置再生成，比例正確但有小孔則保留副本修網格。Blender 可用 Select Non-Manifold 找開放邊界；OBJ 變白先查 .obj、.mtl、圖片與路徑，GLB 則查色彩貼圖是否嵌入。",
+          "evidence_refs": [
+            "p066",
+            "p067",
+            "p069",
+            "p070"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "避免把示例變化當成通用保證",
+          "text": "文章承認一次加入三種風格特徵的示例無法分辨各自效果，並建議練習時一次只改一個條件。測試結果限定於 Tripo 當時設定；其他平台仍需確認字數、負面提示詞、姿勢及網格參數，列印件還要按實際尺寸檢查連接。",
+          "evidence_refs": [
+            "p026",
+            "p036",
+            "p071",
+            "p077",
+            "p085",
+            "p090"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p006",
+          "p054",
+          "p066",
+          "p067",
+          "p069",
+          "p070",
+          "p010",
+          "p012",
+          "p032",
+          "p034",
+          "p036",
+          "p055",
+          "p026",
+          "p071",
+          "p077",
+          "p085",
+          "p090"
+        ]
+      }
+    },
+    "tripo3d-tripo-h3-5-naval-battle-demo-719f54e602157b60": {
+      "source_url": "https://www.tripo3d.ai/zh/tutorials/tripo-h3-5-naval-battle-demo",
+      "source_published_at": "2026-12-01",
+      "source_evidence_sha256": "d10cbdb19280ec8ed5416a59f47c6735a5efecd792c2a6fb571681f2b76d5167",
+      "reviewed_on": "2026-12-07",
+      "analysis_level": "BRIEF",
+      "title": "海戰原型製作案例：共用船艦資產串接玩法與 Sequencer 短片",
+      "summary": "Tripo 的海戰教學從概念圖拆出船艦、船員及甲板道具，先建立可玩的舷炮戰鬥，再以同一關卡製作三鏡頭短片。範例環境為 H3.5 Preview 與 UE 5.9，AI 經 MCP 協助場景與邏輯建置；資產檢查、完整試玩和鏡頭細調仍保留人工步驟。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p003",
+        "p008",
+        "p017",
+        "p022",
+        "p023",
+        "p027",
+        "p034",
+        "p039",
+        "p041"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "依動作需求拆分生成資產",
+          "text": "教學把動畫角色和靜態硬表面分開，舵輪與武器不併入角色網格，船體、火炮及道具也獨立生成。角色參考採正面 T 姿勢與中性光，生成時移除烘焙光照，綁定前檢查骨盆、脊柱及手指關節。",
+          "evidence_refs": [
+            "p017",
+            "p018",
+            "p019",
+            "p021",
+            "p023"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "玩法驗證後重用關卡拍片",
+          "text": "流程先讓船能轉向，再加入敵人、耐久、介面與戰鬥回饋，每輪用 PIE 檢查遊戲循環。玩法正常後重用船隻、角色、動畫、燈光及 Niagara 建立 Level Sequence；AI 可先建相機與切鏡範圍，再手調曲線、焦點和時序。",
+          "evidence_refs": [
+            "p027",
+            "p034",
+            "p039"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "把生成結果當成待驗收輸入",
+          "text": "角色匯出前仍要檢查腳滑及循環跳格，戰鬥測試需驗證裝填阻止重複開火、沉船結束與重啟 PIE 復原。風帆看似重疊時，教學用舵輪及側面視角區分鏡頭問題與實際穿插；H3.5 也明標為 Preview。",
+          "evidence_refs": [
+            "p022",
+            "p030",
+            "p033",
+            "p041",
+            "p044"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p003",
+          "p008",
+          "p017",
+          "p022",
+          "p023",
+          "p027",
+          "p034",
+          "p039",
+          "p041",
+          "p018",
+          "p019",
+          "p021",
+          "p030",
+          "p033",
+          "p044"
+        ]
+      }
+    },
+    "blendernation-lodsmith-local-low-poly-game-props-from-json-recipes-f7262bdbc66a9373": {
+      "source_url": "https://www.blendernation.com/2026/12/06/lodsmith-local-low-poly-game-props-from-json-recipes",
+      "source_published_at": "2026-12-06",
+      "source_evidence_sha256": "4a251469dca0ade83d2b51698eb66339abda34fb2df47820880ddfe7dbddbfae",
+      "reviewed_on": "2026-12-07",
+      "analysis_level": "BRIEF",
+      "title": "lodsmith：用 JSON 配方在本機建立低面數遊戲道具",
+      "summary": "lodsmith 是採 Apache-2.0 授權的免費 Blender 外掛，從配方建立低面數獨立遊戲道具。選取箱子等配方並執行 Build，即可得到有名稱的網格部件及已知三角面預算；內附 18 組、136 份配方，輸出 GLB，不呼叫雲端網格生成 API。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "由配方建立有界限的網格",
+          "text": "安裝後選擇 crate 等配方，再按 Build，工具便在本機建立具名網格部件及已知三角面預算。這項流程以既定配方建造低面數道具，並提供 GLB 作為匯出格式。",
+          "evidence_refs": [
+            "p001",
+            "p002"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "素材組與配方擴充方式",
+          "text": "隨附內容包含酒館、鐵匠鋪與營地等 18 組共 136 份配方。參與擴充的第一步只需一份 JSON 檔，不必編輯 Python；文章將新增配方的資料編寫與外掛程式修改分開。",
+          "evidence_refs": [
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "本機執行的明確界線",
+          "text": "來源明示工具不呼叫 Rodin、Tripo、Hunyuan 或 Meshy 等雲端網格 API，也不讓模型在場景中執行任意 bpy 程式碼。因此這裡介紹的是本機配方工具，不能據此宣稱支援任意文字生成模型。",
+          "evidence_refs": [
+            "p001",
+            "p002"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003"
+        ]
+      }
+    },
+    "blendernation-realtime-lens-flares-in-blender-with-the-new-composit-f01fc29b16e597b6": {
+      "source_url": "https://www.blendernation.com/2026/12/05/realtime-lens-flares-in-blender-with-the-new-compositing-and-effects-tab",
+      "source_published_at": "2026-12-05",
+      "source_evidence_sha256": "1087667f0b5c8d6a54d3ef2377b92007789f10d913926fec6ca6fa0bc2246895",
+      "reviewed_on": "2026-12-07",
+      "analysis_level": "BRIEF",
+      "title": "Blender 5.3 即時鏡頭光暈：在視窗內調整合成效果",
+      "summary": "Zach Reinhardt 示範以 Blender 5.3 的 Compositing and Effects 分頁，在 Eevee 與 Cycles 工作視窗中即時顯示鏡頭光暈。場景先設相機、天空與體積薄霧，再加入太陽前的星芒及沿鏡頭軸排列的小型光暈，並附專案檔可對照設定。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "合成效果直接進入工作視窗",
+          "text": "教學使用 Blender 5.3 新的合成與效果分頁，在 Eevee、Cycles 中即時合成鏡頭光暈。效果在操作時就能看見，不必等完整渲染結束後才檢查這一層合成結果。",
+          "evidence_refs": [
+            "p001"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "用場景光線建立光暈組成",
+          "text": "示範先放置相機與天空，加入接收光線的體積薄霧，再在太陽前配置星芒，沿鏡頭軸接上一串較小的光暈。文章把效果拆成環境、霧氣與光暈排列三個可辨識的製作部分。",
+          "evidence_refs": [
+            "p002"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "版本與可重現資料範圍",
+          "text": "正文將此流程限定在 Blender 5.3 的新分頁，影片後段另轉入室內場景解說合成設定，並提供專案檔。文章未列完整節點參數，僅憑文字不能重建所有設定，需對照教學與專案。",
+          "evidence_refs": [
+            "p001",
+            "p002"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002"
+        ]
+      }
+    },
+    "blendernation-how-to-make-your-first-3d-character-in-blender-dd4b7eeedd0e80d9": {
+      "source_url": "https://www.blendernation.com/2026/12/06/how-to-make-your-first-3d-character-in-blender",
+      "source_published_at": "2026-12-06",
+      "source_evidence_sha256": "69576b091713be2cccf8e923622a4db3f34d5119b54d3717a45654a135fee3dc",
+      "reviewed_on": "2026-12-07",
+      "analysis_level": "BRIEF",
+      "title": "從預設立方體做低面數騎士：Blender 入門角色流程",
+      "summary": "Keelan Jon 以低面數太空騎士示範建模、配色、綁定到擺姿渲染。角色用 Mirror 與擠出建立身形，複製基礎網格製作盔甲；單一材質配合色盤與免費 Atlas Hero 外掛安排 UV，再以簡單骨架、自動權重及局部權重修正完成動作。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "從基礎網格延伸身體與盔甲",
+          "text": "流程由 Blender 預設立方體開始，用 Mirror 修改器和擠出建立角色輪廓，再複製基礎網格的部分區域製作貼合身體的盔甲。此範例直接以低面數方式建模，不走雕刻後再重拓撲的路徑。",
+          "evidence_refs": [
+            "p001",
+            "p002"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "色盤配置與模板重用",
+          "text": "配色採單一材質加色盤，免費 Atlas Hero 將 UV 放到對應色塊，取代這個範例中的 UV 繪製。作者也保留基礎網格當下一個角色的模板，把身形起稿與盔甲製作的工作成果延續使用。",
+          "evidence_refs": [
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "自動權重仍需局部修正",
+          "text": "簡單骨架與自動權重先讓角色能動，再以權重繪製修正彎曲不佳處，最後完成擺姿渲染。文章沒有把自動綁定視為直接完成變形品質，也未聲稱這個入門範例涵蓋完整遊戲角色驗收。",
+          "evidence_refs": [
+            "p002"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003"
+        ]
+      }
+    },
+    "3dnchu-bagapaste-73425fac274414b8": {
+      "source_url": "https://3dnchu.com/archives/bagapaste",
+      "source_published_at": "2026-03-25",
+      "source_evidence_sha256": "aa4476b3bda179ee9fccc801bfb18cebaefd731275549eea2663bd865b3f8f97",
+      "reviewed_on": "2026-12-07",
+      "analysis_level": "BRIEF",
+      "title": "歷史參考｜BagaPaste：把剪貼簿圖片直接貼入 Blender 場景",
+      "summary": "2026 年 3 月 25 日介紹的 BagaPaste 已登上 Blender Extensions，能把剪貼簿圖片或圖片網址貼成場景中的平面或參考圖。它省去先存圖再手動匯入的操作，適合整理造型參考與標誌素材；本文為歷史工具參考，並非今日新發布。",
+      "content_kind": "historical",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p006"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "剪貼簿直接成為匯入入口",
+          "text": "使用者先複製圖片或網路圖片網址，再由 3D 視圖的 Add > Image > Paste as Plane，或 BagaPaste 面板同名操作加入場景。圖片可作平面或參考圖，不必先另存成檔再手動匯入。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "縮短參考圖進場步驟",
+          "text": "文章列出的使用情境是把參考圖片帶入場景，以及匯入標誌資料。對截圖與網頁圖片，複製後直接貼上的操作集中在 Blender 內完成，減少先存檔、尋找路徑再匯入的步驟。",
+          "evidence_refs": [
+            "p002",
+            "p006"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "辨別圖片網址與一般網頁",
+          "text": "來源列出的網址輸入是圖片檔案 URL，外掛會自動下載。這份 2026 年介紹沒有宣稱能把一般網頁擷取成圖片，因此可支持的是圖片或圖片網址匯入，不能延伸成任意網頁擷取功能。",
+          "evidence_refs": [
+            "p003",
+            "p005",
+            "p007"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p007"
+        ]
+      }
+    },
+    "3dnchu-info-gizmo-hud-v1-b4cc3f8f2f9f9e0d": {
+      "source_url": "https://3dnchu.com/archives/info-gizmo-hud-v1",
+      "source_published_at": "2026-03-17",
+      "source_evidence_sha256": "c8bd49f5cab5217cc567b7902fda9c17cea2870ea7bceafec5f646aa7fc3d71a",
+      "reviewed_on": "2026-12-07",
+      "analysis_level": "BRIEF",
+      "title": "歷史參考｜Info Gizmo HUD：把模式、座標與吸附設定放進 Blender 視窗",
+      "summary": "2026 年 3 月 17 日的 Info Gizmo HUD 介紹，展示可點擊及自訂的 Blender 3D 視窗浮動工具列，集中模式切換、變形方向與吸附控制。版面、顯示項目和位置偏移會自動保存為 JSON，跨 Blend 檔案及工作階段還原；本文為歷史工具參考。",
+      "content_kind": "historical",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p006",
+        "p007",
+        "p008"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "將常用切換放在工作區內",
+          "text": "HUD 可直接操作物件／編輯模式、變形方向、吸附元素、吸附目標及自動合併。模式選擇器依目前作用中的網格、曲線或骨架物件類型更新，只顯示該物件可用的模式。",
+          "evidence_refs": [
+            "p003",
+            "p005"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "自訂顯示並保留位置",
+          "text": "不使用的吸附元素可隱藏，也能透過 N 面板切換各按鈕顯示。HUD 版面、項目與位置偏移自動存入 JSON 設定檔，即使換 Blend 檔案或重新開始工作階段，也能恢復儲存狀態。",
+          "evidence_refs": [
+            "p006",
+            "p007"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "區分原介紹與後續更新註記",
+          "text": "文章以 v1.0 為題，但後段另註記吸附多選已在 v2.0 改善，這是該舊文中的版本更新資訊。作者同時提醒 HUD 偶爾可能遮擋操作區域，不能只因工具移入視窗就認定任何版面都更方便。",
+          "evidence_refs": [
+            "p008"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p006",
+          "p007",
+          "p008",
+          "p005"
+        ]
+      }
+    },
+    "3dnchu-picocad-2-483c02873df1dcd0": {
+      "source_url": "https://3dnchu.com/archives/picocad-2",
+      "source_published_at": "2026-03-17",
+      "source_evidence_sha256": "ec2f4d9dc80cb74a0472aa7bd3fb5459bd462557089e4c3f2505e1463b71334d",
+      "reviewed_on": "2026-12-07",
+      "analysis_level": "BRIEF",
+      "title": "歷史參考｜picoCAD 2：整合像素貼圖、簡易動畫與遊戲資產匯出",
+      "summary": "2026 年 3 月 17 日介紹的 picoCAD 2，是聚焦低面數、低解析度風格的建模工具更新，整合貼圖編輯、色盤與著色控制及簡單動畫。模型可輸出 OBJ／glTF，動畫可製作 GIF 或精靈圖集；本文保留當時版本資訊，並非今日更新消息。",
+      "content_kind": "historical",
+      "evidence_refs": [
+        "p001",
+        "p004",
+        "p005",
+        "p007",
+        "p012",
+        "p013",
+        "p014",
+        "p015",
+        "p016",
+        "p017"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "建模與像素貼圖同一流程",
+          "text": "內建貼圖編輯器讓使用者繪製時直接看到像素圖案在模型上的結果，色盤與著色編輯器則調整色彩漸層及照明風格。網格控制可將不同部件隱藏、顯示或鎖定，便於在同一專案中管理造型。",
+          "evidence_refs": [
+            "p004",
+            "p007",
+            "p008",
+            "p012"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "同時輸出模型與二維動畫素材",
+          "text": "OBJ 與 glTF 提供模型匯出，GIF 可分享動畫；精靈圖集匯出允許設定影格數與尺寸。這讓同一份復古風格素材可以依用途選擇三維模型或逐格二維圖像輸出。",
+          "evidence_refs": [
+            "p015",
+            "p016",
+            "p017"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "工具風格與平台資訊範圍",
+          "text": "文章明確以低面數、低解析度及簡單動畫為特色，列出的平台是 Windows 與 macOS。作者對新版是否仍基於 PICO-8 表示不確定，因此不能沿用舊版平台相容性，或把這項猜測當成已確認架構。",
+          "evidence_refs": [
+            "p001",
+            "p013",
+            "p014",
+            "p018"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p004",
+          "p005",
+          "p007",
+          "p012",
+          "p013",
+          "p014",
+          "p015",
+          "p016",
+          "p017",
+          "p008",
+          "p018"
+        ]
+      }
+    }
+  }
+}
