@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Blender / DCC｜2026-12-07｜AI 3D Daily
+  </title>
+  <meta content="2026-12-07 Blender / DCC Production Intelligence：Blender / DCC 工具與工作流 / Blender Tips，共 10 項可驗證情報。" name="description"/>
+  <link href="../../styles.css?v=20261207-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../shared-components.css?v=20261207-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../category.css?v=20261207-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+ </head>
+ <body class="category-page" data-category="blender-dcc" data-report-date="2026-12-07">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../../2026-12-06/blender-dcc/">
+       ←
+      </a>
+      <span>
+       2026-12-07
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link" href="../#top">
+     TOP5
+    </a>
+    <a class="global-category-link" data-category="ai-generation" href="../ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link" data-category="3d-production" href="../3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="../3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link" data-category="engine-art" href="../engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link" data-category="emerging-case" href="../emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link is-active" data-category="blender-dcc" href="../blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page category-main">
+   <article class="category-card" data-intel-id="blendernation-cg-general-a-diagnostic-add-on-that-finds-whats-wrong-c6283d05e2743e05" data-intel-role="card" id="intel-blendernation-cg-general-a-diagnostic-add-on-that-finds-whats-wrong-c6283d05e2743e05">
+    <div class="category-meta">
+     #02 · blender
+    </div>
+    <h2>
+     CG General 場景診斷：先找幾何與燈光問題，再由使用者決定修正
+    </h2>
+    <p class="summary">
+     CG General 為 Blender 提供渲染前診斷：Triage 約有 98 項檢查，涵蓋效能、幾何、材質、燈光與場景整理；Lighting Doctor 則渲染並分析場景，提出附理由的調整建議。診斷結果不會自行套用，兩種工具的 AI 與帳號需求也不同。
+    </p>
+    <figure class="case-preview" data-intel-id="blendernation-cg-general-a-diagnostic-add-on-that-finds-whats-wrong-c6283d05e2743e05" data-intel-role="visual" data-visual-id="blendernation-cg-general-a-diagnostic-add-on-that-finds-whats-wrong-c6283d05e2743e05">
+     <a href="https://www.blendernation.com/2026/12/06/cg-general-a-diagnostic-add-on-that-finds-whats-wrong-with-your-scene-before-you-render-it" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-07/blendernation-cg-general-a-diagnostic-add-on-that-finds-whats-wrong-c6283d05e2743e05.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       將問題對應到物件與成本
+      </h4>
+      <p>
+       Triage 不只籠統提示效能問題，文章舉例會列出杯子的細分層級、畫面占比，以及渲染時面數從 1,032 增至 66,048。結果依嚴重度排序，讓具體幾何負擔與次要提醒分開顯示。
+      </p>
+      <h4>
+       燈光建議保留人工決策
+      </h4>
+      <p>
+       Lighting Doctor 會渲染並分析場景，針對哪盞燈、角度與距離提出附理由的修正。每條建議都有 Apply 或 Skip，診斷和實際改動分成兩步，使用者決定是否採用。
+      </p>
+      <h4>
+       區分本機檢查與 AI 分析
+      </h4>
+      <p>
+       文章指出 Lighting Doctor 使用 AI，而 Superhive 上的獨立 Triage 版本完全在本機運作、不需帳號也不使用 AI。其他專門診斷工具仍在開發，不能把完整套件與獨立版本的條件混為一談。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.blendernation.com/2026/12/06/cg-general-a-diagnostic-add-on-that-finds-whats-wrong-with-your-scene-before-you-render-it" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="blendernation-simpler-a-free-open-source-rendering-app-built-on-ble-9ac6e08e8f92c877" data-intel-role="card" id="intel-blendernation-simpler-a-free-open-source-rendering-app-built-on-ble-9ac6e08e8f92c877">
+    <div class="category-meta">
+     #03 · blender
+    </div>
+    <h2>
+     Simpler：以 Blender 與 Cycles 為核心的建築靜態渲染工具
+    </h2>
+    <p class="summary">
+     Simpler 是免費、採 GPL 授權的 Windows 應用程式，將 Blender 5.2 與 Cycles 包在較精簡的介面及單一安裝程式中，聚焦建築、室內與景觀靜態圖。它提供模型匯入、材質批次調整、環境天候與植被工具，並保留即時佈景和最終路徑追蹤的分工。
+    </p>
+    <figure class="case-preview" data-intel-id="blendernation-simpler-a-free-open-source-rendering-app-built-on-ble-9ac6e08e8f92c877" data-intel-role="visual" data-visual-id="blendernation-simpler-a-free-open-source-rendering-app-built-on-ble-9ac6e08e8f92c877">
+     <a href="https://www.blendernation.com/2026/12/06/simpler-a-free-open-source-rendering-app-built-on-blender-and-cycles" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-07/blendernation-simpler-a-free-open-source-rendering-app-built-on-ble-9ac6e08e8f92c877.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       佈景與最終渲染分工
+      </h4>
+      <p>
+       場景搭建使用即時視圖，最終影像由 Cycles 路徑追蹤產生。文章列出 FBX、OBJ、glTF／GLB、USD 匯入與材質批次修正，定位是讓不熟 Blender 的使用者製作擬真靜態圖。
+      </p>
+      <h4>
+       整合景觀與環境元素
+      </h4>
+      <p>
+       內建物理天空、雲雨雪、海洋與焦散，以及地形、散佈和可重用生態系統。素材庫列有超過 400 個模型與 100 種植物，並整合 Poly Haven；特殊材質涵蓋水、位移、季節植被與體積效果。
+      </p>
+      <h4>
+       平台與規劃功能界線
+      </h4>
+      <p>
+       文章定位此工具為 Windows 上的靜態渲染應用，並非取代 Blender。SketchUp .skp 匯入列為 1.79.3 待加入項目，連接 Claude Desktop 的 MCP 則仍為 Simpler 2.0 開發內容，不能當作現有可用功能。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.blendernation.com/2026/12/06/simpler-a-free-open-source-rendering-app-built-on-blender-and-cycles" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="blendernation-rainbow-glass-in-blender-5-3-the-new-dispersion-slide-83c619287f71e5e1" data-intel-role="card" id="intel-blendernation-rainbow-glass-in-blender-5-3-the-new-dispersion-slide-83c619287f71e5e1">
+    <div class="category-meta">
+     #05 · blender
+    </div>
+    <h2>
+     Blender 5.3 玻璃色散教學：用 Principled BSDF 調整寶石光譜
+    </h2>
+    <p class="summary">
+     PIXXO 3D 以切面寶石與棚拍 HDRI 示範 Blender 5.3 的原生色散控制。Transmission 面板的 Dispersion Scale、Abbe Number 僅在 Cycles 生效，可搭配折射率調整光譜分離；代價是色散材質需要更多取樣才能降低雜訊。
+    </p>
+    <figure class="case-preview" data-intel-id="blendernation-rainbow-glass-in-blender-5-3-the-new-dispersion-slide-83c619287f71e5e1" data-intel-role="visual" data-visual-id="blendernation-rainbow-glass-in-blender-5-3-the-new-dispersion-slide-83c619287f71e5e1">
+     <a href="https://www.blendernation.com/2026/12/04/rainbow-glass-in-blender-5-3-the-new-dispersion-slider-in-principled-bsdf" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-07/blendernation-rainbow-glass-in-blender-5-3-the-new-dispersion-slide-83c619287f71e5e1.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       色散納入標準材質節點
+      </h4>
+      <p>
+       文章對照過去堆疊玻璃材質、拆分 RGB 或自製稜鏡節點群組的方法，指出 Blender 5.3 可直接在 Principled BSDF 的 Transmission 面板控制色散，示範從簡單切面寶石與 HDRI 開始。
+      </p>
+      <h4>
+       用折射率與阿貝數控制外觀
+      </h4>
+      <p>
+       來源引用手冊，色散量約為 Dispersion Scale 除以 Abbe Number；較低阿貝數搭配較高折射率會有更寬光譜。範例使用折射率 2.4、阿貝數 20，並以一般玻璃約 1.5 的折射率作對照。
+      </p>
+      <h4>
+       限定 Cycles 且增加取樣負擔
+      </h4>
+      <p>
+       這兩項色散控制只在 Cycles 生效。由於渲染器隨機取樣可見光波長，色散材質需要更多取樣；教學藉由提高取樣數觀察寶石雜訊減少，不能把光譜效果視為沒有渲染成本。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.blendernation.com/2026/12/04/rainbow-glass-in-blender-5-3-the-new-dispersion-slider-in-principled-bsdf" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="blendernation-fixing-ugly-deformations-with-corrective-bones-in-ble-41f50dcabee98809" data-intel-role="card" id="intel-blendernation-fixing-ugly-deformations-with-corrective-bones-in-ble-41f50dcabee98809">
+    <div class="category-meta">
+     #08 · blender
+    </div>
+    <h2>
+     用修正骨骼保住彎曲體積：Blender／Rigify 關節變形教學
+    </h2>
+    <p class="summary">
+     Pierrick Picaut 示範以修正骨骼改善手指、手肘與膝蓋彎曲時的塌陷，並把設定放進 Rigify meta rig 供其他角色沿用。方法結合半量旋轉跟隨及旋轉轉縮放，重點在可重用的關節修正設定，而非替單一角色製作形狀鍵。
+    </p>
+    <figure class="case-preview" data-intel-id="blendernation-fixing-ugly-deformations-with-corrective-bones-in-ble-41f50dcabee98809" data-intel-role="visual" data-visual-id="blendernation-fixing-ugly-deformations-with-corrective-bones-in-ble-41f50dcabee98809">
+     <a href="https://www.blendernation.com/2026/12/05/fixing-ugly-deformations-with-corrective-bones-in-blender-and-rigify" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-07/blendernation-fixing-ugly-deformations-with-corrective-bones-in-ble-41f50dcabee98809.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       半量跟隨再轉換為縮放
+      </h4>
+      <p>
+       示範先將修正骨骼設為關節第一根骨骼的子物件，再用影響量 0.5 的 Copy Transform 或 Copy Rotation 跟隨下一根骨骼的一半運動。Transformation 約束把旋轉轉為縮放，以補償關節彎曲的體積損失。
+      </p>
+      <h4>
+       把修正規則放進 meta rig
+      </h4>
+      <p>
+       同一設定以啟用 Deform 的 basic_super_copy 加入 Rigify meta rig，讓一個角色作為其他角色的樣板。來源將這種可重用骨骼設定，與屬於單一角色的形狀鍵修正作對照。
+      </p>
+      <h4>
+       示範是課程節選
+      </h4>
+      <p>
+       文章明示影片取自 Advanced Rigify 課程，並提供 Crimson Ronin、Kibalis 與 mannequin 免費骨架連結。正文說明關節修正的構成，但未列各關節的完整轉換範圍，不能據此假設所有角色共用一組縮放數值。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.blendernation.com/2026/12/05/fixing-ugly-deformations-with-corrective-bones-in-blender-and-rigify" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="80-level-making-solidia-a-solid-modeling-blender-add-on-for-hard-su-e8a98b168838423b" data-intel-role="card" id="intel-80-level-making-solidia-a-solid-modeling-blender-add-on-for-hard-su-e8a98b168838423b">
+    <div class="category-meta">
+     #11 · blender
+    </div>
+    <h2>
+     Solidia 硬表面實作：在 Blender 以精確實體建模，再轉四邊面網格
+    </h2>
+    <p class="summary">
+     開發者 Eduardo Bartali 拆解 NKZ Solidia 的 Blender 工作流程：從草圖與可編輯尺寸建立實體，利用圓角、布林與 Move Feature 修改零件，再以 Flux 重拓撲輸出網格。工具於 12 月 4 日進入 Early Access；Adapt 引擎仍屬實驗性，複雜零件的重拓撲亦列為後續改善項目。
+    </p>
+    <figure class="case-preview" data-intel-id="80-level-making-solidia-a-solid-modeling-blender-add-on-for-hard-su-e8a98b168838423b" data-intel-role="visual" data-visual-id="80-level-making-solidia-a-solid-modeling-blender-add-on-for-hard-su-e8a98b168838423b">
+     <a href="https://80.lv/articles/making-solidia-a-solid-modeling-blender-add-on-for-hard-surface-design" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-07/80-level-making-solidia-a-solid-modeling-blender-add-on-for-hard-su-e8a98b168838423b.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       尺寸與特徵直接修改
+      </h4>
+      <p>
+       Solidia 將精確實體保留在 Blender 場景內，支援修改模型上的尺寸、對齊吸附與實體布林。Move Feature 可移動孔洞、凸台與凹槽，曲線壓印則把投影交線變成可再擠出或倒角的邊。
+      </p>
+      <h4>
+       實體設計交接網格
+      </h4>
+      <p>
+       Flux 重拓撲引擎依實體邊界與圓角安排四邊面流向，另提供孔洞環線、支撐線與壓印導引。這將精確零件設計與後續網格交付串接，但文中是開發者介紹，並非獨立品質評測。
+      </p>
+      <h4>
+       Early Access 與實驗引擎
+      </h4>
+      <p>
+       來源明列 Adapt 為實驗性密度調整引擎；工具仍在 Early Access，複雜零件重拓撲與草圖尺寸控制仍有改進計畫。爆炸圖與裝配功能屬 1.0 之後的構想，不能視為目前已提供。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://80.lv/articles/making-solidia-a-solid-modeling-blender-add-on-for-hard-surface-design" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="3dnchu-flo-dynamics-1-0-14e33733bcfc41d5" data-intel-role="card" id="intel-3dnchu-flo-dynamics-1-0-14e33733bcfc41d5">
+    <div class="category-meta">
+     #12 · blender
+    </div>
+    <h2>
+     Flo-Dynamics 1.0：在 Blender 節點圖中串接多種 GPU 物理模擬
+    </h2>
+    <p class="summary">
+     Flo-Dynamics 1.0 將粒子、布料、柔體、液體、MPM 與剛體等模擬放入同一節點圖，支援 Geometry Nodes 資料交換與 USD／OpenVDB 烘焙。這套從 VFX 工作室內部工具發展而來的外掛使用 NVIDIA GPU，免費示範版可試用節點與求解器，但有輸出限制。
+    </p>
+    <figure class="case-preview" data-intel-id="3dnchu-flo-dynamics-1-0-14e33733bcfc41d5" data-intel-role="visual" data-visual-id="3dnchu-flo-dynamics-1-0-14e33733bcfc41d5">
+     <a href="https://3dnchu.com/archives/flo-dynamics-1-0" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-07/3dnchu-flo-dynamics-1-0-14e33733bcfc41d5.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       同圖連接不同物理現象
+      </h4>
+      <p>
+       框架在同一節點圖中串接多種物理模擬，文章舉例包含液體沖垮砂製結構、黏性液體附著布料，以及破碎物產生粉塵。求解在 Blender 之外的獨立程序執行，節點內可透過場與程式碼細調參數。
+      </p>
+      <h4>
+       與幾何節點交換結果
+      </h4>
+      <p>
+       外掛能和 Geometry Nodes 交換幾何、屬性及體積資料，並收錄超過 160 組預建節點設定。完整版本可將模擬結果烘焙為 USD 或 OpenVDB，提供把模擬資料帶入後續製作流程的輸出方式。
+      </p>
+      <h4>
+       硬體支援及示範版邊界
+      </h4>
+      <p>
+       環境限 64 位元 Windows／Linux，需支援 CUDA 的 NVIDIA GPU 與 550 以上驅動，建議 RTX 30 系列起；不支援 AMD、Intel、Apple GPU 或 macOS。免費示範版不限規模與期限，但不可烘焙 USD／OpenVDB，輸出限幾何。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://3dnchu.com/archives/flo-dynamics-1-0" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="3dnchu-jflow-v1-0-0c90f0fd5f795ff0" data-intel-role="card" id="intel-3dnchu-jflow-v1-0-0c90f0fd5f795ff0">
+    <div class="category-meta">
+     #13 · blender
+    </div>
+    <h2>
+     JFlow 1.0：Blender 即時火煙模擬，支援多家 GPU 與遊戲引擎輸出
+    </h2>
+    <p class="summary">
+     BeFX Studios 於 12 月 3 日推出 JFlow 首個正式版，讓 Blender 播放時間軸時直接預覽火焰、煙霧與爆炸，無須先烘焙。它採稀疏網格與獨立模擬引擎，可輸出 VDB 或遊戲用精靈圖集，並支援 Windows／Linux 的 Vulkan GPU 與 Apple Silicon。
+    </p>
+    <figure class="case-preview" data-intel-id="3dnchu-jflow-v1-0-0c90f0fd5f795ff0" data-intel-role="visual" data-visual-id="3dnchu-jflow-v1-0-0c90f0fd5f795ff0">
+     <a href="https://3dnchu.com/archives/jflow-v1-0" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-07/3dnchu-jflow-v1-0-0c90f0fd5f795ff0.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       獨立求解器、Blender 內操作
+      </h4>
+      <p>
+       JFlow Engine 在 Blender 之外的程序負責模擬，但啟動及操作仍在 Blender 中完成。稀疏網格不需固定模擬域，來源也列出可互動調整發射器，以及利用 JEL 腳本逐體素控制模擬。
+      </p>
+      <h4>
+       體積渲染與遊戲特效兩種出口
+      </h4>
+      <p>
+       模擬結果可烘焙 VDB 交給 Cycles 渲染，也提供不用預先烘焙的 Flipbook 與 JFlow Render。遊戲端支援面向 Unity／Unreal 的精靈圖集，並可生成 Unreal 材質與 Niagara 發射器。
+      </p>
+      <h4>
+       硬體後端與產品分界
+      </h4>
+      <p>
+       Windows／Linux x64 需支援 Vulkan 的 NVIDIA、AMD 或 Intel GPU，macOS 則列 Apple Silicon／Metal；CPU 模擬也支援但較慢。JFlow 雖源自 VDBLab 2.0 開發，實際以獨立產品發布，並可與 VDBLab 1.x 並存。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://3dnchu.com/archives/jflow-v1-0" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="blendernation-mesh-saver-export-assets-directly-to-your-game-engine-1ef6234e04a569b9" data-intel-role="card" id="intel-blendernation-mesh-saver-export-assets-directly-to-your-game-engine-1ef6234e04a569b9">
+    <div class="category-meta">
+     #14 · blender
+    </div>
+    <h2>
+     Mesh Saver：把同一個 Blender 檔案中的網格批次各自匯出
+    </h2>
+    <p class="summary">
+     免費外掛 Mesh Saver 可將 .blend 中的每個網格輸出成獨立資產檔，集中處理移到原點、命名與匯出等重複步驟。支援 GLB、glTF、FBX、OBJ、USD、STL，也可附加帶碰撞體的 Godot 場景；需要 Blender 4.2 以上。
+    </p>
+    <figure class="case-preview" data-intel-id="blendernation-mesh-saver-export-assets-directly-to-your-game-engine-1ef6234e04a569b9" data-intel-role="visual" data-visual-id="blendernation-mesh-saver-export-assets-directly-to-your-game-engine-1ef6234e04a569b9">
+     <a href="https://www.blendernation.com/2026/12/05/mesh-saver-export-assets-directly-to-your-game-engine" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-07/blendernation-mesh-saver-export-assets-directly-to-your-game-engine-1ef6234e04a569b9.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       批次代辦逐物件匯出步驟
+      </h4>
+      <p>
+       文章描述手動流程需逐一選取網格、移至原點、設定匯出選項與檔名，完成後再移回。Mesh Saver 把這套動作一次套用到多個網格，輸出方式是每個網格各一個檔案。
+      </p>
+      <h4>
+       局部更新與 Godot 場景輸出
+      </h4>
+      <p>
+       選取少數網格時只重新匯出選取項目，沒有選取則匯出全部。除了六種模型格式，工具還能在各份輸出旁建立帶碰撞體的 Godot 場景，將模型匯出和引擎場景準備接在同一步驟中。
+      </p>
+      <h4>
+       注意未選取即全量匯出
+      </h4>
+      <p>
+       外掛要求 Blender 4.2 以上，採 Gumroad 免費下載、自由付費方式。操作上沒有選取物件並非不執行，而是匯出全部；這項選取規則會影響本次輸出的資產範圍。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.blendernation.com/2026/12/05/mesh-saver-export-assets-directly-to-your-game-engine" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="80-level-this-blender-tool-lets-you-sculpt-directly-along-curves-on-05ba9b0a0ef07aee" data-intel-role="card" id="intel-80-level-this-blender-tool-lets-you-sculpt-directly-along-curves-on-05ba9b0a0ef07aee">
+    <div class="category-meta">
+     #18 · blender
+    </div>
+    <h2>
+     Curve Sculpt 3D：沿模型表面曲線施加 Blender 雕刻筆刷
+    </h2>
+    <p class="summary">
+     Curve Sculpt 3D 可在網格表面繪製曲線，調整控制點、形狀與壓力後套用雕刻筆刷；曲線能保留並重用，適合刻線、凹槽與凸起接縫。這是 11 月 27 日介紹的早期外掛，要求 Blender 5.2 以上。
+    </p>
+    <figure class="case-preview" data-intel-id="80-level-this-blender-tool-lets-you-sculpt-directly-along-curves-on-05ba9b0a0ef07aee" data-intel-role="visual" data-visual-id="80-level-this-blender-tool-lets-you-sculpt-directly-along-curves-on-05ba9b0a0ef07aee">
+     <a href="https://80.lv/articles/this-blender-tool-lets-you-sculpt-directly-along-curves-on-3d-surfaces" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-07/80-level-this-blender-tool-lets-you-sculpt-directly-along-curves-on-05ba9b0a0ef07aee.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       曲線貼合立體表面
+      </h4>
+      <p>
+       Blender 原有 Curve Stroke 在畫面平面繪製曲線，此外掛則讓曲線沿網格表面包覆形體，並能從不同角度編輯。選好筆刷、調整曲線控制點與壓力後，按 Enter 才沿曲線施加筆刷。
+      </p>
+      <h4>
+       保留路徑反覆調整刻紋
+      </h4>
+      <p>
+       已繪製曲線可以重用、修改或更換筆刷，不必每次重新開始。文章列出的用途包含乾淨的面板刻線、凹槽、凸起接縫、成排凸點及複雜圖案，重點是沿可編輯路徑控制雕刻位置。
+      </p>
+      <h4>
+       沿用雕刻效能限制
+      </h4>
+      <p>
+       工具使用 Blender 內建筆刷，效能仍取決於筆刷、模型複雜度與筆觸長度。作者說明外掛處於早期階段，需 Blender 5.2 或更新版本，不能從可重用曲線推論它會消除大型模型的雕刻負擔。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://80.lv/articles/this-blender-tool-lets-you-sculpt-directly-along-curves-on-3d-surfaces" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="tripo3d-maya-retopology-quad-draw-b1709ad53c7a8896" data-intel-role="card" id="intel-tripo3d-maya-retopology-quad-draw-b1709ad53c7a8896">
+    <div class="category-meta">
+     #19 · maya
+    </div>
+    <h2>
+     Maya Quad Draw 實作：從木箱結構邊到嘴唇與眼瞼環線
+    </h2>
+    <p class="summary">
+     Tripo 的 Maya 2023 教學提供木箱與頭部練習檔，透過 Make Live 將高模設為參考，再以 Quad Draw 建立獨立低模。木箱優先保留輪廓轉折，臉部先規劃嘴唇、眼瞼與鼻底環線；收尾包含接縫焊接、眨眼與張嘴測試，並提醒重拓撲不保證保留原有 UV。
+    </p>
+    <figure class="case-preview" data-intel-id="tripo3d-maya-retopology-quad-draw-b1709ad53c7a8896" data-intel-role="visual" data-visual-id="tripo3d-maya-retopology-quad-draw-b1709ad53c7a8896">
+     <a href="https://www.tripo3d.ai/zh/tutorials/maya-retopology-quad-draw" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-07/tripo3d-maya-retopology-quad-draw-b1709ad53c7a8896.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Maya</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       沿高模表面手動建面
+      </h4>
+      <p>
+       先啟用參考模型的 Make Live，再於 Quad Draw 放點、建立四邊面。教學以 Tab 拖曳邊界延伸、Ctrl 插入環線、Shift 鬆弛頂點；新網格與高模獨立，並以側視角檢查 Offset 間距。
+      </p>
+      <h4>
+       依輪廓與變形配置面數
+      </h4>
+      <p>
+       木箱練習將幾何預算放在轉角、梁與凸起鉚釘，淺木紋改由法線烘焙表現。頭部練習沿眼瞼與嘴唇配置連續環線，臉頰逐漸放寬間距，避免密集環線直接接到狹長面。
+      </p>
+      <h4>
+       焊接、姿勢與 UV 檢查
+      </h4>
+      <p>
+       完成後要回到基礎網格確認對稱接縫焊接，再以初步綁定的眨眼、張嘴檢查眼瞼閉合與嘴角塌陷。頂點及面重建後，原 UV 未必對應，需另行檢查並視需要重投射或烘焙。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.tripo3d.ai/zh/tutorials/maya-retopology-quad-draw" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <nav aria-label="相鄰分類" class="category-bottom-nav">
+    <a href="../emerging-case/">
+     ← 新技術 / Case
+    </a>
+    <a href="../#top">
+     TOP5
+    </a>
+    <a href="../ai-generation/">
+     AI 生成 →
+    </a>
+   </nav>
+  </main>
+  <script defer="" src="../../archive-nav-state.js?v=20261207-r1-workspace-v18-focused-tracking">
+  </script>
+ </body>
+</html>

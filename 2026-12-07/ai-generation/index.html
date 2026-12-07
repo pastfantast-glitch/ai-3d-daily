@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   AI 生成｜2026-12-07｜AI 3D Daily
+  </title>
+  <meta content="2026-12-07 AI 生成 Production Intelligence：AI 3D 生成 / AI 2D 生成 / AI 動作生成，共 2 項可驗證情報。" name="description"/>
+  <link href="../../styles.css?v=20261207-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../shared-components.css?v=20261207-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../category.css?v=20261207-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+ </head>
+ <body class="category-page" data-category="ai-generation" data-report-date="2026-12-07">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../../2026-12-06/ai-generation/">
+       ←
+      </a>
+      <span>
+       2026-12-07
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link" href="../#top">
+     TOP5
+    </a>
+    <a class="global-category-link is-active" data-category="ai-generation" href="../ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link" data-category="3d-production" href="../3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="../3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link" data-category="engine-art" href="../engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link" data-category="emerging-case" href="../emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link" data-category="blender-dcc" href="../blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page category-main">
+   <article class="category-card" data-intel-id="tripo3d-the-red-scarf-claude-code-tripo-godot-d68bc54742c5ec9d" data-intel-role="card" id="intel-tripo3d-the-red-scarf-claude-code-tripo-godot-d68bc54742c5ec9d">
+    <div class="category-meta">
+     #17 · ai-3d
+    </div>
+    <h2>
+     The Red Scarf 製作案例：共享關卡資料、分批生成資產與完整 Boss 戰測試
+    </h2>
+    <p class="summary">
+     這個 Godot 4.7.2 案例以 Claude Code 協助規劃及 GDScript、Tripo CLI 生成資產，並用 Godot MCP 執行與檢查遊戲。作者讓 SVG 小鎮概念圖與可玩灰盒共用 JSON 布局，先測試代表性建築，再批次製作；角色、程序化圍巾與完整戰鬥流程各有檢查步驟。
+    </p>
+    <figure class="case-preview" data-intel-id="tripo3d-the-red-scarf-claude-code-tripo-godot-d68bc54742c5ec9d" data-intel-role="visual" data-visual-id="tripo3d-the-red-scarf-claude-code-tripo-godot-d68bc54742c5ec9d">
+     <a href="https://www.tripo3d.ai/zh/tutorials/the-red-scarf-claude-code-tripo-godot" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-07/tripo3d-the-red-scarf-claude-code-tripo-godot-d68bc54742c5ec9d.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">AI 3D</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       布局資料驅動灰盒與成品
+      </h4>
+      <p>
+       Node 腳本產生參數化小鎮 SVG，同時匯出 Godot 使用的 JSON。Godot 工具腳本先生成帶碰撞灰盒，再以 Swap In Models 換入同位置資產，讓概念布局與正式模型共用一份資料。
+      </p>
+      <h4>
+       代表性資產先行測試
+      </h4>
+      <p>
+       作者先以超市模型比較生成系列，再為建築、角色及有機造形分配不同模型與面數預算。圍巾獨立處理以避免多餘蒙皮權重，後續改為程序化網格支援垂落、抓取與纏繞。
+      </p>
+      <h4>
+       保留失敗紀錄與整段驗收
+      </h4>
+      <p>
+       案例曾遇到一次重定向超過五個動畫失敗、圍巾法線翻轉，以及完整試玩才發現的檢查點重置問題。作者以拆小批次、修正網格及從菜單到結局的回歸檢查處理，並明示模型選擇不是通用排名。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.tripo3d.ai/zh/tutorials/the-red-scarf-claude-code-tripo-godot" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="tripo3d-game-ready-prop-p-2-7435dce2ddb894bb" data-intel-role="card" id="intel-tripo3d-game-ready-prop-p-2-7435dce2ddb894bb">
+    <div class="category-meta">
+     #20 · ai-3d
+    </div>
+    <h2>
+     Tripo P2.0 寶箱製作：修補網格、共用 UV 材質變體與 Unreal 開合互動
+    </h2>
+    <p class="summary">
+     此工作流程先以 Smart Mesh P2.0 生成寶箱，局部修復底面後建立 Smart UV，再於 Blender 拆分箱蓋、Substance 3D Painter 烘焙材質 ID，製作三種共用 UV 的外觀。Unreal 階段加入材質實例、LOD、獨立碰撞與 Timeline 開合，並逐步列出需要手動檢查的限制。
+    </p>
+    <figure class="case-preview" data-intel-id="tripo3d-game-ready-prop-p-2-7435dce2ddb894bb" data-intel-role="visual" data-visual-id="tripo3d-game-ready-prop-p-2-7435dce2ddb894bb">
+     <a href="https://www.tripo3d.ai/zh/tutorials/game-ready-prop-p-2" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-07/tripo3d-game-ready-prop-p-2-7435dce2ddb894bb.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">AI 3D</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       修補網格後才固定 UV
+      </h4>
+      <p>
+       案例以 Edit Mesh 選取底部破洞及周圍表面重新生成，確認接縫與輪廓後才展開 UV。Painter 使用單材質繪製網格，另以顏色 ID 源網格烘焙分區；兩者幾何、位置與縮放必須一致。
+      </p>
+      <h4>
+       共用圖集與受控箱蓋互動
+      </h4>
+      <p>
+       三種外觀維持幾何與 UV 不變，以材質實例替換貼圖。箱蓋軸心置於後方鉸鏈，Unreal 中用 Timeline 在開關旋轉間插值；接近觸發器只啟用互動，玩家按 E 才切換開合。
+      </p>
+      <h4>
+       生成設定不等於運行預算
+      </h4>
+      <p>
+       原文強調 7K 生成設定不等於 7,000 個引擎三角面，所列 LOD 數也不是箱蓋與箱體組合總量。共用材質仍可能有多次繪製呼叫；碰撞需另建並測試空腔、活動箱蓋與玩家交互。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.tripo3d.ai/zh/tutorials/game-ready-prop-p-2" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <nav aria-label="相鄰分類" class="category-bottom-nav">
+    <a href="../blender-dcc/">
+     ← Blender / DCC
+    </a>
+    <a href="../#top">
+     TOP5
+    </a>
+    <a href="../3d-production/">
+     3D 製作 →
+    </a>
+   </nav>
+  </main>
+  <script defer="" src="../../archive-nav-state.js?v=20261207-r1-workspace-v18-focused-tracking">
+  </script>
+ </body>
+</html>

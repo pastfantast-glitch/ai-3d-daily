@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   遊戲引擎｜2026-12-07｜AI 3D Daily
+  </title>
+  <meta content="2026-12-07 遊戲引擎 Production Intelligence：遊戲引擎 / 引擎端美術內容，共 4 項可驗證情報。" name="description"/>
+  <link href="../../styles.css?v=20261207-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../shared-components.css?v=20261207-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../category.css?v=20261207-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+ </head>
+ <body class="category-page" data-category="engine-art" data-report-date="2026-12-07">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../../2026-12-06/engine-art/">
+       ←
+      </a>
+      <span>
+       2026-12-07
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link" href="../#top">
+     TOP5
+    </a>
+    <a class="global-category-link" data-category="ai-generation" href="../ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link" data-category="3d-production" href="../3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="../3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link is-active" data-category="engine-art" href="../engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link" data-category="emerging-case" href="../emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link" data-category="blender-dcc" href="../blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page category-main">
+   <article class="category-card" data-intel-id="godot-official-release-candidate-godot-4-8-rc-2-8914cad332bd9537" data-intel-role="card" id="intel-godot-official-release-candidate-godot-4-8-rc-2-8914cad332bd9537">
+    <div class="category-meta">
+     #01 · tools
+    </div>
+    <h2>
+     Godot 4.8 RC 2 修復回歸問題：升級前留意 PackedScene metadata 與 .NET 10
+    </h2>
+    <p class="summary">
+     Godot 於 12 月 4 日發布 4.8 RC 2，官方列出 19 位貢獻者提交的 28 項修正，重點包含新場景的 3D 編輯器攝影機、執行中實例化的拖尾及 Game view 快捷鍵。這仍是候選測試版；使用 PackedScene metadata 的場景須先移除相關資料，.NET 版本則要求 10.0 以上。
+    </p>
+    <figure class="case-preview" data-intel-id="godot-official-release-candidate-godot-4-8-rc-2-8914cad332bd9537" data-intel-role="visual" data-visual-id="godot-official-release-candidate-godot-4-8-rc-2-8914cad332bd9537">
+     <a href="https://godotengine.org/article/release-candidate-godot-4-8-rc-2" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-07/godot-official-release-candidate-godot-4-8-rc-2-8914cad332bd9537.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">引擎工具</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       修正場景與執行中編輯問題
+      </h4>
+      <p>
+       本版修正新建場景未重設 3D 編輯器攝影機位置、遊戲執行中實例化造成拖尾頓挫，以及 Game view 快捷鍵回歸；遠端快捷鍵改為只有選取 Game view 時才處理。
+      </p>
+      <h4>
+       專案升級的資料與環境調整
+      </h4>
+      <p>
+       官方撤回 PackedScene metadata 支援，使用該功能的場景在升至 RC 2 前須移除這些資料。.NET 建置的最低版本由 .NET 8 提升至 10；C# 專案應把此環境需求列入升級檢查。
+      </p>
+      <h4>
+       候選版本仍以回歸驗證為主
+      </h4>
+      <p>
+       RC 階段聚焦沒有替代方案的重大回歸，並非表示已修復全部既知問題。官方提醒這仍是預發布軟體，應以備份或版本控制保留專案，測試原先可運作的 4.x 功能是否出現退化。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://godotengine.org/article/release-candidate-godot-4-8-rc-2" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="tripo3d-polycount-guide-8365e90cf297f217" data-intel-role="card" id="intel-tripo3d-polycount-guide-8365e90cf297f217">
+    <div class="category-meta">
+     #06 · optimization
+    </div>
+    <h2>
+     遊戲面數預算教學：統一三角面口徑，以鏡頭距離與實機測試決定 LOD
+    </h2>
+    <p class="summary">
+     這份教學把多邊形預算拆成最低設備、目標幀率、最近鏡頭與同屏資產數量，再於 Blender 檢查三角面並回引擎量測。範例角色在 Tripo 與 Blender 均為 6,795 個三角面，但頂點數因匯出拆分而不同；LOD 需看切換輪廓，不能僅用總面數判斷效能。
+    </p>
+    <figure class="case-preview" data-intel-id="tripo3d-polycount-guide-8365e90cf297f217" data-intel-role="visual" data-visual-id="tripo3d-polycount-guide-8365e90cf297f217">
+     <a href="https://www.tripo3d.ai/zh/tutorials/polycount-guide" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-07/tripo3d-polycount-guide-8365e90cf297f217.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">效能優化</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       以三角面比較同一資產
+      </h4>
+      <p>
+       比較模型時應使用相同元件與 LOD，四邊面或多邊面需查看 Triangles 而非只看 Faces。若匯出時套用細分或減面修改器，要以引擎實際匯入的網格再核對預算。
+      </p>
+      <h4>
+       輪廓保留與 LOD 轉換
+      </h4>
+      <p>
+       教學將玩家最近鏡頭可見的缺口與外形保留為幾何，淺木紋及划痕改用法線烘焙。LOD 依螢幕占比配置，讓攝影機穿過切換點；輪廓突然縮小時，恢復輪廓邊或延後切換。
+      </p>
+      <h4>
+       面數降低不保證幀率提升
+      </h4>
+      <p>
+       原文要求固定設備、品質設定與鏡頭比較幀時間；Unreal 可用 stat unit 與 stat RHI，Unity 則用 Profiler 查 CPU／GPU。若減面改善很小，再檢查陰影、透明材質、紋理記憶體與繪製呼叫。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.tripo3d.ai/zh/tutorials/polycount-guide" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="3dnchu-mk-ssdm-plus-1-0-b079fcbdf79d46bf" data-intel-role="card" id="intel-3dnchu-mk-ssdm-plus-1-0-b079fcbdf79d46bf">
+    <div class="category-meta">
+     #07 · unreal
+    </div>
+    <h2>
+     MK SSDM Plus 1.0：以螢幕空間位移增添 UE5 表面凹凸與接觸陰影
+    </h2>
+    <p class="summary">
+     MK SSDM Plus 1.0 在 Unreal Engine 材質中加入 MK_SSDM_Height 節點，以高度資訊產生螢幕空間凹凸與接觸陰影，不額外增加幾何。支援靜態、骨架網格與地景，包含輪廓處理、RVT 地景及四段品質預設；看不見的表面與遠距離效果仍有限制。
+    </p>
+    <figure class="case-preview" data-intel-id="3dnchu-mk-ssdm-plus-1-0-b079fcbdf79d46bf" data-intel-role="visual" data-visual-id="3dnchu-mk-ssdm-plus-1-0-b079fcbdf79d46bf">
+     <a href="https://3dnchu.com/archives/mk-ssdm-plus-1-0" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-07/3dnchu-mk-ssdm-plus-1-0-b079fcbdf79d46bf.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Unreal</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       從材質高度輸入建立效果
+      </h4>
+      <p>
+       外掛讀取高度圖等資料，在螢幕空間計算表面位移與接觸陰影，材質入口是專用 MK_SSDM_Height 節點。它不需新增幾何，也不必修改引擎原始碼，可用 Launcher 安裝的引擎執行。
+      </p>
+      <h4>
+       依畫面條件控制細節成本
+      </h4>
+      <p>
+       效果可用於靜態網格、骨架網格與地景，含 RVT 地景支援及考量 TAA／TSR 的深度、速度輸出。淡出可依距離、角度與畫面大小調整，另有 Low 至 Epic 四段品質預設供選擇。
+      </p>
+      <h4>
+       螢幕外資訊與版本界線
+      </h4>
+      <p>
+       螢幕空間方法無法呈現相機不可見處的細節，遠距離凹凸也會減弱；負載受畫面覆蓋率及品質影響。來源列 UE 5.8／5.9，並註明 5.9 尚待正式發布；1.1 的遠距離與效能改善亦屬規劃。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://3dnchu.com/archives/mk-ssdm-plus-1-0" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="tripo3d-import-3d-models-into-unity-439474f19e01ee14" data-intel-role="card" id="intel-tripo3d-import-3d-models-into-unity-439474f19e01ee14">
+    <div class="category-meta">
+     #09 · unity
+    </div>
+    <h2>
+     Unity 寶箱匯入教學：整理 FBX、打包 URP 金屬度／光滑度並校正尺寸
+    </h2>
+    <p class="summary">
+     以 Unity 6.6 URP、Blender 4.5 與 Photoshop 2020 為環境，教學示範將寶箱模型及 PBR 貼圖送進 Unity。重點包括解包圖片、從粗糙度轉換光滑度並存入 Alpha、設定 URP Lit 材質，以及以參考立方體區分資產匯入縮放與個別實例縮放問題。
+    </p>
+    <figure class="case-preview" data-intel-id="tripo3d-import-3d-models-into-unity-439474f19e01ee14" data-intel-role="visual" data-visual-id="tripo3d-import-3d-models-into-unity-439474f19e01ee14">
+     <a href="https://www.tripo3d.ai/zh/tutorials/import-3d-models-into-unity" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-07/tripo3d-import-3d-models-into-unity-439474f19e01ee14.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Unity</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       材質資料按 URP 通道整理
+      </h4>
+      <p>
+       教學把粗糙度反相為光滑度，複製到金屬度紋理的 Alpha；Metallic 讀取紅色通道。資料貼圖停用 sRGB 並保留輸入 Alpha，法線設為 Normal Map，本例的 DirectX 法線另翻轉綠色通道。
+      </p>
+      <h4>
+       以量測修正縮放後製成預製件
+      </h4>
+      <p>
+       在模型旁放已知尺寸立方體，先檢查來源單位與 Convert Units，再調整資產 Scale Factor；只有單一實例異常時則查自身和父物件縮放。確認尺寸、貼地與軸心後，再保存為可重用預製件。
+      </p>
+      <h4>
+       切換著色器需重查插槽
+      </h4>
+      <p>
+       本文的通道配置以 URP Lit 為準，內建 Standard、HDRP Lit 及自訂著色器可能不同。套入 Sunbell 場景的風格化著色器後，要重新檢查紋理插槽與受光；骨架角色套用變換前也需先確認綁定要求。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.tripo3d.ai/zh/tutorials/import-3d-models-into-unity" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <nav aria-label="相鄰分類" class="category-bottom-nav">
+    <a href="../3d-animation/">
+     ← 3D 動作
+    </a>
+    <a href="../#top">
+     TOP5
+    </a>
+    <a href="../emerging-case/">
+     新技術 / Case →
+    </a>
+   </nav>
+  </main>
+  <script defer="" src="../../archive-nav-state.js?v=20261207-r1-workspace-v18-focused-tracking">
+  </script>
+ </body>
+</html>
