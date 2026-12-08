@@ -1,0 +1,900 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "release",
+  "source_run_id": 47946986670,
+  "source_head_sha": "2dd63d82ee780cb6b2c2f88628930fcc84ab57ce",
+  "items": {
+    "80-level-aseprite-gets-blender-like-3d-editor-with-this-new-tool-b561411f288789b7": {
+      "source_url": "https://80.lv/articles/aseprite-gets-blender-like-3d-editor-with-this-new-tool",
+      "source_published_at": "2026-12-07",
+      "source_evidence_sha256": "43a4df9ed052e764aa5abd2547c043053d5546e8308e831a12dc9f9e81a74df3",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "Aseprite Model Maker 3D：在像素繪圖工具內建模、展 UV 與上色",
+      "summary": "Puck 的 Aseprite Model Maker 3D 將多邊形編輯器帶入 Aseprite，提供物件與編輯模式、擠出及環切，並能使用內建或自訂筆刷繪製模型貼圖。外掛支援可調 UV、自動像素對齊展開與 OBJ 匯出，但舊電腦的近距離檢視效能仍有已知限制。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p004",
+        "p005"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "建模與像素繪製集中操作",
+          "text": "工具在 Aseprite 中提供獨立 Object、Edit 模式，支援擠出、環切、縮放與旋轉。模型可直接用 Aseprite 內建或自訂筆刷上色，UV 版面可調整，也提供自動像素精準展開。",
+          "evidence_refs": [
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "專案保存與模型匯出",
+          "text": "除了編輯幾何與貼圖，外掛能儲存、載入專案及輸出 OBJ，介面也可套用自訂主題。這讓像素風模型的製作可留在 Aseprite 進行，完成後再用所列格式交出網格。",
+          "evidence_refs": [
+            "p003",
+            "p004"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "近距離視圖的效能提醒",
+          "text": "版本支援 Windows、macOS、Linux，但作者警告舊電腦可能效能不穩，尤其視窗最大化又把模型放得很近時。來源也明示效能最佳化仍在進行，不能將類 Blender 操作視為相同規模的效能保證。",
+          "evidence_refs": [
+            "p004",
+            "p005"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p004",
+          "p005"
+        ]
+      }
+    },
+    "80-level-recreating-hitachi-ckp-110-retro-tv-radio-inspired-by-sile-6e58f118996568e4": {
+      "source_url": "https://80.lv/articles/recreating-hitachi-ckp-110-retro-tv-radio-inspired-by-silent-hill-townfall",
+      "source_published_at": "2026-12-07",
+      "source_evidence_sha256": "85b03e3382bde7f6288e1564e9b4522a4c5db2884e0199f81e650d7eba6b09cb",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "Hitachi 復古電視道具拆解：用幾何與高度貼圖分配硬表面細節",
+      "summary": "Lana Glendenning 分享受 Silent Hill Townfall 啟發的 Hitachi CKP-110 道具製作，從 Maya 比例草模、硬表面細節到 Substance 3D Painter 材質與 Marmoset Toolbag 渲染。案例以細節面積決定建模或高度貼圖，並透過粗糙度、灰塵及發光層區分黑灰色機身的結構。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p010",
+        "p014",
+        "p020",
+        "p021",
+        "p023",
+        "p024"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "細小密集通風孔交給高度貼圖",
+          "text": "作者在 Maya 先確認比例，再由主體、螢幕與側板逐步加入旋鈕。側邊大面積揚聲器以幾何處理，上方較小、超過三十個的通風孔則用 Painter 貼花與高度貼圖，複雜面板獨立建模以整理拓撲。",
+          "evidence_refs": [
+            "p010",
+            "p012",
+            "p013",
+            "p014",
+            "p015"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "主角道具分兩組 UV 與貼圖",
+          "text": "主機身與前面板分成兩組 UV／貼圖，並分開烘焙；作者說背景道具通常只配置一組。材質先整體檢查底色，再加細微高度及粗糙度，以 AO 疊 Clouds 遮罩表現積灰；複雜刻度另在 Krita 繪製後匯入。",
+          "evidence_refs": [
+            "p016",
+            "p019",
+            "p020",
+            "p021",
+            "p022"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "跨軟體發光外觀需要重新配合",
+          "text": "粉紅雜訊由多層遮罩與發光亮度變化組成，但進入 Toolbag 後比 Painter 暗，作者提高發光強度並在螢幕前補燈。這是該案例的校整方式；UV 也刻意保留島間距，避免相鄰貼圖出血，不能只看單一工具的預覽。",
+          "evidence_refs": [
+            "p018",
+            "p023",
+            "p025"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p010",
+          "p014",
+          "p020",
+          "p021",
+          "p023",
+          "p024",
+          "p012",
+          "p013",
+          "p015",
+          "p016",
+          "p019",
+          "p022",
+          "p018",
+          "p025"
+        ]
+      }
+    },
+    "80-level-add-realistic-liquid-effects-to-any-3d-surface-with-this-t-1475677336a69026": {
+      "source_url": "https://80.lv/articles/add-realistic-liquid-effects-to-any-3d-surface-with-this-tool",
+      "source_published_at": "2026-12-07",
+      "source_evidence_sha256": "fffbd633e948fc98e16523236b2eb840697a1f8b0c6ed5bd5c7a7838795a8d0d",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "Drippy：以程序化幾何製作表面水滴，支援三種 DCC",
+      "summary": "Cornelius Dämmrich 推出 Drippy，為 Cinema 4D、Blender、Houdini 生成附著水滴、流痕、合併水珠與懸垂滴落效果。它採程序化計算而非流體模擬，可直接跳到動畫任一影格，並把水滴實際建成幾何，讓輪廓與折射也能呈現細節。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p004",
+        "p005"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "任意影格求值與非破壞掛接",
+          "text": "Drippy 計算整段動畫中水滴的行為，因此可直接跳到指定影格。Cinema 4D 將物件放入生成器下，Blender 指定網格為 Drippy 物件表面，Houdini 則接入專用節點，三者都以原物件為效果輸入。",
+          "evidence_refs": [
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "快取隨場景交付",
+          "text": "水滴快取直接存於場景檔，傳至渲染農場時可一起帶走；Cinema 4D 另可分開保存快取。來源表示共同編譯引擎讓相同設定與亂數種子在 Windows、macOS 及三款外掛間得到一致結果，亦不受影格率改變影響。",
+          "evidence_refs": [
+            "p004"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "辨別程序效果與流體求解",
+          "text": "此工具明確不依賴流體模擬，不能將表面水滴效果延伸為完整流體求解能力。文章列出的支援版本是 Cinema 4D 2024–2027、Blender 4.2 LTS／5.2 LTS，以及 Houdini 21.0／22.0。",
+          "evidence_refs": [
+            "p003",
+            "p005"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p005"
+        ]
+      }
+    },
+    "cg-channel-boris-fx-releases-syntheyes-2027-fedb08b9e83c637f": {
+      "source_url": "https://www.cgchannel.com/2026/12/boris-fx-releases-syntheyes-2027",
+      "source_published_at": "2026-12-06",
+      "source_evidence_sha256": "baeecce6243a041acf29084ff293229fb688bcac049e780b6dbee2dd277f57d0",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "SynthEyes 2027：頭部追蹤、持續式腳本與 Gaussian Splatting 資料匯出",
+      "summary": "SynthEyes 2027 加入 Head Track ML，可為畫面中的人頭建立物件追蹤與動畫網格，涵蓋整體動作、表情及說話形變。新版本也提供 SyMCP、保留狀態的 Python 3 環境與 COLMAP 匯出，串接追蹤、自動化和 Gaussian Splatting 訓練流程。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p005",
+        "p006",
+        "p007",
+        "p009",
+        "p012",
+        "p014"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "從追蹤解算輸出訓練資料",
+          "text": "COLMAP 匯出器將追蹤解算轉為可供 Splat 訓練的資料集，可交給 LichtFeld Studio、Nerfstudio 或 Postshot。生成結果再以 PLY 網格帶回 SynthEyes；這段流程仍包含外部工具的訓練步驟。",
+          "evidence_refs": [
+            "p014",
+            "p015",
+            "p016"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "腳本保留跨指令狀態",
+          "text": "SyMCP 讓第三方 AI 工具以自然語言操作 SynthEyes，並產生或執行 Python、Sizzle 腳本。SyPy3 改為持續環境，跨指令保留狀態，可用於鏡頭清單及製作資料庫介接，不必將每次命令視為獨立工作。",
+          "evidence_refs": [
+            "p009",
+            "p010",
+            "p011",
+            "p012",
+            "p013"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "困難鏡頭仍需幾何約束",
+          "text": "Geometry Constraints 讓使用者在追蹤點上放置二維或三維形狀，目標是改善缺乏視差、自然特徵或鏡頭畸變複雜的畫面。OFX 畸變外掛可免烘焙 STMap，但依賴相容宿主；原文列出 Flame、Fusion 與 Nuke。",
+          "evidence_refs": [
+            "p017",
+            "p018",
+            "p019",
+            "p020"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p005",
+          "p006",
+          "p007",
+          "p009",
+          "p012",
+          "p014",
+          "p015",
+          "p016",
+          "p010",
+          "p011",
+          "p013",
+          "p017",
+          "p018",
+          "p019",
+          "p020"
+        ]
+      }
+    },
+    "blender-official-46554-dcfad78d14d8355e": {
+      "source_url": "https://forum.blender.org/t/experimental-feature-new-animfilter-system/46554",
+      "source_published_at": "2026-12-04",
+      "source_evidence_sha256": "f862f1d7e994b5098f92901c0ce2fe02fe489e232cd46488aca8569f6c1f0ef7",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "Blender 5.4 實驗性動畫篩選：通道改以 Action 為階層起點",
+      "summary": "Blender 開發團隊公布 5.4 的 New Animfilter 實驗功能，重寫動畫資料的取得與呈現方式。新通道清單以 Action 為上層，共用材質及物件資料只列一次，曲線改依資料路徑排序；部分模式、操作與篩選仍未完成，需從實驗偏好設定啟用。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p004",
+        "p005",
+        "p006",
+        "p010",
+        "p011",
+        "p013"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "共用資料不再重複列出",
+          "text": "Dope Sheet、Graph Editor 與 Driver Editor 的通道階層改以驅動資料的 Action 為最上層。多個物件共用的動畫材質只顯示一次，物件資料與物件位於相同層級；F-Curve 則先依位置、旋轉、縮放，再列其他屬性。",
+          "evidence_refs": [
+            "p004",
+            "p005",
+            "p006"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "每個編輯器保留獨立展開狀態",
+          "text": "通道展開或收合狀態改存於編輯器的介面資料，而不是動畫資料本身。因此同一群組可在一個 Dope Sheet 展開、另一個收合，連結而不可編輯的 Action 也能保存這些狀態；Minimal Filtering 可省略重述父層資訊的群組。",
+          "evidence_refs": [
+            "p007",
+            "p008"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "實驗版本仍有未接通功能",
+          "text": "Mask、Grease Pencil 與 Cache File 模式仍表現如主要 Dope Sheet，Shape Key 模式也未完整運作。許多操作及 context 成員沿用舊系統，作者提醒可能出現細微差異，部分篩選選項尚未實作，不能視為已完整替換。",
+          "evidence_refs": [
+            "p009",
+            "p010",
+            "p011",
+            "p012",
+            "p013"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p004",
+          "p005",
+          "p006",
+          "p010",
+          "p011",
+          "p013",
+          "p007",
+          "p008",
+          "p009",
+          "p012"
+        ]
+      }
+    },
+    "blendernation-octorig-studio-an-open-source-unirig-blender-toolkit-48cd424ad69c94b8": {
+      "source_url": "https://www.blendernation.com/2026/12/07/octorig-studio-an-open-source-unirig-blender-toolkit-for-body-and-facial-character-animation",
+      "source_published_at": "2026-12-07",
+      "source_evidence_sha256": "73d97583cac090ef40eebd54e0bacaa4515fd904de41838c42c33f213ce0d170",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "OctoRig Studio：分階段審核骨架，再製作可編輯角色動畫",
+      "summary": "OctoRig Studio 是本機運作的開源角色工具組，結合 UniRig 與 Blender，從靜態 GLB 預測骨架、審核後推算蒙皮權重，再製作可編輯的身體與臉部動畫。它提供明確骨骼對應、命名動畫片段及 GLB／blend 匯出，但仍屬需要實際角色藝術檢查的早期工具。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p004",
+        "p005",
+        "p006",
+        "p010",
+        "p011"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "骨架通過後才進入蒙皮",
+          "text": "流程先準備靜態 GLB，交 UniRig 預測骨架，再由使用者檢查，最後推算蒙皮權重。每個工作記錄路徑與雜湊，骨架以雜湊核准後才執行蒙皮，將生成與確認拆為獨立階段。",
+          "evidence_refs": [
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "明確映射與可編輯動畫輸出",
+          "text": "身體動畫透過明確骨骼映射描述姿勢、烘焙命名片段，再輸出 GLB 與 blend。臉部則設定下顎標記及形狀鍵位移，建立可編輯控制器；相容骨架間的動作重定向同樣需要明確骨骼對應。",
+          "evidence_refs": [
+            "p005",
+            "p006",
+            "p007"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "早期驗證與環境需求",
+          "text": "工具主要在合成骨架上測試，真實角色仍需藝術檢查，設定檔與臉部標記要逐模型配置。自動綁定另需 CUDA／PyTorch 的 UniRig 環境及自行下載的權重檔；編輯需 Python 3.11 以上及 Blender，展示臉部亦使用獨立半身像。",
+          "evidence_refs": [
+            "p002",
+            "p010",
+            "p011"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p004",
+          "p005",
+          "p006",
+          "p010",
+          "p011",
+          "p007",
+          "p002"
+        ]
+      }
+    },
+    "blendernation-fyr-baker-high-to-low-poly-texture-baking-inside-blen-73b70e4d1e25a564": {
+      "source_url": "https://www.blendernation.com/2026/12/07/fyr-baker-high-to-low-poly-texture-baking-inside-blender",
+      "source_published_at": "2026-12-07",
+      "source_evidence_sha256": "5408d624d29cf59ea8e9c670d841cec6874b97b114e3bc0cdc3d9211a8eb7205",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "Fyr Baker 1.2.5：在 Blender 內保留高低模烘焙設定與 Cage 修正",
+      "summary": "Fyr Baker 1.2.5 將高低模貼圖烘焙設定保存在 blend 中，支援網格配對、互動 Cage、偏移與投射偏斜繪製，以及變更後的局部重烘焙。Windows 使用專用 DirectX 12 光線追蹤器；macOS、Linux 或不支援的 GPU 改用 Cycles，需 Blender 5.1 以上。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p015",
+        "p017"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "以覆蓋提示修正投射範圍",
+          "text": "高低模可依後綴、集合或名稱配對，並在 Outliner 標為 Low、High 或 Cage。Cage 可用距離、自動逐頂點或自訂方式建立；紅色覆蓋提示顯示超出 Cage 的高模區域，讓使用者在低模上局部繪製偏移與 skew。",
+          "evidence_refs": [
+            "p005",
+            "p006",
+            "p007"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "重烘焙與通道輸出留在同一流程",
+          "text": "Bake Changed 只重算變更的貼圖與群組，未變的高模會快取。輸出範本可分配 RGBA 通道，提供 Unreal 打包、Unity URP／HDRP 等預設，並支援 UDIM 與最高 8192 像素輸出，烘焙設定隨 blend 保存。",
+          "evidence_refs": [
+            "p003",
+            "p014",
+            "p015"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "烘焙後端依平台而異",
+          "text": "專用光線追蹤器只在 Windows 使用，支援的顯示卡可啟用硬體光追；macOS、Linux 及無相容 GPU 的情況使用 Cycles。工具會在烘焙前檢查設定、完成後回報 ray misses，Cage 外溢與投射偏斜仍需依提示修正。",
+          "evidence_refs": [
+            "p004",
+            "p007",
+            "p017"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p015",
+          "p017",
+          "p014"
+        ]
+      }
+    },
+    "blendernation-smartundo-undo-only-whats-selected-aa76291169d6fb30": {
+      "source_url": "https://www.blendernation.com/2026/12/07/smartundo-undo-only-whats-selected",
+      "source_published_at": "2026-12-07",
+      "source_evidence_sha256": "a294c00fee6a1cda24bb2d98d5ed856f45c13fdb433402dded96396027709aa1",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "SmartUndo+：依選取物件、筆畫或曲線通道分開復原",
+      "summary": "SmartUndo+ 為 Blender 提供依選取內容與編輯情境執行的復原功能，涵蓋編輯模式幾何、雕刻筆畫、節點樹及單一 F-Curve 通道。多個選取物件可各沿自己的紀錄一起退回，另有側欄歷史與存於 blend 的命名檢查點；模擬快取等資料尚未追蹤。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "以目前情境決定復原範圍",
+          "text": "Ctrl+Alt+Z 在編輯模式處理幾何，在雕刻模式回退單筆，游標位於節點樹時只復原節點而讓網格維持原狀。Graph Editor 可處理單一 F-Curve 通道，將復原範圍縮至當下操作的資料。",
+          "evidence_refs": [
+            "p002"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "群組退回但保留各自紀錄",
+          "text": "來源以十個選取物件為例，描述它們可一起退回，仍分別沿各自軌跡復原。N 側欄提供歷史面板，Ctrl+Alt+Y 開啟圓餅選單，命名檢查點存於 blend，讓使用者從快捷操作與已命名狀態選擇回退位置。",
+          "evidence_refs": [
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "尚未涵蓋模擬與 Grease Pencil",
+          "text": "外掛要求 Blender 5.0 以上，原生 Ctrl+Z 維持不變。模擬快取、粒子、布料、流體與 Grease Pencil 目前不在追蹤範圍內，因此這些資料不能假設也具備相同的情境式復原能力。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p004"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004"
+        ]
+      }
+    },
+    "3dnchu-ac9-cloth-sim-330988aed5174155": {
+      "source_url": "https://3dnchu.com/archives/ac9-cloth-sim",
+      "source_published_at": "2026-12-07",
+      "source_evidence_sha256": "758ac23647799ae8c527cfea439f056aa358008677473f3f1ebcea6f344b0216",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "AC9 Cloth Sim Alpha：在 Blender 從紙樣縫製衣服並做 GPU 布料模擬",
+      "summary": "AC9 Cloth Sim 0.6.0 Alpha 是免費開源的 Blender 衣服製作外掛，可從二維紙樣編輯、縫合與配置，接續 Newton 引擎的 GPU 布料模擬。它支援既有紙樣和帶 UV 接縫的網格匯入，但仍為 Alpha，後續更新可能改變操作甚至失去保存資料相容性。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p005",
+        "p006",
+        "p019"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "紙樣與三維衣服並排編輯",
+          "text": "專用工作區把二維紙樣與三維衣服並排，提供新建、編輯、量測及對稱操作。可讀入 BOM.xml、DXF 紙樣或帶 UV 接縫的網格，再縫合紙樣並沿角色配置，以經衣服用途改良的 Newton 引擎執行 GPU 模擬。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p004",
+            "p005",
+            "p006",
+            "p007"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "從布料參數接到後續材質製作",
+          "text": "外掛內有丹寧、緞面與皮革等預設，能調整重量、彎曲剛性與伸縮性。模擬完成的衣服可直接留在 Blender 編輯、設定材質及渲染，亦列有與 AC9 Cloth Retopo 的整合功能，並提供英日文說明及影片教學。",
+          "evidence_refs": [
+            "p008",
+            "p009",
+            "p010",
+            "p011",
+            "p012"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "硬體限制與未完成的路線圖",
+          "text": "來源列出的相容 GPU 為 NVIDIA GeForce RTX 20、30、40、50 系列。內壓膨脹及合身度／壓力熱圖仍列在 Beta 開發計畫；正式版僅以 2027 年春季為目標。Alpha 更新可能破壞保存資料相容性，不能當作穩定版承諾。",
+          "evidence_refs": [
+            "p013",
+            "p014",
+            "p015",
+            "p016",
+            "p017",
+            "p019"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p005",
+          "p006",
+          "p019",
+          "p003",
+          "p004",
+          "p007",
+          "p008",
+          "p009",
+          "p010",
+          "p011",
+          "p012",
+          "p013",
+          "p014",
+          "p015",
+          "p016",
+          "p017"
+        ]
+      }
+    },
+    "3dnchu-forma-1f4367608b0781ab": {
+      "source_url": "https://3dnchu.com/archives/forma",
+      "source_published_at": "2026-12-07",
+      "source_evidence_sha256": "a68fde2f7fff0ad2a77a213f01cb0a9caf2ef2d54bf85b95a6611b8cad925a80",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "Forma：讓 AI 代理以語意選取與幾何驗證操作的無介面建模引擎",
+      "summary": "Forma 是以 Rust 製作的開源無介面建模引擎，透過 MCP、CLI 或 Agent Skill 供 AI 代理建立、編輯及驗證模型。它將功能集中於網格建模、幾何檢查與 CPU 預覽，提供原生及 WebAssembly 版本，並非完整替換 Blender 的製作功能。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p004",
+        "p008",
+        "p018",
+        "p019"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "短命令配合語意選取",
+          "text": "Forma-Pipe 將基本形狀、布林與倒角等操作串成模型，並以 vertical、top_rim 等語意描述選取，避免只靠頂點或邊的編號。引擎可檢查生成網格，發現無效形狀時撤銷操作，支援代理反覆執行與修正。",
+          "evidence_refs": [
+            "p005",
+            "p006",
+            "p011"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "輸出前先取得幾何診斷",
+          "text": "工具可回報封閉性、非流形邊與體積，並以 CPU 生成簡易渲染或四方向預覽，無需 GPU 預覽環境。輸出包含 GLB、OBJ、STL、3MF 與以刻面表示的 STEP，適合在明確的網格交換流程中評估。",
+          "evidence_refs": [
+            "p007",
+            "p008",
+            "p009"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "速度數據只對應特定測試",
+          "text": "原文的 Blender 對比來自開發者指定建模題目的測量，不能外推到所有製作工作。Forma 刻意限制在網格、驗證及簡易預覽，採 GPL-3.0-or-later；軟體免費不代表連接的 AI 模型 API 也沒有使用費。",
+          "evidence_refs": [
+            "p012",
+            "p018",
+            "p019"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p004",
+          "p008",
+          "p018",
+          "p019",
+          "p005",
+          "p006",
+          "p011",
+          "p007",
+          "p009",
+          "p012"
+        ]
+      }
+    },
+    "cgworld-jp-01-202612-houdini-t-rex-5eb8bd986fe23f46": {
+      "source_url": "https://cgworld.jp/flashnews/01-202612-Houdini-T-REX.html",
+      "source_published_at": "2026-12-08",
+      "source_evidence_sha256": "4907eb19d61123310d58485a81e0e139cb7b5623d2138a16ec455075e59c6a0d",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "Houdini T-REX 教學：把傳統角色轉成可動畫的 Gaussian Splat",
+      "summary": "CGWORLD 介紹 SideFX 於 11 月 23 日公開的 T-REX Hybrid Character Pipeline，以 Houdini 22 將傳統模型轉為可動畫的 3D Gaussian Splatting 角色。中級課程共 28 支影片並附專案檔，涵蓋 KineFX 骨架、APEX 動畫、肌肉軟組織模擬及 Karma 混合渲染。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "先建骨架與蒙皮，再訓練外觀",
+          "text": "課程從骨骼幾何分類，以椎骨中心建立脊椎、尾部與頸部關節鏈，接著調整軸向及輔助關節。蒙皮與變形測試後，在 Solaris 設材質燈光，以 Karma 渲染影像作為 Houdini 機器學習工具的 Gaussian Splat 訓練資料。",
+          "evidence_refs": [
+            "p003",
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "動畫與組織變形共同驅動 Splat",
+          "text": "APEX 的 Set Driven Keys 用於腳趾與尾部等連動，動畫層疊加次要動作，Motion Mixer 組合走路與咆哮片段。肌肉、筋膜與滑動組織模擬完成後，先將結果反映到皮膚，再把皮膚變形傳給已訓練的 Gaussian Splat。",
+          "evidence_refs": [
+            "p005",
+            "p006"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "仍需完整角色製作與變形測試",
+          "text": "這是以 Houdini 22 為基礎的中級製作流程，包含權重調整、IK 改良與保留休止姿勢的快取。最終在 Solaris 結合 Splat 角色與傳統資產，交 Karma 渲染；從這些步驟可推知它不是省略綁定或組織設定的一鍵轉換。",
+          "evidence_refs": [
+            "p001",
+            "p004",
+            "p006"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p006"
+        ]
+      }
+    },
+    "cgworld-jp-01-202610-houdini-ml-pyro-0ab9c9bd7bfb4674": {
+      "source_url": "https://cgworld.jp/flashnews/01-202610-Houdini-ML-Pyro.html",
+      "source_published_at": "2026-10-30",
+      "source_evidence_sha256": "65fbe07109ec40f9680550ecfa7e6c2fd0b3eb8a847c69d80e023357b5b24577",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "Houdini Pyro 教學：訓練煙火升頻模型，再以 Zibra VDB 接入 UE5",
+      "summary": "這份 2026 年 10 月報導介紹 SideFX 的 Machine Learning for Pyro FX 教學，以低、高解析度煙火快取訓練升頻模型，再用 Zibra VDB 壓縮並匯入 Unreal Engine 5。課程共 12 回、約兩小時，面向 Houdini 中級使用者，最後也檢查多組特效同播的 GPU、儲存與 VRAM 負荷。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p003",
+        "p004"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "以成對模擬快取訓練升頻",
+          "text": "課程先說明密度、速度、浮力、亂流與碰撞，再以樽口煙火建立低解析度快取。煙與火分別準備低、高解析度樣本，設定訓練欄位、倍率、Epoch 及 Batch Size，並比較中途檢查點的預覽結果。",
+          "evidence_refs": [
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "將離線結果整理成可循環特效",
+          "text": "訓練完成後把模型套到低解析度快取，補入細節並建立循環播放。體積資料經 Zibra VDB 壓縮後匯入 UE5，場景端可調整煙的密度、火焰顏色及強度，讓製作流程接到引擎中的外觀調整。",
+          "evidence_refs": [
+            "p004"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "外掛授權與多特效負荷仍需檢查",
+          "text": "實作需要安裝 Houdini 端 ZibraVDB 工具及 UE5 外掛並設定授權。課程最後量測多個體積快取同播時的 GPU 時間、儲存容量及 VRAM；由此可知完成升頻與壓縮，不等於任意數量特效都能維持相同執行負荷。",
+          "evidence_refs": [
+            "p004"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p003",
+          "p004",
+          "p002"
+        ]
+      }
+    }
+  }
+}
