@@ -1,0 +1,1305 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "reserve",
+  "source_run_id": 47960237450,
+  "source_head_sha": "cd8559317cf7ae9fb8596d3972caabf6dfa66bb3",
+  "items": {
+    "80-level-how-jagex-is-updating-runescape-without-losing-its-old-sch-a14e4fa86bb326e3": {
+      "source_url": "https://80.lv/articles/how-jagex-is-updating-runescape-without-losing-its-old-school-charm",
+      "source_published_at": "2026-12-08",
+      "source_evidence_sha256": "dcd54abdffb3bb929a9e3c28fe4c8a2b853839459793be19400149e273aa9e71",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "RuneScape 更新訪談：保留場景記憶點，逐步導入光照與 Vulkan 測試",
+      "summary": "Jagex 的 Kyle Robson 談 RuneScape 長期更新，說明 12 月 2 日改版如何保留 Tutorial Island，再用可選的 Adventure Guide 整理約前 50 小時的引導。美術升級仍沿用現有 RuneTek 與內部工具，加入體積光與風格化 PBR，Vulkan 則仍在跨硬體測試。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p002",
+        "p016",
+        "p017",
+        "p025",
+        "p026",
+        "p029"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "更新材質與光照時保留場景細節",
+          "text": "團隊把現代燈光及更高精細度貼圖疊加在原有區域特徵上，目的是讓回歸玩家認得熟悉世界。現有遊戲仍使用 RuneTek 自有引擎與內部工具，將體積光、風格化 PBR 納入原流程，並非把它直接換成另開發的 Unreal MMO。",
+          "evidence_refs": [
+            "p003",
+            "p010",
+            "p011",
+            "p016",
+            "p017"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "用引導整理既有內容而非強制路線",
+          "text": "Adventure Guide 在玩家離開教學島後提供可選目標，資深玩家可忽略，回歸者則能查看已完成與未完成的內容。團隊同時對照玩家回饋與內部行為資料，找出抱怨與未直接表達的使用問題，再決定系統調整。",
+          "evidence_refs": [
+            "p020",
+            "p026",
+            "p027"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "渲染升級先通過多種設備測試",
+          "text": "受訪者表示 Vulkan 才開始 Beta 測試，QA 以多種手機與電腦規格檢查，目標是維持低 CPU、GPU 門檻。後續會分區處理中期、後期與終局內容並回頭修正，這些是持續更新計畫，不是已完成的全遊戲重製。",
+          "evidence_refs": [
+            "p029",
+            "p030",
+            "p036",
+            "p037"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p016",
+          "p017",
+          "p025",
+          "p026",
+          "p029",
+          "p003",
+          "p010",
+          "p011",
+          "p020",
+          "p027",
+          "p030",
+          "p036",
+          "p037"
+        ]
+      }
+    },
+    "cg-channel-the-pixel-farm-releases-2025-updates-to-pftrack-f988cf8e67fab074": {
+      "source_url": "https://www.cgchannel.com/2025/12/the-pixel-farm-releases-2025-updates-to-pftrack",
+      "source_published_at": "2025-12-29",
+      "source_evidence_sha256": "d2dcd3fe00bc3a8c5a37b98b6b5102362f36a5997c53ce85b44a814e933afbb9",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "歷史參考｜PFTrack 2025 更新：鏡頭畸變校正與感光元件資料庫介接",
+      "summary": "這份 2025 年 12 月報導回顧 PFTrack 當年的追蹤更新：新增變形鏡頭畸變模型、校正格偵測與自動選擇畸變模型，並開放第三方感光元件資料庫。內容適合作為版本演進參考，授權差異與功能均指來源當時的版本，非今日新發布公告。",
+      "content_kind": "historical",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p008",
+        "p009",
+        "p010"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "把畸變模型選擇納入校正流程",
+          "text": "2025 的更新擴充 anamorphic 畸變模型與校正格偵測，smart calibration 可自動選擇鏡頭畸變模型。Camera Solver 與 Survey Solver 同時提供參數精修控制，讓使用者指定精修階段調整哪些相機及鏡頭參數。",
+          "evidence_refs": [
+            "p008",
+            "p009",
+            "p010",
+            "p016"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "追蹤修整與相機資料可就近操作",
+          "text": "統一追蹤點調整工具允許在任意節點內直接修正局部追蹤點。十二月更新也允許使用第三方感光元件資料庫，除了原廠線上資料與工作室本機庫，首個整合對象是 Matchmove Machine 的 CamDB。",
+          "evidence_refs": [
+            "p015",
+            "p020",
+            "p021",
+            "p022"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "自動化介面依授權版本區分",
+          "text": "報導當時 Solo 是綁機授權、具核心功能但流程整合有限；Studio 採浮動授權並增加命令列及 Python API。整合製作系統時不能只看產品名稱便假設所有授權都有腳本介面，亦不能由這篇舊文推定今日價格與版本條件。",
+          "evidence_refs": [
+            "p023",
+            "p024",
+            "p025"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p008",
+          "p009",
+          "p010",
+          "p016",
+          "p015",
+          "p020",
+          "p021",
+          "p022",
+          "p023",
+          "p024",
+          "p025"
+        ]
+      }
+    },
+    "cg-channel-boris-fx-releases-silhouette-2026-e88192869c877dea": {
+      "source_url": "https://www.cgchannel.com/2026/05/boris-fx-releases-silhouette-2026",
+      "source_published_at": "2026-05-29",
+      "source_evidence_sha256": "3f733c1d786793545e2bda06b475040072954a8e6d25a654f5fe887f1a2ba6b0",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "歷史參考｜Silhouette 2026：頭部追蹤、物件遮罩與跨解析度補畫",
+      "summary": "這份 2026 年 5 月版本報導介紹 Silhouette 2026 的 AI 頭部、物件與點追蹤，以及 Resize Paint 的低解析度作業再重建筆畫流程。新增逐物件 Cryptomatte 輸出、遠端控制與 Python 套件管理，適合回顧摳像補畫工具的整合方向，並非今日更新公告。",
+      "content_kind": "historical",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p014",
+        "p017",
+        "p018",
+        "p020",
+        "p022"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "頭部網格與逐物件追蹤各自處理",
+          "text": "Head Track ML 在 3D Scene 節點產生對應演員的頭部網格並保留表情動作。Object Tracker 則識別同一類別的多個物件，為每個實例建立獨立圖層；Mask ML 與 Matte Assist ML 可輸出逐物件 Cryptomatte。",
+          "evidence_refs": [
+            "p006",
+            "p007",
+            "p010",
+            "p011",
+            "p014"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "低解析度筆畫可重建到高解析度",
+          "text": "Resize Paint 允許先在低解析度片段工作，再替高解析度版本自動重建筆畫。Retime ML 可交換重定時曲線，方便送往剪輯或合成工具調整；JSON-RPC 遠端控制與原生 Python 套件管理亦用於製作流程整合。",
+          "evidence_refs": [
+            "p016",
+            "p017",
+            "p018",
+            "p020",
+            "p022"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "辨識類別與版本形式有邊界",
+          "text": "來源當時的 Object Tracker 只列臉部與車牌，不是任意物件辨識。獨立版列 Windows 10 以上、Linux、macOS 12 以上，另有 Adobe 與 OFX 外掛形式；此篇保留當時範圍，不能據此假設今天所有宿主都具相同支援。",
+          "evidence_refs": [
+            "p010",
+            "p023"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p014",
+          "p017",
+          "p018",
+          "p020",
+          "p022",
+          "p006",
+          "p007",
+          "p010",
+          "p011",
+          "p016",
+          "p023"
+        ]
+      }
+    },
+    "tripo3d-image-preparation-8230b82e090af9a9": {
+      "source_url": "https://www.tripo3d.ai/zh/product-doc/studio/model-generation/image-preparation",
+      "source_published_at": "2026-10-15",
+      "source_evidence_sha256": "7b194021a7f5b4f50c3a6ae3b1e9c3415bcd1948cfbdea2f0b4c6273311aed86",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "Tripo 圖像準備流程：先拆分資產與調整姿勢，再送入三維生成",
+      "summary": "Tripo Studio 的圖像準備文件說明，如何以文字、圖片或模板建立三維生成用參考圖，再透過「傳送至 3D」接到建模。文件提供角色部件拆分、T 字姿勢、白模與場景資產提取用途；重點是整理輸入，不把二維細節直接等同於已驗收的網格品質。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p003",
+        "p004",
+        "p006",
+        "p007",
+        "p012"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "先準備參考圖，再接續三維流程",
+          "text": "在三維工作區的圖像生成頁選擇文字、上傳圖或模板，設定比例與張數，檢視結果後再傳送至 3D。文件建議單一物件用正方形比例，環境用寬幅，支援 PNG、JPG、WebP，並讓主體占據大部分畫面。",
+          "evidence_refs": [
+            "p008",
+            "p009",
+            "p010",
+            "p012",
+            "p016",
+            "p024",
+            "p027"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "角色與複雜場景可先分件",
+          "text": "角色可先轉 T 字姿勢，或拆出頭部、身體分別生成；複雜場景先提取單獨道具，再逐一建模。列印用途則以高對比白模參考圖描述形狀，文件另建議比較二至四個變體後挑選輸入。",
+          "evidence_refs": [
+            "p019",
+            "p020",
+            "p021",
+            "p022",
+            "p023"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "高解析與模型選擇另有成本",
+          "text": "文件將高解析細節提升列為付費選項，也明確指出基礎三維生成不需要開啟。各模型與圖像操作的積分消耗不同，進階模型需要付費訂閱；因此批次產生變體前應依操作當下的方案確認，而非把更多參考圖視為免費且必然更準。",
+          "evidence_refs": [
+            "p017",
+            "p018",
+            "p025",
+            "p026",
+            "p028"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p003",
+          "p004",
+          "p006",
+          "p007",
+          "p012",
+          "p008",
+          "p009",
+          "p010",
+          "p016",
+          "p024",
+          "p027",
+          "p019",
+          "p020",
+          "p021",
+          "p022",
+          "p023",
+          "p017",
+          "p018",
+          "p025",
+          "p026",
+          "p028"
+        ]
+      }
+    },
+    "tripo3d-multi-view-to-3d-7be33df01ce9f375": {
+      "source_url": "https://www.tripo3d.ai/zh/product-doc/studio/model-generation/multi-view-to-3d",
+      "source_published_at": "2026-10-15",
+      "source_evidence_sha256": "8364d5755b98a2a280e1e3f6e07e1cb8f0782681178d92a65c33cabc7539bba3",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "Tripo 多視圖建模：先統一姿勢與比例，再合併不同角度的參考圖",
+      "summary": "Tripo 的多視圖文件說明，將同一物件不同角度的圖像送入高保真或智能拓撲路徑，以補足單張圖看不到的形狀。輸入需要保持姿勢、光照、背景與設計一致；文件對張數上限的描述並不一致，因此本篇不把其中任何數字當成已確認的統一上限。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p008",
+        "p015",
+        "p016"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "不同入口名稱對應兩條生成路徑",
+          "text": "首頁的最佳品質對應 HD Model／H Series，乾淨拓撲對應 Smart Mesh／P Series，在三維工作區則使用 HD Model 與 Smart Mesh 名稱。使用者上傳不同角度參考圖後，系統合併視圖資訊生成幾何。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p003",
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "先消除跨圖的形狀矛盾",
+          "text": "文件要求同姿勢、同光照背景風格及相近主體占比，特別提醒不要把正面 T 字姿勢與側面放鬆姿勢混用。若設計細節互相衝突，模型會嘗試合併；混用來源也可能產生接縫，因此多張圖並不自動代表一致的形狀證據。",
+          "evidence_refs": [
+            "p005",
+            "p006",
+            "p007",
+            "p008"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "張數限制有歧義，文字輸入不適用",
+          "text": "同頁一處寫二至四張，另一處依方案寫十張或三十張，卻未交代兩者適用範圍，故不能由此確定實際上限。清楚列出的條件是接受 PNG、JPG、WebP，建議至少 512 乘 512；這個入口不支援文字，需另用文字轉三維。",
+          "evidence_refs": [
+            "p011",
+            "p015",
+            "p016",
+            "p017",
+            "p018"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p008",
+          "p015",
+          "p016",
+          "p011",
+          "p017",
+          "p018"
+        ]
+      }
+    },
+    "tripo3d-rigging-animation-9d5838cdc2821c73": {
+      "source_url": "https://www.tripo3d.ai/zh/product-doc/studio/module-post-processing/rigging-animation",
+      "source_published_at": "2026-10-15",
+      "source_evidence_sha256": "69e716160f215a2e74d39f19cf38c2fdbfc1d48261caecd3a99853365835a0f7",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "Tripo 自動綁定流程：先檢查關節權重，再把骨架與動畫交給 DCC",
+      "summary": "Tripo 的綁定文件說明，角色選擇類型後可自動產生骨架與權重，再從動作庫或文字描述取得動畫，以 FBX 匯出。文件同時要求旋轉關節檢查肩、髖與手指，並指出 Studio 內無法手動修骨架或權重，正式修正仍需 Blender、Maya 等工具。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p006",
+        "p009",
+        "p010",
+        "p011",
+        "p012",
+        "p013",
+        "p015",
+        "p023"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "生成骨架後先做關節預覽",
+          "text": "從模型操作或側欄進入綁定模組，完成自動骨架及權重後，在三維檢視器旋轉關節確認結果。文件推薦以 T 或 A 字姿勢輸入，動作則可選現有片段，或用自然語言描述已綁定角色要做的行為。",
+          "evidence_refs": [
+            "p006",
+            "p009",
+            "p010",
+            "p012",
+            "p014",
+            "p022"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "以 FBX 串接動畫庫與修稿工具",
+          "text": "文件建議以 FBX 保留骨架及動畫，也描述將綁定模型上傳 Mixamo 使用其動作庫。需要手調骨架或蒙皮權重時，流程轉至 Blender、Maya 等 DCC；這讓自動生成與後續人工修整有明確交接點。",
+          "evidence_refs": [
+            "p011",
+            "p013",
+            "p019",
+            "p023"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "關節與頭髮仍有已知限制",
+          "text": "肩部、髖部與手指是文件點名的常見權重問題區，不能只確認模型會動就通過驗收。生成的頭髮幾何被視為靜態，不能直接進行毛髮模擬；文件建議正式製作時保留為靜態網格或替換手工髮片。",
+          "evidence_refs": [
+            "p015",
+            "p017",
+            "p023"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p006",
+          "p009",
+          "p010",
+          "p011",
+          "p012",
+          "p013",
+          "p015",
+          "p023",
+          "p014",
+          "p022",
+          "p019",
+          "p017"
+        ]
+      }
+    },
+    "3dnchu-ai-hair-toolkit-d7f84921e9ba1b77": {
+      "source_url": "https://3dnchu.com/archives/ai-hair-toolkit",
+      "source_published_at": "2026-08-10",
+      "source_evidence_sha256": "4450b8a5bcdc984a0fa8e18551d3e9fb93390f86dc4c604069b94987ca78f05b",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "AI Hair Toolkit：從正面人物圖生成可編修的 Blender 毛髮曲線",
+      "summary": "2026 年 8 月介紹的 AI Hair Toolkit，使用本機 AI 推論將一張正面人物圖轉成 Blender 標準毛髮曲線。生成後仍可梳理、雕刻及套用幾何節點，並調整髮絲比例與控制點密度；外掛之外還必須另設 AIHairRuntime 與下載模型權重。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p008",
+        "p009"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "推論與 Blender 編輯分開執行",
+          "text": "來源指定以正面人物影像生成三維頭髮，AI 推論在獨立的本機 AIHairRuntime 中執行，而不是直接在 Blender 內運算。結果載入為標準 Hair Curves，再使用原有曲線與雕刻工具處理。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p003",
+            "p008"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "以髮絲數與曲線解析度控制負荷",
+          "text": "Hair Count 可將已生成髮絲減少至指定比例，Curve Resolution 則重新採樣每束髮絲的控制點。工具顯示估計記憶體用量，讓毛量與曲線密度可配合效能調整，後續也能繼續使用材質及幾何節點。",
+          "evidence_refs": [
+            "p004",
+            "p005",
+            "p006",
+            "p007"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "裝外掛不等於完成運行環境",
+          "text": "來源明確提醒，單獨安裝外掛還不能使用，必須設置 AIHairRuntime 並下載、放置模型權重。輸入範例限定正面人物圖，因此這份介紹不足以證明任意角度或遮擋髮型都能得到可直接交付的結果。",
+          "evidence_refs": [
+            "p002",
+            "p008",
+            "p009"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p008",
+          "p009",
+          "p002",
+          "p007"
+        ]
+      }
+    },
+    "3dnchu-seamless-cad-a9cd722c41875c70": {
+      "source_url": "https://3dnchu.com/archives/seamless-cad",
+      "source_published_at": "2026-08-21",
+      "source_evidence_sha256": "8271d5806d039a93b4413da5ed71b4a5e467ae26962e2ea1d16a2d1a1d7929a6",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "Seamless CAD：在 Blender 以參數歷程編輯實體與交換工程模型",
+      "summary": "依 2026 年 8 月的版本介紹，Seamless CAD 將 OpenCASCADE 幾何核心整合到 Blender，以 B-Rep 實體和 Feature Tree 保留建模步驟。可回頭修改數值並重算後續形狀，支援 STEP 實體交換及轉成 Blender 網格；該次報導描述的仍是 Beta 環境。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p002",
+        "p009",
+        "p010",
+        "p012",
+        "p013"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "建模步驟保留為參數歷程",
+          "text": "基本形狀、布林與圓角等操作記錄在 Feature Tree，修改過去步驟後會重新計算下游形狀。OpenCASCADE 在 Blender 之外的程序執行幾何計算，設計目的是減少重算時凍結介面的情況，仍能用 G、R、S 編輯。",
+          "evidence_refs": [
+            "p002",
+            "p005"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "STEP 保留實體表示而非只換網格",
+          "text": "外掛提供聯集、差集、交集、抽殼及面偏移等操作，能將 CAD 資料轉為一般 Blender 網格。STEP 則以 B-Rep 實體匯入匯出，原文列出與 SolidWorks、Fusion、Rhino、FreeCAD 交換資料的用途，核心也隨外掛附帶。",
+          "evidence_refs": [
+            "p006",
+            "p007",
+            "p009",
+            "p010",
+            "p011",
+            "p012"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "來源版本的正式平台有限",
+          "text": "這份 8 月資料列 Blender 4.2 LTS 至 5.1，正式支援 Windows 10／11 64 位元。macOS 與 Linux 當時仍在移植，僅提供免費測試建置；Beta 價格也被標示可能調整，不能把這些資料冒充今日完整支援清單。",
+          "evidence_refs": [
+            "p013",
+            "p014",
+            "p015",
+            "p016"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p009",
+          "p010",
+          "p012",
+          "p013",
+          "p005",
+          "p006",
+          "p007",
+          "p011",
+          "p014",
+          "p015",
+          "p016"
+        ]
+      }
+    },
+    "3dnchu-ktt-for-houdini-922319a4e8a2117f": {
+      "source_url": "https://3dnchu.com/archives/ktt-for-houdini",
+      "source_published_at": "2026-02-19",
+      "source_evidence_sha256": "ed7861421864782a5095342a06fd1771adab167ae55153bae315e8002c222849",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "歷史參考｜KTT 地形工具：以自訂節點串接侵蝕、材質與網格輸出",
+      "summary": "2026 年 2 月介紹的 KTT（Kruger Terrain Tools）是 Houdini 20.5 以上的地形工具組，列有超過 50 種自訂節點，涵蓋初始形狀、細節、貼圖、視窗展示及最佳化網格輸出。來源另介紹 GPU 侵蝕、可切換解析度的模擬，以及免費 Accessories 擴充。",
+      "content_kind": "historical",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p010"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "在高度場流程內接續地形處理",
+          "text": "KTT 以 Houdini 高度場地形建模為基礎，自訂節點由初始形狀建立延伸至細節精修及貼圖。來源將 GPU 加速侵蝕列為功能之一，並描述模擬可即時改變地形解析度，而不必把每個輸出階段視為獨立工具。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p004",
+            "p005"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "預覽與輸出包含在同一工具組",
+          "text": "節點涵蓋視窗中的地形視覺化，並可輸出最佳化網格或貼圖，讓地形處理接續到資產交付。來源列 Windows、Linux、macOS 支援，也提供獨立且免費的 KTT Accessories 擴充，用於補充工具功能。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p007",
+            "p010"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "高解析能力並非本次實測保證",
+          "text": "來源宣稱可處理包含 16k 乘 16k 以上的高解析地形，但這段產品介紹沒有對應硬體、記憶體或耗時數據。因此該數字僅保留為來源能力描述，不能推定所有工作站都能即時操作；版本條件仍是報導所列的 Houdini 20.5 以上。",
+          "evidence_refs": [
+            "p002",
+            "p005",
+            "p006"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p010",
+          "p007",
+          "p006"
+        ]
+      }
+    },
+    "3dnchu-multisculpt-v2-0-f70a2cbdeebed240": {
+      "source_url": "https://3dnchu.com/archives/multisculpt-v2-0",
+      "source_published_at": "2026-03-01",
+      "source_evidence_sha256": "a88c4a813128b7d4c0da4acfbc807ed6ea4002b2567a2b12261d8362a88237fd",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "歷史參考｜Multisculpt 2.0：跨物件雕刻與繪製後回傳原始資料",
+      "summary": "這是 2026 年 3 月的 Multisculpt 2.0 版本介紹。外掛讓 Blender 多個物件一起雕刻，並自動化頂點、權重與貼圖繪製；處理時保留修改器、變換、UV、形狀鍵、頂點色及材質。版本說明特別指出形狀鍵物件改為變形基底，而不是另建新鍵。",
+      "content_kind": "historical",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p006"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "把多物件繪製結果傳回各自圖層",
+          "text": "工具將多物件處理延伸至頂點、權重與貼圖繪製，頂點色會讀取原物件的作用中色彩層，再把結果傳回各物件對應的作用中圖層。資料保留清單包含多重解析度修改器、UV、形狀鍵與材質。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "提供原物件與處理物件顯示切換",
+          "text": "選取一個或多個原物件後，可用自動隔離／隱藏命令切換原始與多物件雕刻物件的顯示狀態。版本亦提供轉移後刪除代理、解除所選物件實例化，以及轉移時自動解除實例化的選項。",
+          "evidence_refs": [
+            "p005",
+            "p007"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "形狀鍵基底與實例行為會改變",
+          "text": "2.0 說明將帶形狀鍵物件的變形寫入基底，而非產生新鍵；轉移流程也能解除實例化。由此可推知，使用者須先確認要修改基底還是保留獨立表情，以及是否希望物件仍共享實例資料，不能把轉移當作單純新增圖層。",
+          "evidence_refs": [
+            "p006",
+            "p007"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p006",
+          "p004",
+          "p005",
+          "p007"
+        ]
+      }
+    },
+    "cgworld-jp-01-202612-unitetokyo-80cffde4196e881f": {
+      "source_url": "https://cgworld.jp/flashnews/01-202612-UniteTokyo.html",
+      "source_published_at": "2026-12-07",
+      "source_evidence_sha256": "f1ee1219637b8b03504286fbc0c785758b018e731e4bd6316ff6f98d504ad64e",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "Unite Tokyo 2026 講義公開：從動態 GI 到可調整的全天候光照",
+      "summary": "Unite Tokyo 2026 的 22 場講座中有 18 場公開投影片，並提供主題演講與路線圖錄影。CGWORLD 介紹其中的 Surface Cache GI、URP 優化，以及 hololive Dreams 的背景與連續時間光照案例，讓讀者可沿官方資料追查技術細節。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p004",
+        "p006"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "表面快取 GI 的資料組織與優化",
+          "text": "SCGI 講座以階層體素格分割場景，將表面管理為小區塊並重用照明資訊，用球諧表示輻射亮度。優化內容包括 Rendering Layers 排除小物件、重用網格以減少幾何緩衝，以及用 Meta Pass 調整對 GI 的貢獻。",
+          "evidence_refs": [
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "背景光照保留美術可調空間",
+          "text": "hololive Dreams 案例將 Houdini 草地配置交給 GPU，逐株用 Compute Shader 剔除，雲則以 SixWay 貼圖表現光照。專用編輯器以漸層和曲線控制光色與強度的時間變化，讓美術可調整全天候場景。",
+          "evidence_refs": [
+            "p006",
+            "p007",
+            "p009"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "案例自訂實作須與通用功能區分",
+          "text": "案例擴充 Unity Reflection Probe，利用預烘焙漫反射、法線與發光資訊在執行時重算照明，並非單純啟用標準探針。資料包含未來路線圖且只有十八場投影片公開，不能把所有講述技術都視為現有版本可直接使用的預設。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p003",
+            "p008"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p004",
+          "p006",
+          "p007",
+          "p009",
+          "p003",
+          "p008"
+        ]
+      }
+    },
+    "cgworld-jp-01-202612-ht-mayatools-f0d69be9b991b1d5": {
+      "source_url": "https://cgworld.jp/flashnews/01-202612-HT-MayaTools.html",
+      "source_published_at": "2026-12-06",
+      "source_evidence_sha256": "253d9a7f63f715e210c15351099e78a40478b74d656b60d9f1672485b74c11b0",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "Maya HT 工具組：即時 GI、衣服 Cage 權重與畫面後製",
+      "summary": "H.T. 公開三項 Maya 工具：HT Deferred 把視窗改為延遲渲染器；HT Cloth Auto Skin Weight 從關節列建立衣服 Cage 與權重；HT Post Processing 提供景深、眩光及調色等即時效果。三者皆列 Windows 環境，但支援的 Maya 版本與授權各不相同。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p006",
+        "p009"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "衣服控制 Cage 自動配重",
+          "text": "選取關節列後，Cloth 工具可產生裙裝閉合筒狀或披風開口 Cage，設定零至兩次細分並調整縱向偏移。權重提供三乘三、五乘五及七乘七預設，自動分配時每點最多四個影響關節，總和正規化為百分之百。",
+          "evidence_refs": [
+            "p006"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "沿用 Arnold 資料確認畫面",
+          "text": "HT Deferred 可使用 aiStandardSurface 與燈光，即時確認 GI、反射、軟陰影及次表面散射。Post Processing 可讓鏡頭光暈跟隨燈光或 locator，效果設定存於 ma／mb 場景；其後製功能亦整合到 Deferred。",
+          "evidence_refs": [
+            "p002",
+            "p009"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "版本相容與開發中模式須分開看",
+          "text": "Deferred 與 Post Processing 列 Windows Maya 2024 至 2027、DirectX 11；Cloth 工具列 2024 至 2026。Deferred 的操作時簡化、靜止時高品質模式仍在開發；Cloth 採 MIT 且免外部 Python 套件，Deferred 則採獨立 EULA。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p004",
+            "p006",
+            "p009"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p006",
+          "p009",
+          "p003",
+          "p004"
+        ]
+      }
+    },
+    "cgworld-jp-01-202611-coyote-ageha-22fd6e565eb45d80": {
+      "source_url": "https://cgworld.jp/flashnews/01-202611-Coyote-Ageha.html",
+      "source_published_at": "2026-11-23",
+      "source_evidence_sha256": "b94312c46795ff5929f8b320fe83bc95662e3fb23be4457a141c122ea8fa720c",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "AgehaPBD：在 Maya 重用髮絲與衣裝的搖擺模擬設定",
+      "summary": "2026 年 11 月的 AgehaPBD v1.0.0 報導介紹 COYOTE 的 Maya 搖擺模擬工具，從關節鏈或既有 rig 建立髮絲、衣裝與配件動態，並在視窗即時調整後烘焙。它可保存設定、局部增刪碰撞與距離約束；目前列 Maya 2024 至 2027、Windows 11，Unreal 支援仍屬計畫。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "建立後仍能修改碰撞與約束",
+          "text": "使用者可由關節鏈或現成 rig 建立模擬並編輯階層。完成後仍能增刪碰撞器與距離約束，不必整體重建；球、膠囊、方盒、平面等碰撞可分組分配，也支援不同模擬之間的接觸。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "保存設定並控制快速位移反應",
+          "text": "建構系統與選項預設可保存參數，重用到其他角色或場景。Local Position、Max Velocity 用來抑制劇烈位移造成的過度擺動，另可保存起始姿勢，透過摩擦、剛性、風力與風向在 Maya 中即時調整。",
+          "evidence_refs": [
+            "p003",
+            "p006",
+            "p007"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "以專案授權且外包需事先通知",
+          "text": "授權需向官方詢問並以專案為單位；同一專案內不限制使用人數，也允許協作公司或外包使用，但外部製作公司使用前須通知提供方。來源只把 Unreal 列為後續計畫，不能當成現有可交付格式。",
+          "evidence_refs": [
+            "p001",
+            "p008"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p006",
+          "p007",
+          "p008"
+        ]
+      }
+    },
+    "cgworld-jp-01-202611-maya-poseanim-6dbed857db335f1f": {
+      "source_url": "https://cgworld.jp/flashnews/01-202611-Maya-PoseAnim.html",
+      "source_published_at": "2026-11-13",
+      "source_evidence_sha256": "fb25fe7f1be48821cd534896903741926789777ecffbff3d25ab81a6319ec41b",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "Maya 脊椎動畫教學：由重心控制建立姿勢，再調整 FK 與動作重疊",
+      "summary": "Keith Sintay 的 Posing and Animating the Spine 工作坊，以胸廓與骨盆的反向平衡解釋站姿、步行及起身動作。Maya 示範使用 Stella rig，先由 CoG 建立全身重心，再以軀幹反向旋轉及骨盆細調姿勢，最後處理 FK、IK 和 Graph Editor 的時間差。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p005",
+        "p007",
+        "p008"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "先由 CoG 建立整體平衡",
+          "text": "Blocking 以重心 CoG 而非單獨 Pelvis 控制起步；上半身隨 CoG 傾斜後，用中段兩個 Torso 控制反向旋轉校正胸廓與頭部。Pelvis 留到整體平衡建立後加強腰部傾斜，初期也先關閉腳部 Stretch。",
+          "evidence_refs": [
+            "p005"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "重量感來自體重轉移而非縮放",
+          "text": "講師以同一大型 rig 比較沉重與幼兒式步行：前者緩慢左右移重、胸廓反轉較小，後者在 Passing Pose 抬高骨盆並讓胸廓反傾。來源強調，單純縮小沉重步行並不會自動得到小型角色的動作。",
+          "evidence_refs": [
+            "p003",
+            "p004"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "先修 FK，再補 IK 與時間差",
+          "text": "講師提醒用 IK 遮蓋 FK 問題可能造成脊椎抖動，應先完成 FK 動畫。需要伸縮時再把既有動作帶入 IK、縮小幅度並錯開時序；最後於曲線編輯器檢查不順處，將胸廓或頭部錯開一至兩格形成動作重疊。",
+          "evidence_refs": [
+            "p007",
+            "p008"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p005",
+          "p007",
+          "p008",
+          "p003",
+          "p004"
+        ]
+      }
+    },
+    "cgworld-jp-01-202611-maya-riggingface-cf6a6acbb90411dd": {
+      "source_url": "https://cgworld.jp/flashnews/01-202611-Maya-RiggingFace.html",
+      "source_published_at": "2026-11-10",
+      "source_evidence_sha256": "31058d7964b789349b595d67df17678f09e09fbb1e7fa986f22b5ec04c979b2a",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "Maya 眉部綁定教學：拆分內外眉 Blend Shape，再用單軸控制上下變形",
+      "summary": "Kristian Howald 的臉部綁定教學示範在已蒙皮的角色加入眉部 Blend Shape，將左右眉各拆成內側、外側與上下方向。流程由雕刻目標、複製翻轉到 Set Driven Key 控制，重點是讓皮膚沿頭骨曲面移動，維持原有體積與角色造型。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p003",
+        "p004",
+        "p005",
+        "p006"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "先建立分區目標再翻到另一側",
+          "text": "Inner Brow 與 Outer Brow 分別建立 Up、Down 目標，雕刻時用 Freeze 避免影響眼球與眼皮。單側完成後使用 Duplicate Target 加 Flip Target 展開另一側，並以左右、上下命名，在同一 Blend Shape 節點內分組。",
+          "evidence_refs": [
+            "p003",
+            "p004",
+            "p005"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "一個控制器連續切換上下權重",
+          "text": "控制器只開放 Translate Y，其他不需要的 Transform 鎖定並隱藏。Set Driven Key 以 Y 位移為 Driver、形狀權重為 Driven，中立全部為零，負方向對應 Down、正方向對應 Up，左右內外眉可分開或一起操作。",
+          "evidence_refs": [
+            "p006"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "避免雙重變形與編錯目標",
+          "text": "教學指出 Mirror Target 會保留原變形並加到另一側，這次用途因此改用 Flip。再編輯時須確認目標 Edit 已啟用，否則可能改到其他表情；Displacement 會增加視窗負荷，顯示設定須依動畫操作需求區分。",
+          "evidence_refs": [
+            "p003",
+            "p005"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p003",
+          "p004",
+          "p005",
+          "p006"
+        ]
+      }
+    },
+    "cgworld-jp-01-202611-sumzap-b0a9cae777579701": {
+      "source_url": "https://cgworld.jp/flashnews/01-202611-Sumzap.html",
+      "source_published_at": "2026-11-07",
+      "source_evidence_sha256": "3fe9ca9a98ccd1020b1103976f6846589c969111ef62291a8681e7692114c1eb",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "Unity 大量方塊案例：以 RenderMeshPrimitives 與 GPU 動畫重建影像",
+      "summary": "Sumzap 的技術案例把影像像素轉成方塊，對比逐個 GameObject 與 Graphics.RenderMeshPrimitives 的繪製方式，並以 Vertex、Compute Shader 製作波動、聚合和重力崩落。文章提供 shader 與 C# 實作；效能數字來自指定 MacBook Pro 與 Unity Editor，不能當成所有平台的保證。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p003",
+        "p004",
+        "p006"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "把位置與顏色整批交給 GPU",
+          "text": "案例先對影像降採樣，排除透明及接近黑色的像素，再為每個剩餘像素建立方塊。RenderMeshPrimitives 將位置與顏色放入 GraphicsBuffer，由 shader 區分各方塊，避免以 GameObject 逐一處理的繪製負擔。",
+          "evidence_refs": [
+            "p003",
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "依是否需前一幀狀態選 shader",
+          "text": "只靠時間決定位置的波動與逐步聚合交由 Vertex Shader。需要保留前幀位置、速度的游標排斥及重力崩落則用 Compute Shader；後者在 GPU 計算落下、反彈與停止，未使用物理引擎，文章亦提供對應程式。",
+          "evidence_refs": [
+            "p006"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "效能結果綁定指定測試環境",
+          "text": "測試使用 M4 Max MacBook Pro、Unity 6000.5.0f1 與 URP 17.5.0，數字由 Editor Statistics 取得。約 104 萬方塊案例記錄 435 至 439 FPS、全場景 42 次 draw call；這是該案例的量測，不代表加入其他材質或遊戲邏輯後仍相同。",
+          "evidence_refs": [
+            "p004"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p003",
+          "p004",
+          "p006"
+        ]
+      }
+    },
+    "cgworld-jp-01-202611-yamadera-e9a374bc52c9a93f": {
+      "source_url": "https://cgworld.jp/flashnews/01-202611-Yamadera.html",
+      "source_published_at": "2026-11-01",
+      "source_evidence_sha256": "3595cf050afa94bcd63b90a7fafd87be769028875e31e8bf6a2f94c5fede7278",
+      "reviewed_on": "2026-12-08",
+      "analysis_level": "BRIEF",
+      "title": "山寺展覽製作案例：實拍墨跡、岩石掃描與 Unity 即時影像互動",
+      "summary": "山寺藝廊的 THINK AND SENSE 製作案例，將地方調查、實拍墨跡、3D 掃描與生成影像組成沉浸式展覽。Flow 用墨的動態延伸岩石外觀，Landscape 則把掃描岩石做成半透明輸出物件，再以 Unity VFX 與智慧手錶資料驅動畫面。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p003",
+        "p004",
+        "p005",
+        "p008",
+        "p010"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "以實拍形狀限制生成影像",
+          "text": "Flow 先拍攝浸水半紙上的墨汁運動，將素材轉單色，再用影像生成增加岩石細節，最後著色與加效果。Image-to-image 提示要求保留原輪廓、位置、方向、比例與俯視角度，讓生成處理沿用既有構圖。",
+          "evidence_refs": [
+            "p005",
+            "p006"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "把掃描實體與即時影像結合",
+          "text": "Landscape 以七塊當地奇岩為題，掃描後製成半透明 3D 列印物件。開花段落以 Unity 自訂 VFX 控制花朵選取、配置與動畫，依智慧手錶取得的生理資料生成影像，再將光重疊到岩石表面改變外觀。",
+          "evidence_refs": [
+            "p004",
+            "p008",
+            "p010"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "掃描精度須符合實體細節需求",
+          "text": "團隊發現手機掃描約五毫米至一公分的取樣間距不足以表現岩面細節，改用 Artec Leo；報導列出該次量測的 0.5 毫米解析度與 0.1 毫米精度。後續仍需資料減量及造型整理，不能把掃描取得視為直接完成展示資產。",
+          "evidence_refs": [
+            "p008",
+            "p009"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p003",
+          "p004",
+          "p005",
+          "p008",
+          "p010",
+          "p006",
+          "p009"
+        ]
+      }
+    }
+  }
+}
