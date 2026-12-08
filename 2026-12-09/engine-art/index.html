@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   遊戲引擎｜2026-12-09｜AI 3D Daily
+  </title>
+  <meta content="2026-12-09 遊戲引擎 Production Intelligence：遊戲引擎 / 引擎端美術內容，共 2 項可驗證情報。" name="description"/>
+  <link href="../../styles.css?v=20261209-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../shared-components.css?v=20261209-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../category.css?v=20261209-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+ </head>
+ <body class="category-page" data-category="engine-art" data-report-date="2026-12-09">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../../2026-12-08/engine-art/">
+       ←
+      </a>
+      <span>
+       2026-12-09
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link" href="../#top">
+     TOP5
+    </a>
+    <a class="global-category-link" data-category="ai-generation" href="../ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link" data-category="3d-production" href="../3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="../3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link is-active" data-category="engine-art" href="../engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link" data-category="emerging-case" href="../emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link" data-category="blender-dcc" href="../blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page category-main">
+   <article class="category-card" data-intel-id="cgworld-jp-01-202611-sumzap-b0a9cae777579701" data-intel-role="card" id="intel-cgworld-jp-01-202611-sumzap-b0a9cae777579701">
+    <div class="category-meta">
+     #08 · unity
+    </div>
+    <h2>
+     Unity 大量方塊案例：以 RenderMeshPrimitives 與 GPU 動畫重建影像
+    </h2>
+    <p class="summary">
+     Sumzap 的技術案例把影像像素轉成方塊，對比逐個 GameObject 與 Graphics.RenderMeshPrimitives 的繪製方式，並以 Vertex、Compute Shader 製作波動、聚合和重力崩落。文章提供 shader 與 C# 實作；效能數字來自指定 MacBook Pro 與 Unity Editor，不能當成所有平台的保證。
+    </p>
+    <figure class="case-preview" data-intel-id="cgworld-jp-01-202611-sumzap-b0a9cae777579701" data-intel-role="visual" data-visual-id="cgworld-jp-01-202611-sumzap-b0a9cae777579701">
+     <a href="https://cgworld.jp/flashnews/01-202611-Sumzap.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-09/cgworld-jp-01-202611-sumzap-b0a9cae777579701.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Unity</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       把位置與顏色整批交給 GPU
+      </h4>
+      <p>
+       案例先對影像降採樣，排除透明及接近黑色的像素，再為每個剩餘像素建立方塊。RenderMeshPrimitives 將位置與顏色放入 GraphicsBuffer，由 shader 區分各方塊，避免以 GameObject 逐一處理的繪製負擔。
+      </p>
+      <h4>
+       依是否需前一幀狀態選 shader
+      </h4>
+      <p>
+       只靠時間決定位置的波動與逐步聚合交由 Vertex Shader。需要保留前幀位置、速度的游標排斥及重力崩落則用 Compute Shader；後者在 GPU 計算落下、反彈與停止，未使用物理引擎，文章亦提供對應程式。
+      </p>
+      <h4>
+       效能結果綁定指定測試環境
+      </h4>
+      <p>
+       測試使用 M4 Max MacBook Pro、Unity 6000.5.0f1 與 URP 17.5.0，數字由 Editor Statistics 取得。約 104 萬方塊案例記錄 435 至 439 FPS、全場景 42 次 draw call；這是該案例的量測，不代表加入其他材質或遊戲邏輯後仍相同。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://cgworld.jp/flashnews/01-202611-Sumzap.html" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cgworld-jp-01-202611-yamadera-e9a374bc52c9a93f" data-intel-role="card" id="intel-cgworld-jp-01-202611-yamadera-e9a374bc52c9a93f">
+    <div class="category-meta">
+     #10 · unity
+    </div>
+    <h2>
+     山寺展覽製作案例：實拍墨跡、岩石掃描與 Unity 即時影像互動
+    </h2>
+    <p class="summary">
+     山寺藝廊的 THINK AND SENSE 製作案例，將地方調查、實拍墨跡、3D 掃描與生成影像組成沉浸式展覽。Flow 用墨的動態延伸岩石外觀，Landscape 則把掃描岩石做成半透明輸出物件，再以 Unity VFX 與智慧手錶資料驅動畫面。
+    </p>
+    <figure class="case-preview" data-intel-id="cgworld-jp-01-202611-yamadera-e9a374bc52c9a93f" data-intel-role="visual" data-visual-id="cgworld-jp-01-202611-yamadera-e9a374bc52c9a93f">
+     <a href="https://cgworld.jp/flashnews/01-202611-Yamadera.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-09/cgworld-jp-01-202611-yamadera-e9a374bc52c9a93f.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Unity</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       以實拍形狀限制生成影像
+      </h4>
+      <p>
+       Flow 先拍攝浸水半紙上的墨汁運動，將素材轉單色，再用影像生成增加岩石細節，最後著色與加效果。Image-to-image 提示要求保留原輪廓、位置、方向、比例與俯視角度，讓生成處理沿用既有構圖。
+      </p>
+      <h4>
+       把掃描實體與即時影像結合
+      </h4>
+      <p>
+       Landscape 以七塊當地奇岩為題，掃描後製成半透明 3D 列印物件。開花段落以 Unity 自訂 VFX 控制花朵選取、配置與動畫，依智慧手錶取得的生理資料生成影像，再將光重疊到岩石表面改變外觀。
+      </p>
+      <h4>
+       掃描精度須符合實體細節需求
+      </h4>
+      <p>
+       團隊發現手機掃描約五毫米至一公分的取樣間距不足以表現岩面細節，改用 Artec Leo；報導列出該次量測的 0.5 毫米解析度與 0.1 毫米精度。後續仍需資料減量及造型整理，不能把掃描取得視為直接完成展示資產。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://cgworld.jp/flashnews/01-202611-Yamadera.html" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <nav aria-label="相鄰分類" class="category-bottom-nav">
+    <a href="../3d-animation/">
+     ← 3D 動作
+    </a>
+    <a href="../#top">
+     TOP5
+    </a>
+    <a href="../emerging-case/">
+     新技術 / Case →
+    </a>
+   </nav>
+  </main>
+  <script defer="" src="../../archive-nav-state.js?v=20261209-r1-workspace-v18-focused-tracking">
+  </script>
+ </body>
+</html>

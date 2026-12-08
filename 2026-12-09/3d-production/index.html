@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   3D 製作｜2026-12-09｜AI 3D Daily
+  </title>
+  <meta content="2026-12-09 3D 製作 Production Intelligence：3D 角色製作 / 3D 物件製作 / 3D 場景製作 / 製作流程，共 1 項可驗證情報。" name="description"/>
+  <link href="../../styles.css?v=20261209-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../shared-components.css?v=20261209-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../category.css?v=20261209-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+ </head>
+ <body class="category-page" data-category="3d-production" data-report-date="2026-12-09">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../../2026-12-08/3d-production/">
+       ←
+      </a>
+      <span>
+       2026-12-09
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link" href="../#top">
+     TOP5
+    </a>
+    <a class="global-category-link" data-category="ai-generation" href="../ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link is-active" data-category="3d-production" href="../3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="../3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link" data-category="engine-art" href="../engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link" data-category="emerging-case" href="../emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link" data-category="blender-dcc" href="../blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page category-main">
+   <article class="category-card" data-intel-id="tripo3d-multi-view-to-3d-7be33df01ce9f375" data-intel-role="card" id="intel-tripo3d-multi-view-to-3d-7be33df01ce9f375">
+    <div class="category-meta">
+     #04 · production-workflow
+    </div>
+    <h2>
+     Tripo 多視圖建模：先統一姿勢與比例，再合併不同角度的參考圖
+    </h2>
+    <p class="summary">
+     Tripo 的多視圖文件說明，將同一物件不同角度的圖像送入高保真或智能拓撲路徑，以補足單張圖看不到的形狀。輸入需要保持姿勢、光照、背景與設計一致；文件對張數上限的描述並不一致，因此本篇不把其中任何數字當成已確認的統一上限。
+    </p>
+    <figure class="case-preview" data-intel-id="tripo3d-multi-view-to-3d-7be33df01ce9f375" data-intel-role="visual" data-visual-id="tripo3d-multi-view-to-3d-7be33df01ce9f375">
+     <a href="https://www.tripo3d.ai/zh/product-doc/studio/model-generation/multi-view-to-3d" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-09/tripo3d-multi-view-to-3d-7be33df01ce9f375.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">製作流程</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       不同入口名稱對應兩條生成路徑
+      </h4>
+      <p>
+       首頁的最佳品質對應 HD Model／H Series，乾淨拓撲對應 Smart Mesh／P Series，在三維工作區則使用 HD Model 與 Smart Mesh 名稱。使用者上傳不同角度參考圖後，系統合併視圖資訊生成幾何。
+      </p>
+      <h4>
+       先消除跨圖的形狀矛盾
+      </h4>
+      <p>
+       文件要求同姿勢、同光照背景風格及相近主體占比，特別提醒不要把正面 T 字姿勢與側面放鬆姿勢混用。若設計細節互相衝突，模型會嘗試合併；混用來源也可能產生接縫，因此多張圖並不自動代表一致的形狀證據。
+      </p>
+      <h4>
+       張數限制有歧義，文字輸入不適用
+      </h4>
+      <p>
+       同頁一處寫二至四張，另一處依方案寫十張或三十張，卻未交代兩者適用範圍，故不能由此確定實際上限。清楚列出的條件是接受 PNG、JPG、WebP，建議至少 512 乘 512；這個入口不支援文字，需另用文字轉三維。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.tripo3d.ai/zh/product-doc/studio/model-generation/multi-view-to-3d" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <nav aria-label="相鄰分類" class="category-bottom-nav">
+    <a href="../ai-generation/">
+     ← AI 生成
+    </a>
+    <a href="../#top">
+     TOP5
+    </a>
+    <a href="../3d-animation/">
+     3D 動作 →
+    </a>
+   </nav>
+  </main>
+  <script defer="" src="../../archive-nav-state.js?v=20261209-r1-workspace-v18-focused-tracking">
+  </script>
+ </body>
+</html>

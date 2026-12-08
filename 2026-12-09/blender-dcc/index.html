@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Blender / DCC｜2026-12-09｜AI 3D Daily
+  </title>
+  <meta content="2026-12-09 Blender / DCC Production Intelligence：Blender / DCC 工具與工作流 / Blender Tips，共 8 項可驗證情報。" name="description"/>
+  <link href="../../styles.css?v=20261209-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../shared-components.css?v=20261209-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../category.css?v=20261209-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+ </head>
+ <body class="category-page" data-category="blender-dcc" data-report-date="2026-12-09">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../../2026-12-08/blender-dcc/">
+       ←
+      </a>
+      <span>
+       2026-12-09
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link" href="../#top">
+     TOP5
+    </a>
+    <a class="global-category-link" data-category="ai-generation" href="../ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link" data-category="3d-production" href="../3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="../3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link" data-category="engine-art" href="../engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link" data-category="emerging-case" href="../emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link is-active" data-category="blender-dcc" href="../blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page category-main">
+   <article class="category-card" data-intel-id="cgworld-jp-01-202612-ht-mayatools-f0d69be9b991b1d5" data-intel-role="card" id="intel-cgworld-jp-01-202612-ht-mayatools-f0d69be9b991b1d5">
+    <div class="category-meta">
+     #02 · maya
+    </div>
+    <h2>
+     Maya HT 工具組：即時 GI、衣服 Cage 權重與畫面後製
+    </h2>
+    <p class="summary">
+     H.T. 公開三項 Maya 工具：HT Deferred 把視窗改為延遲渲染器；HT Cloth Auto Skin Weight 從關節列建立衣服 Cage 與權重；HT Post Processing 提供景深、眩光及調色等即時效果。三者皆列 Windows 環境，但支援的 Maya 版本與授權各不相同。
+    </p>
+    <figure class="case-preview" data-intel-id="cgworld-jp-01-202612-ht-mayatools-f0d69be9b991b1d5" data-intel-role="visual" data-visual-id="cgworld-jp-01-202612-ht-mayatools-f0d69be9b991b1d5">
+     <a href="https://cgworld.jp/flashnews/01-202612-HT-MayaTools.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-09/cgworld-jp-01-202612-ht-mayatools-f0d69be9b991b1d5.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Maya</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       衣服控制 Cage 自動配重
+      </h4>
+      <p>
+       選取關節列後，Cloth 工具可產生裙裝閉合筒狀或披風開口 Cage，設定零至兩次細分並調整縱向偏移。權重提供三乘三、五乘五及七乘七預設，自動分配時每點最多四個影響關節，總和正規化為百分之百。
+      </p>
+      <h4>
+       沿用 Arnold 資料確認畫面
+      </h4>
+      <p>
+       HT Deferred 可使用 aiStandardSurface 與燈光，即時確認 GI、反射、軟陰影及次表面散射。Post Processing 可讓鏡頭光暈跟隨燈光或 locator，效果設定存於 ma／mb 場景；其後製功能亦整合到 Deferred。
+      </p>
+      <h4>
+       版本相容與開發中模式須分開看
+      </h4>
+      <p>
+       Deferred 與 Post Processing 列 Windows Maya 2024 至 2027、DirectX 11；Cloth 工具列 2024 至 2026。Deferred 的操作時簡化、靜止時高品質模式仍在開發；Cloth 採 MIT 且免外部 Python 套件，Deferred 則採獨立 EULA。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://cgworld.jp/flashnews/01-202612-HT-MayaTools.html" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cgworld-jp-01-202611-maya-riggingface-cf6a6acbb90411dd" data-intel-role="card" id="intel-cgworld-jp-01-202611-maya-riggingface-cf6a6acbb90411dd">
+    <div class="category-meta">
+     #05 · maya
+    </div>
+    <h2>
+     Maya 眉部綁定教學：拆分內外眉 Blend Shape，再用單軸控制上下變形
+    </h2>
+    <p class="summary">
+     Kristian Howald 的臉部綁定教學示範在已蒙皮的角色加入眉部 Blend Shape，將左右眉各拆成內側、外側與上下方向。流程由雕刻目標、複製翻轉到 Set Driven Key 控制，重點是讓皮膚沿頭骨曲面移動，維持原有體積與角色造型。
+    </p>
+    <figure class="case-preview" data-intel-id="cgworld-jp-01-202611-maya-riggingface-cf6a6acbb90411dd" data-intel-role="visual" data-visual-id="cgworld-jp-01-202611-maya-riggingface-cf6a6acbb90411dd">
+     <a href="https://cgworld.jp/flashnews/01-202611-Maya-RiggingFace.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-09/cgworld-jp-01-202611-maya-riggingface-cf6a6acbb90411dd.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Maya</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       先建立分區目標再翻到另一側
+      </h4>
+      <p>
+       Inner Brow 與 Outer Brow 分別建立 Up、Down 目標，雕刻時用 Freeze 避免影響眼球與眼皮。單側完成後使用 Duplicate Target 加 Flip Target 展開另一側，並以左右、上下命名，在同一 Blend Shape 節點內分組。
+      </p>
+      <h4>
+       一個控制器連續切換上下權重
+      </h4>
+      <p>
+       控制器只開放 Translate Y，其他不需要的 Transform 鎖定並隱藏。Set Driven Key 以 Y 位移為 Driver、形狀權重為 Driven，中立全部為零，負方向對應 Down、正方向對應 Up，左右內外眉可分開或一起操作。
+      </p>
+      <h4>
+       避免雙重變形與編錯目標
+      </h4>
+      <p>
+       教學指出 Mirror Target 會保留原變形並加到另一側，這次用途因此改用 Flip。再編輯時須確認目標 Edit 已啟用，否則可能改到其他表情；Displacement 會增加視窗負荷，顯示設定須依動畫操作需求區分。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://cgworld.jp/flashnews/01-202611-Maya-RiggingFace.html" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cgworld-jp-01-202611-coyote-ageha-22fd6e565eb45d80" data-intel-role="card" id="intel-cgworld-jp-01-202611-coyote-ageha-22fd6e565eb45d80">
+    <div class="category-meta">
+     #06 · maya
+    </div>
+    <h2>
+     AgehaPBD：在 Maya 重用髮絲與衣裝的搖擺模擬設定
+    </h2>
+    <p class="summary">
+     2026 年 11 月的 AgehaPBD v1.0.0 報導介紹 COYOTE 的 Maya 搖擺模擬工具，從關節鏈或既有 rig 建立髮絲、衣裝與配件動態，並在視窗即時調整後烘焙。它可保存設定、局部增刪碰撞與距離約束；目前列 Maya 2024 至 2027、Windows 11，Unreal 支援仍屬計畫。
+    </p>
+    <figure class="case-preview" data-intel-id="cgworld-jp-01-202611-coyote-ageha-22fd6e565eb45d80" data-intel-role="visual" data-visual-id="cgworld-jp-01-202611-coyote-ageha-22fd6e565eb45d80">
+     <a href="https://cgworld.jp/flashnews/01-202611-Coyote-Ageha.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-09/cgworld-jp-01-202611-coyote-ageha-22fd6e565eb45d80.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Maya</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       建立後仍能修改碰撞與約束
+      </h4>
+      <p>
+       使用者可由關節鏈或現成 rig 建立模擬並編輯階層。完成後仍能增刪碰撞器與距離約束，不必整體重建；球、膠囊、方盒、平面等碰撞可分組分配，也支援不同模擬之間的接觸。
+      </p>
+      <h4>
+       保存設定並控制快速位移反應
+      </h4>
+      <p>
+       建構系統與選項預設可保存參數，重用到其他角色或場景。Local Position、Max Velocity 用來抑制劇烈位移造成的過度擺動，另可保存起始姿勢，透過摩擦、剛性、風力與風向在 Maya 中即時調整。
+      </p>
+      <h4>
+       以專案授權且外包需事先通知
+      </h4>
+      <p>
+       授權需向官方詢問並以專案為單位；同一專案內不限制使用人數，也允許協作公司或外包使用，但外部製作公司使用前須通知提供方。來源只把 Unreal 列為後續計畫，不能當成現有可交付格式。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://cgworld.jp/flashnews/01-202611-Coyote-Ageha.html" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cgworld-jp-01-202611-maya-poseanim-6dbed857db335f1f" data-intel-role="card" id="intel-cgworld-jp-01-202611-maya-poseanim-6dbed857db335f1f">
+    <div class="category-meta">
+     #07 · maya
+    </div>
+    <h2>
+     Maya 脊椎動畫教學：由重心控制建立姿勢，再調整 FK 與動作重疊
+    </h2>
+    <p class="summary">
+     Keith Sintay 的 Posing and Animating the Spine 工作坊，以胸廓與骨盆的反向平衡解釋站姿、步行及起身動作。Maya 示範使用 Stella rig，先由 CoG 建立全身重心，再以軀幹反向旋轉及骨盆細調姿勢，最後處理 FK、IK 和 Graph Editor 的時間差。
+    </p>
+    <figure class="case-preview" data-intel-id="cgworld-jp-01-202611-maya-poseanim-6dbed857db335f1f" data-intel-role="visual" data-visual-id="cgworld-jp-01-202611-maya-poseanim-6dbed857db335f1f">
+     <a href="https://cgworld.jp/flashnews/01-202611-Maya-PoseAnim.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-09/cgworld-jp-01-202611-maya-poseanim-6dbed857db335f1f.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Maya</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       先由 CoG 建立整體平衡
+      </h4>
+      <p>
+       Blocking 以重心 CoG 而非單獨 Pelvis 控制起步；上半身隨 CoG 傾斜後，用中段兩個 Torso 控制反向旋轉校正胸廓與頭部。Pelvis 留到整體平衡建立後加強腰部傾斜，初期也先關閉腳部 Stretch。
+      </p>
+      <h4>
+       重量感來自體重轉移而非縮放
+      </h4>
+      <p>
+       講師以同一大型 rig 比較沉重與幼兒式步行：前者緩慢左右移重、胸廓反轉較小，後者在 Passing Pose 抬高骨盆並讓胸廓反傾。來源強調，單純縮小沉重步行並不會自動得到小型角色的動作。
+      </p>
+      <h4>
+       先修 FK，再補 IK 與時間差
+      </h4>
+      <p>
+       講師提醒用 IK 遮蓋 FK 問題可能造成脊椎抖動，應先完成 FK 動畫。需要伸縮時再把既有動作帶入 IK、縮小幅度並錯開時序；最後於曲線編輯器檢查不順處，將胸廓或頭部錯開一至兩格形成動作重疊。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://cgworld.jp/flashnews/01-202611-Maya-PoseAnim.html" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="3dnchu-ai-hair-toolkit-d7f84921e9ba1b77" data-intel-role="card" id="intel-3dnchu-ai-hair-toolkit-d7f84921e9ba1b77">
+    <div class="category-meta">
+     #14 · blender
+    </div>
+    <h2>
+     AI Hair Toolkit：從正面人物圖生成可編修的 Blender 毛髮曲線
+    </h2>
+    <p class="summary">
+     2026 年 8 月介紹的 AI Hair Toolkit，使用本機 AI 推論將一張正面人物圖轉成 Blender 標準毛髮曲線。生成後仍可梳理、雕刻及套用幾何節點，並調整髮絲比例與控制點密度；外掛之外還必須另設 AIHairRuntime 與下載模型權重。
+    </p>
+    <figure class="case-preview" data-intel-id="3dnchu-ai-hair-toolkit-d7f84921e9ba1b77" data-intel-role="visual" data-visual-id="3dnchu-ai-hair-toolkit-d7f84921e9ba1b77">
+     <a href="https://3dnchu.com/archives/ai-hair-toolkit" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-09/3dnchu-ai-hair-toolkit-d7f84921e9ba1b77.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       推論與 Blender 編輯分開執行
+      </h4>
+      <p>
+       來源指定以正面人物影像生成三維頭髮，AI 推論在獨立的本機 AIHairRuntime 中執行，而不是直接在 Blender 內運算。結果載入為標準 Hair Curves，再使用原有曲線與雕刻工具處理。
+      </p>
+      <h4>
+       以髮絲數與曲線解析度控制負荷
+      </h4>
+      <p>
+       Hair Count 可將已生成髮絲減少至指定比例，Curve Resolution 則重新採樣每束髮絲的控制點。工具顯示估計記憶體用量，讓毛量與曲線密度可配合效能調整，後續也能繼續使用材質及幾何節點。
+      </p>
+      <h4>
+       裝外掛不等於完成運行環境
+      </h4>
+      <p>
+       來源明確提醒，單獨安裝外掛還不能使用，必須設置 AIHairRuntime 並下載、放置模型權重。輸入範例限定正面人物圖，因此這份介紹不足以證明任意角度或遮擋髮型都能得到可直接交付的結果。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://3dnchu.com/archives/ai-hair-toolkit" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="3dnchu-seamless-cad-a9cd722c41875c70" data-intel-role="card" id="intel-3dnchu-seamless-cad-a9cd722c41875c70">
+    <div class="category-meta">
+     #15 · blender
+    </div>
+    <h2>
+     Seamless CAD：在 Blender 以參數歷程編輯實體與交換工程模型
+    </h2>
+    <p class="summary">
+     依 2026 年 8 月的版本介紹，Seamless CAD 將 OpenCASCADE 幾何核心整合到 Blender，以 B-Rep 實體和 Feature Tree 保留建模步驟。可回頭修改數值並重算後續形狀，支援 STEP 實體交換及轉成 Blender 網格；該次報導描述的仍是 Beta 環境。
+    </p>
+    <figure class="case-preview" data-intel-id="3dnchu-seamless-cad-a9cd722c41875c70" data-intel-role="visual" data-visual-id="3dnchu-seamless-cad-a9cd722c41875c70">
+     <a href="https://3dnchu.com/archives/seamless-cad" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-09/3dnchu-seamless-cad-a9cd722c41875c70.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       建模步驟保留為參數歷程
+      </h4>
+      <p>
+       基本形狀、布林與圓角等操作記錄在 Feature Tree，修改過去步驟後會重新計算下游形狀。OpenCASCADE 在 Blender 之外的程序執行幾何計算，設計目的是減少重算時凍結介面的情況，仍能用 G、R、S 編輯。
+      </p>
+      <h4>
+       STEP 保留實體表示而非只換網格
+      </h4>
+      <p>
+       外掛提供聯集、差集、交集、抽殼及面偏移等操作，能將 CAD 資料轉為一般 Blender 網格。STEP 則以 B-Rep 實體匯入匯出，原文列出與 SolidWorks、Fusion、Rhino、FreeCAD 交換資料的用途，核心也隨外掛附帶。
+      </p>
+      <h4>
+       來源版本的正式平台有限
+      </h4>
+      <p>
+       這份 8 月資料列 Blender 4.2 LTS 至 5.1，正式支援 Windows 10／11 64 位元。macOS 與 Linux 當時仍在移植，僅提供免費測試建置；Beta 價格也被標示可能調整，不能把這些資料冒充今日完整支援清單。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://3dnchu.com/archives/seamless-cad" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="3dnchu-multisculpt-v2-0-f70a2cbdeebed240" data-intel-role="card" id="intel-3dnchu-multisculpt-v2-0-f70a2cbdeebed240">
+    <div class="category-meta">
+     #16 · blender
+    </div>
+    <h2>
+     歷史參考｜Multisculpt 2.0：跨物件雕刻與繪製後回傳原始資料
+    </h2>
+    <p class="summary">
+     這是 2026 年 3 月的 Multisculpt 2.0 版本介紹。外掛讓 Blender 多個物件一起雕刻，並自動化頂點、權重與貼圖繪製；處理時保留修改器、變換、UV、形狀鍵、頂點色及材質。版本說明特別指出形狀鍵物件改為變形基底，而不是另建新鍵。
+    </p>
+    <figure class="case-preview" data-intel-id="3dnchu-multisculpt-v2-0-f70a2cbdeebed240" data-intel-role="visual" data-visual-id="3dnchu-multisculpt-v2-0-f70a2cbdeebed240">
+     <a href="https://3dnchu.com/archives/multisculpt-v2-0" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-09/3dnchu-multisculpt-v2-0-f70a2cbdeebed240.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★☆☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       把多物件繪製結果傳回各自圖層
+      </h4>
+      <p>
+       工具將多物件處理延伸至頂點、權重與貼圖繪製，頂點色會讀取原物件的作用中色彩層，再把結果傳回各物件對應的作用中圖層。資料保留清單包含多重解析度修改器、UV、形狀鍵與材質。
+      </p>
+      <h4>
+       提供原物件與處理物件顯示切換
+      </h4>
+      <p>
+       選取一個或多個原物件後，可用自動隔離／隱藏命令切換原始與多物件雕刻物件的顯示狀態。版本亦提供轉移後刪除代理、解除所選物件實例化，以及轉移時自動解除實例化的選項。
+      </p>
+      <h4>
+       形狀鍵基底與實例行為會改變
+      </h4>
+      <p>
+       2.0 說明將帶形狀鍵物件的變形寫入基底，而非產生新鍵；轉移流程也能解除實例化。由此可推知，使用者須先確認要修改基底還是保留獨立表情，以及是否希望物件仍共享實例資料，不能把轉移當作單純新增圖層。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://3dnchu.com/archives/multisculpt-v2-0" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="3dnchu-ktt-for-houdini-922319a4e8a2117f" data-intel-role="card" id="intel-3dnchu-ktt-for-houdini-922319a4e8a2117f">
+    <div class="category-meta">
+     #17 · houdini
+    </div>
+    <h2>
+     歷史參考｜KTT 地形工具：以自訂節點串接侵蝕、材質與網格輸出
+    </h2>
+    <p class="summary">
+     2026 年 2 月介紹的 KTT（Kruger Terrain Tools）是 Houdini 20.5 以上的地形工具組，列有超過 50 種自訂節點，涵蓋初始形狀、細節、貼圖、視窗展示及最佳化網格輸出。來源另介紹 GPU 侵蝕、可切換解析度的模擬，以及免費 Accessories 擴充。
+    </p>
+    <figure class="case-preview" data-intel-id="3dnchu-ktt-for-houdini-922319a4e8a2117f" data-intel-role="visual" data-visual-id="3dnchu-ktt-for-houdini-922319a4e8a2117f">
+     <a href="https://3dnchu.com/archives/ktt-for-houdini" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-09/3dnchu-ktt-for-houdini-922319a4e8a2117f.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Houdini</b> ★★☆☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       在高度場流程內接續地形處理
+      </h4>
+      <p>
+       KTT 以 Houdini 高度場地形建模為基礎，自訂節點由初始形狀建立延伸至細節精修及貼圖。來源將 GPU 加速侵蝕列為功能之一，並描述模擬可即時改變地形解析度，而不必把每個輸出階段視為獨立工具。
+      </p>
+      <h4>
+       預覽與輸出包含在同一工具組
+      </h4>
+      <p>
+       節點涵蓋視窗中的地形視覺化，並可輸出最佳化網格或貼圖，讓地形處理接續到資產交付。來源列 Windows、Linux、macOS 支援，也提供獨立且免費的 KTT Accessories 擴充，用於補充工具功能。
+      </p>
+      <h4>
+       高解析能力並非本次實測保證
+      </h4>
+      <p>
+       來源宣稱可處理包含 16k 乘 16k 以上的高解析地形，但這段產品介紹沒有對應硬體、記憶體或耗時數據。因此該數字僅保留為來源能力描述，不能推定所有工作站都能即時操作；版本條件仍是報導所列的 Houdini 20.5 以上。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://3dnchu.com/archives/ktt-for-houdini" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <nav aria-label="相鄰分類" class="category-bottom-nav">
+    <a href="../emerging-case/">
+     ← 新技術 / Case
+    </a>
+    <a href="../#top">
+     TOP5
+    </a>
+    <a href="../ai-generation/">
+     AI 生成 →
+    </a>
+   </nav>
+  </main>
+  <script defer="" src="../../archive-nav-state.js?v=20261209-r1-workspace-v18-focused-tracking">
+  </script>
+ </body>
+</html>
