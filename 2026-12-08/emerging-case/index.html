@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   新技術 / Case｜2026-12-08｜AI 3D Daily
+  </title>
+  <meta content="2026-12-08 新技術 / Case Production Intelligence：新技術 / Production Case，共 3 項可驗證情報。" name="description"/>
+  <link href="../../styles.css?v=20261208-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../shared-components.css?v=20261208-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../category.css?v=20261208-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+ </head>
+ <body class="category-page" data-category="emerging-case" data-report-date="2026-12-08">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../../2026-12-07/emerging-case/">
+       ←
+      </a>
+      <span>
+       2026-12-08
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link" href="../#top">
+     TOP5
+    </a>
+    <a class="global-category-link" data-category="ai-generation" href="../ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link" data-category="3d-production" href="../3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="../3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link" data-category="engine-art" href="../engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link is-active" data-category="emerging-case" href="../emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link" data-category="blender-dcc" href="../blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page category-main">
+   <article class="category-card" data-intel-id="80-level-add-realistic-liquid-effects-to-any-3d-surface-with-this-t-1475677336a69026" data-intel-role="card" id="intel-80-level-add-realistic-liquid-effects-to-any-3d-surface-with-this-t-1475677336a69026">
+    <div class="category-meta">
+     #11 · procedural
+    </div>
+    <h2>
+     Drippy：以程序化幾何製作表面水滴，支援三種 DCC
+    </h2>
+    <p class="summary">
+     Cornelius Dämmrich 推出 Drippy，為 Cinema 4D、Blender、Houdini 生成附著水滴、流痕、合併水珠與懸垂滴落效果。它採程序化計算而非流體模擬，可直接跳到動畫任一影格，並把水滴實際建成幾何，讓輪廓與折射也能呈現細節。
+    </p>
+    <figure class="case-preview" data-intel-id="80-level-add-realistic-liquid-effects-to-any-3d-surface-with-this-t-1475677336a69026" data-intel-role="visual" data-visual-id="80-level-add-realistic-liquid-effects-to-any-3d-surface-with-this-t-1475677336a69026">
+     <a href="https://80.lv/articles/add-realistic-liquid-effects-to-any-3d-surface-with-this-tool" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-08/80-level-add-realistic-liquid-effects-to-any-3d-surface-with-this-t-1475677336a69026.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">程序化</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       任意影格求值與非破壞掛接
+      </h4>
+      <p>
+       Drippy 計算整段動畫中水滴的行為，因此可直接跳到指定影格。Cinema 4D 將物件放入生成器下，Blender 指定網格為 Drippy 物件表面，Houdini 則接入專用節點，三者都以原物件為效果輸入。
+      </p>
+      <h4>
+       快取隨場景交付
+      </h4>
+      <p>
+       水滴快取直接存於場景檔，傳至渲染農場時可一起帶走；Cinema 4D 另可分開保存快取。來源表示共同編譯引擎讓相同設定與亂數種子在 Windows、macOS 及三款外掛間得到一致結果，亦不受影格率改變影響。
+      </p>
+      <h4>
+       辨別程序效果與流體求解
+      </h4>
+      <p>
+       此工具明確不依賴流體模擬，不能將表面水滴效果延伸為完整流體求解能力。文章列出的支援版本是 Cinema 4D 2024–2027、Blender 4.2 LTS／5.2 LTS，以及 Houdini 21.0／22.0。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://80.lv/articles/add-realistic-liquid-effects-to-any-3d-surface-with-this-tool" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cg-channel-boris-fx-releases-syntheyes-2027-fedb08b9e83c637f" data-intel-role="card" id="intel-cg-channel-boris-fx-releases-syntheyes-2027-fedb08b9e83c637f">
+    <div class="category-meta">
+     #12 · research
+    </div>
+    <h2>
+     SynthEyes 2027：頭部追蹤、持續式腳本與 Gaussian Splatting 資料匯出
+    </h2>
+    <p class="summary">
+     SynthEyes 2027 加入 Head Track ML，可為畫面中的人頭建立物件追蹤與動畫網格，涵蓋整體動作、表情及說話形變。新版本也提供 SyMCP、保留狀態的 Python 3 環境與 COLMAP 匯出，串接追蹤、自動化和 Gaussian Splatting 訓練流程。
+    </p>
+    <figure class="case-preview" data-intel-id="cg-channel-boris-fx-releases-syntheyes-2027-fedb08b9e83c637f" data-intel-role="visual" data-visual-id="cg-channel-boris-fx-releases-syntheyes-2027-fedb08b9e83c637f">
+     <a href="https://www.cgchannel.com/2026/12/boris-fx-releases-syntheyes-2027" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-08/cg-channel-boris-fx-releases-syntheyes-2027-fedb08b9e83c637f.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">研究</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       從追蹤解算輸出訓練資料
+      </h4>
+      <p>
+       COLMAP 匯出器將追蹤解算轉為可供 Splat 訓練的資料集，可交給 LichtFeld Studio、Nerfstudio 或 Postshot。生成結果再以 PLY 網格帶回 SynthEyes；這段流程仍包含外部工具的訓練步驟。
+      </p>
+      <h4>
+       腳本保留跨指令狀態
+      </h4>
+      <p>
+       SyMCP 讓第三方 AI 工具以自然語言操作 SynthEyes，並產生或執行 Python、Sizzle 腳本。SyPy3 改為持續環境，跨指令保留狀態，可用於鏡頭清單及製作資料庫介接，不必將每次命令視為獨立工作。
+      </p>
+      <h4>
+       困難鏡頭仍需幾何約束
+      </h4>
+      <p>
+       Geometry Constraints 讓使用者在追蹤點上放置二維或三維形狀，目標是改善缺乏視差、自然特徵或鏡頭畸變複雜的畫面。OFX 畸變外掛可免烘焙 STMap，但依賴相容宿主；原文列出 Flame、Fusion 與 Nuke。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.cgchannel.com/2026/12/boris-fx-releases-syntheyes-2027" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="3dnchu-picocad-2-483c02873df1dcd0" data-intel-role="card" id="intel-3dnchu-picocad-2-483c02873df1dcd0">
+    <div class="category-meta">
+     #20 · case-study
+    </div>
+    <h2>
+     歷史參考｜picoCAD 2：整合像素貼圖、簡易動畫與遊戲資產匯出
+    </h2>
+    <p class="summary">
+     2026 年 3 月 17 日介紹的 picoCAD 2，是聚焦低面數、低解析度風格的建模工具更新，整合貼圖編輯、色盤與著色控制及簡單動畫。模型可輸出 OBJ／glTF，動畫可製作 GIF 或精靈圖集；本文保留當時版本資訊，並非今日更新消息。
+    </p>
+    <figure class="case-preview" data-intel-id="3dnchu-picocad-2-483c02873df1dcd0" data-intel-role="visual" data-visual-id="3dnchu-picocad-2-483c02873df1dcd0">
+     <a href="https://3dnchu.com/archives/picocad-2" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-08/3dnchu-picocad-2-483c02873df1dcd0.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">製作案例</b> ★★☆☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       建模與像素貼圖同一流程
+      </h4>
+      <p>
+       內建貼圖編輯器讓使用者繪製時直接看到像素圖案在模型上的結果，色盤與著色編輯器則調整色彩漸層及照明風格。網格控制可將不同部件隱藏、顯示或鎖定，便於在同一專案中管理造型。
+      </p>
+      <h4>
+       同時輸出模型與二維動畫素材
+      </h4>
+      <p>
+       OBJ 與 glTF 提供模型匯出，GIF 可分享動畫；精靈圖集匯出允許設定影格數與尺寸。這讓同一份復古風格素材可以依用途選擇三維模型或逐格二維圖像輸出。
+      </p>
+      <h4>
+       工具風格與平台資訊範圍
+      </h4>
+      <p>
+       文章明確以低面數、低解析度及簡單動畫為特色，列出的平台是 Windows 與 macOS。作者對新版是否仍基於 PICO-8 表示不確定，因此不能沿用舊版平台相容性，或把這項猜測當成已確認架構。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://3dnchu.com/archives/picocad-2" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <nav aria-label="相鄰分類" class="category-bottom-nav">
+    <a href="../engine-art/">
+     ← 遊戲引擎
+    </a>
+    <a href="../#top">
+     TOP5
+    </a>
+    <a href="../blender-dcc/">
+     Blender / DCC →
+    </a>
+   </nav>
+  </main>
+  <script defer="" src="../../archive-nav-state.js?v=20261208-r1-workspace-v18-focused-tracking">
+  </script>
+ </body>
+</html>

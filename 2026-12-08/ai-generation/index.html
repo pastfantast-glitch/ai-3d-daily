@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   AI 生成｜2026-12-08｜AI 3D Daily
+  </title>
+  <meta content="2026-12-08 AI 生成 Production Intelligence：AI 3D 生成 / AI 2D 生成 / AI 動作生成，共 2 項可驗證情報。" name="description"/>
+  <link href="../../styles.css?v=20261208-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../shared-components.css?v=20261208-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../category.css?v=20261208-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+ </head>
+ <body class="category-page" data-category="ai-generation" data-report-date="2026-12-08">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../../2026-12-07/ai-generation/">
+       ←
+      </a>
+      <span>
+       2026-12-08
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link" href="../#top">
+     TOP5
+    </a>
+    <a class="global-category-link is-active" data-category="ai-generation" href="../ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link" data-category="3d-production" href="../3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="../3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link" data-category="engine-art" href="../engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link" data-category="emerging-case" href="../emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link" data-category="blender-dcc" href="../blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page category-main">
+   <article class="category-card" data-intel-id="tripo3d-tripo-h3-5-naval-battle-demo-719f54e602157b60" data-intel-role="card" id="intel-tripo3d-tripo-h3-5-naval-battle-demo-719f54e602157b60">
+    <div class="category-meta">
+     #15 · ai-3d
+    </div>
+    <h2>
+     海戰原型製作案例：共用船艦資產串接玩法與 Sequencer 短片
+    </h2>
+    <p class="summary">
+     Tripo 的海戰教學從概念圖拆出船艦、船員及甲板道具，先建立可玩的舷炮戰鬥，再以同一關卡製作三鏡頭短片。範例環境為 H3.5 Preview 與 UE 5.9，AI 經 MCP 協助場景與邏輯建置；資產檢查、完整試玩和鏡頭細調仍保留人工步驟。
+    </p>
+    <figure class="case-preview" data-intel-id="tripo3d-tripo-h3-5-naval-battle-demo-719f54e602157b60" data-intel-role="visual" data-visual-id="tripo3d-tripo-h3-5-naval-battle-demo-719f54e602157b60">
+     <a href="https://www.tripo3d.ai/zh/tutorials/tripo-h3-5-naval-battle-demo" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-08/tripo3d-tripo-h3-5-naval-battle-demo-719f54e602157b60.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">AI 3D</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       依動作需求拆分生成資產
+      </h4>
+      <p>
+       教學把動畫角色和靜態硬表面分開，舵輪與武器不併入角色網格，船體、火炮及道具也獨立生成。角色參考採正面 T 姿勢與中性光，生成時移除烘焙光照，綁定前檢查骨盆、脊柱及手指關節。
+      </p>
+      <h4>
+       玩法驗證後重用關卡拍片
+      </h4>
+      <p>
+       流程先讓船能轉向，再加入敵人、耐久、介面與戰鬥回饋，每輪用 PIE 檢查遊戲循環。玩法正常後重用船隻、角色、動畫、燈光及 Niagara 建立 Level Sequence；AI 可先建相機與切鏡範圍，再手調曲線、焦點和時序。
+      </p>
+      <h4>
+       把生成結果當成待驗收輸入
+      </h4>
+      <p>
+       角色匯出前仍要檢查腳滑及循環跳格，戰鬥測試需驗證裝填阻止重複開火、沉船結束與重啟 PIE 復原。風帆看似重疊時，教學用舵輪及側面視角區分鏡頭問題與實際穿插；H3.5 也明標為 Preview。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.tripo3d.ai/zh/tutorials/tripo-h3-5-naval-battle-demo" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="tripo3d-text-to-3d-troubleshooting-guide-e34c7416083ad1cf" data-intel-role="card" id="intel-tripo3d-text-to-3d-troubleshooting-guide-e34c7416083ad1cf">
+    <div class="category-meta">
+     #16 · ai-3d
+    </div>
+    <h2>
+     文生 3D 排錯：把提示詞拆成可檢查需求，再分辨重生與修網格
+    </h2>
+    <p class="summary">
+     Tripo 的教學以寶箱、騎士與推車，將提示詞拆成主體、部件材質、風格及用途，並從相同角度比較生成結果。指南不只改描述，也區分缺少零件時重新生成、局部孔洞時保留模型修補，以及匯出後材質變白時的貼圖與路徑檢查。
+    </p>
+    <figure class="case-preview" data-intel-id="tripo3d-text-to-3d-troubleshooting-guide-e34c7416083ad1cf" data-intel-role="visual" data-visual-id="tripo3d-text-to-3d-troubleshooting-guide-e34c7416083ad1cf">
+     <a href="https://www.tripo3d.ai/zh/tutorials/text-to-3d-troubleshooting-guide" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-08/tripo3d-text-to-3d-troubleshooting-guide-e34c7416083ad1cf.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">AI 3D</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       把用途轉為可見且可驗收的條件
+      </h4>
+      <p>
+       寶箱範例把箱蓋形狀、鐵箍數量、鎖的位置與材質分別寫清楚；展示用途則化為平底。排錯時保留其他描述，只改有問題的部件，再從同角度比較；綁定角色與列印擺件也使用不同姿勢及支撐條件。
+      </p>
+      <h4>
+       區分生成錯誤、幾何缺陷與材質遺失
+      </h4>
+      <p>
+       缺輪子的推車先補明數量與位置再生成，比例正確但有小孔則保留副本修網格。Blender 可用 Select Non-Manifold 找開放邊界；OBJ 變白先查 .obj、.mtl、圖片與路徑，GLB 則查色彩貼圖是否嵌入。
+      </p>
+      <h4>
+       避免把示例變化當成通用保證
+      </h4>
+      <p>
+       文章承認一次加入三種風格特徵的示例無法分辨各自效果，並建議練習時一次只改一個條件。測試結果限定於 Tripo 當時設定；其他平台仍需確認字數、負面提示詞、姿勢及網格參數，列印件還要按實際尺寸檢查連接。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.tripo3d.ai/zh/tutorials/text-to-3d-troubleshooting-guide" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <nav aria-label="相鄰分類" class="category-bottom-nav">
+    <a href="../blender-dcc/">
+     ← Blender / DCC
+    </a>
+    <a href="../#top">
+     TOP5
+    </a>
+    <a href="../3d-production/">
+     3D 製作 →
+    </a>
+   </nav>
+  </main>
+  <script defer="" src="../../archive-nav-state.js?v=20261208-r1-workspace-v18-focused-tracking">
+  </script>
+ </body>
+</html>

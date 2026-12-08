@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   3D 動作｜2026-12-08｜AI 3D Daily
+  </title>
+  <meta content="2026-12-08 3D 動作 Production Intelligence：3D 動作 / 3D 動作製作流程，共 1 項可驗證情報。" name="description"/>
+  <link href="../../styles.css?v=20261208-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../shared-components.css?v=20261208-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../category.css?v=20261208-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+ </head>
+ <body class="category-page" data-category="3d-animation" data-report-date="2026-12-08">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../../2026-12-07/3d-animation/">
+       ←
+      </a>
+      <span>
+       2026-12-08
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link" href="../#top">
+     TOP5
+    </a>
+    <a class="global-category-link" data-category="ai-generation" href="../ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link" data-category="3d-production" href="../3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link is-active" data-category="3d-animation" href="../3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link" data-category="engine-art" href="../engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link" data-category="emerging-case" href="../emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link" data-category="blender-dcc" href="../blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page category-main">
+   <article class="category-card" data-intel-id="blender-official-46554-dcfad78d14d8355e" data-intel-role="card" id="intel-blender-official-46554-dcfad78d14d8355e">
+    <div class="category-meta">
+     #03 · animation
+    </div>
+    <h2>
+     Blender 5.4 實驗性動畫篩選：通道改以 Action 為階層起點
+    </h2>
+    <p class="summary">
+     Blender 開發團隊公布 5.4 的 New Animfilter 實驗功能，重寫動畫資料的取得與呈現方式。新通道清單以 Action 為上層，共用材質及物件資料只列一次，曲線改依資料路徑排序；部分模式、操作與篩選仍未完成，需從實驗偏好設定啟用。
+    </p>
+    <figure class="case-preview" data-intel-id="blender-official-46554-dcfad78d14d8355e" data-intel-role="visual" data-visual-id="blender-official-46554-dcfad78d14d8355e">
+     <a href="https://forum.blender.org/t/experimental-feature-new-animfilter-system/46554" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-08/blender-official-46554-dcfad78d14d8355e.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">動畫</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       共用資料不再重複列出
+      </h4>
+      <p>
+       Dope Sheet、Graph Editor 與 Driver Editor 的通道階層改以驅動資料的 Action 為最上層。多個物件共用的動畫材質只顯示一次，物件資料與物件位於相同層級；F-Curve 則先依位置、旋轉、縮放，再列其他屬性。
+      </p>
+      <h4>
+       每個編輯器保留獨立展開狀態
+      </h4>
+      <p>
+       通道展開或收合狀態改存於編輯器的介面資料，而不是動畫資料本身。因此同一群組可在一個 Dope Sheet 展開、另一個收合，連結而不可編輯的 Action 也能保存這些狀態；Minimal Filtering 可省略重述父層資訊的群組。
+      </p>
+      <h4>
+       實驗版本仍有未接通功能
+      </h4>
+      <p>
+       Mask、Grease Pencil 與 Cache File 模式仍表現如主要 Dope Sheet，Shape Key 模式也未完整運作。許多操作及 context 成員沿用舊系統，作者提醒可能出現細微差異，部分篩選選項尚未實作，不能視為已完整替換。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://forum.blender.org/t/experimental-feature-new-animfilter-system/46554" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <nav aria-label="相鄰分類" class="category-bottom-nav">
+    <a href="../3d-production/">
+     ← 3D 製作
+    </a>
+    <a href="../#top">
+     TOP5
+    </a>
+    <a href="../engine-art/">
+     遊戲引擎 →
+    </a>
+   </nav>
+  </main>
+  <script defer="" src="../../archive-nav-state.js?v=20261208-r1-workspace-v18-focused-tracking">
+  </script>
+ </body>
+</html>

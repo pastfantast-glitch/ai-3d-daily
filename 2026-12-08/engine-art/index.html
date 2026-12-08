@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   遊戲引擎｜2026-12-08｜AI 3D Daily
+  </title>
+  <meta content="2026-12-08 遊戲引擎 Production Intelligence：遊戲引擎 / 引擎端美術內容，共 2 項可驗證情報。" name="description"/>
+  <link href="../../styles.css?v=20261208-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../shared-components.css?v=20261208-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../category.css?v=20261208-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+ </head>
+ <body class="category-page" data-category="engine-art" data-report-date="2026-12-08">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../../2026-12-07/engine-art/">
+       ←
+      </a>
+      <span>
+       2026-12-08
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link" href="../#top">
+     TOP5
+    </a>
+    <a class="global-category-link" data-category="ai-generation" href="../ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link" data-category="3d-production" href="../3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="../3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link is-active" data-category="engine-art" href="../engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link" data-category="emerging-case" href="../emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link" data-category="blender-dcc" href="../blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page category-main">
+   <article class="category-card" data-intel-id="blendernation-lodsmith-local-low-poly-game-props-from-json-recipes-f7262bdbc66a9373" data-intel-role="card" id="intel-blendernation-lodsmith-local-low-poly-game-props-from-json-recipes-f7262bdbc66a9373">
+    <div class="category-meta">
+     #14 · optimization
+    </div>
+    <h2>
+     lodsmith：用 JSON 配方在本機建立低面數遊戲道具
+    </h2>
+    <p class="summary">
+     lodsmith 是採 Apache-2.0 授權的免費 Blender 外掛，從配方建立低面數獨立遊戲道具。選取箱子等配方並執行 Build，即可得到有名稱的網格部件及已知三角面預算；內附 18 組、136 份配方，輸出 GLB，不呼叫雲端網格生成 API。
+    </p>
+    <figure class="case-preview" data-intel-id="blendernation-lodsmith-local-low-poly-game-props-from-json-recipes-f7262bdbc66a9373" data-intel-role="visual" data-visual-id="blendernation-lodsmith-local-low-poly-game-props-from-json-recipes-f7262bdbc66a9373">
+     <a href="https://www.blendernation.com/2026/12/06/lodsmith-local-low-poly-game-props-from-json-recipes" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-08/blendernation-lodsmith-local-low-poly-game-props-from-json-recipes-f7262bdbc66a9373.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">效能優化</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       由配方建立有界限的網格
+      </h4>
+      <p>
+       安裝後選擇 crate 等配方，再按 Build，工具便在本機建立具名網格部件及已知三角面預算。這項流程以既定配方建造低面數道具，並提供 GLB 作為匯出格式。
+      </p>
+      <h4>
+       素材組與配方擴充方式
+      </h4>
+      <p>
+       隨附內容包含酒館、鐵匠鋪與營地等 18 組共 136 份配方。參與擴充的第一步只需一份 JSON 檔，不必編輯 Python；文章將新增配方的資料編寫與外掛程式修改分開。
+      </p>
+      <h4>
+       本機執行的明確界線
+      </h4>
+      <p>
+       來源明示工具不呼叫 Rodin、Tripo、Hunyuan 或 Meshy 等雲端網格 API，也不讓模型在場景中執行任意 bpy 程式碼。因此這裡介紹的是本機配方工具，不能據此宣稱支援任意文字生成模型。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.blendernation.com/2026/12/06/lodsmith-local-low-poly-game-props-from-json-recipes" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cgworld-jp-01-202610-houdini-ml-pyro-0ab9c9bd7bfb4674" data-intel-role="card" id="intel-cgworld-jp-01-202610-houdini-ml-pyro-0ab9c9bd7bfb4674">
+    <div class="category-meta">
+     #17 · unreal
+    </div>
+    <h2>
+     Houdini Pyro 教學：訓練煙火升頻模型，再以 Zibra VDB 接入 UE5
+    </h2>
+    <p class="summary">
+     這份 2026 年 10 月報導介紹 SideFX 的 Machine Learning for Pyro FX 教學，以低、高解析度煙火快取訓練升頻模型，再用 Zibra VDB 壓縮並匯入 Unreal Engine 5。課程共 12 回、約兩小時，面向 Houdini 中級使用者，最後也檢查多組特效同播的 GPU、儲存與 VRAM 負荷。
+    </p>
+    <figure class="case-preview" data-intel-id="cgworld-jp-01-202610-houdini-ml-pyro-0ab9c9bd7bfb4674" data-intel-role="visual" data-visual-id="cgworld-jp-01-202610-houdini-ml-pyro-0ab9c9bd7bfb4674">
+     <a href="https://cgworld.jp/flashnews/01-202610-Houdini-ML-Pyro.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-08/cgworld-jp-01-202610-houdini-ml-pyro-0ab9c9bd7bfb4674.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Unreal</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       以成對模擬快取訓練升頻
+      </h4>
+      <p>
+       課程先說明密度、速度、浮力、亂流與碰撞，再以樽口煙火建立低解析度快取。煙與火分別準備低、高解析度樣本，設定訓練欄位、倍率、Epoch 及 Batch Size，並比較中途檢查點的預覽結果。
+      </p>
+      <h4>
+       將離線結果整理成可循環特效
+      </h4>
+      <p>
+       訓練完成後把模型套到低解析度快取，補入細節並建立循環播放。體積資料經 Zibra VDB 壓縮後匯入 UE5，場景端可調整煙的密度、火焰顏色及強度，讓製作流程接到引擎中的外觀調整。
+      </p>
+      <h4>
+       外掛授權與多特效負荷仍需檢查
+      </h4>
+      <p>
+       實作需要安裝 Houdini 端 ZibraVDB 工具及 UE5 外掛並設定授權。課程最後量測多個體積快取同播時的 GPU 時間、儲存容量及 VRAM；由此可知完成升頻與壓縮，不等於任意數量特效都能維持相同執行負荷。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://cgworld.jp/flashnews/01-202610-Houdini-ML-Pyro.html" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <nav aria-label="相鄰分類" class="category-bottom-nav">
+    <a href="../3d-animation/">
+     ← 3D 動作
+    </a>
+    <a href="../#top">
+     TOP5
+    </a>
+    <a href="../emerging-case/">
+     新技術 / Case →
+    </a>
+   </nav>
+  </main>
+  <script defer="" src="../../archive-nav-state.js?v=20261208-r1-workspace-v18-focused-tracking">
+  </script>
+ </body>
+</html>

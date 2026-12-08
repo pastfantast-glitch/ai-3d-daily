@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Blender / DCC｜2026-12-08｜AI 3D Daily
+  </title>
+  <meta content="2026-12-08 Blender / DCC Production Intelligence：Blender / DCC 工具與工作流 / Blender Tips，共 11 項可驗證情報。" name="description"/>
+  <link href="../../styles.css?v=20261208-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../shared-components.css?v=20261208-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../category.css?v=20261208-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+ </head>
+ <body class="category-page" data-category="blender-dcc" data-report-date="2026-12-08">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../../2026-12-07/blender-dcc/">
+       ←
+      </a>
+      <span>
+       2026-12-08
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link" href="../#top">
+     TOP5
+    </a>
+    <a class="global-category-link" data-category="ai-generation" href="../ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link" data-category="3d-production" href="../3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="../3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link" data-category="engine-art" href="../engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link" data-category="emerging-case" href="../emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link is-active" data-category="blender-dcc" href="../blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page category-main">
+   <article class="category-card" data-intel-id="cgworld-jp-01-202612-houdini-t-rex-5eb8bd986fe23f46" data-intel-role="card" id="intel-cgworld-jp-01-202612-houdini-t-rex-5eb8bd986fe23f46">
+    <div class="category-meta">
+     #01 · houdini
+    </div>
+    <h2>
+     Houdini T-REX 教學：把傳統角色轉成可動畫的 Gaussian Splat
+    </h2>
+    <p class="summary">
+     CGWORLD 介紹 SideFX 於 11 月 23 日公開的 T-REX Hybrid Character Pipeline，以 Houdini 22 將傳統模型轉為可動畫的 3D Gaussian Splatting 角色。中級課程共 28 支影片並附專案檔，涵蓋 KineFX 骨架、APEX 動畫、肌肉軟組織模擬及 Karma 混合渲染。
+    </p>
+    <figure class="case-preview" data-intel-id="cgworld-jp-01-202612-houdini-t-rex-5eb8bd986fe23f46" data-intel-role="visual" data-visual-id="cgworld-jp-01-202612-houdini-t-rex-5eb8bd986fe23f46">
+     <a href="https://cgworld.jp/flashnews/01-202612-Houdini-T-REX.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-08/cgworld-jp-01-202612-houdini-t-rex-5eb8bd986fe23f46.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Houdini</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       先建骨架與蒙皮，再訓練外觀
+      </h4>
+      <p>
+       課程從骨骼幾何分類，以椎骨中心建立脊椎、尾部與頸部關節鏈，接著調整軸向及輔助關節。蒙皮與變形測試後，在 Solaris 設材質燈光，以 Karma 渲染影像作為 Houdini 機器學習工具的 Gaussian Splat 訓練資料。
+      </p>
+      <h4>
+       動畫與組織變形共同驅動 Splat
+      </h4>
+      <p>
+       APEX 的 Set Driven Keys 用於腳趾與尾部等連動，動畫層疊加次要動作，Motion Mixer 組合走路與咆哮片段。肌肉、筋膜與滑動組織模擬完成後，先將結果反映到皮膚，再把皮膚變形傳給已訓練的 Gaussian Splat。
+      </p>
+      <h4>
+       仍需完整角色製作與變形測試
+      </h4>
+      <p>
+       這是以 Houdini 22 為基礎的中級製作流程，包含權重調整、IK 改良與保留休止姿勢的快取。最終在 Solaris 結合 Splat 角色與傳統資產，交 Karma 渲染；從這些步驟可推知它不是省略綁定或組織設定的一鍵轉換。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://cgworld.jp/flashnews/01-202612-Houdini-T-REX.html" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="blendernation-octorig-studio-an-open-source-unirig-blender-toolkit-48cd424ad69c94b8" data-intel-role="card" id="intel-blendernation-octorig-studio-an-open-source-unirig-blender-toolkit-48cd424ad69c94b8">
+    <div class="category-meta">
+     #02 · blender
+    </div>
+    <h2>
+     OctoRig Studio：分階段審核骨架，再製作可編輯角色動畫
+    </h2>
+    <p class="summary">
+     OctoRig Studio 是本機運作的開源角色工具組，結合 UniRig 與 Blender，從靜態 GLB 預測骨架、審核後推算蒙皮權重，再製作可編輯的身體與臉部動畫。它提供明確骨骼對應、命名動畫片段及 GLB／blend 匯出，但仍屬需要實際角色藝術檢查的早期工具。
+    </p>
+    <figure class="case-preview" data-intel-id="blendernation-octorig-studio-an-open-source-unirig-blender-toolkit-48cd424ad69c94b8" data-intel-role="visual" data-visual-id="blendernation-octorig-studio-an-open-source-unirig-blender-toolkit-48cd424ad69c94b8">
+     <a href="https://www.blendernation.com/2026/12/07/octorig-studio-an-open-source-unirig-blender-toolkit-for-body-and-facial-character-animation" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-08/blendernation-octorig-studio-an-open-source-unirig-blender-toolkit-48cd424ad69c94b8.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       骨架通過後才進入蒙皮
+      </h4>
+      <p>
+       流程先準備靜態 GLB，交 UniRig 預測骨架，再由使用者檢查，最後推算蒙皮權重。每個工作記錄路徑與雜湊，骨架以雜湊核准後才執行蒙皮，將生成與確認拆為獨立階段。
+      </p>
+      <h4>
+       明確映射與可編輯動畫輸出
+      </h4>
+      <p>
+       身體動畫透過明確骨骼映射描述姿勢、烘焙命名片段，再輸出 GLB 與 blend。臉部則設定下顎標記及形狀鍵位移，建立可編輯控制器；相容骨架間的動作重定向同樣需要明確骨骼對應。
+      </p>
+      <h4>
+       早期驗證與環境需求
+      </h4>
+      <p>
+       工具主要在合成骨架上測試，真實角色仍需藝術檢查，設定檔與臉部標記要逐模型配置。自動綁定另需 CUDA／PyTorch 的 UniRig 環境及自行下載的權重檔；編輯需 Python 3.11 以上及 Blender，展示臉部亦使用獨立半身像。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.blendernation.com/2026/12/07/octorig-studio-an-open-source-unirig-blender-toolkit-for-body-and-facial-character-animation" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="80-level-aseprite-gets-blender-like-3d-editor-with-this-new-tool-b561411f288789b7" data-intel-role="card" id="intel-80-level-aseprite-gets-blender-like-3d-editor-with-this-new-tool-b561411f288789b7">
+    <div class="category-meta">
+     #04 · blender
+    </div>
+    <h2>
+     Aseprite Model Maker 3D：在像素繪圖工具內建模、展 UV 與上色
+    </h2>
+    <p class="summary">
+     Puck 的 Aseprite Model Maker 3D 將多邊形編輯器帶入 Aseprite，提供物件與編輯模式、擠出及環切，並能使用內建或自訂筆刷繪製模型貼圖。外掛支援可調 UV、自動像素對齊展開與 OBJ 匯出，但舊電腦的近距離檢視效能仍有已知限制。
+    </p>
+    <figure class="case-preview" data-intel-id="80-level-aseprite-gets-blender-like-3d-editor-with-this-new-tool-b561411f288789b7" data-intel-role="visual" data-visual-id="80-level-aseprite-gets-blender-like-3d-editor-with-this-new-tool-b561411f288789b7">
+     <a href="https://80.lv/articles/aseprite-gets-blender-like-3d-editor-with-this-new-tool" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-08/80-level-aseprite-gets-blender-like-3d-editor-with-this-new-tool-b561411f288789b7.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       建模與像素繪製集中操作
+      </h4>
+      <p>
+       工具在 Aseprite 中提供獨立 Object、Edit 模式，支援擠出、環切、縮放與旋轉。模型可直接用 Aseprite 內建或自訂筆刷上色，UV 版面可調整，也提供自動像素精準展開。
+      </p>
+      <h4>
+       專案保存與模型匯出
+      </h4>
+      <p>
+       除了編輯幾何與貼圖，外掛能儲存、載入專案及輸出 OBJ，介面也可套用自訂主題。這讓像素風模型的製作可留在 Aseprite 進行，完成後再用所列格式交出網格。
+      </p>
+      <h4>
+       近距離視圖的效能提醒
+      </h4>
+      <p>
+       版本支援 Windows、macOS、Linux，但作者警告舊電腦可能效能不穩，尤其視窗最大化又把模型放得很近時。來源也明示效能最佳化仍在進行，不能將類 Blender 操作視為相同規模的效能保證。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://80.lv/articles/aseprite-gets-blender-like-3d-editor-with-this-new-tool" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="3dnchu-ac9-cloth-sim-330988aed5174155" data-intel-role="card" id="intel-3dnchu-ac9-cloth-sim-330988aed5174155">
+    <div class="category-meta">
+     #05 · blender
+    </div>
+    <h2>
+     AC9 Cloth Sim Alpha：在 Blender 從紙樣縫製衣服並做 GPU 布料模擬
+    </h2>
+    <p class="summary">
+     AC9 Cloth Sim 0.6.0 Alpha 是免費開源的 Blender 衣服製作外掛，可從二維紙樣編輯、縫合與配置，接續 Newton 引擎的 GPU 布料模擬。它支援既有紙樣和帶 UV 接縫的網格匯入，但仍為 Alpha，後續更新可能改變操作甚至失去保存資料相容性。
+    </p>
+    <figure class="case-preview" data-intel-id="3dnchu-ac9-cloth-sim-330988aed5174155" data-intel-role="visual" data-visual-id="3dnchu-ac9-cloth-sim-330988aed5174155">
+     <a href="https://3dnchu.com/archives/ac9-cloth-sim" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-08/3dnchu-ac9-cloth-sim-330988aed5174155.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       紙樣與三維衣服並排編輯
+      </h4>
+      <p>
+       專用工作區把二維紙樣與三維衣服並排，提供新建、編輯、量測及對稱操作。可讀入 BOM.xml、DXF 紙樣或帶 UV 接縫的網格，再縫合紙樣並沿角色配置，以經衣服用途改良的 Newton 引擎執行 GPU 模擬。
+      </p>
+      <h4>
+       從布料參數接到後續材質製作
+      </h4>
+      <p>
+       外掛內有丹寧、緞面與皮革等預設，能調整重量、彎曲剛性與伸縮性。模擬完成的衣服可直接留在 Blender 編輯、設定材質及渲染，亦列有與 AC9 Cloth Retopo 的整合功能，並提供英日文說明及影片教學。
+      </p>
+      <h4>
+       硬體限制與未完成的路線圖
+      </h4>
+      <p>
+       來源列出的相容 GPU 為 NVIDIA GeForce RTX 20、30、40、50 系列。內壓膨脹及合身度／壓力熱圖仍列在 Beta 開發計畫；正式版僅以 2027 年春季為目標。Alpha 更新可能破壞保存資料相容性，不能當作穩定版承諾。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://3dnchu.com/archives/ac9-cloth-sim" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="3dnchu-forma-1f4367608b0781ab" data-intel-role="card" id="intel-3dnchu-forma-1f4367608b0781ab">
+    <div class="category-meta">
+     #07 · blender
+    </div>
+    <h2>
+     Forma：讓 AI 代理以語意選取與幾何驗證操作的無介面建模引擎
+    </h2>
+    <p class="summary">
+     Forma 是以 Rust 製作的開源無介面建模引擎，透過 MCP、CLI 或 Agent Skill 供 AI 代理建立、編輯及驗證模型。它將功能集中於網格建模、幾何檢查與 CPU 預覽，提供原生及 WebAssembly 版本，並非完整替換 Blender 的製作功能。
+    </p>
+    <figure class="case-preview" data-intel-id="3dnchu-forma-1f4367608b0781ab" data-intel-role="visual" data-visual-id="3dnchu-forma-1f4367608b0781ab">
+     <a href="https://3dnchu.com/archives/forma" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-08/3dnchu-forma-1f4367608b0781ab.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       短命令配合語意選取
+      </h4>
+      <p>
+       Forma-Pipe 將基本形狀、布林與倒角等操作串成模型，並以 vertical、top_rim 等語意描述選取，避免只靠頂點或邊的編號。引擎可檢查生成網格，發現無效形狀時撤銷操作，支援代理反覆執行與修正。
+      </p>
+      <h4>
+       輸出前先取得幾何診斷
+      </h4>
+      <p>
+       工具可回報封閉性、非流形邊與體積，並以 CPU 生成簡易渲染或四方向預覽，無需 GPU 預覽環境。輸出包含 GLB、OBJ、STL、3MF 與以刻面表示的 STEP，適合在明確的網格交換流程中評估。
+      </p>
+      <h4>
+       速度數據只對應特定測試
+      </h4>
+      <p>
+       原文的 Blender 對比來自開發者指定建模題目的測量，不能外推到所有製作工作。Forma 刻意限制在網格、驗證及簡易預覽，採 GPL-3.0-or-later；軟體免費不代表連接的 AI 模型 API 也沒有使用費。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://3dnchu.com/archives/forma" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="blendernation-fyr-baker-high-to-low-poly-texture-baking-inside-blen-73b70e4d1e25a564" data-intel-role="card" id="intel-blendernation-fyr-baker-high-to-low-poly-texture-baking-inside-blen-73b70e4d1e25a564">
+    <div class="category-meta">
+     #08 · blender
+    </div>
+    <h2>
+     Fyr Baker 1.2.5：在 Blender 內保留高低模烘焙設定與 Cage 修正
+    </h2>
+    <p class="summary">
+     Fyr Baker 1.2.5 將高低模貼圖烘焙設定保存在 blend 中，支援網格配對、互動 Cage、偏移與投射偏斜繪製，以及變更後的局部重烘焙。Windows 使用專用 DirectX 12 光線追蹤器；macOS、Linux 或不支援的 GPU 改用 Cycles，需 Blender 5.1 以上。
+    </p>
+    <figure class="case-preview" data-intel-id="blendernation-fyr-baker-high-to-low-poly-texture-baking-inside-blen-73b70e4d1e25a564" data-intel-role="visual" data-visual-id="blendernation-fyr-baker-high-to-low-poly-texture-baking-inside-blen-73b70e4d1e25a564">
+     <a href="https://www.blendernation.com/2026/12/07/fyr-baker-high-to-low-poly-texture-baking-inside-blender" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-08/blendernation-fyr-baker-high-to-low-poly-texture-baking-inside-blen-73b70e4d1e25a564.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       以覆蓋提示修正投射範圍
+      </h4>
+      <p>
+       高低模可依後綴、集合或名稱配對，並在 Outliner 標為 Low、High 或 Cage。Cage 可用距離、自動逐頂點或自訂方式建立；紅色覆蓋提示顯示超出 Cage 的高模區域，讓使用者在低模上局部繪製偏移與 skew。
+      </p>
+      <h4>
+       重烘焙與通道輸出留在同一流程
+      </h4>
+      <p>
+       Bake Changed 只重算變更的貼圖與群組，未變的高模會快取。輸出範本可分配 RGBA 通道，提供 Unreal 打包、Unity URP／HDRP 等預設，並支援 UDIM 與最高 8192 像素輸出，烘焙設定隨 blend 保存。
+      </p>
+      <h4>
+       烘焙後端依平台而異
+      </h4>
+      <p>
+       專用光線追蹤器只在 Windows 使用，支援的顯示卡可啟用硬體光追；macOS、Linux 及無相容 GPU 的情況使用 Cycles。工具會在烘焙前檢查設定、完成後回報 ray misses，Cage 外溢與投射偏斜仍需依提示修正。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.blendernation.com/2026/12/07/fyr-baker-high-to-low-poly-texture-baking-inside-blender" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="blendernation-realtime-lens-flares-in-blender-with-the-new-composit-f01fc29b16e597b6" data-intel-role="card" id="intel-blendernation-realtime-lens-flares-in-blender-with-the-new-composit-f01fc29b16e597b6">
+    <div class="category-meta">
+     #09 · blender
+    </div>
+    <h2>
+     Blender 5.3 即時鏡頭光暈：在視窗內調整合成效果
+    </h2>
+    <p class="summary">
+     Zach Reinhardt 示範以 Blender 5.3 的 Compositing and Effects 分頁，在 Eevee 與 Cycles 工作視窗中即時顯示鏡頭光暈。場景先設相機、天空與體積薄霧，再加入太陽前的星芒及沿鏡頭軸排列的小型光暈，並附專案檔可對照設定。
+    </p>
+    <figure class="case-preview" data-intel-id="blendernation-realtime-lens-flares-in-blender-with-the-new-composit-f01fc29b16e597b6" data-intel-role="visual" data-visual-id="blendernation-realtime-lens-flares-in-blender-with-the-new-composit-f01fc29b16e597b6">
+     <a href="https://www.blendernation.com/2026/12/05/realtime-lens-flares-in-blender-with-the-new-compositing-and-effects-tab" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-08/blendernation-realtime-lens-flares-in-blender-with-the-new-composit-f01fc29b16e597b6.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       合成效果直接進入工作視窗
+      </h4>
+      <p>
+       教學使用 Blender 5.3 新的合成與效果分頁，在 Eevee、Cycles 中即時合成鏡頭光暈。效果在操作時就能看見，不必等完整渲染結束後才檢查這一層合成結果。
+      </p>
+      <h4>
+       用場景光線建立光暈組成
+      </h4>
+      <p>
+       示範先放置相機與天空，加入接收光線的體積薄霧，再在太陽前配置星芒，沿鏡頭軸接上一串較小的光暈。文章把效果拆成環境、霧氣與光暈排列三個可辨識的製作部分。
+      </p>
+      <h4>
+       版本與可重現資料範圍
+      </h4>
+      <p>
+       正文將此流程限定在 Blender 5.3 的新分頁，影片後段另轉入室內場景解說合成設定，並提供專案檔。文章未列完整節點參數，僅憑文字不能重建所有設定，需對照教學與專案。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.blendernation.com/2026/12/05/realtime-lens-flares-in-blender-with-the-new-compositing-and-effects-tab" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="blendernation-smartundo-undo-only-whats-selected-aa76291169d6fb30" data-intel-role="card" id="intel-blendernation-smartundo-undo-only-whats-selected-aa76291169d6fb30">
+    <div class="category-meta">
+     #10 · blender
+    </div>
+    <h2>
+     SmartUndo+：依選取物件、筆畫或曲線通道分開復原
+    </h2>
+    <p class="summary">
+     SmartUndo+ 為 Blender 提供依選取內容與編輯情境執行的復原功能，涵蓋編輯模式幾何、雕刻筆畫、節點樹及單一 F-Curve 通道。多個選取物件可各沿自己的紀錄一起退回，另有側欄歷史與存於 blend 的命名檢查點；模擬快取等資料尚未追蹤。
+    </p>
+    <figure class="case-preview" data-intel-id="blendernation-smartundo-undo-only-whats-selected-aa76291169d6fb30" data-intel-role="visual" data-visual-id="blendernation-smartundo-undo-only-whats-selected-aa76291169d6fb30">
+     <a href="https://www.blendernation.com/2026/12/07/smartundo-undo-only-whats-selected" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-08/blendernation-smartundo-undo-only-whats-selected-aa76291169d6fb30.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       以目前情境決定復原範圍
+      </h4>
+      <p>
+       Ctrl+Alt+Z 在編輯模式處理幾何，在雕刻模式回退單筆，游標位於節點樹時只復原節點而讓網格維持原狀。Graph Editor 可處理單一 F-Curve 通道，將復原範圍縮至當下操作的資料。
+      </p>
+      <h4>
+       群組退回但保留各自紀錄
+      </h4>
+      <p>
+       來源以十個選取物件為例，描述它們可一起退回，仍分別沿各自軌跡復原。N 側欄提供歷史面板，Ctrl+Alt+Y 開啟圓餅選單，命名檢查點存於 blend，讓使用者從快捷操作與已命名狀態選擇回退位置。
+      </p>
+      <h4>
+       尚未涵蓋模擬與 Grease Pencil
+      </h4>
+      <p>
+       外掛要求 Blender 5.0 以上，原生 Ctrl+Z 維持不變。模擬快取、粒子、布料、流體與 Grease Pencil 目前不在追蹤範圍內，因此這些資料不能假設也具備相同的情境式復原能力。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.blendernation.com/2026/12/07/smartundo-undo-only-whats-selected" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="blendernation-how-to-make-your-first-3d-character-in-blender-dd4b7eeedd0e80d9" data-intel-role="card" id="intel-blendernation-how-to-make-your-first-3d-character-in-blender-dd4b7eeedd0e80d9">
+    <div class="category-meta">
+     #13 · blender
+    </div>
+    <h2>
+     從預設立方體做低面數騎士：Blender 入門角色流程
+    </h2>
+    <p class="summary">
+     Keelan Jon 以低面數太空騎士示範建模、配色、綁定到擺姿渲染。角色用 Mirror 與擠出建立身形，複製基礎網格製作盔甲；單一材質配合色盤與免費 Atlas Hero 外掛安排 UV，再以簡單骨架、自動權重及局部權重修正完成動作。
+    </p>
+    <figure class="case-preview" data-intel-id="blendernation-how-to-make-your-first-3d-character-in-blender-dd4b7eeedd0e80d9" data-intel-role="visual" data-visual-id="blendernation-how-to-make-your-first-3d-character-in-blender-dd4b7eeedd0e80d9">
+     <a href="https://www.blendernation.com/2026/12/06/how-to-make-your-first-3d-character-in-blender" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-08/blendernation-how-to-make-your-first-3d-character-in-blender-dd4b7eeedd0e80d9.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       從基礎網格延伸身體與盔甲
+      </h4>
+      <p>
+       流程由 Blender 預設立方體開始，用 Mirror 修改器和擠出建立角色輪廓，再複製基礎網格的部分區域製作貼合身體的盔甲。此範例直接以低面數方式建模，不走雕刻後再重拓撲的路徑。
+      </p>
+      <h4>
+       色盤配置與模板重用
+      </h4>
+      <p>
+       配色採單一材質加色盤，免費 Atlas Hero 將 UV 放到對應色塊，取代這個範例中的 UV 繪製。作者也保留基礎網格當下一個角色的模板，把身形起稿與盔甲製作的工作成果延續使用。
+      </p>
+      <h4>
+       自動權重仍需局部修正
+      </h4>
+      <p>
+       簡單骨架與自動權重先讓角色能動，再以權重繪製修正彎曲不佳處，最後完成擺姿渲染。文章沒有把自動綁定視為直接完成變形品質，也未聲稱這個入門範例涵蓋完整遊戲角色驗收。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.blendernation.com/2026/12/06/how-to-make-your-first-3d-character-in-blender" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="3dnchu-bagapaste-73425fac274414b8" data-intel-role="card" id="intel-3dnchu-bagapaste-73425fac274414b8">
+    <div class="category-meta">
+     #18 · blender
+    </div>
+    <h2>
+     歷史參考｜BagaPaste：把剪貼簿圖片直接貼入 Blender 場景
+    </h2>
+    <p class="summary">
+     2026 年 3 月 25 日介紹的 BagaPaste 已登上 Blender Extensions，能把剪貼簿圖片或圖片網址貼成場景中的平面或參考圖。它省去先存圖再手動匯入的操作，適合整理造型參考與標誌素材；本文為歷史工具參考，並非今日新發布。
+    </p>
+    <figure class="case-preview" data-intel-id="3dnchu-bagapaste-73425fac274414b8" data-intel-role="visual" data-visual-id="3dnchu-bagapaste-73425fac274414b8">
+     <a href="https://3dnchu.com/archives/bagapaste" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE CARD preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-08/3dnchu-bagapaste-73425fac274414b8.svg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE CARD
+      </span>
+      · Generated source card · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★☆☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       剪貼簿直接成為匯入入口
+      </h4>
+      <p>
+       使用者先複製圖片或網路圖片網址，再由 3D 視圖的 Add &gt; Image &gt; Paste as Plane，或 BagaPaste 面板同名操作加入場景。圖片可作平面或參考圖，不必先另存成檔再手動匯入。
+      </p>
+      <h4>
+       縮短參考圖進場步驟
+      </h4>
+      <p>
+       文章列出的使用情境是把參考圖片帶入場景，以及匯入標誌資料。對截圖與網頁圖片，複製後直接貼上的操作集中在 Blender 內完成，減少先存檔、尋找路徑再匯入的步驟。
+      </p>
+      <h4>
+       辨別圖片網址與一般網頁
+      </h4>
+      <p>
+       來源列出的網址輸入是圖片檔案 URL，外掛會自動下載。這份 2026 年介紹沒有宣稱能把一般網頁擷取成圖片，因此可支持的是圖片或圖片網址匯入，不能延伸成任意網頁擷取功能。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://3dnchu.com/archives/bagapaste" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="3dnchu-info-gizmo-hud-v1-b4cc3f8f2f9f9e0d" data-intel-role="card" id="intel-3dnchu-info-gizmo-hud-v1-b4cc3f8f2f9f9e0d">
+    <div class="category-meta">
+     #19 · blender
+    </div>
+    <h2>
+     歷史參考｜Info Gizmo HUD：把模式、座標與吸附設定放進 Blender 視窗
+    </h2>
+    <p class="summary">
+     2026 年 3 月 17 日的 Info Gizmo HUD 介紹，展示可點擊及自訂的 Blender 3D 視窗浮動工具列，集中模式切換、變形方向與吸附控制。版面、顯示項目和位置偏移會自動保存為 JSON，跨 Blend 檔案及工作階段還原；本文為歷史工具參考。
+    </p>
+    <figure class="case-preview" data-intel-id="3dnchu-info-gizmo-hud-v1-b4cc3f8f2f9f9e0d" data-intel-role="visual" data-visual-id="3dnchu-info-gizmo-hud-v1-b4cc3f8f2f9f9e0d">
+     <a href="https://3dnchu.com/archives/info-gizmo-hud-v1" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-08/3dnchu-info-gizmo-hud-v1-b4cc3f8f2f9f9e0d.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★☆☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       將常用切換放在工作區內
+      </h4>
+      <p>
+       HUD 可直接操作物件／編輯模式、變形方向、吸附元素、吸附目標及自動合併。模式選擇器依目前作用中的網格、曲線或骨架物件類型更新，只顯示該物件可用的模式。
+      </p>
+      <h4>
+       自訂顯示並保留位置
+      </h4>
+      <p>
+       不使用的吸附元素可隱藏，也能透過 N 面板切換各按鈕顯示。HUD 版面、項目與位置偏移自動存入 JSON 設定檔，即使換 Blend 檔案或重新開始工作階段，也能恢復儲存狀態。
+      </p>
+      <h4>
+       區分原介紹與後續更新註記
+      </h4>
+      <p>
+       文章以 v1.0 為題，但後段另註記吸附多選已在 v2.0 改善，這是該舊文中的版本更新資訊。作者同時提醒 HUD 偶爾可能遮擋操作區域，不能只因工具移入視窗就認定任何版面都更方便。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://3dnchu.com/archives/info-gizmo-hud-v1" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <nav aria-label="相鄰分類" class="category-bottom-nav">
+    <a href="../emerging-case/">
+     ← 新技術 / Case
+    </a>
+    <a href="../#top">
+     TOP5
+    </a>
+    <a href="../ai-generation/">
+     AI 生成 →
+    </a>
+   </nav>
+  </main>
+  <script defer="" src="../../archive-nav-state.js?v=20261208-r1-workspace-v18-focused-tracking">
+  </script>
+ </body>
+</html>
