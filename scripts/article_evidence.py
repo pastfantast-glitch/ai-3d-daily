@@ -28,6 +28,21 @@ def extract_article_evidence(html: str, url: str) -> dict:
     soup = BeautifulSoup(html or '', 'html.parser')
     selector, body = '', None
     selectors = BODY_SELECTORS
+    host = (urlparse(url).hostname or '').removeprefix('www.')
+    if host == 'unity.com' and urlparse(url).path.startswith('/blog/'):
+        selectors = ('.portable-text-base',) + selectors
+    elif host == 'sidefx.com' and urlparse(url).path.startswith(('/community/', '/tutorials/', '/stories/')):
+        selectors = ('.is-wrapper', '.tutorial-content') + selectors
+    elif host == 'unrealengine.com':
+        containers = soup.select('.article-container')
+        if containers:
+            body_html = ''.join(str(n) for n in containers)
+            wrapper = BeautifulSoup('<article>' + body_html + '</article>', 'html.parser')
+            for n in wrapper.select('span.cosmos-rich-text'):
+                if not n.find(['p', 'li', 'h2', 'h3', 'h4']):
+                    n.name = 'p'
+            soup = wrapper
+            selectors = ('article',)
     if urlparse(url).hostname in {'forum.blender.org', 'devtalk.blender.org'}:
         selectors = ('#post_1 .post[itemprop="text"]',) + selectors
     for candidate in selectors:

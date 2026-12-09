@@ -1,3 +1,9 @@
+## 2026-12-09：供稿狀態與伺服器金鑰期限
+
+後臺讀取 pinned main 的 immutable editorial-exclusions，依原 run 或正文 hash 對照待審記錄；已排除不列入可補交審稿。歸檔可查詢，預設待處理不顯示索引/排除/過期。排除索引 API 失敗顯示未知，不能當成零。
+
+金鑰到期日改由本次 GitHub API 的 `GitHub-Authentication-Token-Expiration` 回應取得（官方說明：https://github.blog/changelog/2021-07-26-expiration-options-for-personal-access-tokens/）。14 日內顯示更新提醒，缺失或無法解析顯示未知，不使用硬編碼日期或宣稱永不到期。舊的 2026-12-18 部署紀錄僅是歷史記錄。等權限輪替仍只保存在原 Supabase secret；保留 repo-only Contents read/write + Metadata read，禁止上傳桌面 Git 憑證。部署時連同 credential-health.mjs、operations.mjs、supply-plan.mjs 與其依賴更新，站主未登入時不得宣稱已通過真實讀寫驗證。
+
 ## 2026-12-04：供稿接續與庫存辨識
 
 概況增加待審接續、最近處理時間、第一個阻塞與逐篇下一步。當日證據只表示可檢查原 artifact，不等於 API 已驗證有效；跨日／交接上限轉為等待正常 Collector 更新證據。補交審稿檔與原稿一併讀取，已核准稿從待審移入備稿。

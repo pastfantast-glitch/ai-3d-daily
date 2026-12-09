@@ -74,3 +74,26 @@ test('merged supplement changes live inventory without rewriting published snaps
  const base=repo(files),gh=async p=>p.startsWith('/contents/data/editorial-reviews?')?[{type:'file',name:date+'-456-supplement.json'}]:base(p);
  const result=await operations(gh,async()=>[],new Date(date+'T00:00:00Z'));assert.equal(result.reserve_count,1);assert.equal(result.publication_snapshot.counts.approved_reserve,0);assert.equal(result.reserve_plan.target,40);
 });
+
+import {credentialHealth} from './credential-health.mjs';
+test('credential expiry comes from GitHub and missing metadata remains unknown',()=>{
+ const now=new Date('2026-12-09T00:00:00Z');
+ assert.equal(credentialHealth('2026-12-18 00:00:00 UTC',now).credential_status,'expiring');
+ assert.equal(credentialHealth('2027-01-09 00:00:00 UTC',now).credential_status,'valid');
+ assert.equal(credentialHealth(null,now).credential_expires_on,null);
+ assert.equal(credentialHealth('bad date',now).credential_status,'unknown');
+});
+test('same evidence exclusion is not offered as another review; changed hash is reviewable',async()=>{
+ const date='2026-11-19',url='https://80.lv/articles/one';
+ const packet={date,source_run_id:456,pending_queue:[{id:'one',source_url:url,source_evidence_sha256:'a'.repeat(64),state:'awaiting_review',errors:['awaiting-editorial-review'],evidence_date:date,source_run_id:456}]};
+ const files={'data/ops/collection-monitor.json':packet,[`data/editorial-exclusions/${date}-456.json`]:{date,source_run_id:456,items:{one:{source_url:url,source_evidence_sha256:'a'.repeat(64),reason:'evidence does not support claim'}}}};
+ const base=repo(files),gh=async p=>p.startsWith('/contents/data/editorial-exclusions?')?[{type:'file',name:date+'-456.json'}]:base(p);
+ let result=await operations(gh,async()=>[],new Date(date+'T00:00:00Z'));
+ assert.equal(result.queue[0].state,'editorial_excluded');assert.equal(result.review_progress.ready_to_resume,0);
+ packet.pending_queue[0].source_evidence_sha256='b'.repeat(64);
+ result=await operations(gh,async()=>[],new Date(date+'T00:00:00Z'));
+ assert.equal(result.queue[0].state,'awaiting_review');assert.equal(result.review_progress.ready_to_resume,1);
+ packet.pending_queue=[];
+ result=await operations(gh,async()=>[],new Date(date+'T00:00:00Z'));
+ assert.equal(result.queue.length,1);assert.equal(result.review_progress.excluded,1);assert.equal(result.review_progress.ready_to_resume,0);
+});

@@ -296,6 +296,8 @@ def main():
     export = sub.add_parser('export')
     export.add_argument('session', type=Path)
     export.add_argument('--purpose', choices=('release', 'reserve'), required=True)
+    excluded = sub.add_parser('export-exclusions')
+    excluded.add_argument('session', type=Path)
     args = parser.parse_args()
     try:
         if args.command == 'agenda':
@@ -315,6 +317,9 @@ def main():
             result = {'session': str(session), **summary(load(session)[0])}
         elif args.command == 'status':
             result = summary(load(args.session)[0])
+        elif args.command == 'export-exclusions':
+            from editorial_exclusions import export_exclusions
+            result = export_exclusions(args.session)
         elif args.command == 'export':
             result = export_review(args.session, args.purpose)
         else:

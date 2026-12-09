@@ -116,6 +116,9 @@ def same_registered_domain(url: str, domain: str) -> bool:
 
 
 def article_like_url(url: str) -> bool:
+    from collection_queue import index_url
+    if index_url(url):
+        return False
     parsed = urlparse(url)
     path = parsed.path.lower()
     if parsed.scheme != "https" or not parsed.netloc or path in ("", "/"):
@@ -123,6 +126,11 @@ def article_like_url(url: str) -> bool:
     if any(part in path for part in BAD_PATH_PARTS) or path.endswith(BAD_EXTENSIONS):
         return False
     segments = [x for x in path.split("/") if x]
+    host = (parsed.hostname or '').removeprefix('www.')
+    if host == 'unity.com' and not path.startswith('/blog/'):
+        return False
+    if host == 'sidefx.com' and (not path.startswith(('/community/','/tutorials/','/stories/')) or '/section/' in path or '/get-' in path):
+        return False
     if len(segments) < 1:
         return False
     leaf = segments[-1]
@@ -323,6 +331,8 @@ def extract_links(html: str, base_url: str, domain: str, limit: int) -> list[tup
     if not html:
         return []
     soup = BeautifulSoup(html, "html.parser")
+    for node in soup.select("nav,header,footer,aside"):
+        node.decompose()
     out: list[tuple[str, str]] = []
     seen: set[str] = set()
     for anchor in soup.find_all("a", href=True):
@@ -335,6 +345,11 @@ def extract_links(html: str, base_url: str, domain: str, limit: int) -> list[tup
         if absolute in seen:
             continue
         text = clean(anchor.get_text(" ", strip=True), 220)
+        if len(text) < 4:
+            text = clean(anchor.get('aria-label') or anchor.get('title') or '', 220)
+        if len(text) < 4:
+            # Empty overlay links are article identities, not article evidence.
+            text = urlparse(absolute).path.rstrip('/').split('/')[-1].replace('-', ' ')[:220]
         if len(text) < 4:
             continue
         seen.add(absolute)
@@ -758,6 +773,7 @@ def source_probe(
         return [], {
             "status": status,
             "method": "latest-index",
+        "reason": "no-article-links-in-readable-index" if not discovered_links else "no-readable-article-body" if not readable_before_topic else "article-evidence-observed",
             "candidates_found": 0,
             "candidate_ids": [],
             "reason": clean(reason, 180),
@@ -863,7 +879,7 @@ def source_probe(
 
     # Known published URLs never consume the bounded article fetch budget.
     links = [(url, title) for url, title in links if unpublished_link(url)]
-    queued = [(url, title) for url, title in queued if same_registered_domain(url, domain) and unpublished_link(url)]
+    queued = [(url, title) for url, title in queued if same_registered_domain(url, domain) and article_like_url(url) and unpublished_link(url)]
     from tracking_rules import focused
     links = prioritize_source_links(links, queued, focused(collection_settings))
     discovered_links = list(links)
@@ -950,6 +966,7 @@ def source_probe(
     return candidates, {
         "status": "checked",
         "method": "latest-index",
+        "reason": "no-article-links-in-readable-index" if not discovered_links else "no-readable-article-body" if not readable_before_topic else "article-evidence-observed",
         "candidates_found": len(candidates),
         "candidate_ids": [x["candidate_id"] for x in candidates],
         "index_pages_checked": len(successes),
@@ -981,6 +998,8 @@ def readable_candidates(candidates: list[dict], report_date: str) -> tuple[list[
     accepted, rejected, copies = [], [], []
     from editorial_controls import held_urls
     held = held_urls(ROOT)
+    from editorial_exclusions import load_exclusions, matching_exclusion
+    exclusions = load_exclusions(ROOT)
     for candidate in candidates:
         if candidate['source_url'] in held:
             candidate['scheduled_review'] = {'status': 'held'}
@@ -991,6 +1010,12 @@ def readable_candidates(candidates: list[dict], report_date: str) -> tuple[list[
         if age_errors:
             candidate['scheduled_review'] = {'status': 'source-date-ineligible', 'reason': '; '.join(age_errors)}
             rejected.append((candidate, age_errors))
+            continue
+        evidence = candidate['meta'].get('article_evidence') or {}
+        exclusion = matching_exclusion(exclusions, candidate['source_url'], evidence.get('sha256'), int(os.environ.get('GITHUB_RUN_ID') or 0))
+        if exclusion:
+            candidate['scheduled_review'] = {'status':'editorial-excluded', 'reason':exclusion['reason']}
+            rejected.append((candidate, ['editorial-excluded: ' + exclusion['reason']]))
             continue
         reviewed, review_errors = candidate_copy(candidate, report_date, ROOT)
         reader = reviewed or candidate.get("reader_copy")
@@ -1658,6 +1683,8 @@ def main() -> int:
         from edition_append import pin_retained
         survivors = pin_retained(survivors, append_base, maximum)
     from topic_contract import select_topics
+    from review_window import fresh_first, review_window
+    survivors = fresh_first(survivors, report_date)
     selected_items, topic_selected, overflow = select_topics(survivors, settings, maximum)
 
     for candidate in selected_items + topic_selected:
@@ -1699,6 +1726,8 @@ def main() -> int:
         'published': None, 'approved_reserve': len(overflow),
         'note': 'Registry dedupe precedes prose QA; review_approved counts recorded approvals, quality_pass_unpublished counts final unique survivors; selected is not published.'
     }
+    window = review_window(report_date, editorial_rejections, runtime, enabled=os.environ.get('COLLECTOR_REVIEW_WINDOW') == 'true')
+    evidence_audit['review_window'] = window
     evidence_audit['content_supply'] = supply
     print("COLLECTOR ARTICLE EVIDENCE AUDIT: " + json.dumps(evidence_audit, ensure_ascii=False), flush=True)
     # Evidence packets are temporary review artifacts, never public reader copy.
@@ -1735,6 +1764,8 @@ def main() -> int:
         "rejection_examples": [{"id": candidate["candidate_id"], "source_url": candidate["source_url"], "source_title": candidate["meta"].get("title"), "errors": errors} for candidate, errors in editorial_rejections[:20]],
     }, ensure_ascii=False), flush=True)
 
+    if window['defer']:
+        raise SystemExit('COLLECTOR AWAITING_REVIEW: fresh evidence saved; release cutoff ' + window['release_after_local'] + ' Asia/Taipei; no canonical/session written')
     if len(selected_items) < fallback:
         raise SystemExit(
             f"COLLECTOR FAILED: verified unpublished survivors={len(selected_items)} "

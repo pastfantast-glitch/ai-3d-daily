@@ -1,0 +1,88 @@
+import copy
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from collection_queue import merge_queue, pending_seeds, index_url, reconcile
+from editorial_exclusions import validate, matching_exclusion
+from editorial_review import ReviewError
+from review_window import review_window, fresh_first
+
+
+class SupplyReliabilityTests(unittest.TestCase):
+    def test_changed_body_reopens_but_unchanged_exclusion_does_not(self):
+        url='https://80.lv/articles/one'
+        decisions={(url,'a'*64):dict(source_run_id=123,date='2026-12-09',reason='unsupported claims')}
+        row=dict(source_url=url,state='awaiting_review',source_evidence_sha256='a'*64,source_run_id=124)
+        self.assertEqual(reconcile(row,decisions,'2026-12-09')['state'],'editorial_excluded')
+        row['source_evidence_sha256']='b'*64
+        self.assertEqual(reconcile(row,decisions,'2026-12-09')['state'],'awaiting_review')
+        self.assertIsNone(matching_exclusion({(url,''):dict(source_run_id=123)},url,'',124))
+
+    def test_indexes_and_archive_do_not_displace_active_candidates(self):
+        rows=[dict(source_url=f'https://80.lv/articles/old-{i}',state='rejected',errors=['topic']) for i in range(1000)]
+        rows.append(dict(source_url='https://80.lv/articles/category?slug=games',state='discovered',errors=['deferred']))
+        current=dict(date='2026-12-09',source_run_id=1,source_head_sha='a'*40,sources={},articles=[dict(source_url='https://80.lv/articles/new',errors=['awaiting-editorial-review'])])
+        with tempfile.TemporaryDirectory() as tmp:
+            result=merge_queue(current,dict(date='2026-12-08',pending_queue=rows),Path(tmp))
+        self.assertEqual(len(result['pending_queue']),1)
+        self.assertEqual(result['pending_queue'][0]['source_url'],'https://80.lv/articles/new')
+        self.assertEqual(result['archive_overflow'],1)
+        self.assertTrue(result['queue_complete'])
+        self.assertTrue(index_url('https://80.lv/articles/category?slug=foo'))
+        self.assertFalse(index_url('https://80.lv/articles/category-design-in-blender'))
+
+    def test_repeated_unavailable_has_bounded_retry_delay(self):
+        url='https://80.lv/articles/a'
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'data/ops').mkdir(parents=True)
+            row=dict(source_url=url,state='source_unavailable',errors=['http-403'],failed_attempts=3,last_attempt_on='2026-12-09')
+            (root/'data/ops/collection-monitor.json').write_text(json.dumps({'pending_queue':[row]}))
+            settings={'sources':[{'id':'s','base_url':'https://80.lv','enabled':True}]}
+            self.assertEqual(pending_seeds(root,'2026-12-10',settings,set()),{})
+            self.assertEqual(pending_seeds(root,'2026-12-16',settings,set()),{'s':[(url,'')]})
+
+    def test_exclusions_reject_extra_body_and_wrong_evidence(self):
+        data=dict(schema_version=1,date='2026-12-09',source_run_id=1,source_head_sha='a'*40,reviewer='chatgpt-scheduled-task',items={'one':dict(source_url='https://example.org/a',source_published_at=None,source_evidence_sha256='',reason='body missing')})
+        validate(data)
+        extra=copy.deepcopy(data);extra['items']['one']['body']='raw body'
+        with self.assertRaises(ReviewError):validate(extra)
+        packet=dict(date=data['date'],source_run_id=1,source_head_sha='b'*40,articles=[])
+        with self.assertRaises(ReviewError):validate(data,packet)
+
+    def test_publisher_containers_and_empty_overlay_links(self):
+        from run_daily_collector import extract_links, article_like_url
+        from article_evidence import extract_article_evidence
+        html='<nav><a href="/blog/ignore">Ignore navigation</a></nav><a href="/blog/new-tool"></a>'
+        self.assertEqual(extract_links(html,'https://unity.com/blog','unity.com',10),[('https://unity.com/blog/new-tool','new tool')])
+        self.assertFalse(article_like_url('https://unity.com/products/unity-engine'))
+        self.assertFalse(article_like_url('https://80.lv/articles/category?slug=games'))
+        first='The first supported production workflow explains concrete steps and technical constraints. '*3
+        second='A second paragraph explains the implementation and its documented limitations in detail. '*3
+        for url,html in [
+            ('https://unity.com/blog/new-tool',f'<div class="portable-text-base"><p>{first}</p><p>{second}</p></div>'),
+            ('https://www.sidefx.com/community/new-tool/',f'<div class="is-wrapper"><p>{first}</p><p>{second}</p></div>'),
+            ('https://www.unrealengine.com/news/new-tool',f'<div class="article-container"><span class="cosmos-rich-text">{first}</span><span class="cosmos-rich-text">{second}</span></div>')]:
+            evidence=extract_article_evidence(html+'<footer><p>UNSUPPORTED FOOTER</p></footer>',url)
+            self.assertEqual(evidence['status'],'extracted',url)
+            self.assertEqual(len(evidence['blocks']),2)
+            self.assertNotIn('UNSUPPORTED',str(evidence))
+
+    def test_editorial_deadline_falls_back_without_approving_anything(self):
+        fresh=dict(meta={'published':'2026-12-08'})
+        runtime={'editorial_window':{'enabled':True,'release_after_local':'09:00'}}
+        early=datetime(2026,12,8,23,0,tzinfo=timezone.utc)
+        late=datetime(2026,12,9,1,0,tzinfo=timezone.utc)
+        errors=[(fresh,['awaiting-editorial-review'])]
+        self.assertTrue(review_window('2026-12-09',errors,runtime,early)['defer'])
+        self.assertFalse(review_window('2026-12-09',errors,runtime,late)['defer'])
+        self.assertFalse(review_window('2026-12-09',errors,runtime,early,enabled=False)['defer'])
+        self.assertFalse(review_window('2026-12-09',[(fresh,['evidence-insufficient'])],runtime,early)['defer'])
+        self.assertFalse(review_window('2026-12-08',errors,runtime,early)['defer'])
+        old=dict(meta={'published':'2026-10-01'},reader_copy={'content_kind':'practice'})
+        fresh['reader_copy']={'content_kind':'news'}
+        self.assertEqual(fresh_first([old,fresh],'2026-12-09'),[fresh,old])
+
+
+if __name__=='__main__':unittest.main()

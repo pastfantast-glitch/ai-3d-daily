@@ -129,6 +129,9 @@ def release_status(date, root=ROOT, runs=(), publish_result='', exclude_run_id=N
             result['run_url'] = last.get('html_url')
             if last.get('conclusion') == 'failure':
                 result['first_blocker'] = 'Collector failed; source/editing counts require its log or evidence artifact.'
+            monitor = read(root / 'data/ops/collection-monitor.json')
+            if (last.get('conclusion') == 'failure' and monitor.get('date') == date and monitor.get('source_run_id') == last['id'] and (monitor.get('review_window') or {}).get('defer')):
+                result.update(state='AWAITING_REVIEW', first_blocker='Fresh evidence awaits review before the configured reserve fallback.', review_window=monitor['review_window'])
             shortage = re.search(r'verified unpublished survivors=(\d+) below configured fallback floor=(\d+)', collector_log)
             if last.get('conclusion') == 'failure' and shortage:
                 result.update(state='CANDIDATES_INSUFFICIENT', verified_unpublished=int(shortage[1]), minimum=int(shortage[2]))

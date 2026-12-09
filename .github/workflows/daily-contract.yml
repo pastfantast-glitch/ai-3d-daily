@@ -111,6 +111,10 @@ on:
       - 'scripts/collector_watchdog.py'
       - 'scripts/test_collector_watchdog.py'
       - 'data/editorial-reviews/**'
+      - 'data/editorial-exclusions/**'
+      - 'scripts/editorial_exclusions.py'
+      - 'scripts/test_supply_reliability.py'
+      - 'scripts/review_window.py'
       - 'scripts/prepare_editorial_review.py'
       - 'scripts/test_article_evidence.py'
       - 'scripts/test_source_quality.py'
@@ -264,6 +268,7 @@ jobs:
           python scripts/test_content_supply.py
           python scripts/test_source_trials.py
           python scripts/test_collection_queue.py
+          python scripts/test_supply_reliability.py
           python scripts/test_handoff_route.py
           python scripts/test_today_library.py
           python scripts/check_policy_resolver_contract.py
