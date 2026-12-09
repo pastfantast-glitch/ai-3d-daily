@@ -1,0 +1,1409 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "reserve",
+  "source_run_id": 48189175837,
+  "source_head_sha": "32879b9f0636b03a0f3d821185b938be07cbbfd6",
+  "items": {
+    "80-level-pixar-releases-renderman-28-brings-toy-story-5-rendering-t-1949aae3a1f9d65a": {
+      "source_url": "https://80.lv/articles/pixar-releases-renderman-28-brings-toy-story-5-rendering-to-more-vfx-pipelines",
+      "source_published_at": "2026-12-08",
+      "source_evidence_sha256": "a3328c41577ad0051f30c281cbb929259ebbfd23c735b8cfc965349027c3ad64",
+      "reviewed_on": "2026-12-09",
+      "analysis_level": "BRIEF",
+      "title": "RenderMan 28 擴充 XPU：支援續算、點光源群與原生高斯潑濺",
+      "summary": "Pixar 發布 RenderMan 28，為 XPU 加入中斷續算、重新設計的燈光取樣與體積處理，並透過 USD／Hydra 原生渲染高斯潑濺。GPU 互動打光可接續既有 CPU 算圖農場，但場景仍須容納於每張顯示卡的記憶體。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p002",
+        "p004",
+        "p005",
+        "p007",
+        "p009"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "續算與密集光源取樣",
+          "text": "Checkpoint 可從未完成的影像繼續渲染，GPU 加速降噪改善互動判讀；新版取樣可處理數百萬光源，並將點集合當作發光源，減少逐點建立獨立燈光物件的需求。",
+          "evidence_refs": [
+            "p004",
+            "p005"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "材質與掃描資料接入製作",
+          "text": "原生高斯潑濺經 USD 與 Hydra 進入 XPU，並有潑濺風格化控制；Houdini Solaris 中可同時渲染 MaterialX、OpenPBR、Standard Surface 與 PxrSurface 材質。",
+          "evidence_refs": [
+            "p007",
+            "p008"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "顯存與功能仍有界線",
+          "text": "增加第二張 GPU 不會讓可容納的場景容量加倍，每張卡仍須放得下完整場景。XPU 支援 Windows 11 與 Linux EL9，macOS 仍使用 RIS；烘焙或雙向路徑追蹤等需求也仍可能依賴 RIS。",
+          "evidence_refs": [
+            "p009",
+            "p010"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p004",
+          "p005",
+          "p007",
+          "p009",
+          "p008",
+          "p010"
+        ]
+      }
+    },
+    "80-level-how-to-build-an-anime-toon-shader-with-blender-5-3-s-light-052ec52bc2e7ddc1": {
+      "source_url": "https://80.lv/articles/how-to-build-an-anime-toon-shader-with-blender-5-3-s-lighting-nodes",
+      "source_published_at": "2026-12-08",
+      "source_evidence_sha256": "62c3856abcc0029e7351bcbc4172cf13b802c68c38f7f672ab7cbc4eb877d981",
+      "reviewed_on": "2026-12-09",
+      "analysis_level": "BRIEF",
+      "title": "Blender 卡通材質教學：用燈光節點分開控制硬影與柔光",
+      "summary": "SouthernShotty 的教學示範 Blender 5.3 Eevee 材質燈光節點，讓單一材質內的個別燈光有不同陰影柔度，並把網點、程序紋理及筆觸加入打光。文章提供課程重點，實際節點接法仍需觀看原教學。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p004"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "同一材質逐燈調整",
+          "text": "示範材質允許個別控制燈光及其柔度，在同一表面混合硬邊與柔和陰影，而不是只為整個材質設定一種一致的明暗邊界。",
+          "evidence_refs": [
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "把圖案整合進光照",
+          "text": "教學把半色調網點、程序紋理與繪畫筆觸直接加入光照，面向動畫、漫畫及繪畫感等非寫實風格；這些是課程展示用途，並非所有材質自動獲得的效果。",
+          "evidence_refs": [
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "節點與引擎範圍",
+          "text": "內容針對 Eevee 的 Light Evaluation、Light Accumulation、Light Info、Shadow Raycast 及 Attribute 的 Light 模式。摘要正文未列出完整節點連線或參數，因此不能單靠這篇文字重建同一材質。",
+          "evidence_refs": [
+            "p004",
+            "p005"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p004",
+          "p005"
+        ]
+      }
+    },
+    "80-level-sketchfab-founders-are-back-with-a-new-3d-platform-called-33392f4912f3edaa": {
+      "source_url": "https://80.lv/articles/sketchfab-founders-are-back-with-a-new-3d-platform-called-lepoly",
+      "source_published_at": "2026-12-08",
+      "source_evidence_sha256": "f6c694b4747da9413db61c025ea8a0458e0ec2a12f43325efe7d78a0c07dea21",
+      "reviewed_on": "2026-12-09",
+      "analysis_level": "BRIEF",
+      "title": "Sketchfab 創辦人推出 lepoly，聚焦私人資產庫與模型版本比對",
+      "summary": "lepoly 以預設私人的 3D 資產工作區為核心，提供外觀搜尋、批次上傳、版本疊圖比較與細分權限。訪談中創辦人強調它管理既有軟體產出的模型；API、MCP、標註審閱及高斯潑濺支援仍列為後續計畫。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p007",
+        "p008",
+        "p010",
+        "p011",
+        "p012",
+        "p013",
+        "p023",
+        "p032"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "批次整理與視覺查找",
+          "text": "上傳模型可自動配置地面陰影、背景及相機，資料庫可各自設定顯示預設與是否減面；外觀搜尋可用「紅色車子」等描述查找，不必依賴檔名。",
+          "evidence_refs": [
+            "p011",
+            "p014",
+            "p022"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "版本交接與分級存取",
+          "text": "模型版本可以疊加比較，團隊成員、接案者與客戶能分別取得查看、留言、編輯或下載權限。使用者仍在 Blender、Maya 或 CAD 建模，再以連結分享資產供團隊與客戶檢視。",
+          "evidence_refs": [
+            "p010",
+            "p012",
+            "p023",
+            "p035"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "已上線與開發計畫分開看",
+          "text": "創辦人承認功能尚未齊備：API、MCP 伺服器、3D 標註、審閱工具與高斯潑濺列為後續工作，Sketchfab 移轉工具也仍在規劃。不能把這些訪談承諾當成目前已可使用的能力。",
+          "evidence_refs": [
+            "p007",
+            "p028",
+            "p032",
+            "p037"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p007",
+          "p008",
+          "p010",
+          "p011",
+          "p012",
+          "p013",
+          "p023",
+          "p032",
+          "p014",
+          "p022",
+          "p035",
+          "p028",
+          "p037"
+        ]
+      }
+    },
+    "80-level-this-stylized-blender-animation-series-about-an-unfortunat-c04987b2f5457b0f": {
+      "source_url": "https://80.lv/articles/this-stylized-blender-animation-series-about-an-unfortunate-dog-just-got-a-new-episode",
+      "source_published_at": "2026-12-08",
+      "source_evidence_sha256": "6977d6d62e2e4cbd7690f322cb425c8c75d1d92b8721d3eaea8e9f8b00411a48",
+      "reviewed_on": "2026-12-09",
+      "analysis_level": "BRIEF",
+      "title": "Blender 小狗動畫拆解：翻轉中間姿勢建立循環走路",
+      "summary": "Shiva Omidvar 分享 Eggdog 新短片的步行製作方式：首格複製到尾格，中間放入翻轉姿勢，再修整過渡。角色以卡通著色及合成節點呈現 2D 感，耳朵則使用 Damped Track 骨骼約束。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p004",
+        "p005"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "先設定循環兩端與中點",
+          "text": "作者把第一格複製到最後一格形成無縫循環，再將翻轉姿勢貼到中間，最後調整這些關鍵姿勢之間的影格；正文說明的是這段愉快步行的製作次序。",
+          "evidence_refs": [
+            "p005"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "風格表面搭配耳朵跟隨",
+          "text": "為把天真的 2D 卡通感帶入 3D，作品結合卡通著色與合成節點，並以 Damped Track 骨骼約束處理耳朵晃動。造形風格與次要動作都有各自的製作手段。",
+          "evidence_refs": [
+            "p004"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "摘要沒有完整綁定與時間設定",
+          "text": "文章雖交代關鍵姿勢安排與耳朵約束名稱，卻未提供影格間距、曲線、完整綁定或約束數值；因此可參考步驟，但不能把它當成可直接重現同一動作的完整設定檔。",
+          "evidence_refs": [
+            "p004",
+            "p005"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p004",
+          "p005"
+        ]
+      }
+    },
+    "cg-channel-ml-motion-inbetweener-is-a-free-ai-inbetweener-for-maya-273e4995c32fce1b": {
+      "source_url": "https://www.cgchannel.com/2026/12/ml-motion-inbetweener-is-a-free-ai-inbetweener-for-maya-and-blender",
+      "source_published_at": "2026-12-07",
+      "source_evidence_sha256": "bfdbeca86daec3b46853368e870946737596ebeddcafa508d7db17471dd14d4d",
+      "reviewed_on": "2026-12-09",
+      "analysis_level": "BRIEF",
+      "title": "動畫補間工具支援 Maya 與 Blender，模型權重限定非商業授權",
+      "summary": "Mauro Lopez 推出免費 ML Motion Inbetweener：動畫師先設定關鍵姿勢，再由本機模型補出動作，並能控制路徑、部位權重與風格。程式碼採 GPLv3，但模型權重採 CC BY-NC 4.0，不能把免費下載當成無限制商用。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p012",
+        "p013",
+        "p014",
+        "p019",
+        "p021"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "保留動畫師的方向控制",
+          "text": "除了設定關鍵姿勢，可在地面畫移動路徑、調整個別身體部位受生成動作影響的程度，或將部位固定到靜止及移動目標；另有 17 種動作風格與可設關鍵影格的控制值。",
+          "evidence_refs": [
+            "p012",
+            "p013",
+            "p014"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "回到原綁定修改動作",
+          "text": "工具可將動作映射到常見人形綁定並烘焙成可編輯關鍵影格，包括 Rigify、CloudRig、HumanIK 與 mGear；映射設定也提供足滑、角色比例及朝向問題的修正選項。",
+          "evidence_refs": [
+            "p015",
+            "p016",
+            "p017"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "授權與成品品質都有界線",
+          "text": "1.0 版支援 Windows 10 起的 Blender 3.6 與 Maya 2022 以上版本。輸出定位為仍須人工潤飾的工作動畫，並非最終成品；尤其模型權重的非商業條款與程式碼授權不同。",
+          "evidence_refs": [
+            "p005",
+            "p010",
+            "p020",
+            "p021"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p012",
+          "p013",
+          "p014",
+          "p019",
+          "p021",
+          "p015",
+          "p016",
+          "p017",
+          "p005",
+          "p010",
+          "p020"
+        ]
+      }
+    },
+    "blender-official-46560-1aedeadfd4473ad5": {
+      "source_url": "https://forum.blender.org/t/2026-12-04-project-updates-meeting/46560",
+      "source_published_at": "2026-12-07",
+      "source_evidence_sha256": "dadaa5111b31431dae4cd9f7f266bbadc499a4f89eb28d3431d2105ccbc7775e",
+      "reviewed_on": "2026-12-09",
+      "analysis_level": "BRIEF",
+      "title": "Blender 開發進度：OpenPBR 節點進主分支，材質繪製工具持續測試",
+      "summary": "12 月 4 日專案會議記錄 OpenPBR 著色節點已進入主分支，USD 匯入與匯出仍在審查；紋理模糊與複製筆刷繼續開發。這是開發狀態更新，不代表所有功能已隨穩定版本交付。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p015",
+        "p019",
+        "p020",
+        "p021"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "節點與交換格式進度不同",
+          "text": "OpenPBR 著色節點已合併主分支，但 USD 匯入與匯出還在審查，兩者不能視為同時完成。會議另記錄線上資產庫可依需要重建本地化檔案，避免為少數資料區塊讀入整個檔案。",
+          "evidence_refs": [
+            "p007",
+            "p008",
+            "p020",
+            "p021"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "依藝術家回饋調整筆刷",
+          "text": "模糊筆刷依測試回饋，改探索傳統 2D 模糊方法而非原先的雜湊網格實作；複製筆刷已有初步測試回饋，團隊也開始研究使用者回報的繪製問題。",
+          "evidence_refs": [
+            "p015",
+            "p016",
+            "p019"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "視窗效能與硬體光追尚有前置工作",
+          "text": "Eevee 硬體光追的 ray query 支援仍在設計，完整情境需要光追管線；遮蔽剔除雖已完成，仍等待 Meshlet 剔除先合併。紀錄沒有給出正式版效能數據或共同交付日期。",
+          "evidence_refs": [
+            "p003",
+            "p004",
+            "p006"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p015",
+          "p019",
+          "p020",
+          "p021",
+          "p007",
+          "p008",
+          "p016",
+          "p003",
+          "p004",
+          "p006"
+        ]
+      }
+    },
+    "blender-official-46578-974069989117c5f9": {
+      "source_url": "https://forum.blender.org/t/2026-12-07-grease-pencil-module-meeting-notes/46578",
+      "source_published_at": "2026-12-08",
+      "source_evidence_sha256": "5ad47627a6b3918b2de774375c908080bbe72ea745fa6875f6d982b8c34801eb",
+      "reviewed_on": "2026-12-09",
+      "analysis_level": "BRIEF",
+      "title": "Blender 蠟筆模組討論筆畫資訊查找，區分查看屬性與切換作用層",
+      "summary": "12 月 7 日的 Grease Pencil 模組會議討論視窗選取與圖層、材質的關係。團隊提出把「查看筆畫資訊」與「改變作用圖層或材質」分開，並持續處理穩定性與既有問題；相關介面仍是討論方案。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p033",
+        "p046",
+        "p047",
+        "p048",
+        "p050"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "資訊查找不一定改變編輯目標",
+          "text": "與會者指出，常只想知道筆畫屬於哪個圖層或材質，不想同步改變目前作用項目。提案包括在編輯模式的 Curve Data 面板顯示資訊，另設操作來選取作用層。",
+          "evidence_refs": [
+            "p044",
+            "p046",
+            "p047",
+            "p048"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "處理重疊筆畫的選取疑問",
+          "text": "另一個方案是點擊視窗時列出游標下重疊筆畫的圖層或材質，幫助指定作用目標。這可望減少多層繪製時的辨識負擔，是根據會議提案的用途推論，尚非已發布功能。",
+          "evidence_refs": [
+            "p049",
+            "p050"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "討論方向不等於交付承諾",
+          "text": "會議仍在釐清優先順序，並要求兼顧穩定性、既有問題與 Python API 改善；材質與圖層選取究竟採獨立操作或開關也有不同意見，紀錄沒有給出實裝版本或交付日期。",
+          "evidence_refs": [
+            "p033",
+            "p035",
+            "p037",
+            "p039",
+            "p044",
+            "p045"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p033",
+          "p046",
+          "p047",
+          "p048",
+          "p050",
+          "p044",
+          "p049",
+          "p035",
+          "p037",
+          "p039",
+          "p045"
+        ]
+      }
+    },
+    "blendernation-bento-uv-standalone-gpu-uv-unwrapper-packer-with-a-1-b2e916aca53cb831": {
+      "source_url": "https://www.blendernation.com/2026/12/08/bento-uv-standalone-gpu-uv-unwrapper-packer-with-a-1-click-blender-bridge-free-open-beta",
+      "source_published_at": "2026-12-08",
+      "source_evidence_sha256": "b626286fa1b4ec6801beaa760621f3782ba78e4a4bd4c5741a6645ab91fcd62b",
+      "reviewed_on": "2026-12-09",
+      "analysis_level": "BRIEF",
+      "title": "Bento UV 以 GPU 展開與排列高密度網格，提供 Blender 往返橋接",
+      "summary": "Bento UV 是獨立的 C++ UV 工具，把 GPU 鬆弛、展開與排列放在同一流程，並以 Blender Live Bridge 傳送網格及回寫 UV。目前 Windows 公開測試版免費，仍在蒐集正式製作網格的穩定性回饋。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p003",
+        "p009"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "網格送出、UV 回寫",
+          "text": "橋接外掛可從 Blender 直接送出網格，在獨立程式內完成展開、GPU 鬆弛及排列，再將更新的 UV 傳回原場景；另提供透過 GoZ 連接 ZBrush 的橋接。",
+          "evidence_refs": [
+            "p003",
+            "p005"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "面向掃描與高密度資產",
+          "text": "工具以密集掃描及 Nanite 幾何為主要用途，試圖減少高面數模型在展開與排列工具之間反覆輸出 FBX／OBJ 的步驟；程式可離線執行，不要求帳號或訂閱。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p008"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "測試版效能仍須區分實測條件",
+          "text": "作者聲稱壓力測試達兩千萬三角面，正文未附完整硬體與場景比較，不能視為普遍效能保證。免費開放測試目前限 Windows，且版本尚未簽章，系統可能顯示不常見下載警告。",
+          "evidence_refs": [
+            "p006",
+            "p009"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p003",
+          "p009",
+          "p005",
+          "p002",
+          "p008",
+          "p006"
+        ]
+      }
+    },
+    "blendernation-press-start-to-enter-dyatlov-pass-08754ac80de4fbe7": {
+      "source_url": "https://www.blendernation.com/2026/12/08/press-start-to-enter-dyatlov-pass",
+      "source_published_at": "2026-12-08",
+      "source_evidence_sha256": "d06291d19743cf8665d02db9bf4b85a9d2af9edfee1ff580d4710037a9b1a567",
+      "reviewed_on": "2026-12-09",
+      "analysis_level": "BRIEF",
+      "title": "虛構恐怖遊戲預告以低面數角色與低解析度重現初代主機風格",
+      "summary": "Sam Gilmore 將迪亞特洛夫事件做成虛構的 1998 年主機恐怖遊戲預告。角色與雪地由 Blender 製作，於 Unreal Engine 5 以 320×160 渲染，每名登山者為 622 個三角面；作品是風格實驗，並非已發行遊戲。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "低面數資產接到引擎渲染",
+          "text": "登山者從低面數模板開始，在 Blender 製作，每人控制為 622 個三角面；雪地與地形也在 Blender 從頭建立，再由 Unreal Engine 5 產生 320×160 的影像。",
+          "evidence_refs": [
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "把畫面限制做成風格元素",
+          "text": "預告以早期惡靈古堡與沉默之丘為靈感，故意保留低解析度、低位元率和載入畫面，讓虛構遊戲看起來像舊主機作品。這些限制在本案是表現選擇，而非渲染故障。",
+          "evidence_refs": [
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "預告案例不代表完整遊戲效能",
+          "text": "作者在工作之餘製作的是萬聖節企劃與原型預告，報導沒有證明存在可玩的完整遊戲，也未提供互動幀率或記憶體數據；不能用其角色面數推論大型場景的執行表現。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p003"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003"
+        ]
+      }
+    },
+    "blendernation-skykit-modular-steampunk-airship-sky-city-builder-for-a95f533ac2e9e01f": {
+      "source_url": "https://www.blendernation.com/2026/12/08/skykit-modular-steampunk-airship-sky-city-builder-for-blender",
+      "source_published_at": "2026-12-08",
+      "source_evidence_sha256": "02f31e67e00e34c2d99104c25a0e6e2257cde81fef879455386055a2c5c6cf1f",
+      "reviewed_on": "2026-12-09",
+      "analysis_level": "BRIEF",
+      "title": "SkyKit 以模組接點組裝蒸汽龐克飛船，繩索沿曲線更新",
+      "summary": "SkyKit 提供 135 個 Blender 飛船與空中城鎮模組、接點吸附外掛及六個範例場景。船體、氣囊、引擎與碼頭可依接點組合，繩索、鎖鏈及橋梁則以曲線上的幾何節點調整。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p006"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "接點吸附與曲線配件",
+          "text": "SkyKit Tools 可把模組吸附到船體端部、甲板、引擎支架或碼頭的相容接點，並將氣囊綁到船體；修改曲線時，節點生成的繩索、鎖鏈、橋梁與旗串會跟隨變化。",
+          "evidence_refs": [
+            "p002"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "由零件庫延伸到完整構圖",
+          "text": "模組涵蓋船殼、船艙、蒸汽機、螺旋槳、碼頭及塔樓，搭配 23 種程序材質。六個僅以套件模組製作的範例，從貨船到空中港口與堡壘，展示不同組裝規模。",
+          "evidence_refs": [
+            "p002",
+            "p004",
+            "p005",
+            "p006"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "跨軟體資料與使用界線",
+          "text": "套件要求 Blender 4.2 LTS 或更新版，附 FBX、OBJ、GLB 輸出供其他程式使用，但原文未承諾 Blender 節點與吸附工具可隨格式移植。可用於個人及商業作品，檔案本身不得轉售。",
+          "evidence_refs": [
+            "p007",
+            "p008"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p006",
+          "p004",
+          "p005",
+          "p007",
+          "p008"
+        ]
+      }
+    },
+    "blendernation-stop-rebuilding-every-corridor-a-stylized-dungeon-kit-f1e66d920b3b2222": {
+      "source_url": "https://www.blendernation.com/2026/04/04/stop-rebuilding-every-corridor-a-stylized-dungeon-kit-for-blender",
+      "source_published_at": "2026-04-04",
+      "source_evidence_sha256": "c85426a71dfcf22d429af39be3b18d95c5ae49bdbc88c532b6be52da152de78b",
+      "reviewed_on": "2026-12-09",
+      "analysis_level": "BRIEF",
+      "title": "歷史參考｜2026 地城模組套件提供 Blender 與 Unreal 場景範例",
+      "summary": "2026 年 4 月介紹的 3D Tudor 地城套件包含 70 個獨立資產與 15 種風格化材質，涵蓋牆面、樓梯、門、裝飾及道具。套件以 Blender 為主，並附 UE5.7 已打光場景，供檢視模組在引擎中的呈現。",
+      "content_kind": "historical",
+      "evidence_refs": [
+        "p002",
+        "p010",
+        "p012"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "從結構件拼到場景細節",
+          "text": "地板與牆面使用整理過的樞紐點以便拼接，並包含拱門、柱子、轉接件與裝飾物；同一組風格的結構與道具可用來擴充走廊，而不只重複少量牆件。",
+          "evidence_refs": [
+            "p007",
+            "p009",
+            "p010"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "雙軟體範例可檢視交接",
+          "text": "來源列出 Blender 5.0、UE5.7 與 GLB 工作流程，Unreal 專案含已打光場景；Deluxe 另有兩個 Blender 小景與火焰幾何節點設定，方便參考資產組裝及展示。",
+          "evidence_refs": [
+            "p002",
+            "p012",
+            "p016"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "方案內容與效能資訊分辨",
+          "text": "兩個 Blender 小景與火焰節點明列為 Deluxe 內容，不能假設所有方案都有。報導稱檔案約 200 MB、使用 2048 PBR 紋理，但未提供引擎幀率或顯存測試，不能僅以檔案大小判斷執行效能。",
+          "evidence_refs": [
+            "p011",
+            "p016"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p010",
+          "p012",
+          "p007",
+          "p009",
+          "p016",
+          "p011"
+        ]
+      }
+    },
+    "3dnchu-mc-3p-nck-hirokazu-yokohara-abaa89d4c9656685": {
+      "source_url": "https://3dnchu.com/archives/mc-3p-nck-hirokazu-yokohara",
+      "source_published_at": "2026-12-08",
+      "source_evidence_sha256": "868b6a9ce92961016956093035c26dab94686a480fc62df24de6cc956b0dd2bc",
+      "reviewed_on": "2026-12-09",
+      "analysis_level": "BRIEF",
+      "title": "含內部結構的綠色公用電話模型免費釋出，提供三種 Blender 檔案",
+      "summary": "橫原大和公開以 Astra 操作 Blender 製作的 MC-3P NCK 公用電話模型，前面板可拆下查看內部。資料分為完整、僅外殼與烘焙輕量三版；允許商業作品使用，但禁止模型本身再散布，部分紋理另須署名。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p006",
+        "p007",
+        "p008",
+        "p009"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "從外觀到可查看的內構",
+          "text": "這是讓 Astra 操作 Blender 建模的展示案例，資料包含外殼及內部機構；來源只說明製作方式與成果，沒有提供可重現同一模型的完整指令紀錄。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p010"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "依場景需求選擇資料版本",
+          "text": "完整版約 814 MB，僅外殼版約 333 MB；約 192 MB 的輕量版減少幾何並把細節烘焙進貼圖，仍保留內部結構，可依是否需要拆解鏡頭選用。",
+          "evidence_refs": [
+            "p004",
+            "p006",
+            "p007",
+            "p008"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "硬體與再利用條件",
+          "text": "資料支援 Blender 5.3 起與 Cycles，完整版建議至少 12 GB 顯存。雖可改作並用於遊戲或影片，模型檔不得再散布或販售；部分 CC BY 2.0 照片紋理需依指定方式標示來源。",
+          "evidence_refs": [
+            "p005",
+            "p008",
+            "p009"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p006",
+          "p007",
+          "p008",
+          "p009",
+          "p003",
+          "p010",
+          "p004",
+          "p005"
+        ]
+      }
+    },
+    "3dnchu-nedo-neural-physics-for-blender-8f8815583a12f868": {
+      "source_url": "https://3dnchu.com/archives/nedo-neural-physics-for-blender",
+      "source_published_at": "2026-12-08",
+      "source_evidence_sha256": "e29710de32f028f7fa604bc931966d2ceb0a12f06530773f99c514cf386d4afc",
+      "reviewed_on": "2026-12-09",
+      "analysis_level": "BRIEF",
+      "title": "NeDO 外掛將神經物理導入 Blender，免裝 CUDA 即可模擬布料",
+      "summary": "ni-zav 發布 NeDO Neural Physics for Blender，把學習式物理解算器整合為布料與軟體模擬工具。它內建約 11.3 萬參數的模型，可在視窗即時模擬並烘焙成形狀鍵，不必另裝 PyTorch 或 CUDA。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p007",
+        "p008"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "從設定碰撞到烘焙",
+          "text": "外掛提供單次點擊設定模擬物件與碰撞體，支援布料縫合、塑性變形及撕裂；使用者可先在視窗觀察模擬，再將結果烘焙為形狀鍵。",
+          "evidence_refs": [
+            "p004",
+            "p005",
+            "p007",
+            "p008"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "材質預設與模型替換",
+          "text": "棉、絲、丹寧、皮革與橡膠等預設可作為設定起點；細部物理參數集中於 Advanced 區域，並可載入自訂訓練的 .pt 或 .npz 模型。",
+          "evidence_refs": [
+            "p006",
+            "p009",
+            "p010"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "加速結果有平台條件",
+          "text": "文中約 3.5–10 倍加速是 macOS 原生實作相對 NumPy 的開發者報告，不能當作所有平台保證。無原生加速時回退 NumPy；Extensions 登錄在報導時仍待審，原始碼以 Apache 2.0 公開。",
+          "evidence_refs": [
+            "p011",
+            "p012",
+            "p013",
+            "p017",
+            "p018"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p007",
+          "p008",
+          "p004",
+          "p005",
+          "p006",
+          "p009",
+          "p010",
+          "p011",
+          "p012",
+          "p013",
+          "p017",
+          "p018"
+        ]
+      }
+    },
+    "3dnchu-humaniq-1-0-742d1e6bb615c817": {
+      "source_url": "https://3dnchu.com/archives/humaniq-1-0",
+      "source_published_at": "2026-06-23",
+      "source_evidence_sha256": "8d86530ab5c252f466bc6d671da4c1359eefb38c55a44b801a3397eb2b599e91",
+      "reviewed_on": "2026-12-09",
+      "analysis_level": "BRIEF",
+      "title": "六月工具回顧：humaniq 人物庫提供姿勢調整與節點群眾散布",
+      "summary": "2026 年 6 月介紹的 humaniq 1.0 面向 Blender 場景配人，包含 119 個人物、4 隻寵物、兩種群眾預設與 16 件物品。角色可調姿勢與衣髮配色，群眾生成器則採幾何節點散布；不同方案的帶紋理資產比例不同。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p008",
+        "p009"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "姿勢與配色各自調整",
+          "text": "人物帶有簡單綁定，可設定姿勢，並分別更換頭髮、鞋子、上衣與褲子顏色。這些控制讓既有人物素材能在同一場景呈現不同外觀，而非重新建模每個配角。",
+          "evidence_refs": [
+            "p004",
+            "p005"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "以節點配置場景人群",
+          "text": "群眾生成器以幾何節點散布並提供參數調整，配合已分類及標記的資產，面向街道、辦公室、住宅與公園等場景的人物配置。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p006"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "模型齊全不等於紋理齊全",
+          "text": "六月原文的 starter 與 lite 雖列全部網格及功能，帶紋理資產比例分別約 13% 與 50%；full 才列 100%。這是原報導方案資訊，不能把較低方案理解為每個人物均附完整紋理。",
+          "evidence_refs": [
+            "p007",
+            "p008",
+            "p009"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p008",
+          "p009",
+          "p002"
+        ]
+      }
+    },
+    "3dnchu-procedural-fluid-simulators-v2-5-f5fa473ef5333583": {
+      "source_url": "https://3dnchu.com/archives/procedural-fluid-simulators-v2-5",
+      "source_published_at": "2026-01-06",
+      "source_evidence_sha256": "4790fd445dcfbd24679d02245690367c20e54f3bc03d692bc165e9e927f62304",
+      "reviewed_on": "2026-12-09",
+      "analysis_level": "BRIEF",
+      "title": "歷史參考｜2026 程序流體節點資產加入曲線追蹤與自適應模擬",
+      "summary": "2026 年 1 月的 Procedural Fluid Simulators 2.5 以 Blender 幾何節點與模擬節點製作流體效果，更新自適應模擬、移流與碰撞，並加入曲線相關工具。這是舊版功能參考，報導支援範圍僅列 Blender 4.4–5.0。",
+      "content_kind": "historical",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p004"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "在幾何節點內維持程序控制",
+          "text": "作者將流體資產定位為完全程序化、以欄位為基礎的節點工具；2.5 列出自適應模擬、進階移流、渦度約束與流體屬性記憶系統等更新。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "曲線與粒子效果的新增入口",
+          "text": "更新包含 Curve Advector、Curve Tracer 節點及粒子移流系統升級，搭配視覺強化工具，面向動態圖像與視覺特效製作；正文未展示各節點的完整參數接法。",
+          "evidence_refs": [
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "舊版支援與效能證據",
+          "text": "原文明列 2.5 僅支援 Blender 4.4–5.0，不能據此宣稱新版 Blender 已相容。作者提及效能與精度改善，但這篇功能摘要沒有提供量化基準測試或誤差比較。",
+          "evidence_refs": [
+            "p002",
+            "p004"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004"
+        ]
+      }
+    },
+    "cgworld-jp-3dprinter-tupikomono-880c62562f1e6224": {
+      "source_url": "https://cgworld.jp/article/3dprinter-tupikomono.html",
+      "source_published_at": "2026-12-08",
+      "source_evidence_sha256": "e1071b0755fc35e5667eb420fdb1dfb3aa08594b1dedd6dd91042b5002588280",
+      "reviewed_on": "2026-12-09",
+      "analysis_level": "BRIEF",
+      "title": "插畫夫妻以 Blender 製作列印商品：從免支撐造形減少量產工序",
+      "summary": "CGWORLD 訪問插畫夫妻的 3D 列印商品製作：他們用 Blender 設計下寬上窄的融化造形，減少支撐需求，並以漸層或霧面線材取代表面塗裝。訪談呈現從設備試錯到小量販售的流程，而非保證銷量的成功公式。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p004",
+        "p006",
+        "p007",
+        "p008",
+        "p024"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "先讓造形配合列印方式",
+          "text": "作者避免懸空突出部位，改以底部較寬的簡單融化形狀，讓作品不需支撐也能逐層堆疊。這個設計取捨是為減少支撐造成的列印時間與失敗，並保留可愛輪廓。",
+          "evidence_refs": [
+            "p007"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "材質選擇取代後加工",
+          "text": "為了能製作較多商品，兩人不做打磨或上色，改用漸層線材提供色彩變化、霧面線材降低層紋的視覺存在感；商品外觀因此直接結合線材本身的顏色與表面。",
+          "evidence_refs": [
+            "p008"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "單一案例的試錯與銷售結果",
+          "text": "訪談提到約花一年才把列印轉成商品，期間遇到堵料、層紋及長工時。11 月設計展售完 200 件是這組創作者的活動紀錄，不能據此推論相同設備或造形一定有相同產量與市場反應。",
+          "evidence_refs": [
+            "p006",
+            "p024"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p004",
+          "p006",
+          "p007",
+          "p008",
+          "p024"
+        ]
+      }
+    },
+    "cgworld-jp-01-202612-sp-zb-texturedetails-4754a1c0ff009d51": {
+      "source_url": "https://cgworld.jp/flashnews/01-202612-SP-ZB-TextureDetails.html",
+      "source_published_at": "2026-12-09",
+      "source_evidence_sha256": "a12df3276df18f443934e053ba8aa1d1ef8ca326dccf2a4d1d0ebed611033046",
+      "reviewed_on": "2026-12-09",
+      "analysis_level": "BRIEF",
+      "title": "TextureDetails 將材質細節轉回 ZBrush 幾何，支援雕刻圖層",
+      "summary": "CGWORLD 介紹 11 月推出的免費 TextureDetails：把 Substance 3D Painter 的高度與法線細節轉為 ZBrush 位移，讓布紋、皮革與縫線進入可列印的幾何模型。法線轉高度屬近似，細節仍受網格密度限制。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p005"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "材質轉幾何的交接",
+          "text": "Painter 端按 Send to ZBrush，接著在 ZBrush 載入；外掛以暫存貼圖傳給對應 SubTool。位移可放進新雕刻圖層，保留原造形並調整細節強度。",
+          "evidence_refs": [
+            "p003",
+            "p005"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "分開處理造形與表面紋理",
+          "text": "教學將皮膚鬆弛與眼皮皺褶留在 ZBrush 雕刻，布紋、皮革及衣物縫線交由 Painter 製作；縫線可用 Path 工具改形狀與長度，再轉回實際幾何。",
+          "evidence_refs": [
+            "p002"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "轉換與解析度限制",
+          "text": "法線轉高度只是近似，大幅改形應使用高度貼圖。支援 Windows 版 ZBrush 2022–2027、Painter 10.1 起，法線轉換需 Painter 12；教學中約 280 萬面仍不足以平順重現布紋。",
+          "evidence_refs": [
+            "p001",
+            "p003",
+            "p005"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p005"
+        ]
+      }
+    },
+    "cgworld-jp-01-202611-ht-sdf-fced06cbbb07916f": {
+      "source_url": "https://cgworld.jp/flashnews/01-202611-HT-SDF.html",
+      "source_published_at": "2026-11-27",
+      "source_evidence_sha256": "cd75e929feffe06c401d215495140b44be71df4e93a28b0b3f3fa87fe9cfb0a7",
+      "reviewed_on": "2026-12-09",
+      "analysis_level": "BRIEF",
+      "title": "卡通臉部陰影工具將八張遮罩轉成 SDF，支援即時預覽",
+      "summary": "11 月報導的 HT SDF Generator 可將 Painter 八個自訂通道的黑白遮罩合併為一張臉部陰影 SDF，並用專用著色器預覽不同光向。遮罩仍由美術繪製，編輯時的近似預覽也須與最終輸出核對。",
+      "content_kind": "news",
+      "evidence_refs": [
+        "p001",
+        "p003",
+        "p004"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "八個通道控制明暗邊界",
+          "text": "在 User0 到 User7 製作白色明部、黑色陰影的遮罩，讓白色區域依通道順序擴大，再轉成單一 PNG。這套流程把人工設計的光向陰影轉換成 SDF，不會自動繪製遮罩。",
+          "evidence_refs": [
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "在 Painter 內旋轉光照驗看",
+          "text": "使用隨附著色器啟用 Simulate Face SDF，可旋轉環境光觀察臉頰與鼻周陰影。模板已配置八個通道與著色器，既有專案也能補齊設定後使用。",
+          "evidence_refs": [
+            "p004",
+            "p005"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "輸出結果與 UV 條件",
+          "text": "細輪廓在編輯預覽與轉換後 SDF 可能不同，最終需指定輸出 PNG 檢查。原文測試環境是 Windows 64 位元 Painter 12.2，適用一般單一 UV 圖塊的材質集，未宣稱多圖塊支援。",
+          "evidence_refs": [
+            "p004",
+            "p005"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p003",
+          "p004",
+          "p005"
+        ]
+      }
+    },
+    "cgworld-jp-01-202611-sp-uvmesh-08c5f6c63d3662a2": {
+      "source_url": "https://cgworld.jp/flashnews/01-202611-SP-UVmesh.html",
+      "source_published_at": "2026-11-24",
+      "source_evidence_sha256": "7a7ceafb33e66807afe5d07b8104db8d311f0eb80ee1d27ccfd2811a9a84df89",
+      "reviewed_on": "2026-12-09",
+      "analysis_level": "BRIEF",
+      "title": "把 UV 變成平面輔助網格，讓 Painter 縫線路徑更容易編輯",
+      "summary": "這篇教學使用 Blender 的 Mio3 UV 將 UV 版面轉成平面網格，與原模型一起匯入 Substance 3D Painter。兩者共享 UV 與材質後，便能在平面上畫路徑，同步查看衣物上的縫線與蕾絲結果。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p004"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "共享 UV 的輔助工作面",
+          "text": "複製已展開 UV 的模型，以 UV to Mesh 平面化並保留 UV 座標及材質，將輔助面移離本體後一起輸出 FBX；匯入 Painter 時確認兩者屬於同一材質集。",
+          "evidence_refs": [
+            "p002"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "減少立體起伏對路徑的干擾",
+          "text": "Painter 路徑工具只能在 3D 視窗使用，平面輔助網格可減少衣物起伏造成的控制點偏移。教學示範在平面編輯裙子的蕾絲路徑，再於原模型確認效果；它沒有解鎖 2D 視窗繪製。",
+          "evidence_refs": [
+            "p002",
+            "p004"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "烘焙與重新投影須分開處理",
+          "text": "重疊 UV 的輔助面可能干擾 AO 與位置貼圖，應只用本體烘焙再載入工作專案。製作中刪除或移動輔助面會影響路徑重投影，且線寬與接縫仍受 UV 拉伸及島邊界影響。",
+          "evidence_refs": [
+            "p003",
+            "p004"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p004",
+          "p003"
+        ]
+      }
+    },
+    "cgworld-jp-01-202611-d9speed-sp-2ba3771cc4fb8afe": {
+      "source_url": "https://cgworld.jp/flashnews/01-202611-d9speed-SP.html",
+      "source_published_at": "2026-11-12",
+      "source_evidence_sha256": "ed7195ee0cb821a6f505f0762bf6c25f60c364a0273455b52dae67a403e04ac8",
+      "reviewed_on": "2026-12-09",
+      "analysis_level": "BRIEF",
+      "title": "Painter 接入 lilToon：分開工作解析度，檢查粗糙度與遮罩色彩空間",
+      "summary": "d9speed 的材質教學整理 Painter 到 lilToon 的貼圖配置與顯存節省方式：低解析度製作、輸出時重新計算，並區分色彩貼圖與數值遮罩。法線格式、粗糙度轉光滑度及灰階遮罩的 sRGB 設定都是交接重點。",
+      "content_kind": "practice",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p005",
+        "p006"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "低解析度工作再提高輸出",
+          "text": "教學以 512 或 1024 像素進行主要製作，輸出時改為 2K 或 4K，讓程序材質重新計算。它仍提醒細小圖案需切回高解析度查看，輸出階段也會承擔重算負載。",
+          "evidence_refs": [
+            "p002"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "材質通道須對應著色器用途",
+          "text": "基礎色對應主色、法線對應法線貼圖、發光對應發光紋理；AO 需在 Painter 增加通道後輸出。文中也以金屬度貼圖作為 MatCap 遮罩，呈現依目標著色器重新分配通道的做法。",
+          "evidence_refs": [
+            "p003"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "數值貼圖不要當一般色彩處理",
+          "text": "教學以 OpenGL 法線與轉換後的 Glossiness 接入 lilToon，因粗糙度與光滑度方向相反。灰階遮罩建議關閉 sRGB；一般開關遮罩可降低解析度，細緻臉影則可能仍需較高解析度。",
+          "evidence_refs": [
+            "p005",
+            "p006"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p005",
+          "p006",
+          "p003"
+        ]
+      }
+    }
+  }
+}
