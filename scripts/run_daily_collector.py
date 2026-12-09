@@ -773,7 +773,6 @@ def source_probe(
         return [], {
             "status": status,
             "method": "latest-index",
-        "reason": "no-article-links-in-readable-index" if not discovered_links else "no-readable-article-body" if not readable_before_topic else "article-evidence-observed",
             "candidates_found": 0,
             "candidate_ids": [],
             "reason": clean(reason, 180),
