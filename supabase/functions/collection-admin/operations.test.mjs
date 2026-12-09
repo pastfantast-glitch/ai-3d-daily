@@ -93,4 +93,7 @@ test('same evidence exclusion is not offered as another review; changed hash is 
  packet.pending_queue[0].source_evidence_sha256='b'.repeat(64);
  result=await operations(gh,async()=>[],new Date(date+'T00:00:00Z'));
  assert.equal(result.queue[0].state,'awaiting_review');assert.equal(result.review_progress.ready_to_resume,1);
+ packet.pending_queue=[];
+ result=await operations(gh,async()=>[],new Date(date+'T00:00:00Z'));
+ assert.equal(result.queue.length,1);assert.equal(result.review_progress.excluded,1);assert.equal(result.review_progress.ready_to_resume,0);
 });
