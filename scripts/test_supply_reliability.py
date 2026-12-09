@@ -11,6 +11,20 @@ from review_window import review_window, fresh_first
 
 
 class SupplyReliabilityTests(unittest.TestCase):
+    def test_unreadable_source_returns_diagnostic_without_aborting_collector(self):
+        from unittest.mock import patch
+        import requests
+        from run_daily_collector import source_probe
+        source={'id':'fixture','domain':'example.org'}
+        runtime={'http':{'timeout_seconds':1},'discovery':{'max_links_per_endpoint':2,'max_pages_per_source':1,'refill_pages_per_source':0}}
+        for status,error,expected in [(403,'http-403','blocked'),(0,'timeout','unavailable'),(200,'','unavailable')]:
+            with self.subTest(status=status), patch('run_daily_collector.fetch',return_value={'url':'https://example.org/news','status':status,'error':error}):
+                candidates,record=source_probe(source,['https://example.org/news'],runtime,requests.Session(),'2026-12-09',set())
+            self.assertEqual(candidates,[])
+            self.assertEqual(record['status'],expected)
+            self.assertEqual(record['reason'],error or 'http-200')
+            self.assertEqual(record['candidates_found'],0)
+
     def test_changed_body_reopens_but_unchanged_exclusion_does_not(self):
         url='https://80.lv/articles/one'
         decisions={(url,'a'*64):dict(source_run_id=123,date='2026-12-09',reason='unsupported claims')}
