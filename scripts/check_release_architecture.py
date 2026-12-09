@@ -241,7 +241,7 @@ if AUTONOMOUS_COLLECTOR.exists():
     for token in (
         'name: Autonomous daily Collector',
         "cron: '30 21 * * *'",
-        "cron: '30 22 * * *'",
+        "cron: '0 1 * * *'",
         'data/ops/collector-watchdog.json',
         '[collector-watchdog]',
         'WATCHDOG_TRIGGER',

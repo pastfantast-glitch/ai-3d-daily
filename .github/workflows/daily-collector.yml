@@ -3,7 +3,7 @@ name: Autonomous daily Collector
 on:
   schedule:
     - cron: '30 21 * * *' # 05:30 Asia/Taipei primary
-    - cron: '30 22 * * *' # 06:30 Asia/Taipei fallback
+    - cron: '0 1 * * *' # 09:00 Asia/Taipei reviewed-news/reserve fallback
   workflow_dispatch:
     inputs:
       date:
@@ -285,6 +285,7 @@ jobs:
         env:
           DATE: ${{ steps.preflight.outputs.date }}
           COLLECTOR_REVIEW_PACKET: ${{ runner.temp }}/collector-review.json
+          COLLECTOR_REVIEW_WINDOW: ${{ steps.preflight.outputs.policy_recollect != 'true' && !contains(github.event.head_commit.message, '[editorial-review]') }}
           APPEND_EDITION: ${{ steps.preflight.outputs.append_edition }}
         run: |
           if [ "${{ steps.preflight.outputs.policy_recollect }}" = "true" ]; then

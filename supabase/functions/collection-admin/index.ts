@@ -1,5 +1,6 @@
 import { REPO, SETTINGS, ORIGIN, validateSettings, publicURL, publicIP } from './policy.mjs';
 import {snapshot,decode,validationState,savePending,activate} from './settings-flow.mjs';
+import {credentialHealth} from './credential-health.mjs';
 import { operations, CONTROL_PATH, validateControls, taipeiDate } from './operations.mjs';
 import {classifyURL,saveRecommendation,INTAKE_PATH} from './intake.mjs';
 
@@ -12,9 +13,10 @@ async function limited(response:Response,max:number){
   while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>max){await reader.cancel();throw new Error('response_too_large');}chunks.push(value);}
   const out=new Uint8Array(size);let offset=0;for(const c of chunks){out.set(c,offset);offset+=c.length;}return new TextDecoder().decode(out);
 }
-async function github(path:string, method='GET',body?:unknown){
+async function github(path:string, method='GET',body?:unknown, observe?:(headers:Headers)=>void){
   const key=Deno.env.get('COLLECTION_GITHUB_TOKEN');if(!key)throw new Error('admin_not_configured');
   const r=await fetch(`https://api.github.com/repos/${REPO}${path}`,{method,headers:{Authorization:`Bearer ${key}`,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(15000)});
+  if(observe)observe(r.headers);
   if(!r.ok)throw new Error(r.status===409||r.status===422?'version_conflict':`repository_${r.status}`);
   return JSON.parse(await limited(r,1500000));
 }
@@ -91,7 +93,10 @@ export async function handle(req:Request){
         if(data.total_count>100||!Array.isArray(data.workflow_runs))throw new Error('incomplete_actions');
         return data.workflow_runs.filter((x:any)=>x.head_branch==='main'&&taipeiDate(new Date(x.created_at))===date);
       };
-      return reply(200,await operations(github,runs),origin);
+      let expiry:string|null=null;
+      const scoped=async(path:string)=>github(path,'GET',undefined,h=>{const value=h.get('GitHub-Authentication-Token-Expiration');if(value)expiry=value;});
+      const result=await operations(scoped,runs);
+      return reply(200,{...result,...credentialHealth(expiry)},origin);
     }
     if(body.op==='selection'){
       if(!/^[a-f0-9]{40}$/.test(body.sha))return reply(400,{error:'missing_version'},origin);

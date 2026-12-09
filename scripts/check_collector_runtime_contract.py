@@ -34,10 +34,10 @@ if RUNTIME.exists() and HYBRID.exists():
             fail("collector-runtime version must be 1")
         if runtime.get("timezone") != "Asia/Taipei" or runtime.get("schedule_local") != "05:30":
             fail("autonomous Collector primary schedule must run at 05:30 Asia/Taipei to leave GitHub schedule-latency headroom before the 07:45 monitor")
-        if runtime.get("fallback_schedule_local") != "06:30":
-            fail("autonomous Collector fallback schedule must run at 06:30 Asia/Taipei and re-enter the same idempotent pipeline")
+        if runtime.get("fallback_schedule_local") != "09:00":
+            fail("autonomous Collector fallback schedule must run at 09:00 Asia/Taipei and re-enter the same idempotent pipeline")
         if runtime.get("watchdog_schedule_local") != "07:40":
-            fail("autonomous Collector watchdog must run at 07:40 Asia/Taipei after both GitHub schedules had a chance to fire")
+            fail("autonomous Collector watchdog must run at 07:40 Asia/Taipei after the primary schedule had a chance to fire")
         if runtime.get("watchdog_trigger_path") != "data/ops/collector-watchdog.json":
             fail("autonomous Collector watchdog trigger path must remain data/ops/collector-watchdog.json")
         http = runtime.get("http") or {}
@@ -128,7 +128,7 @@ if WORKFLOW.exists():
     required = (
         "name: Autonomous daily Collector",
         "cron: '30 21 * * *'",
-        "cron: '30 22 * * *'",
+        "cron: '0 1 * * *'",
         "workflow_dispatch:",
         "data/ops/collector-watchdog.json",
         "[collector-watchdog]",

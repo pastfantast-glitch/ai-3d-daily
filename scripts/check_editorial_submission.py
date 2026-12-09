@@ -34,7 +34,7 @@ def api(path):
     return response
 
 
-def original_packet(data):
+def original_packet(data, exclusion=False):
     run_id = data['source_run_id']
     run = api(f'/actions/runs/{run_id}').json()
     validate_run(data, run, data['date'])
@@ -68,6 +68,9 @@ def original_packet(data):
     else:
         raise ReviewError('artifact download failed')
     packet = packet_from_zip(blob)
+    if exclusion:
+        from editorial_exclusions import validate
+        return validate({k:v for k,v in data.items() if k != 'purpose'}, packet, run)
     copies = validate_packet(data, packet, data['date'])
     from tracking_rules import review_scope_errors
     from collection_settings import load_settings
@@ -142,6 +145,21 @@ def main():
     if not all(re.fullmatch('[0-9a-f]{40}', s) for s in (base, head)):
         raise ReviewError('invalid PR commit identity')
     files = subprocess.check_output(['git', 'diff', '--name-only', base + '...' + head], encoding='utf-8').splitlines()
+    excluded = [f for f in files if f.startswith('data/editorial-exclusions/')]
+    if excluded:
+        if len(excluded) != 1 or files != excluded:
+            raise ReviewError('exclusion PR must contain exactly one immutable exclusion file')
+        path = excluded[0]
+        prior = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', base, '--', path], encoding='utf-8').strip()
+        if prior:
+            raise ReviewError('merged exclusions are immutable')
+        from editorial_exclusions import validate
+        data = validate(json.loads((ROOT/path).read_text('utf-8')))
+        if path != f"data/editorial-exclusions/{data['date']}-{data['source_run_id']}.json":
+            raise ReviewError('exclusion filename mismatch')
+        original_packet(dict(data, purpose='reserve'), exclusion=True)
+        print(f'EDITORIAL EXCLUSIONS PASS: {len(data["items"])} evidence-bound decisions; no approval or publication')
+        return
     reviews = [f for f in files if f.startswith('data/editorial-reviews/')]
     if not reviews:
         print('EDITORIAL SUBMISSION: no changed review files')

@@ -1,3 +1,15 @@
+## 2026-12-09：當日審稿窗口與排除結果回流
+
+本節取代舊的 06:30 備援時間與「所有排除只留本機」規則。05:30 主班取得證據，07:40 Watchdog 仍只補無 genuine run 的情況，07:45 原審稿任務繼續，既有第二個 GitHub cron 改為 09:00（Asia/Taipei）。沒有增加任務或 writer。GitHub cron 可延遲，不能保證準點或每日都有合格新聞。
+
+正常 Collector 在 09:00 前仍有來源七日內、正文合格而尚待審稿的文章時，保存官方 review artifact 與 monitoring，回報 AWAITING_REVIEW 並以非零結束，不寫 canonical/session。審稿任務讀這份 genuine completed/failure run，依既有 release 或 reserve 規則提交；未達 release 最低門檻的核准子集存 reserve，09:00 同一 Collector 重新核對當日核准與備稿，合格近期新聞優先、備稿補足，數量不足仍不得假發布。明確的 release review merge 可提早交接；既有 DONE、session、單一 writer 與來源即時核對不變。截止後到達的新審稿保留備稿，不自動重開已發布日報。
+
+每次審稿結束用 `tools/editorial_progress.py export-exclusions <session>` 匯出已排除的子集。另建只含 `data/editorial-exclusions/YYYY-MM-DD-RUN_ID.json` 的 PR；不得混入核准稿 PR、正文、HTML 或本機進度。CI 重新下載未過期官方 artifact，核對原 run/main/head/date、ID、URL、來源日期及正文 hash。最多 40 篇、同日期/run 檔案合併後不可改寫；這是負面決策紀錄，沒有核准或發布權限，也不觸發 Collector。
+
+Collector/後臺對同 URL 且同正文 hash 顯示「已審排除」，不再提供重複審稿；新 hash 重新評估。沒有 hash 的失敗只綁原 run，不永久封鎖 URL。已有本機排除亦經上述原 artifact 檢查後才回流。負面紀錄與核准稿是不同交接，不能以排除檔突破同 run 核准補交上限。
+
+活躍佇列與歸檔各最多 1000 筆，分開揭露溢出。分類索引、已拒絕、過期、已審排除不占活躍容量；連續三次無法讀取轉延後重查，七日後才重新種入。重新發現仍會保留首次發現和原證據來源，正常來源擷取取得不同正文後才重新待審。過去已超額而未保存的網址不能憑空復原，仍需來源重新發現。後臺預設僅顯示待處理，可用篩選查看歸檔與具體理由。
+
 ## 2026-12-04：接續優先與備稿規劃
 
 agenda 讀取的是本機 checkout，不能把出現的 review 檔直接宣稱為「已合併」。已有 submission URL 優先查同一 PR，再確認 current main；補交另外列 scope_counts，完整原 packet 中不在補交範圍的文章不算本批待處理。

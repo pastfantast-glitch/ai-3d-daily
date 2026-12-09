@@ -49,6 +49,7 @@ def summarize(packet, conclusion):
             'source_date': str(article.get('source_published_at') or '')[:10],
             'review_status': str(article.get('review_status', 'unknown'))[:60],
             'errors': [str(e)[:300] for e in list_or_empty(article.get('editorial_errors'))[:12]],
+            'source_evidence_sha256': evidence.get('sha256', ''),
             'body_readable': evidence.get('status') == 'extracted' and evidence.get('truncated') is False,
         })
     supply = (packet.get('summary') or {}).get('content_supply') or {}
@@ -69,7 +70,8 @@ def summarize(packet, conclusion):
     return {'schema_version': 1, 'date': date, 'source_run_id': run, 'source_head_sha': head,
             'mode': 'source-trial' if packet.get('mode') == 'source-trial' else 'daily',
             'collector_conclusion': conclusion, 'observed_at': datetime.now(timezone.utc).isoformat(),
-            'counts': counts, 'articles': rows, 'sources': sources}
+            'counts': counts, 'articles': rows, 'sources': sources,
+            'review_window': {k:v for k,v in ((packet.get('summary') or {}).get('review_window') or {}).items() if k in ('defer','fresh_awaiting_review','release_after_local','timezone','reason')}}
 
 
 def with_yield_history(current, previous, root):
