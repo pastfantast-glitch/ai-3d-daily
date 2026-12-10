@@ -1,0 +1,609 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-10",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "reserve",
+  "source_run_id": 48437489897,
+  "source_head_sha": "418bb6b3ef2eba979c0ce93956272176e305a6ec",
+  "items": {
+    "80-level-this-breathtaking-scene-with-traditional-japanese-building-49eb23402aeac00c": {
+      "source_url": "https://80.lv/articles/this-breathtaking-scene-with-traditional-japanese-buildings-was-created-using-custom-pcg-tools",
+      "source_published_at": "2026-12-09",
+      "source_evidence_sha256": "f286acc158667cb6b786b370bd44fbff4b398e4e929076a14415c9dffe288cf6",
+      "reviewed_on": "2026-12-10",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "Mountain Sanctuary 場景案例：模組建築搭配自製 PCG 植被布置",
+      "summary": "Candy Yi 以 Unreal Engine 製作 Mountain Sanctuary，參考 Mengding Han 的概念圖，將日式建築拆成屋頂、牆面與門廊套件，搭配手工雕塑資產。貼圖使用 trim sheet 與 RGB 遮罩，場景則以自製 PCG 圖表布置森林、草地、岩石和落葉；報導提供流程概覽，未公開完整節點設定。",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p004",
+        "p005"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "建築套件與貼圖分工",
+          "text": "作者以練習大型模組建築為目標，將屋頂、牆面及門廊做成套件，搭配手工雕塑資產。表面處理使用 trim sheet 和 RGB 遮罩，地景另採 runtime virtual texture；正文沒有進一步列出各節點接法。",
+          "evidence_refs": [
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "PCG 用於大面積與局部布置",
+          "text": "作者首次自行建立 Unreal Engine 的 PCG 工具，除了森林、草與岩石圖表，也做了網格表面植物散布、落葉及藤蔓工具。報導指出這讓大區域能較快填入內容，並保留重要區域的變化與調整時間。",
+          "evidence_refs": [
+            "p004",
+            "p005"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "流程概覽尚非可重製完整教學",
+          "text": "正文說明了模組件、材質策略及散布用途，但沒有提供 PCG 圖表、散布密度、資產負載或效能數據。可以將其當成環境製作分工的案例，不能宣稱照文章即可完整重建場景。",
+          "evidence_refs": [
+            "p003",
+            "p004",
+            "p005"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p004",
+          "p005"
+        ]
+      }
+    },
+    "80-level-unity-6-7-lts-is-out-now-with-real-time-bounce-lighting-wi-746f00885ecb7897": {
+      "source_url": "https://80.lv/articles/unity-6-7-lts-is-out-now-with-real-time-bounce-lighting-without-baking",
+      "source_published_at": "2026-12-09",
+      "source_evidence_sha256": "b83beaee4b243afdd01721bfa9070384e20f0df4d3404840daa3773e63418e0d",
+      "reviewed_on": "2026-12-10",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "title": "Unity 6.7 LTS 更新：URP 即時間接光、升頻排序與升級前程式稽核",
+      "summary": "Unity 6.7 LTS 加入 URP 的 Surface Cache GI，可在不烘焙 lightmap 或製作 lightmap UV 的情況下呈現即時漫反射反彈光。更新也統一升頻器介面，新增神經紋理壓縮與 Project Auditor 的 Mono 相依檢查；報導強調壓縮依裝置支援評估，稽核結果則是升級 Unity 7 前的問題線索。",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p011",
+        "p008",
+        "p009",
+        "p010"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "即時反彈光配合動態場景",
+          "text": "Surface Cache GI 避免預先烘焙 lightmap，報導舉程序化關卡、可破壞環境及日夜循環為應用。Atrio 庭院範例示範移動太陽與手電筒，也搭配螢幕空間反射和 Ground Truth AO；這些分別處理不同光照效果。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p004",
+            "p005",
+            "p006"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "升頻選擇與工具鏈更集中",
+          "text": "URP 以共同介面設定 DLSS、FSR、MetalFX 等支援方案的優先順序，並允許擴充其他升頻器。開發工具另有 Dictionary 原生序列化、Inspector 編輯與 Unity CLI，供重複工作及建置自動化使用。",
+          "evidence_refs": [
+            "p007",
+            "p011"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "裝置支援與升級差異仍需檢查",
+          "text": "神經紋理壓縮的記憶體與下載量改善限於支援裝置，文章未提供通用節省比例。Project Auditor 標記依賴 Mono 特定行為的程式，協助調查 Unity 7 CoreCLR 相容問題；它不是專案升級已通過的證明。",
+          "evidence_refs": [
+            "p008",
+            "p009",
+            "p010"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p011",
+          "p008",
+          "p009",
+          "p010"
+        ]
+      }
+    },
+    "80-level-check-out-this-beautiful-stylized-3d-tiger-that-looks-2d-82d9f2bd3747e16d": {
+      "source_url": "https://80.lv/articles/check-out-this-beautiful-stylized-3d-tiger-that-looks-2d",
+      "source_published_at": "2026-12-09",
+      "source_evidence_sha256": "69d80a6128dfb0f594ca988bae737cb48df15b10f04672268c50a299b8c5aa00",
+      "reviewed_on": "2026-12-10",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "風格化老虎案例：法線筆觸塑造平面反光，抽象圖形強化視差",
+      "summary": "Mathis Loudjani 參考 Eran Alboher 的角色設計，以 Maya 製作老虎並重拓樸，再於 Substance 3D Painter 加入紋理。為保留二維筆觸感，他把筆觸放進 normal map，營造較一致受光的假平面，並在頭部周圍加入抽象形狀製造視差；最後使用 Arnold 調整彩色燈光與著色。",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p004",
+        "p005"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "從未畫出的角度延伸角色",
+          "text": "作者在 Maya 建立原概念圖沒有展示的側面，同時維持參考設計，再將重拓樸後的模型送入 Substance 3D Painter。此步驟區分了三維形體補全與後續表面風格處理，報導未提供網格數量。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "以法線筆觸控制反光形狀",
+          "text": "作者在 normal map 中加入筆觸，讓表面呈現會較一致接光的假平面，形成帶釉面感的風格化反射；頭部外圍的抽象形狀另用視差強調二維外觀與三維空間的反差。",
+          "evidence_refs": [
+            "p003",
+            "p004"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "展示結果不等於通用材質配方",
+          "text": "最終以 Arnold 配置彩色燈光並調整著色來呈現雕塑細節。正文沒有公開筆觸法線強度、材質節點或動畫測試，因此可確認這個案例的處理思路，不能把它宣稱為任意光照下都相同的通用 shader。",
+          "evidence_refs": [
+            "p003",
+            "p004",
+            "p005"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p005"
+        ]
+      }
+    },
+    "80-level-exploring-rope-physics-knot-tying-simulation-in-3d-e79f03b75df2326d": {
+      "source_url": "https://80.lv/articles/exploring-rope-physics-knot-tying-simulation-in-3d",
+      "source_published_at": "2026-12-09",
+      "source_evidence_sha256": "1908dc0b10f998222aaad6b343bb8b2e5a00ad4a5279e36884049ec38e710bd8",
+      "reviewed_on": "2026-12-10",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "繩結模擬開發筆記：以剛性厚桿連鎖處理自接觸與摩擦",
+      "summary": "工程師 J 分享以 Unreal Engine 5 與 Blender 開發繩結模擬的四週進度。為了讓繩子形成結，作者將彈性點鏈改為相連的堅硬厚桿以計算推擠與摩擦；但持續維持多個結的摩擦仍很複雜，目前使用隱藏約束防止滑脫。這是未成熟的實驗紀錄，而非可直接交付的通用解法。",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p007"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "從點鏈轉向具厚度的剛性段",
+          "text": "作者指出原先點鏈會伸長並穿過自身，無法維持繩結，因此改以相連的堅硬實體厚桿建立繩子，讓推擠與摩擦能被計算。這是作者對該實驗問題的處理，不應概括成所有遊戲繩索技術皆相同。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "自摩擦與外部碰撞解決不同需求",
+          "text": "文中引用 Naughty Dog 的既有繩索技術作比較，但 J 指出其目標需要繩子對自身施加摩擦，而不只是繞過外部幾何。這個案例呈現「繩索看似合理」與「能保持繩結」之間的需求差別。",
+          "evidence_refs": [
+            "p005",
+            "p006",
+            "p007"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "隱藏約束是目前的維持方式",
+          "text": "作者表示形成下一個結時仍維持前一個結的摩擦很困難，因此加入隱藏約束阻止滑脫，四週成果仍不穩定。文章未提供完整求解器、誤差或效能測試，不能把演示當成已完成的物理正確性驗證。",
+          "evidence_refs": [
+            "p002",
+            "p007"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p007"
+        ]
+      }
+    },
+    "80-level-this-cascadeur-style-tool-makes-character-posing-easier-in-5f29a7a5363fb31b": {
+      "source_url": "https://80.lv/articles/this-cascadeur-style-tool-makes-character-posing-easier-in-blender",
+      "source_published_at": "2026-12-09",
+      "source_evidence_sha256": "38be0054c415bf33e48bdeff22bd32846442bb1ba9bf470940cbdb5517875114",
+      "reviewed_on": "2026-12-10",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "title": "Blaze AutoPose 2.0 在 Blender 輔助全身擺姿，結果寫入既有 FK 控制器",
+      "summary": "Blaze AutoPose 以 AI 輔助人形角色擺姿，移動身體部位時自動調整其餘部分，並非文字生成動作。2.0 加入 Puppet Mode、腳底接觸與姿勢庫等功能，支援 Blender 4.5 以上；工具目前在 CPU 執行，不支援非人形、手指或臉部控制，要改用 IK 動畫仍需 rig 自己的 FK-to-IK 對位。",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p007"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "既有角色控制器接收擺姿結果",
+          "text": "工具相容 Rigify、Auto-Rig Pro、Mixamo 及自訂人形 rig，將結果直接套到原本的 FK 控制器；使用者也能切回 Manual Pose 細修。原文說明可逐次設關鍵影格或記錄整段擺姿過程，而非輸入提示詞生成動作。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "接地與姿勢操作加入同一流程",
+          "text": "2.0 列出 Puppet Mode、拖曳靈敏度、Freeze、Start Fresh、Floor Collision、跨關鍵影格固定腳部、同一 session 的中間姿勢及姿勢庫。這些功能針對擺姿控制，原文沒有宣稱能取代所有動畫整理工作。",
+          "evidence_refs": [
+            "p004"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "人形與約束容量限制要先確認",
+          "text": "目前不處理非人形、手指和臉部，所有支援平台均以 CPU 執行。最多 16 個約束槽，Rotation 使用兩槽、Position 與 Look At 各一槽；需轉為 IK 時仍要使用角色 rig 的對位功能。",
+          "evidence_refs": [
+            "p005",
+            "p006",
+            "p007"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p007"
+        ]
+      }
+    },
+    "80-level-new-open-source-physics-engine-for-blender-released-296b6b5d7566652f": {
+      "source_url": "https://80.lv/articles/new-open-source-physics-engine-for-blender-released",
+      "source_published_at": "2026-05-20",
+      "source_evidence_sha256": "4e3383805d5e5b4b02d8301368ad2b734d45995334286f7cedd5f1ced98fb139",
+      "reviewed_on": "2026-12-10",
+      "analysis_level": "BRIEF",
+      "content_kind": "historical",
+      "title": "歷史參考｜2026 年 ZOZO Contact Solver：Blender 接觸模擬與部署限制",
+      "summary": "歷史參考：這是 2026 年 5 月 20 日的報導，介紹 Ryoichi Ando 與 ZOZO 公開的 Blender 5.0 外掛，可接入 Contact Solver 進行有限元素變形與限制應變的布料模擬。當時支援 Windows、Linux 本機或遠端運算，macOS 透過遠端引擎；作者明言速度慢且仍需許多手動操作，不能當成今日新版本或既有工具的直接替代品。",
+      "evidence_refs": [
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p010",
+        "p007",
+        "p008",
+        "p009",
+        "p011",
+        "p012",
+        "p013",
+        "p014",
+        "p015"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "接觸與布料應變是核心目標",
+          "text": "原文列出無穿透接觸的有限元素變形模擬，以及嚴格限制應變、避免橡膠般伸長的布料。外掛把求解器接入 Blender 5.0，也提供 MCP 工具介面讓語言模型設定模擬；本文只描述當時公開功能。",
+          "evidence_refs": [
+            "p003",
+            "p004",
+            "p005",
+            "p006",
+            "p010"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "求解器與介面可分開部署",
+          "text": "Windows 與 Linux 可本機或遠端執行，macOS 則透過遠端求解器；報導也列出雲端 GPU 工作流程。外掛與引擎皆開源，採 Apache 2.0，商業使用仍需遵守原授權條款。",
+          "evidence_refs": [
+            "p007",
+            "p008",
+            "p009",
+            "p011"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "作者明示速度與穩定性限制",
+          "text": "作者稱工具速度慢、介面仍有許多手動步驟，困難案例可能停滯，即使自動測試也無法涵蓋一切。Blender 外掛並非其在公司的主要工作，因此此歷史版本不能被描述為已有全面產線支援保證。",
+          "evidence_refs": [
+            "p012",
+            "p013",
+            "p014",
+            "p015"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p010",
+          "p007",
+          "p008",
+          "p009",
+          "p011",
+          "p012",
+          "p013",
+          "p014",
+          "p015"
+        ]
+      }
+    },
+    "80-level-dancing-skeleton-with-realistic-fabric-simulation-in-blend-4fc4a7ebf3caee1a": {
+      "source_url": "https://80.lv/articles/dancing-skeleton-with-realistic-fabric-simulation-in-blender",
+      "source_published_at": "2026-11-03",
+      "source_evidence_sha256": "8f08c1d6b288a9786717856acd04ea80f399fa6ee13d5695a7f3d4440bf7ea4c",
+      "reviewed_on": "2026-12-10",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "跳舞骷髏布料案例：混合動作後以 ZOZO 求解薄紗，保留長時間模擬成本",
+      "summary": "這篇 11 月 3 日的製作案例介紹 Cesar Corzo 的跳舞骷髏：以 AccuRIG 綁定，混合多個動作來源後整理成可用網格，再用 ZOZO Contact Solver 模擬薄紗。高密度三角形布料配合物理預設與程序材質，最後以 HDRI、面光及 Cycles 呈現透光輪廓；作者回報模擬近兩小時，並非即時效果。",
+      "evidence_refs": [
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p007"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "先整理動作再進入布料求解",
+          "text": "作者使用 AccuRIG 綁定骷髏，將 Mixamo、ActorCore 與 Action Forge 動作透過 Blender Action Mixer 混合，再烘焙動畫並移除骨架。布料從高度細分的三角形圓片開始，載入 .toml 格式薄紗物理預設後求解。",
+          "evidence_refs": [
+            "p003",
+            "p004",
+            "p005"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "材質和燈光共同表現剪影",
+          "text": "模擬後添加 BlenderKit 的程序薄紗 shader，再用 HDRI 加面光強化骷髏穿透布面的輪廓。最後以 Cycles 100 samples 渲染；這個視覺效果結合布料形變、表面材質與燈光安排。",
+          "evidence_refs": [
+            "p004",
+            "p005",
+            "p006"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "案例耗時不能泛化成效能保證",
+          "text": "作者指出高網格密度使求解接近兩小時，渲染約三十至四十分鐘；使用 AMD 9950X、64 GB RAM 與 16 GB VRAM 的 RTX 5070 Ti。原文未給影格總數或通用基準，因此不能據此推估其他場景相同耗時。",
+          "evidence_refs": [
+            "p006",
+            "p007"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p007"
+        ]
+      }
+    },
+    "3dnchu-pipe-it-ue-fab-9ec863c5235c694c": {
+      "source_url": "https://3dnchu.com/archives/pipe-it-ue-fab",
+      "source_published_at": "2026-08-05",
+      "source_evidence_sha256": "2a23f834b1b3c341901efa473e54cf3cc97cc6197dae3bec909bfdb69356997f",
+      "reviewed_on": "2026-12-10",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "Pipe It 工具參考：在 UE5 畫出管路網路，支援分支修改與烘焙",
+      "summary": "這篇 8 月 5 日的工具介紹說明 Sentient Software 的 UE5 外掛 Pipe It：以點擊繪製管路路徑，隨連線自動替換彎頭、T 接、十字接頭與封蓋，也能建立自訂管件套組。它提供執行時編輯 API 和多種烘焙方式，適合作為管線場景工具參考；本文不把當時價格與功能描述當成今日更新。",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p005",
+        "p004",
+        "p006",
+        "p008",
+        "p009",
+        "p007",
+        "p010",
+        "p011"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "以網路關係更新管件",
+          "text": "每段管路可對齊方向，並支援延伸、分支、插入與刪除；拓樸改變時自動更新轉角和各式接頭。支架還會偵測附近牆面、地板或樑的位置，調整大小並在場景幾何變動後重新連接。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p005"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "自訂套組與重用輸出分開處理",
+          "text": "內建四種管件套組，也可用 kit 建立模式替自訂網格配置 socket 和方向，並檢視即時驗證提示。完成網路可烘焙成單一靜態網格、一般元件或 ISM，再轉為可重複放置的 Blueprint。",
+          "evidence_refs": [
+            "p004",
+            "p006",
+            "p008",
+            "p009"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "執行時能力不等於任意規模保證",
+          "text": "報導列出 Blueprint 編輯 API、實例化渲染及預設 Nanite 支援，但未提供大型網路負載、目標硬體或 UE5 次版本相容矩陣。因此只能確認文中描述的功能範圍，不能推定所有遊戲平台皆有相同性能。",
+          "evidence_refs": [
+            "p007",
+            "p010",
+            "p011"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p005",
+          "p004",
+          "p006",
+          "p008",
+          "p009",
+          "p007",
+          "p010",
+          "p011"
+        ]
+      }
+    }
+  }
+}
