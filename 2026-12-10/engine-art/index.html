@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   遊戲引擎｜2026-12-10｜AI 3D Daily
+  </title>
+  <meta content="2026-12-10 遊戲引擎 Production Intelligence：遊戲引擎 / 引擎端美術內容，共 6 項可驗證情報。" name="description"/>
+  <link href="../../styles.css?v=20261210-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../shared-components.css?v=20261210-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../category.css?v=20261210-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+ </head>
+ <body class="category-page" data-category="engine-art" data-report-date="2026-12-10">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../../2026-12-09/engine-art/">
+       ←
+      </a>
+      <span>
+       2026-12-10
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link" href="../#top">
+     TOP5
+    </a>
+    <a class="global-category-link" data-category="ai-generation" href="../ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link" data-category="3d-production" href="../3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="../3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link is-active" data-category="engine-art" href="../engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link" data-category="emerging-case" href="../emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link" data-category="blender-dcc" href="../blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page category-main">
+   <article class="category-card" data-intel-id="blender-official-46560-1aedeadfd4473ad5" data-intel-role="card" id="intel-blender-official-46560-1aedeadfd4473ad5">
+    <div class="category-meta">
+     #01 · rendering
+    </div>
+    <h2>
+     Blender 開發進度：OpenPBR 節點進主分支，材質繪製工具持續測試
+    </h2>
+    <p class="summary">
+     12 月 4 日專案會議記錄 OpenPBR 著色節點已進入主分支，USD 匯入與匯出仍在審查；紋理模糊與複製筆刷繼續開發。這是開發狀態更新，不代表所有功能已隨穩定版本交付。
+    </p>
+    <figure class="case-preview" data-intel-id="blender-official-46560-1aedeadfd4473ad5" data-intel-role="visual" data-visual-id="blender-official-46560-1aedeadfd4473ad5">
+     <a href="https://forum.blender.org/t/2026-12-04-project-updates-meeting/46560" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-10/blender-official-46560-1aedeadfd4473ad5.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">渲染</b> ★★★★★</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       節點與交換格式進度不同
+      </h4>
+      <p>
+       OpenPBR 著色節點已合併主分支，但 USD 匯入與匯出還在審查，兩者不能視為同時完成。會議另記錄線上資產庫可依需要重建本地化檔案，避免為少數資料區塊讀入整個檔案。
+      </p>
+      <h4>
+       依藝術家回饋調整筆刷
+      </h4>
+      <p>
+       模糊筆刷依測試回饋，改探索傳統 2D 模糊方法而非原先的雜湊網格實作；複製筆刷已有初步測試回饋，團隊也開始研究使用者回報的繪製問題。
+      </p>
+      <h4>
+       視窗效能與硬體光追尚有前置工作
+      </h4>
+      <p>
+       Eevee 硬體光追的 ray query 支援仍在設計，完整情境需要光追管線；遮蔽剔除雖已完成，仍等待 Meshlet 剔除先合併。紀錄沒有給出正式版效能數據或共同交付日期。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://forum.blender.org/t/2026-12-04-project-updates-meeting/46560" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="80-level-pixar-releases-renderman-28-brings-toy-story-5-rendering-t-1949aae3a1f9d65a" data-intel-role="card" id="intel-80-level-pixar-releases-renderman-28-brings-toy-story-5-rendering-t-1949aae3a1f9d65a">
+    <div class="category-meta">
+     #03 · rendering
+    </div>
+    <h2>
+     RenderMan 28 擴充 XPU：支援續算、點光源群與原生高斯潑濺
+    </h2>
+    <p class="summary">
+     Pixar 發布 RenderMan 28，為 XPU 加入中斷續算、重新設計的燈光取樣與體積處理，並透過 USD／Hydra 原生渲染高斯潑濺。GPU 互動打光可接續既有 CPU 算圖農場，但場景仍須容納於每張顯示卡的記憶體。
+    </p>
+    <figure class="case-preview" data-intel-id="80-level-pixar-releases-renderman-28-brings-toy-story-5-rendering-t-1949aae3a1f9d65a" data-intel-role="visual" data-visual-id="80-level-pixar-releases-renderman-28-brings-toy-story-5-rendering-t-1949aae3a1f9d65a">
+     <a href="https://80.lv/articles/pixar-releases-renderman-28-brings-toy-story-5-rendering-to-more-vfx-pipelines" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-10/80-level-pixar-releases-renderman-28-brings-toy-story-5-rendering-t-1949aae3a1f9d65a.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">渲染</b> ★★★★★</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       續算與密集光源取樣
+      </h4>
+      <p>
+       Checkpoint 可從未完成的影像繼續渲染，GPU 加速降噪改善互動判讀；新版取樣可處理數百萬光源，並將點集合當作發光源，減少逐點建立獨立燈光物件的需求。
+      </p>
+      <h4>
+       材質與掃描資料接入製作
+      </h4>
+      <p>
+       原生高斯潑濺經 USD 與 Hydra 進入 XPU，並有潑濺風格化控制；Houdini Solaris 中可同時渲染 MaterialX、OpenPBR、Standard Surface 與 PxrSurface 材質。
+      </p>
+      <h4>
+       顯存與功能仍有界線
+      </h4>
+      <p>
+       增加第二張 GPU 不會讓可容納的場景容量加倍，每張卡仍須放得下完整場景。XPU 支援 Windows 11 與 Linux EL9，macOS 仍使用 RIS；烘焙或雙向路徑追蹤等需求也仍可能依賴 RIS。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://80.lv/articles/pixar-releases-renderman-28-brings-toy-story-5-rendering-to-more-vfx-pipelines" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cg-channel-download-the-free-edition-of-renderman-28-ad67358da5b58319" data-intel-role="card" id="intel-cg-channel-download-the-free-edition-of-renderman-28-ad67358da5b58319">
+    <div class="category-meta">
+     #08 · rendering
+    </div>
+    <h2>
+     RenderMan 28 免費非商用版推出：含 XPU 與互動降噪，授權需定期續期
+    </h2>
+    <p class="summary">
+     Pixar 推出 RenderMan 28 非商用版，包含 XPU、Gaussian Splats 渲染及 GPU 加速互動降噪，但不含 Stylized Looks。報導指出 Windows 與 Linux 的預設渲染器為 CPU 模式 XPU，macOS 尚無 XPU；下載需註冊論壇帳號，取得兩份綁定機器授權並每 120 天續期。
+    </p>
+    <figure class="case-preview" data-intel-id="cg-channel-download-the-free-edition-of-renderman-28-ad67358da5b58319" data-intel-role="visual" data-visual-id="cg-channel-download-the-free-edition-of-renderman-28-ad67358da5b58319">
+     <a href="https://www.cgchannel.com/2026/12/download-the-free-edition-of-renderman-28" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE CARD preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-10/cg-channel-download-the-free-edition-of-renderman-28-ad67358da5b58319.svg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE CARD
+      </span>
+      · Generated source card · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">渲染</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       非商用版包含主要 XPU 更新
+      </h4>
+      <p>
+       此版保留混合 CPU／GPU 渲染系統 XPU，新增原生 Gaussian Splats 支援、GPU 加速互動降噪，以及燈光選擇和體積渲染改善。Windows 與 Linux 預設使用 XPU 的 CPU 模式，不能解讀為開啟後必然以 GPU 渲染。
+      </p>
+      <h4>
+       可用於個人研究及工具開發
+      </h4>
+      <p>
+       原文列出個人專案、研究和工具開發用途，包含商業外掛的開發。輸出不加浮水印，但公開專案需於 credits 加上 RenderMan 標誌；整合外掛涵蓋 Blender、Houdini、Katana 與 Maya。
+      </p>
+      <h4>
+       功能及授權有明確邊界
+      </h4>
+      <p>
+       免費版不包含 Stylized Looks，macOS 版本仍無 XPU。論壇註冊提供兩份綁定機器的授權，120 天後需續期；這是非商用版本，原文的工具開發用途不能擴張成所有商業成品皆可免費製作。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.cgchannel.com/2026/12/download-the-free-edition-of-renderman-28" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="80-level-recreating-angelina-jolie-in-3d-with-metahuman-unreal-engi-7080ff933a9d6b1d" data-intel-role="card" id="intel-80-level-recreating-angelina-jolie-in-3d-with-metahuman-unreal-engi-7080ff933a9d6b1d">
+    <div class="category-meta">
+     #19 · unreal
+    </div>
+    <h2>
+     MetaHuman 肖像重製案例：用參考光線校形，XGen 分束加入髮流變化
+    </h2>
+    <p class="summary">
+     Ivailo Ivanov 重製原先於 2024 年完成的 Angelina Jolie 肖像，從 MetaHuman 基礎網格雕塑，以參考照片的光源與觀看角度比對形體，並在 XGen 逐層增加聚束和雜訊。這篇新訪談拆解約三週的重製過程，也坦承最終為固定姿勢轉成靜態網格修形，不能當成完整動畫角色交付範例。
+    </p>
+    <figure class="case-preview" data-intel-id="80-level-recreating-angelina-jolie-in-3d-with-metahuman-unreal-engi-7080ff933a9d6b1d" data-intel-role="visual" data-visual-id="80-level-recreating-angelina-jolie-in-3d-with-metahuman-unreal-engi-7080ff933a9d6b1d">
+     <a href="https://80.lv/articles/recreating-angelina-jolie-in-3d-with-metahuman-unreal-engine" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-10/80-level-recreating-angelina-jolie-in-3d-with-metahuman-unreal-engi-7080ff933a9d6b1d.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Unreal</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       以光源與視角協助比對形體
+      </h4>
+      <p>
+       作者從含既有拓樸與 UV 的 MetaHuman 基礎網格雕塑，藉虹膜高光推估單一光源位置，再配合觀看角度比對亮部、中間調與陰影。XGen 毛髮同樣先用一層 Clumping 調整曲率與明暗，再加入更多修改器。
+      </p>
+      <h4>
+       用分束與衣片展開控制細節
+      </h4>
+      <p>
+       較小髮束透過指定 clump ID 群組的 offset 與 noise 產生整束偏離，範例影響三成髮束、強度為 0.6。衣服 UV 則以二維衣片為基礎，再以 blend shape 回到三維，讓重複貼圖跨 UV 島的表現更一致。
+      </p>
+      <h4>
+       固定姿勢成品有管線取捨
+      </h4>
+      <p>
+       作者表示原 rig 缺少理想的肌肉變形與皮膚摺痕，頭髮落在身體上的效果也未達預期；最後先擺姿勢、轉靜態網格並雕塑修正，再回引擎替換顯示。因此作品展示的完成度不能直接證明整套角色可任意動畫化。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://80.lv/articles/recreating-angelina-jolie-in-3d-with-metahuman-unreal-engine" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="unity-official-game-audio-for-beginners-9b1e846d09056bda" data-intel-role="card" id="intel-unity-official-game-audio-for-beginners-9b1e846d09056bda">
+    <div class="category-meta">
+     #20 · unity
+    </div>
+    <h2>
+     Unity 聲音規劃入門：把動作回饋、環境音與無聲測試寫進製作流程
+    </h2>
+    <p class="summary">
+     Unity 的聲音入門文章將遊戲音訊分成音效、音樂、環境音與介面聲，示範如何在 Unity Spark 的自然語言描述中交代聲音內容、觸發時機與音量控制。教程也要求分別開聲、靜音測試，避免重要資訊只靠聲音傳遞；這是規劃方法介紹，並非 Spark 已全面開放的公告。
+    </p>
+    <figure class="case-preview" data-intel-id="unity-official-game-audio-for-beginners-9b1e846d09056bda" data-intel-role="visual" data-visual-id="unity-official-game-audio-for-beginners-9b1e846d09056bda">
+     <a href="https://unity.com/blog/game-audio-for-beginners" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-10/unity-official-game-audio-for-beginners-9b1e846d09056bda.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Unity</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       提示詞同時描述內容與觸發時機
+      </h4>
+      <p>
+       文章以太空射擊遊戲比較籠統描述與具體聲音設計：背景引擎低鳴、開火雷射聲、受擊低音及敵人出現時變化的音樂。它要求指定重要動作的音效、音樂情緒和節奏，以及何時改變與如何靜音。
+      </p>
+      <h4>
+       以聲音層次安排玩家回饋
+      </h4>
+      <p>
+       原文將音效、音樂、環境音和介面聲分開規劃，並提醒頻繁動作使用短音效、循環音樂處理接縫。多層聲音同時播放時需決定優先訊息，否則較大聲的音樂可能蓋掉其他回饋。
+      </p>
+      <h4>
+       靜音也必須能理解重要事件
+      </h4>
+      <p>
+       教程要求重要聲音搭配可見提示，例如敵人腳步加警告圖示、語音加字幕，並分別以靜音和開聲測試缺漏。音源仍各有授權條款；文末邀請加入 Spark 候補名單，因此不能視為一般帳號已可立即使用。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://unity.com/blog/game-audio-for-beginners" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cgworld-jp-01-202612-ca-unitytips-8088fe9df0ff1218" data-intel-role="card" id="intel-cgworld-jp-01-202612-ca-unitytips-8088fe9df0ff1218">
+    <div class="category-meta">
+     #24 · unity
+    </div>
+    <h2>
+     CyberAgent 免費公開 Unity 6 效能調校書，涵蓋行動裝置繪圖與量測
+    </h2>
+    <p class="summary">
+     CyberAgent 於 11 月 11 日公開《Unity 效能調校 Tips 2026》，CGWORLD 在 12 月 3 日報導。這本面向行動應用的免費 Web／PDF 技術書，由 16 位工程師彙整為四部、21 章，PDF 共 375 頁，涵蓋 Render Graph、動畫、資產生命週期與實機 profiling 自動化，並提供 AI 翻譯的繁體中文版。
+    </p>
+    <figure class="case-preview" data-intel-id="cgworld-jp-01-202612-ca-unitytips-8088fe9df0ff1218" data-intel-role="visual" data-visual-id="cgworld-jp-01-202612-ca-unitytips-8088fe9df0ff1218">
+     <a href="https://cgworld.jp/flashnews/01-202612-CA-UnityTips.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-10/cgworld-jp-01-202612-ca-unitytips-8088fe9df0ff1218.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Unity</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       依瓶頸對應不同調校方法
+      </h4>
+      <p>
+       書中圖形章節談 Render Graph 減少 GPU 與主記憶體傳輸、略過 FinalBlitPass，以及以 GraphicsStateCollection 暖機 shader；動畫章節則涵蓋 VAT 與 Particle System 負載，並附依記憶體、CPU、GPU 問題反查章節的指南。
+      </p>
+      <h4>
+       把資產管理與量測納入日常流程
+      </h4>
+      <p>
+       資產篇包含 AssetBundle 生命週期、Project Auditor 檢查膨脹資產及按裝置能力切換繪圖設定；量測篇說明每日建置的實機 profiling 自動化。這些是書籍涵蓋的主題，報導本身沒有附完整實作程式。
+      </p>
+      <h4>
+       實測背景與翻譯版本需分清
+      </h4>
+      <p>
+       內容主要以 Unity 6 與手機應用為驗證背景，報導稱其中多項方法也可用於舊版，但未列所有版本適用表。日文是原本，繁體中文等版本為 AI 翻譯；不能把章節介紹視為特定專案已取得相同效能收益。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://cgworld.jp/flashnews/01-202612-CA-UnityTips.html" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <nav aria-label="相鄰分類" class="category-bottom-nav">
+    <a href="../3d-animation/">
+     ← 3D 動作
+    </a>
+    <a href="../#top">
+     TOP5
+    </a>
+    <a href="../emerging-case/">
+     新技術 / Case →
+    </a>
+   </nav>
+  </main>
+  <script defer="" src="../../archive-nav-state.js?v=20261210-r1-workspace-v18-focused-tracking">
+  </script>
+ </body>
+</html>

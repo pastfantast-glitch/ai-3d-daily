@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Blender / DCC｜2026-12-10｜AI 3D Daily
+  </title>
+  <meta content="2026-12-10 Blender / DCC Production Intelligence：Blender / DCC 工具與工作流 / Blender Tips，共 18 項可驗證情報。" name="description"/>
+  <link href="../../styles.css?v=20261210-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../shared-components.css?v=20261210-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../category.css?v=20261210-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+ </head>
+ <body class="category-page" data-category="blender-dcc" data-report-date="2026-12-10">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../../2026-12-09/blender-dcc/">
+       ←
+      </a>
+      <span>
+       2026-12-10
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link" href="../#top">
+     TOP5
+    </a>
+    <a class="global-category-link" data-category="ai-generation" href="../ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link" data-category="3d-production" href="../3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="../3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link" data-category="engine-art" href="../engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link" data-category="emerging-case" href="../emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link is-active" data-category="blender-dcc" href="../blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page category-main">
+   <article class="category-card" data-intel-id="blender-official-46592-010aed35b0a0be46" data-intel-role="card" id="intel-blender-official-46592-010aed35b0a0be46">
+    <div class="category-meta">
+     #04 · blender
+    </div>
+    <h2>
+     Blender 建模會議討論 BMesh 維護與 Make Face 歧義，尚未定案新操作
+    </h2>
+    <p class="summary">
+     Blender 12 月 7 日建模模組會議紀錄於 12 月 9 日發布，討論 Lazy BMesh 的程式碼重複及維護成本，也檢視 Make Face 同時承擔建面、溶解內部邊與特殊情況的行為歧義。會中提出調整判斷順序或重新設計介面的方向，這些仍是開發討論，不能當成已推出功能。
+    </p>
+    <figure class="case-preview" data-intel-id="blender-official-46592-010aed35b0a0be46" data-intel-role="visual" data-visual-id="blender-official-46592-010aed35b0a0be46">
+     <a href="https://forum.blender.org/t/2026-12-07-modeling-module-meeting/46592" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-10/blender-official-46592-010aed35b0a0be46.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★★</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       BMesh 結構仍在評估
+      </h4>
+      <p>
+       Lazy BMesh 正在開發與審查；Campbell 擔心新增的重複程式碼影響維護，並討論以陣列結構取代鏈結串列的實驗。紀錄指出 Loops 在陣列中連續配置仍是待處理問題，沒有提供正式版本承諾。
+      </p>
+      <h4>
+       建面與溶解共享入口的歧義
+      </h4>
+      <p>
+       Make Face 結合選邊建面、選面內部邊溶解及 F2 的特殊處理；平面選區與半球外框可能需要不同結果。討論中的角度門檻可區分平坦程度，但會在重做面板增加參數，因此也被認為干擾操作。
+      </p>
+      <h4>
+       改變判斷順序尚待使用者回饋
+      </h4>
+      <p>
+       一項提案是先嘗試 dissolve 再執行 EdgeNet 並移除角度參數，但可能改變既有行為；另一方向是重整建面、補洞與溶解介面。紀錄明示仍希望取得使用者意見，不能宣稱新規則已生效。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://forum.blender.org/t/2026-12-07-modeling-module-meeting/46592" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="blender-official-46579-8220ec4ebe69bc38" data-intel-role="card" id="intel-blender-official-46579-8220ec4ebe69bc38">
+    <div class="category-meta">
+     #07 · blender
+    </div>
+    <h2>
+     Blender 渲染開發更新：OpenPBR 進入 main，OIDN 3 改排 5.5
+    </h2>
+    <p class="summary">
+     12 月 8 日 Render &amp; Cycles 會議紀錄指出 OpenPBR 已進入 Blender main，手冊也已更新；5.4 仍需處理 USD 輸入輸出與規格細節。OpenImageDenoise 3 整合計畫改至 5.5，視窗停頓及 GPU 最佳化仍有審查中的提案，應區分已合併項目與未發布計畫。
+    </p>
+    <figure class="case-preview" data-intel-id="blender-official-46579-8220ec4ebe69bc38" data-intel-role="visual" data-visual-id="blender-official-46579-8220ec4ebe69bc38">
+     <a href="https://forum.blender.org/t/2026-12-8-render-cycles-meeting-read/46579" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-10/blender-official-46579-8220ec4ebe69bc38.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       OpenPBR 已合併但仍有後續工作
+      </h4>
+      <p>
+       會議明確記錄 OpenPBR 進入 main 並更新手冊；針對 5.4 尚待完成 USD 輸入輸出，以及和上游確認規格細節。這是開發分支進度，不代表所有交換流程已完整交付。
+      </p>
+      <h4>
+       降噪整合時程影響版本規劃
+      </h4>
+      <p>
+       OpenImageDenoise 3 路線圖變更後，整合目標改為 Blender 5.5；Intel 相關函式庫的升級則仍以 5.4 為目標。兩者在會議紀錄中分別描述，不能把函式庫升級視作 OIDN 3 已經上線。
+      </p>
+      <h4>
+       效能與硬體修正仍在審查
+      </h4>
+      <p>
+       視窗停頓、GPU shader sort 及 Intel GPU 最佳化提案仍在審查；另外還在處理 HIP-RT 三角形配對問題與 ROCm 10 支援。原文未提供完成日期或效能數字，不能據此保證加速幅度。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://forum.blender.org/t/2026-12-8-render-cycles-meeting-read/46579" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="80-level-transfer-hair-from-zbrush-to-blender-in-one-click-3dc6fe5cd5332f8a" data-intel-role="card" id="intel-80-level-transfer-hair-from-zbrush-to-blender-in-one-click-3dc6fe5cd5332f8a">
+    <div class="category-meta">
+     #09 · blender
+    </div>
+    <h2>
+     FiberPort 將 ZBrush FiberMesh 毛髮帶入 Blender，保留既有梳理成果
+    </h2>
+    <p class="summary">
+     Pablo Muñoz Gómez 公開 FiberPort，讓 ZBrush 已梳理的 FiberMesh 可轉入 Blender，作為產生毛髮的引導。工具支援完整及輕量匯出，提供長度、聚束與捲亂控制，也可沿用底下表面的紋理或 Polypaint。正文示範了角色毛皮轉移，但未列出版本相容表與效能數據。
+    </p>
+    <figure class="case-preview" data-intel-id="80-level-transfer-hair-from-zbrush-to-blender-in-one-click-3dc6fe5cd5332f8a" data-intel-role="visual" data-visual-id="80-level-transfer-hair-from-zbrush-to-blender-in-one-click-3dc6fe5cd5332f8a">
+     <a href="https://80.lv/articles/transfer-hair-from-zbrush-to-blender-in-one-click" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-10/80-level-transfer-hair-from-zbrush-to-blender-in-one-click-3dc6fe5cd5332f8a.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       以既有纖維作為生成引導
+      </h4>
+      <p>
+       FiberPort 接受完整與輕量 FiberMesh 匯出，以既有纖維引導生成毛髮。作者的角色測試先在 ZBrush 以 FiberMesh 和自製梳理筆刷處理毛皮，再匯出曲線並轉入 Blender。
+      </p>
+      <h4>
+       在轉移後調整形態與外觀
+      </h4>
+      <p>
+       工具可繪製毛髮生長位置，並調整長度、聚束與捲亂；毛髮能採用底下表面的紋理或 Polypaint。樣式可存成預設並比較兩個版本，各滑桿亦提供單次復原操作。
+      </p>
+      <h4>
+       案例尚未涵蓋相容性與負載
+      </h4>
+      <p>
+       正文提供角色毛皮的實際測試與功能示範連結，但沒有 Blender 或 ZBrush 版本相容表，也沒有高密度毛髮的記憶體與速度數據。不能把一次轉移案例延伸為任意角色都已驗證。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://80.lv/articles/transfer-hair-from-zbrush-to-blender-in-one-click" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="blendernation-bento-uv-standalone-gpu-uv-unwrapper-packer-with-a-1-b2e916aca53cb831" data-intel-role="card" id="intel-blendernation-bento-uv-standalone-gpu-uv-unwrapper-packer-with-a-1-b2e916aca53cb831">
+    <div class="category-meta">
+     #10 · blender
+    </div>
+    <h2>
+     Bento UV 以 GPU 展開與排列高密度網格，提供 Blender 往返橋接
+    </h2>
+    <p class="summary">
+     Bento UV 是獨立的 C++ UV 工具，把 GPU 鬆弛、展開與排列放在同一流程，並以 Blender Live Bridge 傳送網格及回寫 UV。目前 Windows 公開測試版免費，仍在蒐集正式製作網格的穩定性回饋。
+    </p>
+    <figure class="case-preview" data-intel-id="blendernation-bento-uv-standalone-gpu-uv-unwrapper-packer-with-a-1-b2e916aca53cb831" data-intel-role="visual" data-visual-id="blendernation-bento-uv-standalone-gpu-uv-unwrapper-packer-with-a-1-b2e916aca53cb831">
+     <a href="https://www.blendernation.com/2026/12/08/bento-uv-standalone-gpu-uv-unwrapper-packer-with-a-1-click-blender-bridge-free-open-beta" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-10/blendernation-bento-uv-standalone-gpu-uv-unwrapper-packer-with-a-1-b2e916aca53cb831.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       網格送出、UV 回寫
+      </h4>
+      <p>
+       橋接外掛可從 Blender 直接送出網格，在獨立程式內完成展開、GPU 鬆弛及排列，再將更新的 UV 傳回原場景；另提供透過 GoZ 連接 ZBrush 的橋接。
+      </p>
+      <h4>
+       面向掃描與高密度資產
+      </h4>
+      <p>
+       工具以密集掃描及 Nanite 幾何為主要用途，試圖減少高面數模型在展開與排列工具之間反覆輸出 FBX／OBJ 的步驟；程式可離線執行，不要求帳號或訂閱。
+      </p>
+      <h4>
+       測試版效能仍須區分實測條件
+      </h4>
+      <p>
+       作者聲稱壓力測試達兩千萬三角面，正文未附完整硬體與場景比較，不能視為普遍效能保證。免費開放測試目前限 Windows，且版本尚未簽章，系統可能顯示不常見下載警告。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.blendernation.com/2026/12/08/bento-uv-standalone-gpu-uv-unwrapper-packer-with-a-1-click-blender-bridge-free-open-beta" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="blender-official-46578-974069989117c5f9" data-intel-role="card" id="intel-blender-official-46578-974069989117c5f9">
+    <div class="category-meta">
+     #11 · blender
+    </div>
+    <h2>
+     Blender 蠟筆模組討論筆畫資訊查找，區分查看屬性與切換作用層
+    </h2>
+    <p class="summary">
+     12 月 7 日的 Grease Pencil 模組會議討論視窗選取與圖層、材質的關係。團隊提出把「查看筆畫資訊」與「改變作用圖層或材質」分開，並持續處理穩定性與既有問題；相關介面仍是討論方案。
+    </p>
+    <figure class="case-preview" data-intel-id="blender-official-46578-974069989117c5f9" data-intel-role="visual" data-visual-id="blender-official-46578-974069989117c5f9">
+     <a href="https://forum.blender.org/t/2026-12-07-grease-pencil-module-meeting-notes/46578" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-10/blender-official-46578-974069989117c5f9.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       資訊查找不一定改變編輯目標
+      </h4>
+      <p>
+       與會者指出，常只想知道筆畫屬於哪個圖層或材質，不想同步改變目前作用項目。提案包括在編輯模式的 Curve Data 面板顯示資訊，另設操作來選取作用層。
+      </p>
+      <h4>
+       處理重疊筆畫的選取疑問
+      </h4>
+      <p>
+       另一個方案是點擊視窗時列出游標下重疊筆畫的圖層或材質，幫助指定作用目標。這可望減少多層繪製時的辨識負擔，是根據會議提案的用途推論，尚非已發布功能。
+      </p>
+      <h4>
+       討論方向不等於交付承諾
+      </h4>
+      <p>
+       會議仍在釐清優先順序，並要求兼顧穩定性、既有問題與 Python API 改善；材質與圖層選取究竟採獨立操作或開關也有不同意見，紀錄沒有給出實裝版本或交付日期。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://forum.blender.org/t/2026-12-07-grease-pencil-module-meeting-notes/46578" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cg-channel-ml-motion-inbetweener-is-a-free-ai-inbetweener-for-maya-273e4995c32fce1b" data-intel-role="card" id="intel-cg-channel-ml-motion-inbetweener-is-a-free-ai-inbetweener-for-maya-273e4995c32fce1b">
+    <div class="category-meta">
+     #12 · blender
+    </div>
+    <h2>
+     動畫補間工具支援 Maya 與 Blender，模型權重限定非商業授權
+    </h2>
+    <p class="summary">
+     Mauro Lopez 推出免費 ML Motion Inbetweener：動畫師先設定關鍵姿勢，再由本機模型補出動作，並能控制路徑、部位權重與風格。程式碼採 GPLv3，但模型權重採 CC BY-NC 4.0，不能把免費下載當成無限制商用。
+    </p>
+    <figure class="case-preview" data-intel-id="cg-channel-ml-motion-inbetweener-is-a-free-ai-inbetweener-for-maya-273e4995c32fce1b" data-intel-role="visual" data-visual-id="cg-channel-ml-motion-inbetweener-is-a-free-ai-inbetweener-for-maya-273e4995c32fce1b">
+     <a href="https://www.cgchannel.com/2026/12/ml-motion-inbetweener-is-a-free-ai-inbetweener-for-maya-and-blender" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE CARD preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-10/cg-channel-ml-motion-inbetweener-is-a-free-ai-inbetweener-for-maya-273e4995c32fce1b.svg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE CARD
+      </span>
+      · Generated source card · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       保留動畫師的方向控制
+      </h4>
+      <p>
+       除了設定關鍵姿勢，可在地面畫移動路徑、調整個別身體部位受生成動作影響的程度，或將部位固定到靜止及移動目標；另有 17 種動作風格與可設關鍵影格的控制值。
+      </p>
+      <h4>
+       回到原綁定修改動作
+      </h4>
+      <p>
+       工具可將動作映射到常見人形綁定並烘焙成可編輯關鍵影格，包括 Rigify、CloudRig、HumanIK 與 mGear；映射設定也提供足滑、角色比例及朝向問題的修正選項。
+      </p>
+      <h4>
+       授權與成品品質都有界線
+      </h4>
+      <p>
+       1.0 版支援 Windows 10 起的 Blender 3.6 與 Maya 2022 以上版本。輸出定位為仍須人工潤飾的工作動畫，並非最終成品；尤其模型權重的非商業條款與程式碼授權不同。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.cgchannel.com/2026/12/ml-motion-inbetweener-is-a-free-ai-inbetweener-for-maya-and-blender" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="3dnchu-clones-of-com-e9289874b4b3f158" data-intel-role="card" id="intel-3dnchu-clones-of-com-e9289874b4b3f158">
+    <div class="category-meta">
+     #13 · maya
+    </div>
+    <h2>
+     Clones of 彙整近似 Maya 等軟體的免費工具，明列功能與相容性差異
+    </h2>
+    <p class="summary">
+     Clones of 讓使用者按原軟體名稱尋找操作介面相近的獨立工具，並比較共同功能、缺漏功能、作業系統與開發活躍度。3D人報導列出 Maya、材質製作及影像編輯等例子；這是資訊索引，並未替所列軟體進行安全或運作驗證，不能視為可直接替換正式工具的保證。
+    </p>
+    <figure class="case-preview" data-intel-id="3dnchu-clones-of-com-e9289874b4b3f158" data-intel-role="visual" data-visual-id="3dnchu-clones-of-com-e9289874b4b3f158">
+     <a href="https://3dnchu.com/archives/clones-of-com" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-10/3dnchu-clones-of-com-e9289874b4b3f158.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Maya</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       依操作相似度尋找工具
+      </h4>
+      <p>
+       網站以原軟體名稱搜尋，並依介面、操作方式與檔案相容性等項目提供四分制相似度評分；也列出支援系統、導入難度、開發活躍程度及官方網站或 GitHub 連結。
+      </p>
+      <h4>
+       比較熟悉介面與功能缺口
+      </h4>
+      <p>
+       報導列出的 Maya 類工具包括 Aztek、Lila 與 Inca，提及 shelf、outliner、channel box 和 marking menu 等熟悉操作。站上同時可查看未實作功能，不能僅憑外觀相似就判定工作流程等價。
+      </p>
+      <h4>
+       資訊收錄不代表完成驗證
+      </h4>
+      <p>
+       原文指出索引未替工具驗證運作或安全；部分仍在早期開發、相容性有限，公開程式碼亦可能附有使用或再散布限制。這些工具與原廠無關，收錄本身不構成正式產線可用性的證據。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://3dnchu.com/archives/clones-of-com" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="3dnchu-mc-3p-nck-hirokazu-yokohara-abaa89d4c9656685" data-intel-role="card" id="intel-3dnchu-mc-3p-nck-hirokazu-yokohara-abaa89d4c9656685">
+    <div class="category-meta">
+     #14 · blender
+    </div>
+    <h2>
+     AI 操作 Blender 製作公用電話模型：提供完整、外殼與烘焙三種版本
+    </h2>
+    <p class="summary">
+     橫原大和免費公開以 Astra 操作 Blender 製作的 MC-3P NCK 綠色公用電話模型，含可拆前面板與內部機構。報導列出完整、外殼及烘焙減面三種資料，支援 Blender 5.3 以後版本與 Cycles；作者也提醒 AI 製作的品質限制，且模型本體禁止再散布或販售。
+    </p>
+    <figure class="case-preview" data-intel-id="3dnchu-mc-3p-nck-hirokazu-yokohara-abaa89d4c9656685" data-intel-role="visual" data-visual-id="3dnchu-mc-3p-nck-hirokazu-yokohara-abaa89d4c9656685">
+     <a href="https://3dnchu.com/archives/mc-3p-nck-hirokazu-yokohara" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-10/3dnchu-mc-3p-nck-hirokazu-yokohara-abaa89d4c9656685.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       內外結構皆包含的建模示範
+      </h4>
+      <p>
+       這是讓 Astra 操作 Blender 建模的示範作品，除了外觀，也製作取下前面板後能看到的內部機構。原文稱其為高面數模型，沒有公開逐步建模指令或量測誤差，不能視為精密工程重建。
+      </p>
+      <h4>
+       三個版本對應不同資源需求
+      </h4>
+      <p>
+       完整版本為 814 MB，外殼版本 333 MB；192 MB 的烘焙輕量版減少幾何並把細節烘焙到貼圖，同時保留內部結構。一般完整版建議使用至少 12 GB VRAM 的 GPU，原文未給其他版本的效能實測。
+      </p>
+      <h4>
+       免費使用仍保留再散布限制
+      </h4>
+      <p>
+       報導允許商用、非商用、修改及置入遊戲或影片，但禁止再散布或販售模型資料；部分照片貼圖為 CC BY 2.0，公開作品需指定署名。作者亦提醒不宜對 AI 製作模型品質抱過高期待。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://3dnchu.com/archives/mc-3p-nck-hirokazu-yokohara" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="3dnchu-nedo-neural-physics-for-blender-8f8815583a12f868" data-intel-role="card" id="intel-3dnchu-nedo-neural-physics-for-blender-8f8815583a12f868">
+    <div class="category-meta">
+     #15 · blender
+    </div>
+    <h2>
+     NeDO 外掛將神經物理導入 Blender，免裝 CUDA 即可模擬布料
+    </h2>
+    <p class="summary">
+     ni-zav 發布 NeDO Neural Physics for Blender，把學習式物理解算器整合為布料與軟體模擬工具。它內建約 11.3 萬參數的模型，可在視窗即時模擬並烘焙成形狀鍵，不必另裝 PyTorch 或 CUDA。
+    </p>
+    <figure class="case-preview" data-intel-id="3dnchu-nedo-neural-physics-for-blender-8f8815583a12f868" data-intel-role="visual" data-visual-id="3dnchu-nedo-neural-physics-for-blender-8f8815583a12f868">
+     <a href="https://3dnchu.com/archives/nedo-neural-physics-for-blender" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-10/3dnchu-nedo-neural-physics-for-blender-8f8815583a12f868.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       從設定碰撞到烘焙
+      </h4>
+      <p>
+       外掛提供單次點擊設定模擬物件與碰撞體，支援布料縫合、塑性變形及撕裂；使用者可先在視窗觀察模擬，再將結果烘焙為形狀鍵。
+      </p>
+      <h4>
+       材質預設與模型替換
+      </h4>
+      <p>
+       棉、絲、丹寧、皮革與橡膠等預設可作為設定起點；細部物理參數集中於 Advanced 區域，並可載入自訂訓練的 .pt 或 .npz 模型。
+      </p>
+      <h4>
+       加速結果有平台條件
+      </h4>
+      <p>
+       文中約 3.5–10 倍加速是 macOS 原生實作相對 NumPy 的開發者報告，不能當作所有平台保證。無原生加速時回退 NumPy；Extensions 登錄在報導時仍待審，原始碼以 Apache 2.0 公開。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://3dnchu.com/archives/nedo-neural-physics-for-blender" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="blendernation-skykit-modular-steampunk-airship-sky-city-builder-for-a95f533ac2e9e01f" data-intel-role="card" id="intel-blendernation-skykit-modular-steampunk-airship-sky-city-builder-for-a95f533ac2e9e01f">
+    <div class="category-meta">
+     #16 · blender
+    </div>
+    <h2>
+     SkyKit 以模組接點組裝蒸汽龐克飛船，繩索沿曲線更新
+    </h2>
+    <p class="summary">
+     SkyKit 提供 135 個 Blender 飛船與空中城鎮模組、接點吸附外掛及六個範例場景。船體、氣囊、引擎與碼頭可依接點組合，繩索、鎖鏈及橋梁則以曲線上的幾何節點調整。
+    </p>
+    <figure class="case-preview" data-intel-id="blendernation-skykit-modular-steampunk-airship-sky-city-builder-for-a95f533ac2e9e01f" data-intel-role="visual" data-visual-id="blendernation-skykit-modular-steampunk-airship-sky-city-builder-for-a95f533ac2e9e01f">
+     <a href="https://www.blendernation.com/2026/12/08/skykit-modular-steampunk-airship-sky-city-builder-for-blender" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-10/blendernation-skykit-modular-steampunk-airship-sky-city-builder-for-a95f533ac2e9e01f.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       接點吸附與曲線配件
+      </h4>
+      <p>
+       SkyKit Tools 可把模組吸附到船體端部、甲板、引擎支架或碼頭的相容接點，並將氣囊綁到船體；修改曲線時，節點生成的繩索、鎖鏈、橋梁與旗串會跟隨變化。
+      </p>
+      <h4>
+       由零件庫延伸到完整構圖
+      </h4>
+      <p>
+       模組涵蓋船殼、船艙、蒸汽機、螺旋槳、碼頭及塔樓，搭配 23 種程序材質。六個僅以套件模組製作的範例，從貨船到空中港口與堡壘，展示不同組裝規模。
+      </p>
+      <h4>
+       跨軟體資料與使用界線
+      </h4>
+      <p>
+       套件要求 Blender 4.2 LTS 或更新版，附 FBX、OBJ、GLB 輸出供其他程式使用，但原文未承諾 Blender 節點與吸附工具可隨格式移植。可用於個人及商業作品，檔案本身不得轉售。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.blendernation.com/2026/12/08/skykit-modular-steampunk-airship-sky-city-builder-for-blender" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="80-level-how-to-build-an-anime-toon-shader-with-blender-5-3-s-light-052ec52bc2e7ddc1" data-intel-role="card" id="intel-80-level-how-to-build-an-anime-toon-shader-with-blender-5-3-s-light-052ec52bc2e7ddc1">
+    <div class="category-meta">
+     #18 · blender
+    </div>
+    <h2>
+     Blender 卡通材質教學：用燈光節點分開控制硬影與柔光
+    </h2>
+    <p class="summary">
+     SouthernShotty 的教學示範 Blender 5.3 Eevee 材質燈光節點，讓單一材質內的個別燈光有不同陰影柔度，並把網點、程序紋理及筆觸加入打光。文章提供課程重點，實際節點接法仍需觀看原教學。
+    </p>
+    <figure class="case-preview" data-intel-id="80-level-how-to-build-an-anime-toon-shader-with-blender-5-3-s-light-052ec52bc2e7ddc1" data-intel-role="visual" data-visual-id="80-level-how-to-build-an-anime-toon-shader-with-blender-5-3-s-light-052ec52bc2e7ddc1">
+     <a href="https://80.lv/articles/how-to-build-an-anime-toon-shader-with-blender-5-3-s-lighting-nodes" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-10/80-level-how-to-build-an-anime-toon-shader-with-blender-5-3-s-light-052ec52bc2e7ddc1.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       同一材質逐燈調整
+      </h4>
+      <p>
+       示範材質允許個別控制燈光及其柔度，在同一表面混合硬邊與柔和陰影，而不是只為整個材質設定一種一致的明暗邊界。
+      </p>
+      <h4>
+       把圖案整合進光照
+      </h4>
+      <p>
+       教學把半色調網點、程序紋理與繪畫筆觸直接加入光照，面向動畫、漫畫及繪畫感等非寫實風格；這些是課程展示用途，並非所有材質自動獲得的效果。
+      </p>
+      <h4>
+       節點與引擎範圍
+      </h4>
+      <p>
+       內容針對 Eevee 的 Light Evaluation、Light Accumulation、Light Info、Shadow Raycast 及 Attribute 的 Light 模式。摘要正文未列出完整節點連線或參數，因此不能單靠這篇文字重建同一材質。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://80.lv/articles/how-to-build-an-anime-toon-shader-with-blender-5-3-s-lighting-nodes" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cgworld-jp-01-202612-sp-zb-texturedetails-4754a1c0ff009d51" data-intel-role="card" id="intel-cgworld-jp-01-202612-sp-zb-texturedetails-4754a1c0ff009d51">
+    <div class="category-meta">
+     #21 · substance
+    </div>
+    <h2>
+     TextureDetails 將材質細節轉回 ZBrush 幾何，支援雕刻圖層
+    </h2>
+    <p class="summary">
+     CGWORLD 介紹 11 月推出的免費 TextureDetails：把 Substance 3D Painter 的高度與法線細節轉為 ZBrush 位移，讓布紋、皮革與縫線進入可列印的幾何模型。法線轉高度屬近似，細節仍受網格密度限制。
+    </p>
+    <figure class="case-preview" data-intel-id="cgworld-jp-01-202612-sp-zb-texturedetails-4754a1c0ff009d51" data-intel-role="visual" data-visual-id="cgworld-jp-01-202612-sp-zb-texturedetails-4754a1c0ff009d51">
+     <a href="https://cgworld.jp/flashnews/01-202612-SP-ZB-TextureDetails.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-10/cgworld-jp-01-202612-sp-zb-texturedetails-4754a1c0ff009d51.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Substance</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       材質轉幾何的交接
+      </h4>
+      <p>
+       Painter 端按 Send to ZBrush，接著在 ZBrush 載入；外掛以暫存貼圖傳給對應 SubTool。位移可放進新雕刻圖層，保留原造形並調整細節強度。
+      </p>
+      <h4>
+       分開處理造形與表面紋理
+      </h4>
+      <p>
+       教學將皮膚鬆弛與眼皮皺褶留在 ZBrush 雕刻，布紋、皮革及衣物縫線交由 Painter 製作；縫線可用 Path 工具改形狀與長度，再轉回實際幾何。
+      </p>
+      <h4>
+       轉換與解析度限制
+      </h4>
+      <p>
+       法線轉高度只是近似，大幅改形應使用高度貼圖。支援 Windows 版 ZBrush 2022–2027、Painter 10.1 起，法線轉換需 Painter 12；教學中約 280 萬面仍不足以平順重現布紋。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://cgworld.jp/flashnews/01-202612-SP-ZB-TextureDetails.html" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="80-level-this-stylized-blender-animation-series-about-an-unfortunat-c04987b2f5457b0f" data-intel-role="card" id="intel-80-level-this-stylized-blender-animation-series-about-an-unfortunat-c04987b2f5457b0f">
+    <div class="category-meta">
+     #22 · blender
+    </div>
+    <h2>
+     Blender 小狗動畫拆解：翻轉中間姿勢建立循環走路
+    </h2>
+    <p class="summary">
+     Shiva Omidvar 分享 Eggdog 新短片的步行製作方式：首格複製到尾格，中間放入翻轉姿勢，再修整過渡。角色以卡通著色及合成節點呈現 2D 感，耳朵則使用 Damped Track 骨骼約束。
+    </p>
+    <figure class="case-preview" data-intel-id="80-level-this-stylized-blender-animation-series-about-an-unfortunat-c04987b2f5457b0f" data-intel-role="visual" data-visual-id="80-level-this-stylized-blender-animation-series-about-an-unfortunat-c04987b2f5457b0f">
+     <a href="https://80.lv/articles/this-stylized-blender-animation-series-about-an-unfortunate-dog-just-got-a-new-episode" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-10/80-level-this-stylized-blender-animation-series-about-an-unfortunat-c04987b2f5457b0f.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       先設定循環兩端與中點
+      </h4>
+      <p>
+       作者把第一格複製到最後一格形成無縫循環，再將翻轉姿勢貼到中間，最後調整這些關鍵姿勢之間的影格；正文說明的是這段愉快步行的製作次序。
+      </p>
+      <h4>
+       風格表面搭配耳朵跟隨
+      </h4>
+      <p>
+       為把天真的 2D 卡通感帶入 3D，作品結合卡通著色與合成節點，並以 Damped Track 骨骼約束處理耳朵晃動。造形風格與次要動作都有各自的製作手段。
+      </p>
+      <h4>
+       摘要沒有完整綁定與時間設定
+      </h4>
+      <p>
+       文章雖交代關鍵姿勢安排與耳朵約束名稱，卻未提供影格間距、曲線、完整綁定或約束數值；因此可參考步驟，但不能把它當成可直接重現同一動作的完整設定檔。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://80.lv/articles/this-stylized-blender-animation-series-about-an-unfortunate-dog-just-got-a-new-episode" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cgworld-jp-3dprinter-tupikomono-880c62562f1e6224" data-intel-role="card" id="intel-cgworld-jp-3dprinter-tupikomono-880c62562f1e6224">
+    <div class="category-meta">
+     #25 · blender
+    </div>
+    <h2>
+     插畫夫妻以 Blender 製作列印商品：從免支撐造形減少量產工序
+    </h2>
+    <p class="summary">
+     CGWORLD 訪問插畫夫妻的 3D 列印商品製作：他們用 Blender 設計下寬上窄的融化造形，減少支撐需求，並以漸層或霧面線材取代表面塗裝。訪談呈現從設備試錯到小量販售的流程，而非保證銷量的成功公式。
+    </p>
+    <figure class="case-preview" data-intel-id="cgworld-jp-3dprinter-tupikomono-880c62562f1e6224" data-intel-role="visual" data-visual-id="cgworld-jp-3dprinter-tupikomono-880c62562f1e6224">
+     <a href="https://cgworld.jp/article/3dprinter-tupikomono.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-10/cgworld-jp-3dprinter-tupikomono-880c62562f1e6224.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       先讓造形配合列印方式
+      </h4>
+      <p>
+       作者避免懸空突出部位，改以底部較寬的簡單融化形狀，讓作品不需支撐也能逐層堆疊。這個設計取捨是為減少支撐造成的列印時間與失敗，並保留可愛輪廓。
+      </p>
+      <h4>
+       材質選擇取代後加工
+      </h4>
+      <p>
+       為了能製作較多商品，兩人不做打磨或上色，改用漸層線材提供色彩變化、霧面線材降低層紋的視覺存在感；商品外觀因此直接結合線材本身的顏色與表面。
+      </p>
+      <h4>
+       單一案例的試錯與銷售結果
+      </h4>
+      <p>
+       訪談提到約花一年才把列印轉成商品，期間遇到堵料、層紋及長工時。11 月設計展售完 200 件是這組創作者的活動紀錄，不能據此推論相同設備或造形一定有相同產量與市場反應。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://cgworld.jp/article/3dprinter-tupikomono.html" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cgworld-jp-01-202611-ht-sdf-fced06cbbb07916f" data-intel-role="card" id="intel-cgworld-jp-01-202611-ht-sdf-fced06cbbb07916f">
+    <div class="category-meta">
+     #27 · substance
+    </div>
+    <h2>
+     卡通臉部陰影工具將八張遮罩轉成 SDF，支援即時預覽
+    </h2>
+    <p class="summary">
+     11 月報導的 HT SDF Generator 可將 Painter 八個自訂通道的黑白遮罩合併為一張臉部陰影 SDF，並用專用著色器預覽不同光向。遮罩仍由美術繪製，編輯時的近似預覽也須與最終輸出核對。
+    </p>
+    <figure class="case-preview" data-intel-id="cgworld-jp-01-202611-ht-sdf-fced06cbbb07916f" data-intel-role="visual" data-visual-id="cgworld-jp-01-202611-ht-sdf-fced06cbbb07916f">
+     <a href="https://cgworld.jp/flashnews/01-202611-HT-SDF.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-10/cgworld-jp-01-202611-ht-sdf-fced06cbbb07916f.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Substance</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       八個通道控制明暗邊界
+      </h4>
+      <p>
+       在 User0 到 User7 製作白色明部、黑色陰影的遮罩，讓白色區域依通道順序擴大，再轉成單一 PNG。這套流程把人工設計的光向陰影轉換成 SDF，不會自動繪製遮罩。
+      </p>
+      <h4>
+       在 Painter 內旋轉光照驗看
+      </h4>
+      <p>
+       使用隨附著色器啟用 Simulate Face SDF，可旋轉環境光觀察臉頰與鼻周陰影。模板已配置八個通道與著色器，既有專案也能補齊設定後使用。
+      </p>
+      <h4>
+       輸出結果與 UV 條件
+      </h4>
+      <p>
+       細輪廓在編輯預覽與轉換後 SDF 可能不同，最終需指定輸出 PNG 檢查。原文測試環境是 Windows 64 位元 Painter 12.2，適用一般單一 UV 圖塊的材質集，未宣稱多圖塊支援。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://cgworld.jp/flashnews/01-202611-HT-SDF.html" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cgworld-jp-01-202611-sp-uvmesh-08c5f6c63d3662a2" data-intel-role="card" id="intel-cgworld-jp-01-202611-sp-uvmesh-08c5f6c63d3662a2">
+    <div class="category-meta">
+     #28 · substance
+    </div>
+    <h2>
+     把 UV 變成平面輔助網格，讓 Painter 縫線路徑更容易編輯
+    </h2>
+    <p class="summary">
+     這篇教學使用 Blender 的 Mio3 UV 將 UV 版面轉成平面網格，與原模型一起匯入 Substance 3D Painter。兩者共享 UV 與材質後，便能在平面上畫路徑，同步查看衣物上的縫線與蕾絲結果。
+    </p>
+    <figure class="case-preview" data-intel-id="cgworld-jp-01-202611-sp-uvmesh-08c5f6c63d3662a2" data-intel-role="visual" data-visual-id="cgworld-jp-01-202611-sp-uvmesh-08c5f6c63d3662a2">
+     <a href="https://cgworld.jp/flashnews/01-202611-SP-UVmesh.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-10/cgworld-jp-01-202611-sp-uvmesh-08c5f6c63d3662a2.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Substance</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       共享 UV 的輔助工作面
+      </h4>
+      <p>
+       複製已展開 UV 的模型，以 UV to Mesh 平面化並保留 UV 座標及材質，將輔助面移離本體後一起輸出 FBX；匯入 Painter 時確認兩者屬於同一材質集。
+      </p>
+      <h4>
+       減少立體起伏對路徑的干擾
+      </h4>
+      <p>
+       Painter 路徑工具只能在 3D 視窗使用，平面輔助網格可減少衣物起伏造成的控制點偏移。教學示範在平面編輯裙子的蕾絲路徑，再於原模型確認效果；它沒有解鎖 2D 視窗繪製。
+      </p>
+      <h4>
+       烘焙與重新投影須分開處理
+      </h4>
+      <p>
+       重疊 UV 的輔助面可能干擾 AO 與位置貼圖，應只用本體烘焙再載入工作專案。製作中刪除或移動輔助面會影響路徑重投影，且線寬與接縫仍受 UV 拉伸及島邊界影響。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://cgworld.jp/flashnews/01-202611-SP-UVmesh.html" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cgworld-jp-01-202611-d9speed-sp-2ba3771cc4fb8afe" data-intel-role="card" id="intel-cgworld-jp-01-202611-d9speed-sp-2ba3771cc4fb8afe">
+    <div class="category-meta">
+     #29 · substance
+    </div>
+    <h2>
+     Painter 接入 lilToon：分開工作解析度，檢查粗糙度與遮罩色彩空間
+    </h2>
+    <p class="summary">
+     d9speed 的材質教學整理 Painter 到 lilToon 的貼圖配置與顯存節省方式：低解析度製作、輸出時重新計算，並區分色彩貼圖與數值遮罩。法線格式、粗糙度轉光滑度及灰階遮罩的 sRGB 設定都是交接重點。
+    </p>
+    <figure class="case-preview" data-intel-id="cgworld-jp-01-202611-d9speed-sp-2ba3771cc4fb8afe" data-intel-role="visual" data-visual-id="cgworld-jp-01-202611-d9speed-sp-2ba3771cc4fb8afe">
+     <a href="https://cgworld.jp/flashnews/01-202611-d9speed-SP.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-10/cgworld-jp-01-202611-d9speed-sp-2ba3771cc4fb8afe.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Substance</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       低解析度工作再提高輸出
+      </h4>
+      <p>
+       教學以 512 或 1024 像素進行主要製作，輸出時改為 2K 或 4K，讓程序材質重新計算。它仍提醒細小圖案需切回高解析度查看，輸出階段也會承擔重算負載。
+      </p>
+      <h4>
+       材質通道須對應著色器用途
+      </h4>
+      <p>
+       基礎色對應主色、法線對應法線貼圖、發光對應發光紋理；AO 需在 Painter 增加通道後輸出。文中也以金屬度貼圖作為 MatCap 遮罩，呈現依目標著色器重新分配通道的做法。
+      </p>
+      <h4>
+       數值貼圖不要當一般色彩處理
+      </h4>
+      <p>
+       教學以 OpenGL 法線與轉換後的 Glossiness 接入 lilToon，因粗糙度與光滑度方向相反。灰階遮罩建議關閉 sRGB；一般開關遮罩可降低解析度，細緻臉影則可能仍需較高解析度。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://cgworld.jp/flashnews/01-202611-d9speed-SP.html" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cgworld-jp-03-26011-maya2027-3-299cc9318a011122" data-intel-role="card" id="intel-cgworld-jp-03-26011-maya2027-3-299cc9318a011122">
+    <div class="category-meta">
+     #30 · maya
+    </div>
+    <h2>
+     Maya 2027.3 加入 MCP 技術預覽，並簡化變形屬性材質與 USD 檢查
+    </h2>
+    <p class="summary">
+     這是 11 月 30 日的版本報導，距今日已超過七日。Maya 2027.3 以技術預覽導入本機 MCP 伺服器，讓外部 AI 讀取場景，獲准後才可修改；同時新增 DGA 選項視窗及 USD 組成編輯器。預設仍逐筆確認 AI 提出的腳本，不能把連接功能理解為無限制自動操作。
+    </p>
+    <figure class="case-preview" data-intel-id="cgworld-jp-03-26011-maya2027-3-299cc9318a011122" data-intel-role="visual" data-visual-id="cgworld-jp-03-26011-maya2027-3-299cc9318a011122">
+     <a href="https://cgworld.jp/flashnews/03-26011-maya2027.3.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-10/cgworld-jp-03-26011-maya2027-3-299cc9318a011122.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Maya</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       以本機 MCP 連接外部 AI
+      </h4>
+      <p>
+       Maya MCP 伺服器在本機執行，可由偏好設定複製連接設定並指定工具等級。報導以 Claude、Cursor 為外部客戶端例子：它們可讀取場景資訊，修改場景則需使用者授權，目前屬技術預覽。
+      </p>
+      <h4>
+       把變形資料接往材質與診斷
+      </h4>
+      <p>
+       DGA 選項視窗可按計算類型、幾何狀態、來源通道及輸出節點建立連線；pointValues 透過 outColor、outAlpha 輸出逐頂點陣列取樣。USD 組成編輯器則可追查 layer、reference、payload 等如何形成所選 prim 的結果。
+      </p>
+      <h4>
+       腳本與管理權限仍有界線
+      </h4>
+      <p>
+       外部 AI 建議的腳本預設需使用者逐筆確認與核准；管理員可透過環境變數控制可用工具並限制使用者變更。原文沒有宣稱任意客戶端或任意腳本皆安全可用，技術預覽也不等於所有產線已驗證。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://cgworld.jp/flashnews/03-26011-maya2027.3.html" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <nav aria-label="相鄰分類" class="category-bottom-nav">
+    <a href="../emerging-case/">
+     ← 新技術 / Case
+    </a>
+    <a href="../#top">
+     TOP5
+    </a>
+    <a href="../ai-generation/">
+     AI 生成 →
+    </a>
+   </nav>
+  </main>
+  <script defer="" src="../../archive-nav-state.js?v=20261210-r1-workspace-v18-focused-tracking">
+  </script>
+ </body>
+</html>
