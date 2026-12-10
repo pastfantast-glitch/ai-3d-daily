@@ -1,0 +1,1137 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-10",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "release",
+  "source_run_id": 48432893556,
+  "source_head_sha": "14ebe9cb9bd410dddf70a0589c00c776bd443779",
+  "items": {
+    "80-level-learn-to-recreate-elreda-s-flag-vfx-from-the-zenless-zone-182aa72530395e00": {
+      "source_url": "https://80.lv/articles/learn-to-recreate-elreda-s-flag-vfx-from-the-zenless-zone-zero-prophecy-music-video",
+      "source_published_at": "2026-12-09",
+      "source_evidence_sha256": "5024667419677f8a52627cd304a0503471c33647c7c1e301b6beb93ee74a1524",
+      "reviewed_on": "2026-12-10",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "Blender 發光旗幟教學：以雜訊與向量旋轉製作飄動效果",
+      "summary": "Haru Tandhira 拆解《絕區零》Prophecy 音樂影片風格的發光旗幟，以網格、雜訊與 Vector Rotate 模擬飄動，再用扭曲雜訊、柔邊遮罩及 Color Ramp 製作流紋和火焰狀邊緣。報導提供節點思路，但沒有展開標誌圖案的數學細節。",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p006"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "以程序變形模擬飄動",
+          "text": "作者從簡單網格建立旗面，使用雜訊模擬風造成的動態，再以 Vector Rotate 組織布料的流動。這是報導所述的程序化近似，不能據此稱為完成布料物理求解。",
+          "evidence_refs": [
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "遮罩控制旗桿附近的效果",
+          "text": "材質另用扭曲雜訊產生旋渦紋路，配合柔邊遮罩形成圓角，並讓雜訊靠近旗桿時淡出。這把旗面變形與表面紋理分開處理，可作為理解此效果層次的具體案例。",
+          "evidence_refs": [
+            "p004"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "圖案重建仍缺詳細參數",
+          "text": "火焰狀邊緣使用較銳利的 Color Ramp，其中一路帶洋紅色變化，最後再加亮點粒子。標誌只被簡稱為數學構成，原文未提供公式；不能憑這篇報導宣稱完整圖案可直接重建。",
+          "evidence_refs": [
+            "p005",
+            "p006"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p006"
+        ]
+      }
+    },
+    "80-level-clip-studio-paint-s-latest-update-lets-you-paint-on-3d-hea-60c133044f620073": {
+      "source_url": "https://80.lv/articles/clip-studio-paint-s-latest-update-lets-you-paint-on-3d-head-models",
+      "source_published_at": "2026-12-09",
+      "source_evidence_sha256": "8e6b5f605c090c3aa6ef71a9903b3540b58c634844f3cfc3c701b905dca8b354",
+      "reviewed_on": "2026-12-10",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "title": "Clip Studio Paint 5.2 支援在 3D 頭部模型直接繪製紋理",
+      "summary": "Clip Studio Paint 5.2 新增頭部模型紋理繪製，可從素材面板拖入預設頭型，調整五官後以慣用筆刷繪製眼睛、妝容與疤痕，也能開啟繪畫導引。報導指出 PRO 與 EX 均支援，但成果不能匯出成 3D 物件，舊版 1.x 授權亦不支援。",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p007"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "從預設頭型開始繪製",
+          "text": "先在素材面板的 3D 區挑選頭部預設，再拖入畫布，於工具設定調整五官。完成頭型配置後即可用筆刷繪製紋理，也能從 Clip Studio Assets 下載其他頭部模型。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "輔助角色五官與角度推敲",
+          "text": "5.2 同時提供頭部模型上的繪畫導引，協助安排五官位置；報導示範的應用包括眼睛、妝容與疤痕。報導將其描述為更容易處理困難角度的輔助方法，並未保證能產出遊戲用角色。",
+          "evidence_refs": [
+            "p004",
+            "p005"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "不可直接輸出完整三維資產",
+          "text": "報導明確指出繪製成果不能匯出為 3D 物件。PRO 與 EX 可使用此功能，但舊版 1.x 授權不支援；因此不能把這次更新描述為已提供通用三維模型交付管線。",
+          "evidence_refs": [
+            "p005",
+            "p007"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p007"
+        ]
+      }
+    },
+    "80-level-recreating-angelina-jolie-in-3d-with-metahuman-unreal-engi-7080ff933a9d6b1d": {
+      "source_url": "https://80.lv/articles/recreating-angelina-jolie-in-3d-with-metahuman-unreal-engine",
+      "source_published_at": "2026-12-09",
+      "source_evidence_sha256": "dc5c1ee1bf2a8de901da07ce206061bd697e7c7339fdc55f7fbf092214637b3e",
+      "reviewed_on": "2026-12-10",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "MetaHuman 肖像重製案例：用參考光線校形，XGen 分束加入髮流變化",
+      "summary": "Ivailo Ivanov 重製原先於 2024 年完成的 Angelina Jolie 肖像，從 MetaHuman 基礎網格雕塑，以參考照片的光源與觀看角度比對形體，並在 XGen 逐層增加聚束和雜訊。這篇新訪談拆解約三週的重製過程，也坦承最終為固定姿勢轉成靜態網格修形，不能當成完整動畫角色交付範例。",
+      "evidence_refs": [
+        "p014",
+        "p018",
+        "p019",
+        "p020",
+        "p021",
+        "p022",
+        "p023",
+        "p024",
+        "p026",
+        "p030",
+        "p033",
+        "p034"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "以光源與視角協助比對形體",
+          "text": "作者從含既有拓樸與 UV 的 MetaHuman 基礎網格雕塑，藉虹膜高光推估單一光源位置，再配合觀看角度比對亮部、中間調與陰影。XGen 毛髮同樣先用一層 Clumping 調整曲率與明暗，再加入更多修改器。",
+          "evidence_refs": [
+            "p014",
+            "p018",
+            "p019",
+            "p020",
+            "p021"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "用分束與衣片展開控制細節",
+          "text": "較小髮束透過指定 clump ID 群組的 offset 與 noise 產生整束偏離，範例影響三成髮束、強度為 0.6。衣服 UV 則以二維衣片為基礎，再以 blend shape 回到三維，讓重複貼圖跨 UV 島的表現更一致。",
+          "evidence_refs": [
+            "p022",
+            "p023",
+            "p024"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "固定姿勢成品有管線取捨",
+          "text": "作者表示原 rig 缺少理想的肌肉變形與皮膚摺痕，頭髮落在身體上的效果也未達預期；最後先擺姿勢、轉靜態網格並雕塑修正，再回引擎替換顯示。因此作品展示的完成度不能直接證明整套角色可任意動畫化。",
+          "evidence_refs": [
+            "p026",
+            "p030",
+            "p033",
+            "p034"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p014",
+          "p018",
+          "p019",
+          "p020",
+          "p021",
+          "p022",
+          "p023",
+          "p024",
+          "p026",
+          "p030",
+          "p033",
+          "p034"
+        ]
+      }
+    },
+    "80-level-transfer-hair-from-zbrush-to-blender-in-one-click-3dc6fe5cd5332f8a": {
+      "source_url": "https://80.lv/articles/transfer-hair-from-zbrush-to-blender-in-one-click",
+      "source_published_at": "2026-12-09",
+      "source_evidence_sha256": "cefaaf254cc16d669d769303438aa6ffaae71cea7c3f214cc088ec6cd6a2d273",
+      "reviewed_on": "2026-12-10",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "title": "FiberPort 將 ZBrush FiberMesh 毛髮帶入 Blender，保留既有梳理成果",
+      "summary": "Pablo Muñoz Gómez 公開 FiberPort，讓 ZBrush 已梳理的 FiberMesh 可轉入 Blender，作為產生毛髮的引導。工具支援完整及輕量匯出，提供長度、聚束與捲亂控制，也可沿用底下表面的紋理或 Polypaint。正文示範了角色毛皮轉移，但未列出版本相容表與效能數據。",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p006"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "以既有纖維作為生成引導",
+          "text": "FiberPort 接受完整與輕量 FiberMesh 匯出，以既有纖維引導生成毛髮。作者的角色測試先在 ZBrush 以 FiberMesh 和自製梳理筆刷處理毛皮，再匯出曲線並轉入 Blender。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "在轉移後調整形態與外觀",
+          "text": "工具可繪製毛髮生長位置，並調整長度、聚束與捲亂；毛髮能採用底下表面的紋理或 Polypaint。樣式可存成預設並比較兩個版本，各滑桿亦提供單次復原操作。",
+          "evidence_refs": [
+            "p003"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "案例尚未涵蓋相容性與負載",
+          "text": "正文提供角色毛皮的實際測試與功能示範連結，但沒有 Blender 或 ZBrush 版本相容表，也沒有高密度毛髮的記憶體與速度數據。不能把一次轉移案例延伸為任意角色都已驗證。",
+          "evidence_refs": [
+            "p004",
+            "p005",
+            "p006"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p006"
+        ]
+      }
+    },
+    "3dnchu-yw-look-06bd79800cd2b600": {
+      "source_url": "https://3dnchu.com/archives/yw-look",
+      "source_published_at": "2026-12-09",
+      "source_evidence_sha256": "379b931ac8aedee406d16b65ea755c75f07ff45d6c1baa9f7a2b6004d68c9bad",
+      "reviewed_on": "2026-12-10",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "title": "yw-look 免費資產檢視器：不開 DCC 即可查模型統計、材質與動畫",
+      "summary": "技術美術 yohawing 製作的 yw-look 是 Windows 10／11 64 位元桌面資產檢視器，可拖放載入模型，查看多邊形、材質與 draw call 統計，並檢查貼圖指派和動畫。一般版可從 GitHub 免費下載；不同格式的功能支援有差異，不能完整還原各製作工具的專屬 shader 或 rig。",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p008",
+        "p009",
+        "p010",
+        "p011",
+        "p012"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "以檢視工具先檢查交付內容",
+          "text": "yw-look 支援拖放載入資產，提供模型統計、材質參數與貼圖指派資訊。原文將它定位為資料進入 DCC 或遊戲引擎前的檢查工具，也可用來確認收到的資產內容。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p003",
+            "p004",
+            "p005"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "檢查動畫與 USD 組成",
+          "text": "時間軸可播放動畫、逐格檢視及指定循環區間；USD 資料則可切換 Variant Sets 並控制 Payload 載入。這些是原文列出的檢視功能，並非動畫編輯或資產修復能力。",
+          "evidence_refs": [
+            "p006",
+            "p007"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "格式支援不等於完全還原",
+          "text": "工具會顯示載入失敗及未支援功能的警告；各格式可用功能不同，製作工具特有的 shader 與 rig 無法完全再現。一般版免費，BOOTH 的支援開發版本則提供新功能搶先體驗。",
+          "evidence_refs": [
+            "p008",
+            "p009",
+            "p010",
+            "p011",
+            "p012"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p008",
+          "p009",
+          "p010",
+          "p011",
+          "p012"
+        ]
+      }
+    },
+    "3dnchu-clones-of-com-e9289874b4b3f158": {
+      "source_url": "https://3dnchu.com/archives/clones-of-com",
+      "source_published_at": "2026-12-07",
+      "source_evidence_sha256": "c1b3493599973bcb287915da71c3fa902d8016edddca592d792ee031e71a7c70",
+      "reviewed_on": "2026-12-10",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "title": "Clones of 彙整近似 Maya 等軟體的免費工具，明列功能與相容性差異",
+      "summary": "Clones of 讓使用者按原軟體名稱尋找操作介面相近的獨立工具，並比較共同功能、缺漏功能、作業系統與開發活躍度。3D人報導列出 Maya、材質製作及影像編輯等例子；這是資訊索引，並未替所列軟體進行安全或運作驗證，不能視為可直接替換正式工具的保證。",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p011",
+        "p012",
+        "p013",
+        "p014",
+        "p015",
+        "p024"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "依操作相似度尋找工具",
+          "text": "網站以原軟體名稱搜尋，並依介面、操作方式與檔案相容性等項目提供四分制相似度評分；也列出支援系統、導入難度、開發活躍程度及官方網站或 GitHub 連結。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p004",
+            "p005",
+            "p006",
+            "p007"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "比較熟悉介面與功能缺口",
+          "text": "報導列出的 Maya 類工具包括 Aztek、Lila 與 Inca，提及 shelf、outliner、channel box 和 marking menu 等熟悉操作。站上同時可查看未實作功能，不能僅憑外觀相似就判定工作流程等價。",
+          "evidence_refs": [
+            "p006",
+            "p011",
+            "p012",
+            "p013",
+            "p014",
+            "p015"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "資訊收錄不代表完成驗證",
+          "text": "原文指出索引未替工具驗證運作或安全；部分仍在早期開發、相容性有限，公開程式碼亦可能附有使用或再散布限制。這些工具與原廠無關，收錄本身不構成正式產線可用性的證據。",
+          "evidence_refs": [
+            "p024"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p011",
+          "p012",
+          "p013",
+          "p014",
+          "p015",
+          "p024"
+        ]
+      }
+    },
+    "3dnchu-mc-3p-nck-hirokazu-yokohara-abaa89d4c9656685": {
+      "source_url": "https://3dnchu.com/archives/mc-3p-nck-hirokazu-yokohara",
+      "source_published_at": "2026-12-08",
+      "source_evidence_sha256": "4b0a0c7bc47432475d37834d1e136006cbbaffd27bfa4e24791fdd0c7cccfe43",
+      "reviewed_on": "2026-12-10",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "title": "AI 操作 Blender 製作公用電話模型：提供完整、外殼與烘焙三種版本",
+      "summary": "橫原大和免費公開以 Astra 操作 Blender 製作的 MC-3P NCK 綠色公用電話模型，含可拆前面板與內部機構。報導列出完整、外殼及烘焙減面三種資料，支援 Blender 5.3 以後版本與 Cycles；作者也提醒 AI 製作的品質限制，且模型本體禁止再散布或販售。",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p008",
+        "p009",
+        "p010",
+        "p011"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "內外結構皆包含的建模示範",
+          "text": "這是讓 Astra 操作 Blender 建模的示範作品，除了外觀，也製作取下前面板後能看到的內部機構。原文稱其為高面數模型，沒有公開逐步建模指令或量測誤差，不能視為精密工程重建。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "三個版本對應不同資源需求",
+          "text": "完整版本為 814 MB，外殼版本 333 MB；192 MB 的烘焙輕量版減少幾何並把細節烘焙到貼圖，同時保留內部結構。一般完整版建議使用至少 12 GB VRAM 的 GPU，原文未給其他版本的效能實測。",
+          "evidence_refs": [
+            "p004",
+            "p005",
+            "p006",
+            "p007",
+            "p008"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "免費使用仍保留再散布限制",
+          "text": "報導允許商用、非商用、修改及置入遊戲或影片，但禁止再散布或販售模型資料；部分照片貼圖為 CC BY 2.0，公開作品需指定署名。作者亦提醒不宜對 AI 製作模型品質抱過高期待。",
+          "evidence_refs": [
+            "p009",
+            "p010",
+            "p011"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p008",
+          "p009",
+          "p010",
+          "p011"
+        ]
+      }
+    },
+    "cgworld-jp-01-202612-ca-unitytips-8088fe9df0ff1218": {
+      "source_url": "https://cgworld.jp/flashnews/01-202612-CA-UnityTips.html",
+      "source_published_at": "2026-12-03",
+      "source_evidence_sha256": "82fcf9fa44265a508c9adcc77c400b311d5bbf45e4e576a3de968c2d07a8f911",
+      "reviewed_on": "2026-12-10",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "CyberAgent 免費公開 Unity 6 效能調校書，涵蓋行動裝置繪圖與量測",
+      "summary": "CyberAgent 於 11 月 11 日公開《Unity 效能調校 Tips 2026》，CGWORLD 在 12 月 3 日報導。這本面向行動應用的免費 Web／PDF 技術書，由 16 位工程師彙整為四部、21 章，PDF 共 375 頁，涵蓋 Render Graph、動畫、資產生命週期與實機 profiling 自動化，並提供 AI 翻譯的繁體中文版。",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "依瓶頸對應不同調校方法",
+          "text": "書中圖形章節談 Render Graph 減少 GPU 與主記憶體傳輸、略過 FinalBlitPass，以及以 GraphicsStateCollection 暖機 shader；動畫章節則涵蓋 VAT 與 Particle System 負載，並附依記憶體、CPU、GPU 問題反查章節的指南。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "把資產管理與量測納入日常流程",
+          "text": "資產篇包含 AssetBundle 生命週期、Project Auditor 檢查膨脹資產及按裝置能力切換繪圖設定；量測篇說明每日建置的實機 profiling 自動化。這些是書籍涵蓋的主題，報導本身沒有附完整實作程式。",
+          "evidence_refs": [
+            "p003"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "實測背景與翻譯版本需分清",
+          "text": "內容主要以 Unity 6 與手機應用為驗證背景，報導稱其中多項方法也可用於舊版，但未列所有版本適用表。日文是原本，繁體中文等版本為 AI 翻譯；不能把章節介紹視為特定專案已取得相同效能收益。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p003"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003"
+        ]
+      }
+    },
+    "cgworld-jp-03-26011-maya2027-3-299cc9318a011122": {
+      "source_url": "https://cgworld.jp/flashnews/03-26011-maya2027.3.html",
+      "source_published_at": "2026-11-30",
+      "source_evidence_sha256": "7362a80f20f6f00ca1ac54fbfe22016c45f124b868cbc601a1d48e1ddf641892",
+      "reviewed_on": "2026-12-10",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "title": "Maya 2027.3 加入 MCP 技術預覽，並簡化變形屬性材質與 USD 檢查",
+      "summary": "這是 11 月 30 日的版本報導，距今日已超過七日。Maya 2027.3 以技術預覽導入本機 MCP 伺服器，讓外部 AI 讀取場景，獲准後才可修改；同時新增 DGA 選項視窗及 USD 組成編輯器。預設仍逐筆確認 AI 提出的腳本，不能把連接功能理解為無限制自動操作。",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p011",
+        "p003",
+        "p004"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "以本機 MCP 連接外部 AI",
+          "text": "Maya MCP 伺服器在本機執行，可由偏好設定複製連接設定並指定工具等級。報導以 Claude、Cursor 為外部客戶端例子：它們可讀取場景資訊，修改場景則需使用者授權，目前屬技術預覽。",
+          "evidence_refs": [
+            "p001",
+            "p002"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "把變形資料接往材質與診斷",
+          "text": "DGA 選項視窗可按計算類型、幾何狀態、來源通道及輸出節點建立連線；pointValues 透過 outColor、outAlpha 輸出逐頂點陣列取樣。USD 組成編輯器則可追查 layer、reference、payload 等如何形成所選 prim 的結果。",
+          "evidence_refs": [
+            "p002",
+            "p011"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "腳本與管理權限仍有界線",
+          "text": "外部 AI 建議的腳本預設需使用者逐筆確認與核准；管理員可透過環境變數控制可用工具並限制使用者變更。原文沒有宣稱任意客戶端或任意腳本皆安全可用，技術預覽也不等於所有產線已驗證。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p004"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p011",
+          "p003",
+          "p004"
+        ]
+      }
+    },
+    "cg-channel-download-the-free-edition-of-renderman-28-ad67358da5b58319": {
+      "source_url": "https://www.cgchannel.com/2026/12/download-the-free-edition-of-renderman-28",
+      "source_published_at": "2026-12-09",
+      "source_evidence_sha256": "6f72013e1cdcdd24dbe3a99ca7769d2c865d510e412b1529005d5a3166c453a4",
+      "reviewed_on": "2026-12-10",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "title": "RenderMan 28 免費非商用版推出：含 XPU 與互動降噪，授權需定期續期",
+      "summary": "Pixar 推出 RenderMan 28 非商用版，包含 XPU、Gaussian Splats 渲染及 GPU 加速互動降噪，但不含 Stylized Looks。報導指出 Windows 與 Linux 的預設渲染器為 CPU 模式 XPU，macOS 尚無 XPU；下載需註冊論壇帳號，取得兩份綁定機器授權並每 120 天續期。",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p007",
+        "p008",
+        "p009",
+        "p004",
+        "p005",
+        "p011",
+        "p006",
+        "p010",
+        "p012"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "非商用版包含主要 XPU 更新",
+          "text": "此版保留混合 CPU／GPU 渲染系統 XPU，新增原生 Gaussian Splats 支援、GPU 加速互動降噪，以及燈光選擇和體積渲染改善。Windows 與 Linux 預設使用 XPU 的 CPU 模式，不能解讀為開啟後必然以 GPU 渲染。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p007",
+            "p008",
+            "p009"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "可用於個人研究及工具開發",
+          "text": "原文列出個人專案、研究和工具開發用途，包含商業外掛的開發。輸出不加浮水印，但公開專案需於 credits 加上 RenderMan 標誌；整合外掛涵蓋 Blender、Houdini、Katana 與 Maya。",
+          "evidence_refs": [
+            "p004",
+            "p005",
+            "p011"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "功能及授權有明確邊界",
+          "text": "免費版不包含 Stylized Looks，macOS 版本仍無 XPU。論壇註冊提供兩份綁定機器的授權，120 天後需續期；這是非商用版本，原文的工具開發用途不能擴張成所有商業成品皆可免費製作。",
+          "evidence_refs": [
+            "p004",
+            "p006",
+            "p008",
+            "p010",
+            "p012"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p007",
+          "p008",
+          "p009",
+          "p004",
+          "p005",
+          "p011",
+          "p006",
+          "p010",
+          "p012"
+        ]
+      }
+    },
+    "blender-official-46592-010aed35b0a0be46": {
+      "source_url": "https://forum.blender.org/t/2026-12-07-modeling-module-meeting/46592",
+      "source_published_at": "2026-12-09",
+      "source_evidence_sha256": "be5530b45b2759e053c3f3a2dac6da545cf6048912cf715532e364dd41e46fe8",
+      "reviewed_on": "2026-12-10",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "title": "Blender 建模會議討論 BMesh 維護與 Make Face 歧義，尚未定案新操作",
+      "summary": "Blender 12 月 7 日建模模組會議紀錄於 12 月 9 日發布，討論 Lazy BMesh 的程式碼重複及維護成本，也檢視 Make Face 同時承擔建面、溶解內部邊與特殊情況的行為歧義。會中提出調整判斷順序或重新設計介面的方向，這些仍是開發討論，不能當成已推出功能。",
+      "evidence_refs": [
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p008",
+        "p009"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "BMesh 結構仍在評估",
+          "text": "Lazy BMesh 正在開發與審查；Campbell 擔心新增的重複程式碼影響維護，並討論以陣列結構取代鏈結串列的實驗。紀錄指出 Loops 在陣列中連續配置仍是待處理問題，沒有提供正式版本承諾。",
+          "evidence_refs": [
+            "p004",
+            "p005"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "建面與溶解共享入口的歧義",
+          "text": "Make Face 結合選邊建面、選面內部邊溶解及 F2 的特殊處理；平面選區與半球外框可能需要不同結果。討論中的角度門檻可區分平坦程度，但會在重做面板增加參數，因此也被認為干擾操作。",
+          "evidence_refs": [
+            "p006",
+            "p007"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "改變判斷順序尚待使用者回饋",
+          "text": "一項提案是先嘗試 dissolve 再執行 EdgeNet 並移除角度參數，但可能改變既有行為；另一方向是重整建面、補洞與溶解介面。紀錄明示仍希望取得使用者意見，不能宣稱新規則已生效。",
+          "evidence_refs": [
+            "p008",
+            "p009"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p008",
+          "p009"
+        ]
+      }
+    },
+    "blender-official-46579-8220ec4ebe69bc38": {
+      "source_url": "https://forum.blender.org/t/2026-12-8-render-cycles-meeting-read/46579",
+      "source_published_at": "2026-12-08",
+      "source_evidence_sha256": "f700b8de29bc9b401b7abcd6a21d241a13a7e0b9c9d598ff60708a2b0a72edcf",
+      "reviewed_on": "2026-12-10",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "title": "Blender 渲染開發更新：OpenPBR 進入 main，OIDN 3 改排 5.5",
+      "summary": "12 月 8 日 Render & Cycles 會議紀錄指出 OpenPBR 已進入 Blender main，手冊也已更新；5.4 仍需處理 USD 輸入輸出與規格細節。OpenImageDenoise 3 整合計畫改至 5.5，視窗停頓及 GPU 最佳化仍有審查中的提案，應區分已合併項目與未發布計畫。",
+      "evidence_refs": [
+        "p008",
+        "p009",
+        "p010",
+        "p011",
+        "p014"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "OpenPBR 已合併但仍有後續工作",
+          "text": "會議明確記錄 OpenPBR 進入 main 並更新手冊；針對 5.4 尚待完成 USD 輸入輸出，以及和上游確認規格細節。這是開發分支進度，不代表所有交換流程已完整交付。",
+          "evidence_refs": [
+            "p008"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "降噪整合時程影響版本規劃",
+          "text": "OpenImageDenoise 3 路線圖變更後，整合目標改為 Blender 5.5；Intel 相關函式庫的升級則仍以 5.4 為目標。兩者在會議紀錄中分別描述，不能把函式庫升級視作 OIDN 3 已經上線。",
+          "evidence_refs": [
+            "p009",
+            "p010"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "效能與硬體修正仍在審查",
+          "text": "視窗停頓、GPU shader sort 及 Intel GPU 最佳化提案仍在審查；另外還在處理 HIP-RT 三角形配對問題與 ROCm 10 支援。原文未提供完成日期或效能數字，不能據此保證加速幅度。",
+          "evidence_refs": [
+            "p011",
+            "p014"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p008",
+          "p009",
+          "p010",
+          "p011",
+          "p014"
+        ]
+      }
+    },
+    "unity-official-game-audio-for-beginners-9b1e846d09056bda": {
+      "source_url": "https://unity.com/blog/game-audio-for-beginners",
+      "source_published_at": "2026-12-07",
+      "source_evidence_sha256": "5658d53438d935dfab47d6328535771f8cb1fb832a7939056a3c154198214f75",
+      "reviewed_on": "2026-12-10",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "Unity 聲音規劃入門：把動作回饋、環境音與無聲測試寫進製作流程",
+      "summary": "Unity 的聲音入門文章將遊戲音訊分成音效、音樂、環境音與介面聲，示範如何在 Unity Spark 的自然語言描述中交代聲音內容、觸發時機與音量控制。教程也要求分別開聲、靜音測試，避免重要資訊只靠聲音傳遞；這是規劃方法介紹，並非 Spark 已全面開放的公告。",
+      "evidence_refs": [
+        "p014",
+        "p015",
+        "p020",
+        "p021",
+        "p022",
+        "p023",
+        "p024",
+        "p025",
+        "p026",
+        "p027",
+        "p028",
+        "p005",
+        "p006",
+        "p007",
+        "p008",
+        "p009",
+        "p016",
+        "p017",
+        "p018",
+        "p019",
+        "p029",
+        "p038"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "提示詞同時描述內容與觸發時機",
+          "text": "文章以太空射擊遊戲比較籠統描述與具體聲音設計：背景引擎低鳴、開火雷射聲、受擊低音及敵人出現時變化的音樂。它要求指定重要動作的音效、音樂情緒和節奏，以及何時改變與如何靜音。",
+          "evidence_refs": [
+            "p014",
+            "p015",
+            "p020",
+            "p021",
+            "p022",
+            "p023",
+            "p024",
+            "p025",
+            "p026",
+            "p027",
+            "p028"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "以聲音層次安排玩家回饋",
+          "text": "原文將音效、音樂、環境音和介面聲分開規劃，並提醒頻繁動作使用短音效、循環音樂處理接縫。多層聲音同時播放時需決定優先訊息，否則較大聲的音樂可能蓋掉其他回饋。",
+          "evidence_refs": [
+            "p005",
+            "p006",
+            "p007",
+            "p008",
+            "p009",
+            "p015",
+            "p016",
+            "p017"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "靜音也必須能理解重要事件",
+          "text": "教程要求重要聲音搭配可見提示，例如敵人腳步加警告圖示、語音加字幕，並分別以靜音和開聲測試缺漏。音源仍各有授權條款；文末邀請加入 Spark 候補名單，因此不能視為一般帳號已可立即使用。",
+          "evidence_refs": [
+            "p018",
+            "p019",
+            "p029",
+            "p038"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p014",
+          "p015",
+          "p020",
+          "p021",
+          "p022",
+          "p023",
+          "p024",
+          "p025",
+          "p026",
+          "p027",
+          "p028",
+          "p005",
+          "p006",
+          "p007",
+          "p008",
+          "p009",
+          "p016",
+          "p017",
+          "p018",
+          "p019",
+          "p029",
+          "p038"
+        ]
+      }
+    },
+    "unity-official-2d-vs-3d-games-5ebfdb9210bb1a27": {
+      "source_url": "https://unity.com/blog/2d-vs-3d-games",
+      "source_published_at": "2026-12-08",
+      "source_evidence_sha256": "19a3023999d77abf1182a91bc2956dbc1081350f113ce40d8a299ad99a0b7dff",
+      "reviewed_on": "2026-12-10",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "Unity 談 AI 遊戲製作的 2D／3D 取捨：生成之外仍要檢查鏡頭與操控",
+      "summary": "Unity 的入門指南指出，使用 AI 描述遊戲仍需決定 2D 或 3D，因為這會改變資產檢查、鏡頭、操控與測試工作。2D 通常減少需要檢查的角度，3D 則適合立體探索；文章也介紹 3D 美術配平面移動、等角視圖與分層 2D，提醒不要把生成速度等同整體製作成本。",
+      "evidence_refs": [
+        "p006",
+        "p007",
+        "p008",
+        "p009",
+        "p010",
+        "p011",
+        "p029",
+        "p030",
+        "p020",
+        "p021",
+        "p022",
+        "p023",
+        "p013",
+        "p014",
+        "p017",
+        "p024",
+        "p025",
+        "p031",
+        "p034"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "先定玩法空間再指定視覺形式",
+          "text": "指南區分平面圖片的 2D、可多角度觀看模型的 3D，以及用 3D 模型維持平面移動或分層圖片營造景深的混合方式。它以精準跳躍與探索作例，要求先看玩家主要行為，再決定畫面與移動方式。",
+          "evidence_refs": [
+            "p006",
+            "p007",
+            "p008",
+            "p009",
+            "p010",
+            "p011",
+            "p029",
+            "p030"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "AI 生成仍留下資產與鏡頭審查",
+          "text": "3D 角色通常涉及模型、骨架與材質，仍需從多角度檢查；第三人稱鏡頭可能被牆遮擋，鏡頭方向也會影響角色控制。文章要求描述鏡頭與操控的關係，再實際測試各方向是否符合預期。",
+          "evidence_refs": [
+            "p020",
+            "p021",
+            "p022",
+            "p023"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "二維並非一定省工的保證",
+          "text": "原文提醒精緻 2D 動畫也可能需要大量修整，等角美術還可能要多個角度；3D 則要考量裝置效能及關閉鏡頭晃動等舒適性選項。它建議先生成一個資產或場景量測修整負擔，而非只比較產生畫面的速度。",
+          "evidence_refs": [
+            "p013",
+            "p014",
+            "p017",
+            "p024",
+            "p025",
+            "p031",
+            "p034"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p006",
+          "p007",
+          "p008",
+          "p009",
+          "p010",
+          "p011",
+          "p029",
+          "p030",
+          "p020",
+          "p021",
+          "p022",
+          "p023",
+          "p013",
+          "p014",
+          "p017",
+          "p024",
+          "p025",
+          "p031",
+          "p034"
+        ]
+      }
+    }
+  }
+}
