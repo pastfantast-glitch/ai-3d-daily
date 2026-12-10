@@ -18,7 +18,20 @@ async function github(path:string, method='GET',body?:unknown, observe?:(headers
   const r=await fetch(`https://api.github.com/repos/${REPO}${path}`,{method,headers:{Authorization:`Bearer ${key}`,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(15000)});
   if(observe)observe(r.headers);
   if(!r.ok)throw new Error(r.status===409||r.status===422?'version_conflict':`repository_${r.status}`);
-  return JSON.parse(await limited(r,1500000));
+  const result=JSON.parse(await limited(r,1500000));
+  // Contents responses omit the body above 1 MiB. Read the immutable blob,
+  // never download_url or a moving branch, using the same scoped credential.
+  if(method==='GET'&&path.startsWith('/contents/')&&result.encoding==='none'){
+    if(result.type!=='file'||!Number.isInteger(result.size)||result.size<0||result.size>4*1024*1024||!/^[a-f0-9]{40}$/.test(result.sha))throw new Error('repository_file_too_large_or_invalid');
+    const raw=await fetch(`https://api.github.com/repos/${REPO}/git/blobs/${result.sha}`,{headers:{Authorization:`Bearer ${key}`,Accept:'application/vnd.github.raw+json','X-GitHub-Api-Version':'2022-11-28'},signal:AbortSignal.timeout(15000)});
+    if(observe)observe(raw.headers);
+    if(!raw.ok)throw new Error(`repository_${raw.status}`);
+    const bytes=new TextEncoder().encode(await limited(raw,4*1024*1024));
+    if(bytes.length!==result.size)throw new Error('repository_file_size_mismatch');
+    let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+    return {...result,encoding:'base64',content:btoa(binary)};
+  }
+  return result;
 }
 async function settingsRuns(head:string){
   if(!/^[a-f0-9]{40}$/.test(head))throw new Error('invalid_version');
