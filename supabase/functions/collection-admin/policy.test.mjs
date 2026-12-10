@@ -5,6 +5,34 @@ import {validateSettings,publicURL,publicIP,ORIGIN} from './policy.mjs';
 import {encode} from './settings-flow.mjs';
 import {handle} from './index.ts';
 const settings=JSON.parse(fs.readFileSync(new URL('../../../config/collection-admin.json',import.meta.url)));
+
+test('owner load reads omitted large content from pinned bounded blob; rejects corrupt/oversized files',async()=>{
+ const original=globalThis.fetch,deno=globalThis.Deno;
+ const monitor={date:'2026-12-10',note:'繁體中文'.repeat(100000)},raw=JSON.stringify(monitor),size=Buffer.byteLength(raw),blob='d'.repeat(40);
+ let mode='ok',reads=0;
+ globalThis.Deno={env:{get:k=>({SUPABASE_URL:'https://test.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'fixture-service',COLLECTION_GITHUB_TOKEN:'fixture-repo'})[k]}};
+ globalThis.fetch=async(url,opts={})=>{
+  if(url.endsWith('/auth/v1/user'))return Response.json({id:'test-user'});
+  if(url.includes('/app_owner?'))return Response.json([{user_id:'test-user'}]);
+  if(url.endsWith('/git/ref/heads/main'))return Response.json({object:{sha:'c'.repeat(40)}});
+  if(url.includes('/contents/config/collection-admin.json?'))return Response.json({sha:'a'.repeat(40),content:encode(settings)});
+  if(url.includes('/contents/config/collection-pending.json?')||url.includes('/contents/data/ops/source-metrics.json?'))return Response.json({}, {status:404});
+  if(url.includes('/contents/data/ops/collection-monitor.json?'))return Response.json({type:'file',sha:blob,size:mode==='oversize'?4194305:size,encoding:'none',content:'',download_url:'https://untrusted.invalid/body'});
+  if(url.endsWith('/git/blobs/'+blob)){
+   reads++;assert.equal(opts.headers.Accept,'application/vnd.github.raw+json');assert.equal(opts.headers.Authorization,'Bearer fixture-repo');
+   if(mode==='denied')return new Response('',{status:403});
+   return new Response(mode==='truncated'?raw.slice(0,-1):mode==='stream_overflow'?'x'.repeat(4194305):raw);
+  }
+  throw Error('Unexpected request '+url);
+ };
+ const call=()=>handle(new Request('https://test/admin',{method:'POST',headers:{Origin:ORIGIN,Authorization:'Bearer '+'a'.repeat(30)},body:JSON.stringify({op:'load'})}));
+ try{
+  assert.ok(size>1048576);
+  const response=await call();assert.equal(response.status,200);assert.deepEqual((await response.json()).monitor,monitor);assert.equal(reads,1);
+  mode='oversize';assert.notEqual((await call()).status,200);assert.equal(reads,1);
+  for(mode of ['truncated','stream_overflow','denied'])assert.notEqual((await call()).status,200,mode);
+ }finally{globalThis.fetch=original;globalThis.Deno=deno;}
+});
 test('production config valid; secrets, private URLs and removal of primary rejected',()=>{
   validateSettings(settings);
   for(const url of ['http://example.com','https://127.0.0.1','https://[::1]','https://user:pass@example.com','https://x.local','https://0x7f000001'])assert.equal(publicURL(url),false,url);
