@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   遊戲引擎｜2026-12-12｜AI 3D Daily
+  </title>
+  <meta content="2026-12-12 遊戲引擎 Production Intelligence：遊戲引擎 / 引擎端美術內容，共 7 項可驗證情報。" name="description"/>
+  <link href="../../styles.css?v=20261212-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../shared-components.css?v=20261212-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../category.css?v=20261212-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+ </head>
+ <body class="category-page" data-category="engine-art" data-report-date="2026-12-12">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../../2026-12-10/engine-art/">
+       ←
+      </a>
+      <span>
+       2026-12-12
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link" href="../#top">
+     TOP5
+    </a>
+    <a class="global-category-link" data-category="ai-generation" href="../ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link" data-category="3d-production" href="../3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="../3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link is-active" data-category="engine-art" href="../engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link" data-category="emerging-case" href="../emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link" data-category="blender-dcc" href="../blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page category-main">
+   <article class="category-card" data-intel-id="cg-channel-pixar-releases-renderman-28-667ef84178d23196" data-intel-role="card" id="intel-cg-channel-pixar-releases-renderman-28-667ef84178d23196">
+    <div class="category-meta">
+     #02 · rendering
+    </div>
+    <h2>
+     RenderMan 28 以 XPU CPU 模式為預設，加入 Gaussian Splats 與續算
+    </h2>
+    <p class="summary">
+     RenderMan 28 在 Windows 與 Linux 改以 XPU 的 CPU 模式作預設，新增透過 USD／Hydra 渲染 Gaussian Splats，以及從部分收斂影像恢復計算。GPU AI 降噪也可用於互動工作，但需注意硬體與整合版本限制。
+    </p>
+    <figure class="case-preview" data-intel-id="cg-channel-pixar-releases-renderman-28-667ef84178d23196" data-intel-role="visual" data-visual-id="cg-channel-pixar-releases-renderman-28-667ef84178d23196">
+     <a href="https://www.cgchannel.com/2026/12/pixar-releases-renderman-28" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-12/cg-channel-pixar-releases-renderman-28-667ef84178d23196.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">渲染</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       大量燈光改用樹狀選擇
+      </h4>
+      <p>
+       XPU 新增 Light Tree 及與 Importance Sampling 結合的模式，原本重要性取樣仍是預設。報導稱前者可處理數百至數百萬燈光，Gaussian Splats 則經 USD／Hydra 路徑原生渲染，兩者各處理不同場景需求。
+      </p>
+      <h4>
+       長時間工作可接續已完成計算
+      </h4>
+      <p>
+       新版 XPU 可從部分收斂影像恢復長時間渲染，利於分配農場資源；共同的 AI 降噪器也加入 GPU 加速供互動降噪。舊 OptiX 降噪器已移除，既有降噪選項不能假定原樣保留。
+      </p>
+      <h4>
+       恢復與加速都有適用範圍
+      </h4>
+      <p>
+       XPU 的新恢復選項目前只在 Houdini、Katana 整合提供，且 XPU 不支援 macOS。GPU AI 降噪要求 NVIDIA Ampere 或更新世代，不能把可安裝 RenderMan 等同於能用全部 XPU 與降噪功能。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.cgchannel.com/2026/12/pixar-releases-renderman-28" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="godot-official-release-candidate-godot-4-8-rc-3-23f47e20bd9f7033" data-intel-role="card" id="intel-godot-official-release-candidate-godot-4-8-rc-3-23f47e20bd9f7033">
+    <div class="category-meta">
+     #03 · tools
+    </div>
+    <h2>
+     Godot 4.8 RC 3 修復 Android 輸入崩潰與渲染快取問題
+    </h2>
+    <p class="summary">
+     Godot 4.8 RC 3 是正式版前的候選測試版本，聚焦 RC 2 之後的回歸修正，包括 Android 鍵盤輸入崩潰、貼圖重新載入與著色器快取失敗。使用 C# 的 .NET 組建也需留意最低版本改為 .NET 10。
+    </p>
+    <figure class="case-preview" data-intel-id="godot-official-release-candidate-godot-4-8-rc-3-23f47e20bd9f7033" data-intel-role="visual" data-visual-id="godot-official-release-candidate-godot-4-8-rc-3-23f47e20bd9f7033">
+     <a href="https://godotengine.org/article/release-candidate-godot-4-8-rc-3" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-12/godot-official-release-candidate-godot-4-8-rc-3-23f47e20bd9f7033.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">引擎工具</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       修正輸入與資源重載問題
+      </h4>
+      <p>
+       本次修正 Android 專案接收鍵盤輸入時的崩潰，也修補 StreamedTexture2D 重載時被釋放，以及快取無法載入時著色器未重新編譯的問題。這些是已列出的回歸修正，不是新增渲染架構。
+      </p>
+      <h4>
+       測試可對準既有專案痛點
+      </h4>
+      <p>
+       ScrollContainer 支援模擬觸控拖曳，MeshLibrary 匯入的分類建立方向也獲修正。實務推論：使用這兩種操作的專案可將拖曳與資產匯入列為升級回歸測試，而非只確認專案能開啟。
+      </p>
+      <h4>
+       候選版與執行環境需分清
+      </h4>
+      <p>
+       RC 3 仍是預發行軟體，官方要求保留備份或版本控制。標準組建支援 GDScript、GDExtension，含 C# 的 .NET 組建則要求 .NET 10 或更新，最低門檻已由 .NET 8 提升。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://godotengine.org/article/release-candidate-godot-4-8-rc-3" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="80-level-unity-6-7-lts-is-out-now-with-real-time-bounce-lighting-wi-746f00885ecb7897" data-intel-role="card" id="intel-80-level-unity-6-7-lts-is-out-now-with-real-time-bounce-lighting-wi-746f00885ecb7897">
+    <div class="category-meta">
+     #05 · unity
+    </div>
+    <h2>
+     Unity 6.7 LTS 更新：URP 即時間接光、升頻排序與升級前程式稽核
+    </h2>
+    <p class="summary">
+     Unity 6.7 LTS 加入 URP 的 Surface Cache GI，可在不烘焙 lightmap 或製作 lightmap UV 的情況下呈現即時漫反射反彈光。更新也統一升頻器介面，新增神經紋理壓縮與 Project Auditor 的 Mono 相依檢查；報導強調壓縮依裝置支援評估，稽核結果則是升級 Unity 7 前的問題線索。
+    </p>
+    <figure class="case-preview" data-intel-id="80-level-unity-6-7-lts-is-out-now-with-real-time-bounce-lighting-wi-746f00885ecb7897" data-intel-role="visual" data-visual-id="80-level-unity-6-7-lts-is-out-now-with-real-time-bounce-lighting-wi-746f00885ecb7897">
+     <a href="https://80.lv/articles/unity-6-7-lts-is-out-now-with-real-time-bounce-lighting-without-baking" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-12/80-level-unity-6-7-lts-is-out-now-with-real-time-bounce-lighting-wi-746f00885ecb7897.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Unity</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       即時反彈光配合動態場景
+      </h4>
+      <p>
+       Surface Cache GI 避免預先烘焙 lightmap，報導舉程序化關卡、可破壞環境及日夜循環為應用。Atrio 庭院範例示範移動太陽與手電筒，也搭配螢幕空間反射和 Ground Truth AO；這些分別處理不同光照效果。
+      </p>
+      <h4>
+       升頻選擇與工具鏈更集中
+      </h4>
+      <p>
+       URP 以共同介面設定 DLSS、FSR、MetalFX 等支援方案的優先順序，並允許擴充其他升頻器。開發工具另有 Dictionary 原生序列化、Inspector 編輯與 Unity CLI，供重複工作及建置自動化使用。
+      </p>
+      <h4>
+       裝置支援與升級差異仍需檢查
+      </h4>
+      <p>
+       神經紋理壓縮的記憶體與下載量改善限於支援裝置，文章未提供通用節省比例。Project Auditor 標記依賴 Mono 特定行為的程式，協助調查 Unity 7 CoreCLR 相容問題；它不是專案升級已通過的證明。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://80.lv/articles/unity-6-7-lts-is-out-now-with-real-time-bounce-lighting-without-baking" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="80-level-building-an-overgrown-futuristic-city-in-unreal-engine-5-58155dafe9188d86" data-intel-role="card" id="intel-80-level-building-an-overgrown-futuristic-city-in-unreal-engine-5-58155dafe9188d86">
+    <div class="category-meta">
+     #08 · unreal
+    </div>
+    <h2>
+     UE5 沼澤城市製作：頂點繪製水面與分層霧氣的實作
+    </h2>
+    <p class="summary">
+     Sadik Haque 拆解《Fishing with an Old Friend》的場景製作：以實地沼澤觀察建立材質參考，在 UE5 將水面分區並混合三張紋理，搭配程序植被與雲霧卡片塑造荒廢都市。
+    </p>
+    <figure class="case-preview" data-intel-id="80-level-building-an-overgrown-futuristic-city-in-unreal-engine-5-58155dafe9188d86" data-intel-role="visual" data-visual-id="80-level-building-an-overgrown-futuristic-city-in-unreal-engine-5-58155dafe9188d86">
+     <a href="https://80.lv/articles/building-an-overgrown-futuristic-city-in-unreal-engine-5" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-12/80-level-building-an-overgrown-futuristic-city-in-unreal-engine-5-58155dafe9188d86.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Unreal</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       水面先分區再繪製
+      </h4>
+      <p>
+       水材質以 Single Layer Water 為基礎，透過 Lerp 混合三種紋理。作者把大面積水面切成等尺寸區塊，各區保留足夠頂點，藉頂點繪製控制不同位置的紋理交界。
+      </p>
+      <h4>
+       讓重複素材產生差異
+      </h4>
+      <p>
+       SpeedTree 植被加入葉片隨機頂點色與風資料，UE 中再以全域控制調整風。木平台則利用 LUT、世界位置及匯入的頂點色產生色差，移動或複製後即可出現變化，減少逐件重貼圖。
+      </p>
+      <h4>
+       霧氣層次有控制與效能取捨
+      </h4>
+      <p>
+       作者指出體積霧耗效能且不易添加紋理變化，因此在體積霧上疊自製雲卡，再使用 Easy Fog 補深度。文章沒有提供幀率比較，這是該場景的視覺控制方案，不能宣稱一定提升效能。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://80.lv/articles/building-an-overgrown-futuristic-city-in-unreal-engine-5" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="80-level-powerful-impact-vfx-with-destruction-in-unreal-engine-5-d22f7ad5f460b5df" data-intel-role="card" id="intel-80-level-powerful-impact-vfx-with-destruction-in-unreal-engine-5-d22f7ad5f460b5df">
+    <div class="category-meta">
+     #13 · unreal
+    </div>
+    <h2>
+     UE5 重擊特效：以後製速度線和 RayFire 碎塊塑造衝擊感
+    </h2>
+    <p class="summary">
+     Jenny Liu 在 Light Ground Slam 中結合 UE5 與 3ds Max 的 RayFire，把二維動畫的衝擊格帶入即時三維。自製後製材質由 Sequencer 控制，地面碎塊則經多次模擬調整形狀與運動。
+    </p>
+    <figure class="case-preview" data-intel-id="80-level-powerful-impact-vfx-with-destruction-in-unreal-engine-5-d22f7ad5f460b5df" data-intel-role="visual" data-visual-id="80-level-powerful-impact-vfx-with-destruction-in-unreal-engine-5-d22f7ad5f460b5df">
+     <a href="https://80.lv/articles/powerful-impact-vfx-with-destruction-in-unreal-engine-5" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-12/80-level-powerful-impact-vfx-with-destruction-in-unreal-engine-5-d22f7ad5f460b5df.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Unreal</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       將衝擊格參數接入時間軸
+      </h4>
+      <p>
+       後製材質以原場景紋理去飽和，再用自製 UV 函式生成速度線，配合徑向漸層調整圖案與對比。去飽和及 alpha 強度連到 Material Parameter Collection，便能在 Sequencer 隨其他特效一起動畫化。
+      </p>
+      <h4>
+       破壞碎塊提供實際運動層次
+      </h4>
+      <p>
+       地面碎塊使用 RayFire 製作，作者反覆更換設定並執行模擬以取得期望的形狀與動作。她認為僅靠手動動畫資產較難達成相同效果，這是作者經驗而非量化效率比較。
+      </p>
+      <h4>
+       用視覺層級檢查控制干擾
+      </h4>
+      <p>
+       作者會瞇眼模糊輔助細節，檢查焦點是否突出及對比是否足夠，藉此平衡衝擊格與周邊特效。文章未公開完整參數，因此可借用這個檢查方式，無法直接複製成一套固定預設。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://80.lv/articles/powerful-impact-vfx-with-destruction-in-unreal-engine-5" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="godot-official-dev-snapshot-godot-4-8-beta-1-45a1faf30935d38e" data-intel-role="card" id="intel-godot-official-dev-snapshot-godot-4-8-beta-1-45a1faf30935d38e">
+    <div class="category-meta">
+     #17 · tools
+    </div>
+    <h2>
+     Godot 4.8 功能回顧：貼圖串流與 Visual Shader 節點群組
+    </h2>
+    <p class="summary">
+     本文回顧 2026 年 10 月 15 日的 Godot 4.8 beta 1 公告，並非今天的新發布。其功能總覽介紹 mip 層級貼圖串流、Visual Shader 節點群組及編輯器改進；文中的測試版本與相容性提醒須按當時情境閱讀。
+    </p>
+    <figure class="case-preview" data-intel-id="godot-official-dev-snapshot-godot-4-8-beta-1-45a1faf30935d38e" data-intel-role="visual" data-visual-id="godot-official-dev-snapshot-godot-4-8-beta-1-45a1faf30935d38e">
+     <a href="https://godotengine.org/article/dev-snapshot-godot-4-8-beta-1" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-12/godot-official-dev-snapshot-godot-4-8-beta-1-45a1faf30935d38e.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">引擎工具</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       貼圖按所需 mip 層級載入
+      </h4>
+      <p>
+       公告採用 mip-level texture streaming，只載入視角需要的貼圖細節，遠處使用較小版本，以降低貼圖的顯示記憶體需求。另有 mip 縮小時保留 alpha 資料的改進，針對遠處透明裁切材質容易消失的問題。
+      </p>
+      <h4>
+       重複著色邏輯可封裝重用
+      </h4>
+      <p>
+       Visual Shader 加入節點群組，將常用片段封裝後在圖中重用，減少複雜圖表的重複。編輯器亦加入資源搜尋的 glob 模式與 Ctrl 加滾輪縮放檔案檢視，改善大型專案的尋找與整理。
+      </p>
+      <h4>
+       功能回顧不等於穩定版保證
+      </h4>
+      <p>
+       beta 1 時已凍結功能，但仍有回歸修復與部分相容性變更，官方列出 breaks compat 提交供核對。公告明確將版本列為預發行，要求保留備份；不能把這份十月總覽視為當日穩定版或零風險升級承諾。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://godotengine.org/article/dev-snapshot-godot-4-8-beta-1" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="3dnchu-pipe-it-ue-fab-9ec863c5235c694c" data-intel-role="card" id="intel-3dnchu-pipe-it-ue-fab-9ec863c5235c694c">
+    <div class="category-meta">
+     #19 · unreal
+    </div>
+    <h2>
+     Pipe It 工具參考：在 UE5 畫出管路網路，支援分支修改與烘焙
+    </h2>
+    <p class="summary">
+     這篇 8 月 5 日的工具介紹說明 Sentient Software 的 UE5 外掛 Pipe It：以點擊繪製管路路徑，隨連線自動替換彎頭、T 接、十字接頭與封蓋，也能建立自訂管件套組。它提供執行時編輯 API 和多種烘焙方式，適合作為管線場景工具參考；本文不把當時價格與功能描述當成今日更新。
+    </p>
+    <figure class="case-preview" data-intel-id="3dnchu-pipe-it-ue-fab-9ec863c5235c694c" data-intel-role="visual" data-visual-id="3dnchu-pipe-it-ue-fab-9ec863c5235c694c">
+     <a href="https://3dnchu.com/archives/pipe-it-ue-fab" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-12/3dnchu-pipe-it-ue-fab-9ec863c5235c694c.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Unreal</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       以網路關係更新管件
+      </h4>
+      <p>
+       每段管路可對齊方向，並支援延伸、分支、插入與刪除；拓樸改變時自動更新轉角和各式接頭。支架還會偵測附近牆面、地板或樑的位置，調整大小並在場景幾何變動後重新連接。
+      </p>
+      <h4>
+       自訂套組與重用輸出分開處理
+      </h4>
+      <p>
+       內建四種管件套組，也可用 kit 建立模式替自訂網格配置 socket 和方向，並檢視即時驗證提示。完成網路可烘焙成單一靜態網格、一般元件或 ISM，再轉為可重複放置的 Blueprint。
+      </p>
+      <h4>
+       執行時能力不等於任意規模保證
+      </h4>
+      <p>
+       報導列出 Blueprint 編輯 API、實例化渲染及預設 Nanite 支援，但未提供大型網路負載、目標硬體或 UE5 次版本相容矩陣。因此只能確認文中描述的功能範圍，不能推定所有遊戲平台皆有相同性能。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://3dnchu.com/archives/pipe-it-ue-fab" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <nav aria-label="相鄰分類" class="category-bottom-nav">
+    <a href="../3d-animation/">
+     ← 3D 動作
+    </a>
+    <a href="../#top">
+     TOP5
+    </a>
+    <a href="../emerging-case/">
+     新技術 / Case →
+    </a>
+   </nav>
+  </main>
+  <script defer="" src="../../archive-nav-state.js?v=20261212-r1-workspace-v18-focused-tracking">
+  </script>
+ </body>
+</html>

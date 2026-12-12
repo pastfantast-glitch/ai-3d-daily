@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   AI／3D／遊戲美術 Production Intelligence — 2026-12-12
+  </title>
+  <link href="../styles.css?v=20261212-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../shared-components.css?v=20261212-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../daily.css?v=20261212-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../shared-components.css?v=20261212-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <meta content="2026-12-12 Production Intelligence 日報：以可驗證來源整理 AI、3D 製作、動畫、遊戲引擎與 Blender／DCC 情報。" name="description"/>
+ </head>
+ <body class="archive-page" data-next="" data-previous="2026-12-10" data-report-date="2026-12-12">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../2026-12-10/">
+       ←
+      </a>
+      <span>
+       2026-12-12
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link is-active" href="#top">
+     TOP5
+    </a>
+    <a class="global-category-link" data-category="ai-generation" href="ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link" data-category="3d-production" href="3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link" data-category="engine-art" href="engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link" data-category="emerging-case" href="emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link" data-category="blender-dcc" href="blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page daily-main">
+   <section class="block" id="top">
+    <div class="block-head">
+     <div>
+      <span>
+       2026-12-12
+      </span>
+      <h2>
+       TOP5
+      </h2>
+     </div>
+    </div>
+    <article class="news daily-card daily-card-top" data-intel-id="80-level-hi3d-releases-v3-0-flash-a-faster-model-built-for-3d-print-3a8302f1edbd3004" data-intel-role="card">
+     <div class="news-rank">
+      01
+     </div>
+     <div class="news-main">
+      <div class="meta">
+       <span class="pill">
+        production-workflow
+       </span>
+      </div>
+      <h3>
+       Hi3D 推出 V3.0 Flash：主打快速產生列印與造型探索網格
+      </h3>
+      <p class="summary">
+       Hi3D 發布以參考圖片生成模型的 V3.0 Flash，團隊宣稱平均約 18 秒完成幾何網格，適合先檢查輪廓、比例與結構。速度與品質比較均出自開發團隊，精細成品仍需後續製作。
+      </p>
+      <figure class="case-preview daily-visual" data-intel-id="80-level-hi3d-releases-v3-0-flash-a-faster-model-built-for-3d-print-3a8302f1edbd3004" data-intel-role="visual" data-visual-id="80-level-hi3d-releases-v3-0-flash-a-faster-model-built-for-3d-print-3a8302f1edbd3004">
+       <a href="https://80.lv/articles/hi3d-releases-v3-0-flash-a-faster-model-built-for-3d-printing-and-rapid-prototyping" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-12/80-level-hi3d-releases-v3-0-flash-a-faster-model-built-for-3d-print-3a8302f1edbd3004.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact daily-impact">
+       <span><b class="quick-impact-label">製作流程</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+        <h4>
+         以蒸餾縮短推論
+        </h4>
+        <p>
+         團隊採用 DMD2、D-DMD 等少步蒸餾，VAE 編解碼混用 FP32 與 BF16，並以 ASO 後處理減少網格缺陷風險；FP8 量化仍在探索，不能視為已提供的功能。
+        </p>
+        <h4>
+         先比較形體再精修
+        </h4>
+        <p>
+         官方將 Flash 定位於桌面列印與快速設計探索，用來比較輪廓、比例及整體造型；遊戲與動畫用途則先挑選概念，再將選中的方案精修為最終資產。
+        </p>
+        <h4>
+         細節與列印結果的界線
+        </h4>
+        <p>
+         與 Quality、Master 的比較由 Hi3D 自行進行，報導稱差異主要在細微細節，小型 FDM 列印較不明顯。這支持早期形體檢查的定位，並非獨立測試或所有尺寸皆等效的保證。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source daily-source" href="https://80.lv/articles/hi3d-releases-v3-0-flash-a-faster-model-built-for-3d-printing-and-rapid-prototyping" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </div>
+    </article>
+    <article class="news daily-card daily-card-top" data-intel-id="cg-channel-pixar-releases-renderman-28-667ef84178d23196" data-intel-role="card">
+     <div class="news-rank">
+      02
+     </div>
+     <div class="news-main">
+      <div class="meta">
+       <span class="pill">
+        rendering
+       </span>
+      </div>
+      <h3>
+       RenderMan 28 以 XPU CPU 模式為預設，加入 Gaussian Splats 與續算
+      </h3>
+      <p class="summary">
+       RenderMan 28 在 Windows 與 Linux 改以 XPU 的 CPU 模式作預設，新增透過 USD／Hydra 渲染 Gaussian Splats，以及從部分收斂影像恢復計算。GPU AI 降噪也可用於互動工作，但需注意硬體與整合版本限制。
+      </p>
+      <figure class="case-preview daily-visual" data-intel-id="cg-channel-pixar-releases-renderman-28-667ef84178d23196" data-intel-role="visual" data-visual-id="cg-channel-pixar-releases-renderman-28-667ef84178d23196">
+       <a href="https://www.cgchannel.com/2026/12/pixar-releases-renderman-28" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-12/cg-channel-pixar-releases-renderman-28-667ef84178d23196.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact daily-impact">
+       <span><b class="quick-impact-label">渲染</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+        <h4>
+         大量燈光改用樹狀選擇
+        </h4>
+        <p>
+         XPU 新增 Light Tree 及與 Importance Sampling 結合的模式，原本重要性取樣仍是預設。報導稱前者可處理數百至數百萬燈光，Gaussian Splats 則經 USD／Hydra 路徑原生渲染，兩者各處理不同場景需求。
+        </p>
+        <h4>
+         長時間工作可接續已完成計算
+        </h4>
+        <p>
+         新版 XPU 可從部分收斂影像恢復長時間渲染，利於分配農場資源；共同的 AI 降噪器也加入 GPU 加速供互動降噪。舊 OptiX 降噪器已移除，既有降噪選項不能假定原樣保留。
+        </p>
+        <h4>
+         恢復與加速都有適用範圍
+        </h4>
+        <p>
+         XPU 的新恢復選項目前只在 Houdini、Katana 整合提供，且 XPU 不支援 macOS。GPU AI 降噪要求 NVIDIA Ampere 或更新世代，不能把可安裝 RenderMan 等同於能用全部 XPU 與降噪功能。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source daily-source" href="https://www.cgchannel.com/2026/12/pixar-releases-renderman-28" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </div>
+    </article>
+    <article class="news daily-card daily-card-top" data-intel-id="godot-official-release-candidate-godot-4-8-rc-3-23f47e20bd9f7033" data-intel-role="card">
+     <div class="news-rank">
+      03
+     </div>
+     <div class="news-main">
+      <div class="meta">
+       <span class="pill">
+        tools
+       </span>
+      </div>
+      <h3>
+       Godot 4.8 RC 3 修復 Android 輸入崩潰與渲染快取問題
+      </h3>
+      <p class="summary">
+       Godot 4.8 RC 3 是正式版前的候選測試版本，聚焦 RC 2 之後的回歸修正，包括 Android 鍵盤輸入崩潰、貼圖重新載入與著色器快取失敗。使用 C# 的 .NET 組建也需留意最低版本改為 .NET 10。
+      </p>
+      <figure class="case-preview daily-visual" data-intel-id="godot-official-release-candidate-godot-4-8-rc-3-23f47e20bd9f7033" data-intel-role="visual" data-visual-id="godot-official-release-candidate-godot-4-8-rc-3-23f47e20bd9f7033">
+       <a href="https://godotengine.org/article/release-candidate-godot-4-8-rc-3" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-12/godot-official-release-candidate-godot-4-8-rc-3-23f47e20bd9f7033.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact daily-impact">
+       <span><b class="quick-impact-label">引擎工具</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+        <h4>
+         修正輸入與資源重載問題
+        </h4>
+        <p>
+         本次修正 Android 專案接收鍵盤輸入時的崩潰，也修補 StreamedTexture2D 重載時被釋放，以及快取無法載入時著色器未重新編譯的問題。這些是已列出的回歸修正，不是新增渲染架構。
+        </p>
+        <h4>
+         測試可對準既有專案痛點
+        </h4>
+        <p>
+         ScrollContainer 支援模擬觸控拖曳，MeshLibrary 匯入的分類建立方向也獲修正。實務推論：使用這兩種操作的專案可將拖曳與資產匯入列為升級回歸測試，而非只確認專案能開啟。
+        </p>
+        <h4>
+         候選版與執行環境需分清
+        </h4>
+        <p>
+         RC 3 仍是預發行軟體，官方要求保留備份或版本控制。標準組建支援 GDScript、GDExtension，含 C# 的 .NET 組建則要求 .NET 10 或更新，最低門檻已由 .NET 8 提升。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source daily-source" href="https://godotengine.org/article/release-candidate-godot-4-8-rc-3" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </div>
+    </article>
+    <article class="news daily-card daily-card-top" data-intel-id="cg-channel-maxon-releases-redshift-2027-1-ad1a4922202d3f65" data-intel-role="card">
+     <div class="news-rank">
+      04
+     </div>
+     <div class="news-main">
+      <div class="meta">
+       <span class="pill">
+        other-dcc
+       </span>
+      </div>
+      <h3>
+       Redshift 2027.1 新增渲染切割器，擴充毛髮與 Live 陰影
+      </h3>
+      <p class="summary">
+       Maxon 發布 Redshift 2027.1，加入在渲染時計算的 Boolean Clipper，並擴充毛髮形狀與視埠預覽。Redshift Live 新增多種燈光的柔和陰影及單次散射，但仍不支援完整次表面散射。
+      </p>
+      <figure class="case-preview daily-visual" data-intel-id="cg-channel-maxon-releases-redshift-2027-1-ad1a4922202d3f65" data-intel-role="visual" data-visual-id="cg-channel-maxon-releases-redshift-2027-1-ad1a4922202d3f65">
+       <a href="https://www.cgchannel.com/2026/12/maxon-releases-redshift-2027-1" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE CARD preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-12/cg-channel-maxon-releases-redshift-2027-1-ad1a4922202d3f65.svg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE CARD
+        </span>
+        · Generated source card · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact daily-impact">
+       <span><b class="quick-impact-label">其他 DCC</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+        <h4>
+         切割面可獨立指定材質
+        </h4>
+        <p>
+         Boolean Clipper 在渲染時切割幾何，Clip 與 Carve 模式分別露出內部或封閉切面，並可選切面材質。使用者也能控制光是否穿過開口，適用於產品剖面展示。
+        </p>
+        <h4>
+         毛髮預覽與低面數表面更易控制
+        </h4>
+        <p>
+         Fur procedural 加入 Polygon Strips、Polygon Cylinders 與 Inherit Smoothing，後者依平滑法線生成毛髮以減少低面數表面的分面感；3ds Max、Cinema 4D、Houdini、Maya 可在視埠預覽髮絲。
+        </p>
+        <h4>
+         Live 的透光材質仍有限制
+        </h4>
+        <p>
+         Live 支援點光、平行光、聚光與面光的柔和陰影，也加入透射光的單次散射。報導明確指出尚無完整次表面散射，因此這項改進不能解讀為與完整渲染引擎的材質能力完全等同。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source daily-source" href="https://www.cgchannel.com/2026/12/maxon-releases-redshift-2027-1" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </div>
+    </article>
+    <article class="news daily-card daily-card-top" data-intel-id="80-level-unity-6-7-lts-is-out-now-with-real-time-bounce-lighting-wi-746f00885ecb7897" data-intel-role="card">
+     <div class="news-rank">
+      05
+     </div>
+     <div class="news-main">
+      <div class="meta">
+       <span class="pill">
+        unity
+       </span>
+      </div>
+      <h3>
+       Unity 6.7 LTS 更新：URP 即時間接光、升頻排序與升級前程式稽核
+      </h3>
+      <p class="summary">
+       Unity 6.7 LTS 加入 URP 的 Surface Cache GI，可在不烘焙 lightmap 或製作 lightmap UV 的情況下呈現即時漫反射反彈光。更新也統一升頻器介面，新增神經紋理壓縮與 Project Auditor 的 Mono 相依檢查；報導強調壓縮依裝置支援評估，稽核結果則是升級 Unity 7 前的問題線索。
+      </p>
+      <figure class="case-preview daily-visual" data-intel-id="80-level-unity-6-7-lts-is-out-now-with-real-time-bounce-lighting-wi-746f00885ecb7897" data-intel-role="visual" data-visual-id="80-level-unity-6-7-lts-is-out-now-with-real-time-bounce-lighting-wi-746f00885ecb7897">
+       <a href="https://80.lv/articles/unity-6-7-lts-is-out-now-with-real-time-bounce-lighting-without-baking" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-12/80-level-unity-6-7-lts-is-out-now-with-real-time-bounce-lighting-wi-746f00885ecb7897.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact daily-impact">
+       <span><b class="quick-impact-label">Unity</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+        <h4>
+         即時反彈光配合動態場景
+        </h4>
+        <p>
+         Surface Cache GI 避免預先烘焙 lightmap，報導舉程序化關卡、可破壞環境及日夜循環為應用。Atrio 庭院範例示範移動太陽與手電筒，也搭配螢幕空間反射和 Ground Truth AO；這些分別處理不同光照效果。
+        </p>
+        <h4>
+         升頻選擇與工具鏈更集中
+        </h4>
+        <p>
+         URP 以共同介面設定 DLSS、FSR、MetalFX 等支援方案的優先順序，並允許擴充其他升頻器。開發工具另有 Dictionary 原生序列化、Inspector 編輯與 Unity CLI，供重複工作及建置自動化使用。
+        </p>
+        <h4>
+         裝置支援與升級差異仍需檢查
+        </h4>
+        <p>
+         神經紋理壓縮的記憶體與下載量改善限於支援裝置，文章未提供通用節省比例。Project Auditor 標記依賴 Mono 特定行為的程式，協助調查 Unity 7 CoreCLR 相容問題；它不是專案升級已通過的證明。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source daily-source" href="https://80.lv/articles/unity-6-7-lts-is-out-now-with-real-time-bounce-lighting-without-baking" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </div>
+    </article>
+   </section>
+   <section class="block daily-more" id="more">
+    <div class="block-head">
+     <div>
+      <span>
+       2026-12-12
+      </span>
+      <h2>
+       當日其他資訊
+      </h2>
+     </div>
+    </div>
+    <article class="daily-card daily-card-more category-news" data-intel-id="80-level-this-cascadeur-style-tool-makes-character-posing-easier-in-5f29a7a5363fb31b" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       blender
+      </span>
+     </div>
+     <h3>
+      Blaze AutoPose 2.0 在 Blender 輔助全身擺姿，結果寫入既有 FK 控制器
+     </h3>
+     <p class="summary">
+      Blaze AutoPose 以 AI 輔助人形角色擺姿，移動身體部位時自動調整其餘部分，並非文字生成動作。2.0 加入 Puppet Mode、腳底接觸與姿勢庫等功能，支援 Blender 4.5 以上；工具目前在 CPU 執行，不支援非人形、手指或臉部控制，要改用 IK 動畫仍需 rig 自己的 FK-to-IK 對位。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="80-level-this-cascadeur-style-tool-makes-character-posing-easier-in-5f29a7a5363fb31b" data-intel-role="visual" data-visual-id="80-level-this-cascadeur-style-tool-makes-character-posing-easier-in-5f29a7a5363fb31b">
+      <a href="https://80.lv/articles/this-cascadeur-style-tool-makes-character-posing-easier-in-blender" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-12/80-level-this-cascadeur-style-tool-makes-character-posing-easier-in-5f29a7a5363fb31b.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        既有角色控制器接收擺姿結果
+       </h4>
+       <p>
+        工具相容 Rigify、Auto-Rig Pro、Mixamo 及自訂人形 rig，將結果直接套到原本的 FK 控制器；使用者也能切回 Manual Pose 細修。原文說明可逐次設關鍵影格或記錄整段擺姿過程，而非輸入提示詞生成動作。
+       </p>
+       <h4>
+        接地與姿勢操作加入同一流程
+       </h4>
+       <p>
+        2.0 列出 Puppet Mode、拖曳靈敏度、Freeze、Start Fresh、Floor Collision、跨關鍵影格固定腳部、同一 session 的中間姿勢及姿勢庫。這些功能針對擺姿控制，原文沒有宣稱能取代所有動畫整理工作。
+       </p>
+       <h4>
+        人形與約束容量限制要先確認
+       </h4>
+       <p>
+        目前不處理非人形、手指和臉部，所有支援平台均以 CPU 執行。最多 16 個約束槽，Rotation 使用兩槽、Position 與 Look At 各一槽；需轉為 IK 時仍要使用角色 rig 的對位功能。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://80.lv/articles/this-cascadeur-style-tool-makes-character-posing-easier-in-blender" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="80-level-vfx-layout-artist-on-disney-s-star-wars-series-shared-a-vf-dfa10821a73f14d4" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       case-study
+      </span>
+     </div>
+     <h3>
+      《安道爾》視效拆解：實拍走道、數位飛船與背景繪景的分工
+     </h3>
+     <p class="summary">
+      視效 Layout 藝術家 Carolina Jiménez García 分享《安道爾》的合成拆解。報導指出飛船、沙漠元素與基地包含大量數位製作，部分山景及霧氣則透過背景繪景疊在實拍上。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="80-level-vfx-layout-artist-on-disney-s-star-wars-series-shared-a-vf-dfa10821a73f14d4" data-intel-role="visual" data-visual-id="80-level-vfx-layout-artist-on-disney-s-star-wars-series-shared-a-vf-dfa10821a73f14d4">
+      <a href="https://80.lv/articles/vfx-layout-artist-on-disney-s-star-wars-series-shared-a-vfx-breakdown" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-12/80-level-vfx-layout-artist-on-disney-s-star-wars-series-shared-a-vf-dfa10821a73f14d4.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">製作案例</b> ★★★★☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        實拍與數位環境組合
+       </h4>
+       <p>
+        飛船場景大量使用綠幕，相關道具由三維工具製作；山丘與部分霧氣採背景繪景疊加實拍。拆解呈現了不同環境元素分層補入鏡頭的方式。
+       </p>
+       <h4>
+        走道保留實體表演空間
+       </h4>
+       <p>
+        逃離飛船並進入水中的段落大部分為 CGI，少量藍幕實拍保留演員在實體飛船走道奔跑的畫面。可供製作參考的是鏡頭內實拍與數位部分的分工，而非全場景都需實建。
+       </p>
+       <h4>
+        成果拆解不等於工具教學
+       </h4>
+       <p>
+        沙漠的岩石、稀疏植物與塵土由視效補入，Aldhani 基地也經建模與貼圖製作；但文章沒有列出軟體、節點或渲染參數，不能據此還原完整資產製程。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://80.lv/articles/vfx-layout-artist-on-disney-s-star-wars-series-shared-a-vfx-breakdown" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="80-level-building-an-overgrown-futuristic-city-in-unreal-engine-5-58155dafe9188d86" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       unreal
+      </span>
+     </div>
+     <h3>
+      UE5 沼澤城市製作：頂點繪製水面與分層霧氣的實作
+     </h3>
+     <p class="summary">
+      Sadik Haque 拆解《Fishing with an Old Friend》的場景製作：以實地沼澤觀察建立材質參考，在 UE5 將水面分區並混合三張紋理，搭配程序植被與雲霧卡片塑造荒廢都市。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="80-level-building-an-overgrown-futuristic-city-in-unreal-engine-5-58155dafe9188d86" data-intel-role="visual" data-visual-id="80-level-building-an-overgrown-futuristic-city-in-unreal-engine-5-58155dafe9188d86">
+      <a href="https://80.lv/articles/building-an-overgrown-futuristic-city-in-unreal-engine-5" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-12/80-level-building-an-overgrown-futuristic-city-in-unreal-engine-5-58155dafe9188d86.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">Unreal</b> ★★★★☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        水面先分區再繪製
+       </h4>
+       <p>
+        水材質以 Single Layer Water 為基礎，透過 Lerp 混合三種紋理。作者把大面積水面切成等尺寸區塊，各區保留足夠頂點，藉頂點繪製控制不同位置的紋理交界。
+       </p>
+       <h4>
+        讓重複素材產生差異
+       </h4>
+       <p>
+        SpeedTree 植被加入葉片隨機頂點色與風資料，UE 中再以全域控制調整風。木平台則利用 LUT、世界位置及匯入的頂點色產生色差，移動或複製後即可出現變化，減少逐件重貼圖。
+       </p>
+       <h4>
+        霧氣層次有控制與效能取捨
+       </h4>
+       <p>
+        作者指出體積霧耗效能且不易添加紋理變化，因此在體積霧上疊自製雲卡，再使用 Easy Fog 補深度。文章沒有提供幀率比較，這是該場景的視覺控制方案，不能宣稱一定提升效能。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://80.lv/articles/building-an-overgrown-futuristic-city-in-unreal-engine-5" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="80-level-this-breathtaking-scene-with-traditional-japanese-building-49eb23402aeac00c" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       environment-production
+      </span>
+     </div>
+     <h3>
+      Mountain Sanctuary 場景案例：模組建築搭配自製 PCG 植被布置
+     </h3>
+     <p class="summary">
+      Candy Yi 以 Unreal Engine 製作 Mountain Sanctuary，參考 Mengding Han 的概念圖，將日式建築拆成屋頂、牆面與門廊套件，搭配手工雕塑資產。貼圖使用 trim sheet 與 RGB 遮罩，場景則以自製 PCG 圖表布置森林、草地、岩石和落葉；報導提供流程概覽，未公開完整節點設定。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="80-level-this-breathtaking-scene-with-traditional-japanese-building-49eb23402aeac00c" data-intel-role="visual" data-visual-id="80-level-this-breathtaking-scene-with-traditional-japanese-building-49eb23402aeac00c">
+      <a href="https://80.lv/articles/this-breathtaking-scene-with-traditional-japanese-buildings-was-created-using-custom-pcg-tools" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-12/80-level-this-breathtaking-scene-with-traditional-japanese-building-49eb23402aeac00c.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">場景製作</b> ★★★★☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        建築套件與貼圖分工
+       </h4>
+       <p>
+        作者以練習大型模組建築為目標，將屋頂、牆面及門廊做成套件，搭配手工雕塑資產。表面處理使用 trim sheet 和 RGB 遮罩，地景另採 runtime virtual texture；正文沒有進一步列出各節點接法。
+       </p>
+       <h4>
+        PCG 用於大面積與局部布置
+       </h4>
+       <p>
+        作者首次自行建立 Unreal Engine 的 PCG 工具，除了森林、草與岩石圖表，也做了網格表面植物散布、落葉及藤蔓工具。報導指出這讓大區域能較快填入內容，並保留重要區域的變化與調整時間。
+       </p>
+       <h4>
+        流程概覽尚非可重製完整教學
+       </h4>
+       <p>
+        正文說明了模組件、材質策略及散布用途，但沒有提供 PCG 圖表、散布密度、資產負載或效能數據。可以將其當成環境製作分工的案例，不能宣稱照文章即可完整重建場景。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://80.lv/articles/this-breathtaking-scene-with-traditional-japanese-buildings-was-created-using-custom-pcg-tools" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="tripo3d-import-3d-models-into-godot-6fe653797ed6cb2f" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       ai-3d
+      </span>
+     </div>
+     <h3>
+      Godot 4 貼圖匯入教學：GLB 打包與 OBJ 材質重建
+     </h3>
+     <p class="summary">
+      Tripo 以金屬渾天儀示範 Godot 4 的兩種資產交接：GLB 打包幾何與貼圖，OBJ 則可在材質遺失後用 StandardMaterial3D 接回四張 PBR 貼圖。教學也說明如何保留重匯入後的外部材質。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="tripo3d-import-3d-models-into-godot-6fe653797ed6cb2f" data-intel-role="visual" data-visual-id="tripo3d-import-3d-models-into-godot-6fe653797ed6cb2f">
+      <a href="https://www.tripo3d.ai/zh/tutorials/import-3d-models-into-godot" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-12/tripo3d-import-3d-models-into-godot-6fe653797ed6cb2f.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">AI 3D</b> ★★★★☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        Blender 材質先轉成可攜貼圖
+       </h4>
+       <p>
+        匯出前檢查 Principled BSDF 的圖像來源、UV 與路徑，金屬度、粗糙度、法線使用非色彩資料；程序效果需先烘焙。再以 glTF 二進位 GLB 打包模型與圖像，僅匯出選定道具。
+       </p>
+       <h4>
+        白色 OBJ 可沿用幾何重建材質
+       </h4>
+       <p>
+        範例 OBJ 缺少 MTL 而呈白色，但幾何與 UV 仍可使用。選 MeshInstance3D 並設 StandardMaterial3D 覆蓋，接入獨立的反照率、金屬度、粗糙度及法線圖；完成後存成 .tres 供場景重用。
+       </p>
+       <h4>
+        重匯入與高光檢查別混為一談
+       </h4>
+       <p>
+        要保留編修材質，可將 .tres 設為匯入材質的 Use External 資源，或在已保存的場景套用覆蓋。金屬度效果不足時先查乘數是否為 1.0，再核對通道及反射環境，不能只憑白色或平淡外觀判定網格壞掉。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://www.tripo3d.ai/zh/tutorials/import-3d-models-into-godot" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="tripo3d-nano-banana-3-tripo-h35-unreal-engine-workflow-62f8269bd599e53e" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       ai-3d
+      </span>
+     </div>
+     <h3>
+      概念圖轉 UE5 場景：四視圖建模、MCP 佈景與 Bridge 交接
+     </h3>
+     <p class="summary">
+      Tripo 的廣場教學以 Nano Banana 3 拆出背景與單獨資產，再用四視圖供 H3.5 Preview 生成塔樓與角色。環境模組由 Studio MCP 生成，Unreal 的編輯器操作需另外串接，成品則透過 DCC Bridge 傳入。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="tripo3d-nano-banana-3-tripo-h35-unreal-engine-workflow-62f8269bd599e53e" data-intel-role="visual" data-visual-id="tripo3d-nano-banana-3-tripo-h35-unreal-engine-workflow-62f8269bd599e53e">
+      <a href="https://www.tripo3d.ai/zh/tutorials/nano-banana-3-tripo-h35-unreal-engine-workflow" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-12/tripo3d-nano-banana-3-tripo-h35-unreal-engine-workflow-62f8269bd599e53e.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">AI 3D</b> ★★★★☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        先隔離資產再核對四視圖
+       </h4>
+       <p>
+        教學先移除概念圖中的塔樓與角色，把獨立物件放在灰底正方形圖，再生成正、左、右、背視圖。角色採 A 字站姿並移除手持物，核對高度與部件位置後，才依標籤放進多視圖插槽。
+       </p>
+       <h4>
+        生成、佈景與傳輸分別負責
+       </h4>
+       <p>
+        Studio MCP 生成拱門、地面格柵等模組；Unreal MCP 或編輯器腳本負責匯入與擺放。主要塔樓和角色完成後用 Bridge 傳入，並檢查比例、樞軸與光照下材質，不能把 Studio MCP 當作已含全部 UE 操作。
+       </p>
+       <h4>
+        生成參考仍須檢查一致性
+       </h4>
+       <p>
+        左右圖放反可能扭曲非對稱管線，參考圖的殘留陰影與色光也需檢查。H3.5 Preview 匯出要求付費方案；範例使用 8K 貼圖，但面數仍須按鏡頭距離與即時場景負荷選擇，並非固定品質保證。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://www.tripo3d.ai/zh/tutorials/nano-banana-3-tripo-h35-unreal-engine-workflow" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="tripo3d-unreal-mcp-environment-design-atlantis-ruins-6773ad2de64f60aa" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       ai-3d
+      </span>
+     </div>
+     <h3>
+      UE5 洞窟遺跡佈景：固定鏡頭、逐件量測與分階段打光
+     </h3>
+     <p class="summary">
+      Tripo 的亞特蘭提斯案例將參考圖拆成固定 24 mm 鏡頭、建築模組與缺失雕像。Unreal MCP 用於場景操作，Tripo 生成補件；流程以尺度量測、關閉霧氣先打光及重開關卡核對，控制最終畫面的可重現性。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="tripo3d-unreal-mcp-environment-design-atlantis-ruins-6773ad2de64f60aa" data-intel-role="visual" data-visual-id="tripo3d-unreal-mcp-environment-design-atlantis-ruins-6773ad2de64f60aa">
+      <a href="https://www.tripo3d.ai/zh/tutorials/unreal-mcp-environment-design-atlantis-ruins" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-12/tripo3d-unreal-mcp-environment-design-atlantis-ruins-6773ad2de64f60aa.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">AI 3D</b> ★★★★☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        先盤點尺寸再鎖鏡頭
+       </h4>
+       <p>
+        流程先掃描專案資產，逐個以目標高度除以實測高度求縮放，避免不同生成批次比例不一。主鏡頭設定 16:9、24 mm 與 180 cm 高度，對齊亭頂、山牆及獨立柱後鎖定並留基準畫面。
+       </p>
+       <h4>
+        先確定日光落點再加霧
+       </h4>
+       <p>
+        教學暫時禁用體積霧並鎖定曝光，調整方向光穿過洞口照亮旗幟與台階，再加冷色霧及局部聚光燈。若柱子細節被掩蓋，回復先前全域霧密度，改以局部燈光塑造光束。
+       </p>
+       <h4>
+        生成檔案仍有交接限制
+       </h4>
+       <p>
+        若 GLB 匯入器不支援 EXT_meshopt_compression，案例改用同資產的帶貼圖 FBX。動畫或低面數用途另需重拓撲與貼圖處理；最後保存並重新開啟關卡，比對參考、灰盒與最終光照，確認檢查的是已存結果。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://www.tripo3d.ai/zh/tutorials/unreal-mcp-environment-design-atlantis-ruins" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="80-level-powerful-impact-vfx-with-destruction-in-unreal-engine-5-d22f7ad5f460b5df" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       unreal
+      </span>
+     </div>
+     <h3>
+      UE5 重擊特效：以後製速度線和 RayFire 碎塊塑造衝擊感
+     </h3>
+     <p class="summary">
+      Jenny Liu 在 Light Ground Slam 中結合 UE5 與 3ds Max 的 RayFire，把二維動畫的衝擊格帶入即時三維。自製後製材質由 Sequencer 控制，地面碎塊則經多次模擬調整形狀與運動。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="80-level-powerful-impact-vfx-with-destruction-in-unreal-engine-5-d22f7ad5f460b5df" data-intel-role="visual" data-visual-id="80-level-powerful-impact-vfx-with-destruction-in-unreal-engine-5-d22f7ad5f460b5df">
+      <a href="https://80.lv/articles/powerful-impact-vfx-with-destruction-in-unreal-engine-5" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-12/80-level-powerful-impact-vfx-with-destruction-in-unreal-engine-5-d22f7ad5f460b5df.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">Unreal</b> ★★★★☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        將衝擊格參數接入時間軸
+       </h4>
+       <p>
+        後製材質以原場景紋理去飽和，再用自製 UV 函式生成速度線，配合徑向漸層調整圖案與對比。去飽和及 alpha 強度連到 Material Parameter Collection，便能在 Sequencer 隨其他特效一起動畫化。
+       </p>
+       <h4>
+        破壞碎塊提供實際運動層次
+       </h4>
+       <p>
+        地面碎塊使用 RayFire 製作，作者反覆更換設定並執行模擬以取得期望的形狀與動作。她認為僅靠手動動畫資產較難達成相同效果，這是作者經驗而非量化效率比較。
+       </p>
+       <h4>
+        用視覺層級檢查控制干擾
+       </h4>
+       <p>
+        作者會瞇眼模糊輔助細節，檢查焦點是否突出及對比是否足夠，藉此平衡衝擊格與周邊特效。文章未公開完整參數，因此可借用這個檢查方式，無法直接複製成一套固定預設。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://80.lv/articles/powerful-impact-vfx-with-destruction-in-unreal-engine-5" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="80-level-check-out-this-beautiful-stylized-3d-tiger-that-looks-2d-82d9f2bd3747e16d" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       maya
+      </span>
+     </div>
+     <h3>
+      風格化老虎案例：法線筆觸塑造平面反光，抽象圖形強化視差
+     </h3>
+     <p class="summary">
+      Mathis Loudjani 參考 Eran Alboher 的角色設計，以 Maya 製作老虎並重拓樸，再於 Substance 3D Painter 加入紋理。為保留二維筆觸感，他把筆觸放進 normal map，營造較一致受光的假平面，並在頭部周圍加入抽象形狀製造視差；最後使用 Arnold 調整彩色燈光與著色。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="80-level-check-out-this-beautiful-stylized-3d-tiger-that-looks-2d-82d9f2bd3747e16d" data-intel-role="visual" data-visual-id="80-level-check-out-this-beautiful-stylized-3d-tiger-that-looks-2d-82d9f2bd3747e16d">
+      <a href="https://80.lv/articles/check-out-this-beautiful-stylized-3d-tiger-that-looks-2d" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-12/80-level-check-out-this-beautiful-stylized-3d-tiger-that-looks-2d-82d9f2bd3747e16d.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">Maya</b> ★★★★☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        從未畫出的角度延伸角色
+       </h4>
+       <p>
+        作者在 Maya 建立原概念圖沒有展示的側面，同時維持參考設計，再將重拓樸後的模型送入 Substance 3D Painter。此步驟區分了三維形體補全與後續表面風格處理，報導未提供網格數量。
+       </p>
+       <h4>
+        以法線筆觸控制反光形狀
+       </h4>
+       <p>
+        作者在 normal map 中加入筆觸，讓表面呈現會較一致接光的假平面，形成帶釉面感的風格化反射；頭部外圍的抽象形狀另用視差強調二維外觀與三維空間的反差。
+       </p>
+       <h4>
+        展示結果不等於通用材質配方
+       </h4>
+       <p>
+        最終以 Arnold 配置彩色燈光並調整著色來呈現雕塑細節。正文沒有公開筆觸法線強度、材質節點或動畫測試，因此可確認這個案例的處理思路，不能把它宣稱為任意光照下都相同的通用 shader。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://80.lv/articles/check-out-this-beautiful-stylized-3d-tiger-that-looks-2d" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="80-level-exploring-rope-physics-knot-tying-simulation-in-3d-e79f03b75df2326d" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       case-study
+      </span>
+     </div>
+     <h3>
+      繩結模擬開發筆記：以剛性厚桿連鎖處理自接觸與摩擦
+     </h3>
+     <p class="summary">
+      工程師 J 分享以 Unreal Engine 5 與 Blender 開發繩結模擬的四週進度。為了讓繩子形成結，作者將彈性點鏈改為相連的堅硬厚桿以計算推擠與摩擦；但持續維持多個結的摩擦仍很複雜，目前使用隱藏約束防止滑脫。這是未成熟的實驗紀錄，而非可直接交付的通用解法。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="80-level-exploring-rope-physics-knot-tying-simulation-in-3d-e79f03b75df2326d" data-intel-role="visual" data-visual-id="80-level-exploring-rope-physics-knot-tying-simulation-in-3d-e79f03b75df2326d">
+      <a href="https://80.lv/articles/exploring-rope-physics-knot-tying-simulation-in-3d" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-12/80-level-exploring-rope-physics-knot-tying-simulation-in-3d-e79f03b75df2326d.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">製作案例</b> ★★★★☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        從點鏈轉向具厚度的剛性段
+       </h4>
+       <p>
+        作者指出原先點鏈會伸長並穿過自身，無法維持繩結，因此改以相連的堅硬實體厚桿建立繩子，讓推擠與摩擦能被計算。這是作者對該實驗問題的處理，不應概括成所有遊戲繩索技術皆相同。
+       </p>
+       <h4>
+        自摩擦與外部碰撞解決不同需求
+       </h4>
+       <p>
+        文中引用 Naughty Dog 的既有繩索技術作比較，但 J 指出其目標需要繩子對自身施加摩擦，而不只是繞過外部幾何。這個案例呈現「繩索看似合理」與「能保持繩結」之間的需求差別。
+       </p>
+       <h4>
+        隱藏約束是目前的維持方式
+       </h4>
+       <p>
+        作者表示形成下一個結時仍維持前一個結的摩擦很困難，因此加入隱藏約束阻止滑脫，四週成果仍不穩定。文章未提供完整求解器、誤差或效能測試，不能把演示當成已完成的物理正確性驗證。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://80.lv/articles/exploring-rope-physics-knot-tying-simulation-in-3d" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+   </section>
+  </main>
+  <script src="../daily.js?v=20261212-r1-workspace-v18-focused-tracking">
+  </script>
+  <script defer="" src="../archive-nav-state.js?v=20261212-r1-workspace-v18-focused-tracking">
+  </script>
+ </body>
+</html>

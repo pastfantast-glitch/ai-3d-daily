@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   AI 生成｜2026-12-12｜AI 3D Daily
+  </title>
+  <meta content="2026-12-12 AI 生成 Production Intelligence：AI 3D 生成 / AI 2D 生成 / AI 動作生成，共 6 項可驗證情報。" name="description"/>
+  <link href="../../styles.css?v=20261212-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../shared-components.css?v=20261212-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../category.css?v=20261212-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+ </head>
+ <body class="category-page" data-category="ai-generation" data-report-date="2026-12-12">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../../2026-12-10/ai-generation/">
+       ←
+      </a>
+      <span>
+       2026-12-12
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link" href="../#top">
+     TOP5
+    </a>
+    <a class="global-category-link is-active" data-category="ai-generation" href="../ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link" data-category="3d-production" href="../3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="../3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link" data-category="engine-art" href="../engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link" data-category="emerging-case" href="../emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link" data-category="blender-dcc" href="../blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page category-main">
+   <article class="category-card" data-intel-id="tripo3d-import-3d-models-into-godot-6fe653797ed6cb2f" data-intel-role="card" id="intel-tripo3d-import-3d-models-into-godot-6fe653797ed6cb2f">
+    <div class="category-meta">
+     #10 · ai-3d
+    </div>
+    <h2>
+     Godot 4 貼圖匯入教學：GLB 打包與 OBJ 材質重建
+    </h2>
+    <p class="summary">
+     Tripo 以金屬渾天儀示範 Godot 4 的兩種資產交接：GLB 打包幾何與貼圖，OBJ 則可在材質遺失後用 StandardMaterial3D 接回四張 PBR 貼圖。教學也說明如何保留重匯入後的外部材質。
+    </p>
+    <figure class="case-preview" data-intel-id="tripo3d-import-3d-models-into-godot-6fe653797ed6cb2f" data-intel-role="visual" data-visual-id="tripo3d-import-3d-models-into-godot-6fe653797ed6cb2f">
+     <a href="https://www.tripo3d.ai/zh/tutorials/import-3d-models-into-godot" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-12/tripo3d-import-3d-models-into-godot-6fe653797ed6cb2f.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">AI 3D</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       Blender 材質先轉成可攜貼圖
+      </h4>
+      <p>
+       匯出前檢查 Principled BSDF 的圖像來源、UV 與路徑，金屬度、粗糙度、法線使用非色彩資料；程序效果需先烘焙。再以 glTF 二進位 GLB 打包模型與圖像，僅匯出選定道具。
+      </p>
+      <h4>
+       白色 OBJ 可沿用幾何重建材質
+      </h4>
+      <p>
+       範例 OBJ 缺少 MTL 而呈白色，但幾何與 UV 仍可使用。選 MeshInstance3D 並設 StandardMaterial3D 覆蓋，接入獨立的反照率、金屬度、粗糙度及法線圖；完成後存成 .tres 供場景重用。
+      </p>
+      <h4>
+       重匯入與高光檢查別混為一談
+      </h4>
+      <p>
+       要保留編修材質，可將 .tres 設為匯入材質的 Use External 資源，或在已保存的場景套用覆蓋。金屬度效果不足時先查乘數是否為 1.0，再核對通道及反射環境，不能只憑白色或平淡外觀判定網格壞掉。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.tripo3d.ai/zh/tutorials/import-3d-models-into-godot" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="tripo3d-nano-banana-3-tripo-h35-unreal-engine-workflow-62f8269bd599e53e" data-intel-role="card" id="intel-tripo3d-nano-banana-3-tripo-h35-unreal-engine-workflow-62f8269bd599e53e">
+    <div class="category-meta">
+     #11 · ai-3d
+    </div>
+    <h2>
+     概念圖轉 UE5 場景：四視圖建模、MCP 佈景與 Bridge 交接
+    </h2>
+    <p class="summary">
+     Tripo 的廣場教學以 Nano Banana 3 拆出背景與單獨資產，再用四視圖供 H3.5 Preview 生成塔樓與角色。環境模組由 Studio MCP 生成，Unreal 的編輯器操作需另外串接，成品則透過 DCC Bridge 傳入。
+    </p>
+    <figure class="case-preview" data-intel-id="tripo3d-nano-banana-3-tripo-h35-unreal-engine-workflow-62f8269bd599e53e" data-intel-role="visual" data-visual-id="tripo3d-nano-banana-3-tripo-h35-unreal-engine-workflow-62f8269bd599e53e">
+     <a href="https://www.tripo3d.ai/zh/tutorials/nano-banana-3-tripo-h35-unreal-engine-workflow" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-12/tripo3d-nano-banana-3-tripo-h35-unreal-engine-workflow-62f8269bd599e53e.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">AI 3D</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       先隔離資產再核對四視圖
+      </h4>
+      <p>
+       教學先移除概念圖中的塔樓與角色，把獨立物件放在灰底正方形圖，再生成正、左、右、背視圖。角色採 A 字站姿並移除手持物，核對高度與部件位置後，才依標籤放進多視圖插槽。
+      </p>
+      <h4>
+       生成、佈景與傳輸分別負責
+      </h4>
+      <p>
+       Studio MCP 生成拱門、地面格柵等模組；Unreal MCP 或編輯器腳本負責匯入與擺放。主要塔樓和角色完成後用 Bridge 傳入，並檢查比例、樞軸與光照下材質，不能把 Studio MCP 當作已含全部 UE 操作。
+      </p>
+      <h4>
+       生成參考仍須檢查一致性
+      </h4>
+      <p>
+       左右圖放反可能扭曲非對稱管線，參考圖的殘留陰影與色光也需檢查。H3.5 Preview 匯出要求付費方案；範例使用 8K 貼圖，但面數仍須按鏡頭距離與即時場景負荷選擇，並非固定品質保證。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.tripo3d.ai/zh/tutorials/nano-banana-3-tripo-h35-unreal-engine-workflow" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="tripo3d-unreal-mcp-environment-design-atlantis-ruins-6773ad2de64f60aa" data-intel-role="card" id="intel-tripo3d-unreal-mcp-environment-design-atlantis-ruins-6773ad2de64f60aa">
+    <div class="category-meta">
+     #12 · ai-3d
+    </div>
+    <h2>
+     UE5 洞窟遺跡佈景：固定鏡頭、逐件量測與分階段打光
+    </h2>
+    <p class="summary">
+     Tripo 的亞特蘭提斯案例將參考圖拆成固定 24 mm 鏡頭、建築模組與缺失雕像。Unreal MCP 用於場景操作，Tripo 生成補件；流程以尺度量測、關閉霧氣先打光及重開關卡核對，控制最終畫面的可重現性。
+    </p>
+    <figure class="case-preview" data-intel-id="tripo3d-unreal-mcp-environment-design-atlantis-ruins-6773ad2de64f60aa" data-intel-role="visual" data-visual-id="tripo3d-unreal-mcp-environment-design-atlantis-ruins-6773ad2de64f60aa">
+     <a href="https://www.tripo3d.ai/zh/tutorials/unreal-mcp-environment-design-atlantis-ruins" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-12/tripo3d-unreal-mcp-environment-design-atlantis-ruins-6773ad2de64f60aa.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">AI 3D</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       先盤點尺寸再鎖鏡頭
+      </h4>
+      <p>
+       流程先掃描專案資產，逐個以目標高度除以實測高度求縮放，避免不同生成批次比例不一。主鏡頭設定 16:9、24 mm 與 180 cm 高度，對齊亭頂、山牆及獨立柱後鎖定並留基準畫面。
+      </p>
+      <h4>
+       先確定日光落點再加霧
+      </h4>
+      <p>
+       教學暫時禁用體積霧並鎖定曝光，調整方向光穿過洞口照亮旗幟與台階，再加冷色霧及局部聚光燈。若柱子細節被掩蓋，回復先前全域霧密度，改以局部燈光塑造光束。
+      </p>
+      <h4>
+       生成檔案仍有交接限制
+      </h4>
+      <p>
+       若 GLB 匯入器不支援 EXT_meshopt_compression，案例改用同資產的帶貼圖 FBX。動畫或低面數用途另需重拓撲與貼圖處理；最後保存並重新開啟關卡，比對參考、灰盒與最終光照，確認檢查的是已存結果。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.tripo3d.ai/zh/tutorials/unreal-mcp-environment-design-atlantis-ruins" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="tripo3d-gpt-6-astra-3d-game-scene-workflow-c75dfcf9e75eaaff" data-intel-role="card" id="intel-tripo3d-gpt-6-astra-3d-game-scene-workflow-c75dfcf9e75eaaff">
+    <div class="category-meta">
+     #18 · ai-3d
+    </div>
+    <h2>
+     中世紀城市實作：Tripo 分批建模與 Unreal MCP 路線驗證
+    </h2>
+    <p class="summary">
+     這份 2026 年 9 月案例先用參考圖拆出前中後景資產，透過灰盒確定路線後才批量生成。Tripo CLI 製作模型，Unreal MCP 操作編輯器，最後以第一人稱走過台階與城門，核對碰撞及場景可通行性。
+    </p>
+    <figure class="case-preview" data-intel-id="tripo3d-gpt-6-astra-3d-game-scene-workflow-c75dfcf9e75eaaff" data-intel-role="visual" data-visual-id="tripo3d-gpt-6-astra-3d-game-scene-workflow-c75dfcf9e75eaaff">
+     <a href="https://www.tripo3d.ai/zh/blog/gpt-6-astra-3d-game-scene-workflow" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-12/tripo3d-gpt-6-astra-3d-game-scene-workflow-c75dfcf9e75eaaff.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">AI 3D</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       核心與遠景採不同生成策略
+      </h4>
+      <p>
+       案例先做一個核心建築確認設定與匯出，再批量處理清單：H3.1 用於前景核心，P2.0 用於遠景與小道具。每筆記錄位置及細節等級，失敗或帶入背景的資產個別重試，避免整批重做。
+      </p>
+      <h4>
+       按灰盒位置替換再走一次路線
+      </h4>
+      <p>
+       完成模型先替換核心建築和城門，再補遠景與前景道具。加入 First Person feature pack、Player Start 與 GameMode 後，在 Play in Editor 實走道路、台階和門洞，用玩家視角發現阻擋路線的配置。
+      </p>
+      <h4>
+       生成完成不代表可直接交付
+      </h4>
+      <p>
+       文章要求另外檢查 PBR 貼圖、牆面與門洞碰撞，以及破洞和相交幾何；高細節靜態前景可用 Nanite，遠景仍須控制面數並觀察實際關卡效能。這是案例工作法，並無保證生成資產自動達到效能目標。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.tripo3d.ai/zh/blog/gpt-6-astra-3d-game-scene-workflow" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="tripo3d-tripo-dcc-bridge-for-ue-434a5140d3b26925" data-intel-role="card" id="intel-tripo3d-tripo-dcc-bridge-for-ue-434a5140d3b26925">
+    <div class="category-meta">
+     #23 · ai-3d
+    </div>
+    <h2>
+     歷史參考（2026）：Tripo UE Bridge 的安裝與匯入故障排查
+    </h2>
+    <p class="summary">
+     2026 年 3 月的 Tripo 指南說明如何把 Studio 模型直接傳到 Unreal Engine，重點包括外掛版本需對應引擎、面板服務須持續運行，以及收到檔案卻匯入失敗時的日誌與路徑檢查。
+    </p>
+    <figure class="case-preview" data-intel-id="tripo3d-tripo-dcc-bridge-for-ue-434a5140d3b26925" data-intel-role="visual" data-visual-id="tripo3d-tripo-dcc-bridge-for-ue-434a5140d3b26925">
+     <a href="https://www.tripo3d.ai/zh/blog/tripo-dcc-bridge-for-ue" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-12/tripo3d-tripo-dcc-bridge-for-ue-434a5140d3b26925.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">AI 3D</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       外掛與引擎版本先對應
+      </h4>
+      <p>
+       指南要求選擇與 Unreal Engine 相符的 Bridge 套件，必要時在專案根目錄建立 Plugins，再由 Window 選單開啟 Tripo Bridge。面板打開即啟動橋接服務，Studio 端啟用 UE 後即可 Send to Unreal。
+      </p>
+      <h4>
+       動畫與模型直接交給編輯器
+      </h4>
+      <p>
+       從瀏覽器直接送入 Unreal 專案，可省去手動下載與匯入；有動畫需求時先在 Studio 生成，再於匯出面板選擇動畫。傳送期間要保持 UE 與 Bridge 面板開啟，避免中斷連線服務。
+      </p>
+      <h4>
+       收到檔案不代表匯入已成功
+      </h4>
+      <p>
+       文件建議收到檔案卻失敗時先查 UE 輸出日誌，確認路徑及檔名僅用英文且不含空格，並檢查記憶體與磁碟空間。此版只辨識第一個 UE 實例，傳送亦僅支援編輯器模式。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.tripo3d.ai/zh/blog/tripo-dcc-bridge-for-ue" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="tripo3d-tripo-dcc-bridge-for-godot-a325c991dd4e531f" data-intel-role="card" id="intel-tripo3d-tripo-dcc-bridge-for-godot-a325c991dd4e531f">
+    <div class="category-meta">
+     #26 · ai-3d
+    </div>
+    <h2>
+     歷史參考（2026）：Tripo Godot Bridge 安裝與模型傳送
+    </h2>
+    <p class="summary">
+     這份 2026 年 4 月的官方指南介紹 Tripo Godot Bridge：啟用專案外掛後，從 Tripo Studio 將模型或已生成動畫直接送進編輯器。連線服務須保持運行，且只支援第一個啟動的 Godot 實例。
+    </p>
+    <figure class="case-preview" data-intel-id="tripo3d-tripo-dcc-bridge-for-godot-a325c991dd4e531f" data-intel-role="visual" data-visual-id="tripo3d-tripo-dcc-bridge-for-godot-a325c991dd4e531f">
+     <a href="https://www.tripo3d.ai/zh/blog/tripo-dcc-bridge-for-godot" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-12/tripo3d-tripo-dcc-bridge-for-godot-a325c991dd4e531f.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">AI 3D</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       從專案外掛建立橋接
+      </h4>
+      <p>
+       下載 Godot Bridge 套件並放入專案，若缺少 Addons 資料夾先建立，再到專案設定的外掛頁啟用 Tripo Bridge。接著在 Studio 的 DCC Bridge 選擇 Godot，透過模型匯出視窗傳送。
+      </p>
+      <h4>
+       模型與動畫都從 Studio 發送
+      </h4>
+      <p>
+       橋接免去手動下載再匯入的步驟；動畫必須先在 Studio 生成，再從匯出面板選擇要送出的動畫。若上一次仍在傳送，指南要求等待完成後才啟動下一次。
+      </p>
+      <h4>
+       服務與編輯器狀態是必要條件
+      </h4>
+      <p>
+       傳送期間不能關閉 Godot 或橋接面板，停止服務後需先重新啟動。文件只支援編輯器模式，不支援播放時傳送，也不能同時連到多個實例；這是 2026 年指南記錄的限制。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.tripo3d.ai/zh/blog/tripo-dcc-bridge-for-godot" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <nav aria-label="相鄰分類" class="category-bottom-nav">
+    <a href="../blender-dcc/">
+     ← Blender / DCC
+    </a>
+    <a href="../#top">
+     TOP5
+    </a>
+    <a href="../3d-production/">
+     3D 製作 →
+    </a>
+   </nav>
+  </main>
+  <script defer="" src="../../archive-nav-state.js?v=20261212-r1-workspace-v18-focused-tracking">
+  </script>
+ </body>
+</html>
