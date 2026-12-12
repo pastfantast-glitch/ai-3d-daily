@@ -1,0 +1,1417 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "release",
+  "source_run_id": 48900702882,
+  "source_head_sha": "8a1ddcf635f2851c648acbdf292c14dc21a50125",
+  "items": {
+    "80-level-tutorial-animation-in-blender-for-complete-beginners-d2d1c633889bee4a": {
+      "source_url": "https://80.lv/articles/tutorial-animation-in-blender-for-complete-beginners",
+      "source_published_at": "2026-12-11",
+      "source_evidence_sha256": "ee163166a5748d8371312d762da8ab9214360fbe9045050a9b8aec0ec7457030",
+      "reviewed_on": "2026-12-12",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "Blender 動畫入門：用方塊練習關鍵影格與曲線編輯",
+      "summary": "Ryan King Art 的教學以移動方塊介紹 Blender 動畫，涵蓋關鍵影格、時間軸與曲線編輯器，最後安排綜合練習；這篇報導提供課程導覽。",
+      "evidence_refs": [
+        "p003",
+        "p004"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "以方塊建立動畫",
+          "text": "教學用簡單方塊的移動串起新增關鍵影格、操作時間軸與曲線編輯器，練習重點是物件動畫的基本操作，而非直接製作角色表演。",
+          "evidence_refs": [
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "從操作接到練習",
+          "text": "影片最後安排一個整合先前內容的練習。應用推論：初學者可依這個順序先熟悉動畫控制，再銜接報導另列的骨架與權重教學。",
+          "evidence_refs": [
+            "p003",
+            "p004"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "課程導覽的界線",
+          "text": "原文說明課程涵蓋的介面與練習方向，沒有列出關鍵影格數值或曲線設定；若要重現方塊動畫，仍須觀看連結中的實際影片步驟。",
+          "evidence_refs": [
+            "p003"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p003",
+          "p004"
+        ]
+      }
+    },
+    "80-level-how-to-build-game-ready-3d-model-of-wwii-raf-pilot-in-unre-525b9a778a76dbac": {
+      "source_url": "https://80.lv/articles/how-to-build-game-ready-3d-model-of-wwii-raf-pilot-in-unreal-engine",
+      "source_published_at": "2026-12-11",
+      "source_evidence_sha256": "9a6566b2b3e42b1240603dfc3e11a022e8d63583caaf2f3154b163656b2b4486",
+      "reviewed_on": "2026-12-12",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "英國空軍飛行員角色拆解：布料壓力、雙 UV 與分層材質",
+      "summary": "Anton Komarov 分享角色裝備製作：以 Marvelous Designer 壓力撐出救生衣與降落傘包，將 Painter 的大範圍色彩與 Unreal 材質微細節分開，再用雙 UV 處理長織帶。",
+      "evidence_refs": [
+        "p026",
+        "p027",
+        "p028",
+        "p029",
+        "p030",
+        "p050",
+        "p051",
+        "p056",
+        "p057",
+        "p058",
+        "p033",
+        "p067",
+        "p068",
+        "p069",
+        "p070"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "用隱藏結構撐出形體",
+          "text": "救生衣內另建可膨脹的氣囊，用 Pressure 從內側推開外罩；傘包則以枕頭狀布片代替完整傘面，取得體積與壓縮感。作者再進 ZBrush 手動細修模擬未捕捉的摺痕。",
+          "evidence_refs": [
+            "p026",
+            "p027",
+            "p028",
+            "p029",
+            "p030"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "大色彩與微織紋分工",
+          "text": "Painter 保留色彩、漸層與主要磨損，Unreal 材質層處理微法線與粗糙度。長織帶的第二套 UV 拉直並疊在共同中心線，讓細節貼圖保持縫線置中，同時保留第一套 UV 的色彩。",
+          "evidence_refs": [
+            "p050",
+            "p051",
+            "p056",
+            "p057",
+            "p058"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "近拍品質要付出成本",
+          "text": "作者指出服裝約二十五萬三角面只是本案選擇，不能當通用遊戲預算。近拍時部分烘焙縫線不夠清晰，最後改用窄幾何帶與專用材質，增加了製作時間。",
+          "evidence_refs": [
+            "p033",
+            "p067",
+            "p068",
+            "p069",
+            "p070"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p026",
+          "p027",
+          "p028",
+          "p029",
+          "p030",
+          "p050",
+          "p051",
+          "p056",
+          "p057",
+          "p058",
+          "p033",
+          "p067",
+          "p068",
+          "p069",
+          "p070"
+        ]
+      }
+    },
+    "80-level-recreating-a-painterly-arcane-environment-in-unreal-engine-2f7881b29d5f587f": {
+      "source_url": "https://80.lv/articles/recreating-a-painterly-arcane-environment-in-unreal-engine",
+      "source_published_at": "2026-12-11",
+      "source_evidence_sha256": "b081cc017ba187c4879aa9ecd522e3e45f82d9df8e5bf507f6328728ee8ee64a",
+      "reviewed_on": "2026-12-12",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "重現《奧術》繪畫感場景：手繪貼圖與日落連動",
+      "summary": "Juyeon Lee 在 Unreal Engine 重現《奧術》場景，透過構圖導向的模型變形、Painter 與 Photoshop 往返手繪，以及依光照角度變化的色彩與窗燈，保留立體深度與繪畫感。",
+      "evidence_refs": [
+        "p009",
+        "p012",
+        "p013",
+        "p026",
+        "p027",
+        "p043",
+        "p044",
+        "p036",
+        "p040",
+        "p041"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "從鏡頭出發調整造型",
+          "text": "作者先在 Unreal 做初形，再到 3ds Max 用自由形變修改器扭曲建築，使造型服務鏡頭構圖；模型以中等面數保留形體，前景岩壁的大形與陰影也刻意避免過尖。",
+          "evidence_refs": [
+            "p009",
+            "p012",
+            "p013"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "手繪細節與時間變化",
+          "text": "貼圖先在 Painter 建立，再進 Photoshop 畫明暗與紋理，回到 Painter 統一效果。天空與植物色彩連結方向光角度，窗戶用漸層遮罩決定日落時哪些燈亮起。",
+          "evidence_refs": [
+            "p026",
+            "p027",
+            "p043",
+            "p044"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "以個人場景為範圍",
+          "text": "作者沒有大幅改變攝影機角度，並反覆檢查不同光照下的形體；雲則經過體積天空與天空盒嘗試後改用 VDB。這些是本場景的取捨，原文沒有提供遊戲效能基準。",
+          "evidence_refs": [
+            "p036",
+            "p040",
+            "p041"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p009",
+          "p012",
+          "p013",
+          "p026",
+          "p027",
+          "p043",
+          "p044",
+          "p036",
+          "p040",
+          "p041"
+        ]
+      }
+    },
+    "80-level-ultimate-stylized-shader-lookdev-toolkit-for-blender-40adae2779b254d9": {
+      "source_url": "https://80.lv/articles/ultimate-stylized-shader-lookdev-toolkit-for-blender",
+      "source_published_at": "2026-12-11",
+      "source_evidence_sha256": "60ad0817f443b58325f455e181ba59cb267e8b94d8aea963d9dcf9806e64d9da",
+      "reviewed_on": "2026-12-12",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "title": "MANI NPR：整合描邊、網點與筆觸的 Blender 風格化工具",
+      "summary": "Mani Salguero 發表 MANI NPR，將陰影調整、兩種描邊方式、動漫臉部法線與後製效果整合為可混搭的工具組；僅支援 EEVEE，開發測試版本為 Blender 5.2.2 LTS。",
+      "evidence_refs": [
+        "p005",
+        "p003",
+        "p004",
+        "p006"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "將風格效果組合",
+          "text": "工具可控制陰影、中間調、高光與輪廓光，並用 Grease Pencil Line Art 或反向外殼描邊；另能加入排線、網點，以及不改幾何的動漫臉部法線。",
+          "evidence_refs": [
+            "p005"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "減少重建設定",
+          "text": "作者因反覆重建著色器、節點與合成效果而開發這套工具。使用者可從預設調整或自行組合，並將效果指定到局部、材質或物件，服務不同的視覺探索。",
+          "evidence_refs": [
+            "p003",
+            "p004",
+            "p005"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "引擎與版本範圍",
+          "text": "購買內容附安裝指南及基礎逐步教學，但原文明確限定 EEVEE，且以 Blender 5.2.2 LTS 開發與測試；沒有提供其他渲染器相容性的保證。",
+          "evidence_refs": [
+            "p006"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p005",
+          "p003",
+          "p004",
+          "p006"
+        ]
+      }
+    },
+    "cg-channel-insydium-releases-nexus-2026-1-1cc750c3ae51bb8d": {
+      "source_url": "https://www.cgchannel.com/2026/12/insydium-releases-nexus-2026-1",
+      "source_published_at": "2026-12-11",
+      "source_evidence_sha256": "ba5b251cb6841c0b47b05e6e39d91c1a4db7ea36bcd463bd1cb31f33aabc97fb",
+      "reviewed_on": "2026-12-12",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "title": "NeXus 2026.1 統一雙平台模擬核心，加入多材質求解器",
+      "summary": "NeXus 2026.1 讓 Blender 與 Cinema 4D 共用 Theron 模擬引擎，新增可混合液體、雪、砂等材質的 nxMPM，並擴充海面與非牛頓流體模擬。",
+      "evidence_refs": [
+        "p011",
+        "p012",
+        "p013",
+        "p007",
+        "p008",
+        "p009",
+        "p010",
+        "p022",
+        "p033",
+        "p018",
+        "p020"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "多材質與休眠機制",
+          "text": "nxMPM 可在同一次模擬混合液體、彈性物、雪、砂、金屬等材質，並依粒子年齡、速度或損傷轉換材質；靜止粒子可暫停計算，直到碰撞或力再次喚醒。",
+          "evidence_refs": [
+            "p011",
+            "p012",
+            "p013"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "跨軟體銜接",
+          "text": "兩個版本改用相同 Theron 核心；依廠商說法，共享求解器、修改器與結果。Blender 版亦可匯入及匯出 Cinema 4D 場景，保留幾何、攝影機、燈光與 NeXus 物件。",
+          "evidence_refs": [
+            "p007",
+            "p008",
+            "p009",
+            "p010"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "預覽與版本條件",
+          "text": "煙火工具新增的快速求解器以半速度場解析度預覽，不宜把預覽與完整計算混為一談。原文列出的最低版本為 Blender 4.3 與 Cinema 4D 19，作業系統支援範圍不同。",
+          "evidence_refs": [
+            "p022",
+            "p033"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p011",
+          "p012",
+          "p013",
+          "p007",
+          "p008",
+          "p009",
+          "p010",
+          "p022",
+          "p033",
+          "p018",
+          "p020"
+        ]
+      }
+    },
+    "cg-channel-film-quality-simulation-in-real-time-zibragds-1-0-debuts-d24a1c57f713c0e9": {
+      "source_url": "https://www.cgchannel.com/2026/12/film-quality-simulation-in-real-time-zibragds-1-0-debuts-at-siggraph-asia",
+      "source_published_at": "2026-12-11",
+      "source_evidence_sha256": "6f5b50c414c19415caee8ecf0de8d43900e64bcf8ab46b0b27213c7f1dd5a0f5",
+      "reviewed_on": "2026-12-12",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "title": "ZibraGDS 1.0：將離線幾何模擬快取送入即時引擎",
+      "summary": "12 月 11 日刊出的贊助文章介紹已於 12 月 4 日發布的 ZibraGDS 1.0：新增 Houdini 壓縮節點與剛體轉換儲存，讓既有幾何模擬快取在 Unreal Engine 播放。效能數據屬廠商說明。",
+      "evidence_refs": [
+        "p006",
+        "p008",
+        "p009",
+        "p011",
+        "p001",
+        "p010",
+        "p012",
+        "p015",
+        "p016"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "壓縮後再於顯示時解碼",
+          "text": "這套技術壓縮動態幾何序列，在渲染時由 GPU 解碼；Houdini 新增讀寫 .gdsm 的壓縮與解壓節點，剛體碎片則以轉換資訊儲存。它處理的是模擬快取播放。",
+          "evidence_refs": [
+            "p006",
+            "p008",
+            "p009",
+            "p011"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "銜接場景製作",
+          "text": "新版加入可把物件掛到動態幾何的插槽、外部檔案參照與時間軸預覽。廠商聲稱壓縮最高比 0.7 快五倍、解碼快三倍；文章沒有獨立比較測試。",
+          "evidence_refs": [
+            "p001",
+            "p010",
+            "p012"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "升級與支援條件",
+          "text": "Windows 版於 12 月 4 日推出，原文列支援 Unreal Engine 5.3 至 5.8、Houdini 20 至 22；既有 0.7 資產須從原始 Alembic 重新匯入，不是直接沿用舊快取。",
+          "evidence_refs": [
+            "p015",
+            "p016"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p006",
+          "p008",
+          "p009",
+          "p011",
+          "p001",
+          "p010",
+          "p012",
+          "p015",
+          "p016"
+        ]
+      }
+    },
+    "blender-official-material-lighting-nodes-eevee-169e3bb19fc79cd0": {
+      "source_url": "https://code.blender.org/2026/12/material-lighting-nodes-eevee",
+      "source_published_at": "2026-12-11",
+      "source_evidence_sha256": "81145de35a0e954cf9296d31c7873a20b26b776b7e941ce5393fba07abc86a80",
+      "reviewed_on": "2026-12-12",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "EEVEE 材質燈光節點：逐盞控制光照與陰影風格",
+      "summary": "Blender 官方解析材質燈光節點：透過逐燈計算，把光色、強度、遮罩與陰影拆開調整，並以重建漫反射著色器示範；間接光風格化與硬體光追仍屬後續方向。",
+      "evidence_refs": [
+        "p006",
+        "p007",
+        "p011",
+        "p012",
+        "p014",
+        "p015",
+        "p018",
+        "p024",
+        "p025"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "逐燈執行的節點區域",
+          "text": "編譯材質時，材質燈光與光線累積節點之間的節點會放入逐燈迭代區域，只有依賴單燈資訊的部分逐燈計算，其餘只算一次。",
+          "evidence_refs": [
+            "p006",
+            "p007"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "在光照合成前塑造風格",
+          "text": "官方範例把光照評估因子乘上遮罩，再加入光色、強度與陰影。相較只拿到全部燈光合成結果的 Shader to RGB，新節點可分別調整每盞燈與陰影。",
+          "evidence_refs": [
+            "p011",
+            "p012",
+            "p014",
+            "p015",
+            "p018"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "讀懂參數與開發範圍",
+          "text": "Light Info 的 Power 已納入燈光尺寸等因素，不等同介面上的原始功率。官方表示間接光風格化是下一步，硬體光追也仍在開發，不能視為本篇已交付功能。",
+          "evidence_refs": [
+            "p014",
+            "p024",
+            "p025"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p006",
+          "p007",
+          "p011",
+          "p012",
+          "p014",
+          "p015",
+          "p018",
+          "p024",
+          "p025"
+        ]
+      }
+    },
+    "blender-official-46598-6be5752d6405a13a": {
+      "source_url": "https://forum.blender.org/t/2026-12-10-triaging-module-meeting/46598",
+      "source_published_at": "2026-12-10",
+      "source_evidence_sha256": "0e8558a3f95199387d63a596585681a3a478a9a294834657823984f55be77bc5",
+      "reviewed_on": "2026-12-12",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "title": "Blender 錯誤分流會議：補齊崩潰紀錄並避免重複處理",
+      "summary": "Blender 12 月 10 日分流會議指出，5.3 發布後 618 份錯誤回報中有 175 份來自崩潰視窗，但其中只有 44 份附崩潰文字紀錄；團隊亦討論追蹤已知限制與認領回報。",
+      "evidence_refs": [
+        "p025",
+        "p026",
+        "p028",
+        "p029",
+        "p031",
+        "p034",
+        "p035",
+        "p039",
+        "p040",
+        "p043"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "崩潰回報的資訊缺口",
+          "text": "會議記錄的 175 份崩潰視窗回報只有 44 份附 .crash.txt。團隊提出另設回報模板以鼓勵附檔，但這是討論中的改善建議，不代表模板已上線。",
+          "evidence_refs": [
+            "p025",
+            "p026",
+            "p028",
+            "p029"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "減少分流重工",
+          "text": "團隊建議先把回報指派給自己，分流完成後再解除，讓其他人知道已有負責者；同時開始參考開發者週報，掌握重大改動與新功能已知限制。",
+          "evidence_refs": [
+            "p031",
+            "p034",
+            "p035",
+            "p039",
+            "p040"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "數字不能代表整體穩定性",
+          "text": "這些數據描述的是收到的錯誤回報，並非所有使用者的崩潰率。會議也因時間不足未完成語言模型工作流程討論，紀錄只說可能留待下月，不能宣稱已採用方案。",
+          "evidence_refs": [
+            "p025",
+            "p026",
+            "p043"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p025",
+          "p026",
+          "p028",
+          "p029",
+          "p031",
+          "p034",
+          "p035",
+          "p039",
+          "p040",
+          "p043"
+        ]
+      }
+    },
+    "unity-official-automate-3d-data-prep-ai-agents-and-pipelines-54e31a13b50c8c28": {
+      "source_url": "https://unity.com/blog/automate-3d-data-prep-ai-agents-and-pipelines",
+      "source_published_at": "2026-12-11",
+      "source_evidence_sha256": "906a813397883111bcf556b3abd8f8ee698af3bfe44d4dd68563078191a39292",
+      "reviewed_on": "2026-12-12",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "title": "Unity 介紹以代理與管線工具協助三維資料前處理",
+      "summary": "Unity 官方介紹 CLI、Pipeline 套件及實驗性開源工作流程，透過專用 MCP 外掛串接資產管理與轉換工具，協助將 CAD、網格或點雲整理為即時應用資產。",
+      "evidence_refs": [
+        "p001",
+        "p004",
+        "p005",
+        "p006",
+        "p002",
+        "p003"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "前處理的輸入與目標",
+          "text": "原文將三維前處理定義為把 CAD、網格與點雲轉換成適合即時運作的資產，目標裝置涵蓋瀏覽器與車用介面；資料格式需配合實際裝置與用途。",
+          "evidence_refs": [
+            "p001",
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "連接工業資產工具",
+          "text": "開源工作流程提供針對資產管理、資產轉換及管線自動化的 MCP 外掛，搭配團隊選用的代理使用；文中指出相關工業工具可在客戶自己的基礎設施執行。",
+          "evidence_refs": [
+            "p005",
+            "p006"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "實驗性方案的界線",
+          "text": "Unity 明確把工作流程儲存庫標為實驗性。這份正文只介紹工具組與線上講座，沒有展開標題所稱四套流程的具體設定，也未提供效率提升的量測數據。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p005"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p004",
+          "p005",
+          "p006",
+          "p002",
+          "p003"
+        ]
+      }
+    },
+    "tripo3d-how-to-create-3d-models-for-printing-0b5f06ce91d837c2": {
+      "source_url": "https://www.tripo3d.ai/zh/tutorials/how-to-create-3d-models-for-printing",
+      "source_published_at": "2026-12-11",
+      "source_evidence_sha256": "9b28d54434e556f1e0909dee84564291cc6cc82d5d76b8489c3fcd4713659c88",
+      "reviewed_on": "2026-12-12",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "從生成模型到列印擺件：修補接縫、定位銷與分件切片",
+      "summary": "Tripo 官方以惡魔戰士擺件示範：生成模型後在 Blender 修補翅膀與牙齒，建立定位銷和插槽，再分件匯出 STL 至 Bambu Studio；案例也呈現實際列印後的破損與拼合問題。",
+      "evidence_refs": [
+        "p014",
+        "p031",
+        "p033",
+        "p035",
+        "p042",
+        "p050",
+        "p052",
+        "p053",
+        "p054",
+        "p056",
+        "p065",
+        "p073",
+        "p077",
+        "p078",
+        "p083",
+        "p086"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "生成後仍需修補",
+          "text": "範例使用 Tripo H3.5、Blender 5.1.2 與 Bambu Studio 2.5.0。生成網格的翅膀接點有凸起、牙齒變成圓柱，作者以雕刻、補洞和布林重建處理，並檢查法線與內部面。",
+          "evidence_refs": [
+            "p014",
+            "p031",
+            "p033",
+            "p035",
+            "p042",
+            "p050",
+            "p052"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "先設計怎麼組起來",
+          "text": "頭部無法滑入軀幹時，作者改合併列印；其他接點建立錐形定位銷，以原位複製件做差集插槽。STL 分件匯出後，擺放方向盡量讓支撐痕跡落在組裝後會遮住的接合面。",
+          "evidence_refs": [
+            "p053",
+            "p054",
+            "p056",
+            "p065",
+            "p073"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "參數只對案例負責",
+          "text": "作者對展示件採 0.08 mm 層高與 5% 填充，翅膀則改普通支撐。拆支撐仍曾折斷細牙，試拼也出現縫隙；這份實作不能證明生成模型無須修復就可直接列印。",
+          "evidence_refs": [
+            "p077",
+            "p078",
+            "p083",
+            "p086"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p014",
+          "p031",
+          "p033",
+          "p035",
+          "p042",
+          "p050",
+          "p052",
+          "p053",
+          "p054",
+          "p056",
+          "p065",
+          "p073",
+          "p077",
+          "p078",
+          "p083",
+          "p086"
+        ]
+      }
+    },
+    "blendernation-maltese-studios-pie-menu-four-radial-menus-for-everyd-9805c3661eeb5e24": {
+      "source_url": "https://www.blendernation.com/2026/12/11/maltese-studios-pie-menu-four-radial-menus-for-everyday-blender-work",
+      "source_published_at": "2026-12-11",
+      "source_evidence_sha256": "8bd7cd833aa8f7602b086ece1dc902d9abf7dc8e59c1e0353247f6cbe1629f57",
+      "reviewed_on": "2026-12-12",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "Maltese Studios 圓餅選單：在視窗內調整建模與材質",
+      "summary": "Jorge Barrero 分享四組 Blender 圓形選單，透過拖曳或滾輪在視窗內調整建模、材質、場景與幾何節點操作，提供零歐元起的自由定價下載。",
+      "evidence_refs": [
+        "p001",
+        "p004",
+        "p002",
+        "p003",
+        "p006",
+        "p007",
+        "p005"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "邊操作邊調整",
+          "text": "四組選單配置在滑鼠按鈕下，支援拖曳或滾輪調值；建模項目包括即時厚度的實體化、晶格、布林、鏡射與投射到目標的縮裹操作。",
+          "evidence_refs": [
+            "p001",
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "整理重複工作",
+          "text": "材質選單可切換影像投射、複製材質及清理重複槽位；幾何節點選單則包含陣列與從資產庫套用自己的設定，涵蓋作者日常概念設計常用操作。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p006"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "作者工作流程的適用範圍",
+          "text": "這套選單刻意只保留作者常用項目，並非完整快捷鍵大全。原文可運行版本列為 Blender 5.0 與 5.01，採零歐元起自由定價，未列出其他版本的相容結果。",
+          "evidence_refs": [
+            "p002",
+            "p007"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p004",
+          "p002",
+          "p003",
+          "p006",
+          "p007",
+          "p005"
+        ]
+      }
+    },
+    "blendernation-facekeys-check-free-add-on-that-checks-an-avatar-for-8f6cda2d26731544": {
+      "source_url": "https://www.blendernation.com/2026/12/10/facekeys-check-free-add-on-that-checks-an-avatar-for-vrchats-face-tracking-keys",
+      "source_published_at": "2026-12-10",
+      "source_evidence_sha256": "b2c0bdb218ebfe4715224b9fdefd6d24fe519819203ca74cd87d8a3b414e99c6",
+      "reviewed_on": "2026-12-12",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "FaceKeys Check：檢查虛擬角色的表情形態鍵命名",
+      "summary": "免費 Blender 外掛 FaceKeys Check 對照 VRChat 臉部追蹤所需名稱，列出缺少與近似拼錯的形態鍵，也統計 ARKit 與口型鍵；工具只讀取名稱，不會修改檔案。",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "對照三組表情鍵",
+          "text": "依報導，工具統計臉部網格具有多少個 VRChat 的 102 個追蹤鍵、52 個 ARKit 鍵與 15 個口型鍵，並依群組列出缺項與近似但不正確的命名。",
+          "evidence_refs": [
+            "p001",
+            "p002"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "找出自動填入漏項",
+          "text": "原文指出 SDK 的自動填入會略過不完全匹配的名稱，例如 EyeClosed_L 或 jawopen。外掛會提示應使用的精確名稱，讓角色整理時能定位這類命名問題。",
+          "evidence_refs": [
+            "p002"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "只讀名稱的檢查範圍",
+          "text": "FaceKeys Check 只檢查形態鍵名稱，不改動檔案，因此不能把通過命名檢查等同表情變形效果已驗證。原文列支援 Blender 4.2 至 5.2，介面提供英文與日文。",
+          "evidence_refs": [
+            "p003"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003"
+        ]
+      }
+    },
+    "blendernation-from-intact-house-to-ruin-with-geometry-nodes-in-blen-691d74d6ebce23b8": {
+      "source_url": "https://www.blendernation.com/2026/12/11/from-intact-house-to-ruin-with-geometry-nodes-in-blender",
+      "source_published_at": "2026-12-11",
+      "source_evidence_sha256": "a4182a78265063f69f1f54511589c90845c75a9a4e73667928a201d487b6cc70",
+      "reviewed_on": "2026-12-12",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "Timberwright 1.1：用同一組幾何節點生成完整屋與廢墟",
+      "summary": "Timberwright 1.1 為半木構造房屋加入廢墟狀態，以四階段磨損與破壞種子控制外觀，另附七種廢墟道具；用途限定平地外景，不提供可行走樓層或室內。",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "同一生成器控制破壞",
+          "text": "房屋從完整到廢墟都使用同一套 Blender 幾何節點生成器，四種磨損階段決定老化程度，Damage Seed 則控制建築破裂的位置。",
+          "evidence_refs": [
+            "p001"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "外景資產的組合",
+          "text": "新版為每棟房屋加入廢墟，並附七種廢墟道具，每種有兩種碎片配置；房屋位置仍由使用者自行擺放，這套工具提供的是平地外景資產。",
+          "evidence_refs": [
+            "p002"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "幾何與硬體限制",
+          "text": "廢墟沒有可行走地板或室內；若出現破壞太淺或懸浮碎片，原文建議更換種子。工具列支援 Windows 上的 Blender 5.2 以上，建議記憶體為 32 GB。",
+          "evidence_refs": [
+            "p002",
+            "p003"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003"
+        ]
+      }
+    },
+    "blendernation-infracity-generator-demo-4accf833904f2ac5": {
+      "source_url": "https://www.blendernation.com/2026/12/11/infracity-generator-demo",
+      "source_published_at": "2026-12-11",
+      "source_evidence_sha256": "0c054eef6238ddeafad9b0e85109d6747f889b62596adb6476ff5d9f29071e18",
+      "reviewed_on": "2026-12-12",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "InfraCity 展示版：以幾何節點整合城市道路、建築與鐵路",
+      "summary": "InfraCity Generator 全以 Blender 幾何節點建構，展示版涵蓋道路、不同建築、鐵路與基本交通模擬；目前仍在開發，作者提供教學並徵求錯誤回報。",
+      "evidence_refs": [
+        "p001",
+        "p003",
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p012",
+        "p009",
+        "p011"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "城市結構一起生成",
+          "text": "道路工具涵蓋街道、路口、人行道、停車場、高速公路、橋梁與隧道；建築則包括住宅、轉角樓與摩天樓，另有程序立面及簡單辦公室內部貼圖。",
+          "evidence_refs": [
+            "p001",
+            "p003",
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "補齊交通與環境",
+          "text": "鐵路系統包含列車與電車軌道、車站和平交道，交通部分提供基本車輛模擬、號誌及植栽資產。這些功能具有可調選項，原文另連結十八分鐘展示版教學。",
+          "evidence_refs": [
+            "p005",
+            "p006",
+            "p007",
+            "p012"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "展示版尚未定案",
+          "text": "作者說明部分功能仍未完成或可能改變，發布目的是取得建議與錯誤回報。整座城市生成可能造成效能負擔；原文提到改善選項，但沒有提供容量或速度基準。",
+          "evidence_refs": [
+            "p009",
+            "p011"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p012",
+          "p009",
+          "p011"
+        ]
+      }
+    },
+    "blendernation-polygraph-check-your-scene-against-real-budgets-and-s-afe26fc177bbceed": {
+      "source_url": "https://www.blendernation.com/2026/12/10/polygraph-check-your-scene-against-real-budgets-and-see-exactly-what-to-cut",
+      "source_published_at": "2026-12-10",
+      "source_evidence_sha256": "059cd077069480d9a7af46b15763af2f4bb1f217eb8497e14736d7aae4ed532f",
+      "reviewed_on": "2026-12-12",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "Polygraph：在 Blender 預估引擎頂點數並定位超標資產",
+      "summary": "Polygraph 把 UV 接縫與銳邊造成的頂點拆分納入計數，對照平台或自訂預算，並列出優先減量項目；另有網格檢查與報告功能，各版本提供範圍不同。",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p006",
+        "p003",
+        "p004",
+        "p005",
+        "p009",
+        "p010",
+        "p007",
+        "p011",
+        "p012",
+        "p013",
+        "p014",
+        "p015"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "納入匯入後的頂點拆分",
+          "text": "依工具介紹，Blender 儲存的頂點數與引擎匯入後數量可能不同。Polygraph 以 glTF、Unity 與關閉 Nanite 的 Unreal 為對照，顯示接縫和銳邊增加的成本。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p006"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "定位先減哪個物件",
+          "text": "場景超過預算時，Where to Cut 按可節省量排序並可選取物件；數字跟隨編輯更新。工具另提供二十六項網格檢查及三角形成本熱圖，也可自行設定場景上限。",
+          "evidence_refs": [
+            "p003",
+            "p004",
+            "p005",
+            "p009",
+            "p010"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "版本功能有差異",
+          "text": "免費版提供五項預算與 HTML 報告，假設減量與攝影機視角判斷屬付費版本，建置伺服器檢查限 Studio。原文列支援 Blender 4.2 至 5.3，工具離線運作且不修改網格。",
+          "evidence_refs": [
+            "p007",
+            "p011",
+            "p012",
+            "p013",
+            "p014",
+            "p015"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p006",
+          "p003",
+          "p004",
+          "p005",
+          "p009",
+          "p010",
+          "p007",
+          "p011",
+          "p012",
+          "p013",
+          "p014",
+          "p015"
+        ]
+      }
+    },
+    "3dnchu-unreal-engine-5-9-af07832c445a6002": {
+      "source_url": "https://3dnchu.com/archives/unreal-engine-5-9",
+      "source_published_at": "2026-12-11",
+      "source_evidence_sha256": "889bdf5d1fee5a6fdfc74c8be0e876c6fac5d2e72be5ab6434849603951a6bcf",
+      "reviewed_on": "2026-12-12",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "title": "Unreal Engine 5.9 更新整理：高斯潑濺、網頁輸出與動畫工具",
+      "summary": "3D人 12 月 11 日報導 Unreal Engine 5.9 已於前一日推出，整理高斯潑濺匯入、網頁建置及動畫工具等變更；多項新功能仍明確標為實驗性。",
+      "evidence_refs": [
+        "p001",
+        "p003",
+        "p009",
+        "p012",
+        "p016",
+        "p005",
+        "p007",
+        "p008",
+        "p011",
+        "p026"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "場景與瀏覽器輸出",
+          "text": "依報導，實驗性的高斯潑濺功能可匯入 PLY、SPZ 並與 Niagara 搭配；網頁平台則採 WebAssembly 與 WebGPU 建置瀏覽器內容，同樣屬實驗性功能。",
+          "evidence_refs": [
+            "p001",
+            "p003",
+            "p009"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "模型到影像的銜接",
+          "text": "骨架網格建模工具增加保留四邊面拓撲的匯入編輯與 FBX 匯出；Movie Render Graph 則增加保留圖層的 PSD 輸出及一百八十度全景渲染，分別涉及資產與影像交付。",
+          "evidence_refs": [
+            "p012",
+            "p016"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "區分功能發布成熟度",
+          "text": "報導將動態風、代理連接、擴充 Python API 與新動畫框架都標為實驗性；版本正式推出不代表各項工具已成熟。本文是功能摘要，完整條件仍以連結的發行說明為準。",
+          "evidence_refs": [
+            "p005",
+            "p007",
+            "p008",
+            "p011",
+            "p026"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p003",
+          "p009",
+          "p012",
+          "p016",
+          "p005",
+          "p007",
+          "p008",
+          "p011",
+          "p026"
+        ]
+      }
+    },
+    "3dnchu-wquads-91163eed4619fc1a": {
+      "source_url": "https://3dnchu.com/archives/wquads",
+      "source_published_at": "2026-12-11",
+      "source_evidence_sha256": "08ca7908198d5997fedb47bd2c81b3499ccbf4bebc1777ef6f5d48ea594a7bfd",
+      "reviewed_on": "2026-12-12",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "title": "WQuads：用引導曲線與密度繪製控制四邊面重建",
+      "summary": "WondersLab 推出 Blender 四邊面重建外掛 WQuads，提供曲面與軸向兩種佈線方式，可繪製引導曲線及局部密度，並重用中間網格加快反覆調整。",
+      "evidence_refs": [
+        "p011",
+        "p012",
+        "p013",
+        "p014",
+        "p015",
+        "p016",
+        "p017",
+        "p001",
+        "p019",
+        "p021",
+        "p022"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "選擇佈線方向",
+          "text": "Surface 沿曲面與彎曲形狀產生邊流，Axial 偏向軸向與圓形邊緣；表面引導曲線可直接繪於來源網格，密度繪製則用於局部多邊形分配。",
+          "evidence_refs": [
+            "p011",
+            "p012",
+            "p013",
+            "p014",
+            "p015"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "重複調整與減量",
+          "text": "使用相同來源網格時可重用代理網格快取，修改引導後重新檢視結果；另有指定邊保護與硬邊偵測，Post Optimize 對靜態硬表面模型刪減不必要的邊環。",
+          "evidence_refs": [
+            "p015",
+            "p016",
+            "p017"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "比較數據與未來版本",
+          "text": "速度優於其他重建工具的說法來自開發商比較，不能當成所有模型的保證。Maya 與 Cinema 4D 版本仍是計畫，報導本次實際介紹的是 Blender 版。",
+          "evidence_refs": [
+            "p001",
+            "p019",
+            "p021",
+            "p022"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p011",
+          "p012",
+          "p013",
+          "p014",
+          "p015",
+          "p016",
+          "p017",
+          "p001",
+          "p019",
+          "p021",
+          "p022"
+        ]
+      }
+    },
+    "3dnchu-autotrack-fb68c3cb1764d314": {
+      "source_url": "https://3dnchu.com/archives/autotrack",
+      "source_published_at": "2026-02-03",
+      "source_evidence_sha256": "2f0af9deafe3e5ab230dfbca09732109cdfbf2355ac6ceb2231d466d6af81c1f",
+      "reviewed_on": "2026-12-12",
+      "analysis_level": "BRIEF",
+      "content_kind": "historical",
+      "title": "歷史參考｜2026 年 AutoTrack：半自動攝影機追蹤與解算",
+      "summary": "這是 2026 年 2 月 3 日的工具介紹。免費 Blender 外掛 AutoTrack 可前後追蹤特徵點、過濾失敗軌跡並反覆解算攝影機，也提供區域遮罩與點雲表面生成；本次作為歷史參考收錄。",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p008",
+        "p006",
+        "p011",
+        "p007",
+        "p009",
+        "p012",
+        "p013"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "追蹤與反覆求解",
+          "text": "原文介紹雙向特徵追蹤、長片段分段處理與不良軌跡過濾；求解器以不同隨機關鍵影格重複計算，從中尋找重投影誤差較低的解。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p004",
+            "p005",
+            "p008"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "控制區域與後續幾何",
+          "text": "使用者可畫註記遮罩排除移動人物等區域，或只追蹤遮罩內部；表面生成器能把點雲轉為投影表面，並在修改器堆疊調整生成結果。",
+          "evidence_refs": [
+            "p006",
+            "p011"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "舊介紹與鏡頭參數",
+          "text": "本篇是 2026 年的歷史參考，沒有不同素材的誤差測試。原文提供感光元件預設、腳架模式及自訂光學中心與徑向畸變設定，不能推定任意鏡頭均可免調整成功。",
+          "evidence_refs": [
+            "p005",
+            "p007",
+            "p009",
+            "p012",
+            "p013"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p008",
+          "p006",
+          "p011",
+          "p007",
+          "p009",
+          "p012",
+          "p013"
+        ]
+      }
+    }
+  }
+}
