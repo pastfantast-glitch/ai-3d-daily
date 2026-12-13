@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   AI／3D／遊戲美術 Production Intelligence — 2026-12-13
+  </title>
+  <link href="../styles.css?v=20261213-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../shared-components.css?v=20261213-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../daily.css?v=20261213-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../shared-components.css?v=20261213-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <meta content="2026-12-13 Production Intelligence 日報：以可驗證來源整理 AI、3D 製作、動畫、遊戲引擎與 Blender／DCC 情報。" name="description"/>
+ </head>
+ <body class="archive-page" data-next="" data-previous="2026-12-12" data-report-date="2026-12-13">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../2026-12-12/">
+       ←
+      </a>
+      <span>
+       2026-12-13
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link is-active" href="#top">
+     TOP5
+    </a>
+    <a class="global-category-link" data-category="ai-generation" href="ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link" data-category="3d-production" href="3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link" data-category="engine-art" href="engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link" data-category="emerging-case" href="emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link" data-category="blender-dcc" href="blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page daily-main">
+   <section class="block" id="top">
+    <div class="block-head">
+     <div>
+      <span>
+       2026-12-13
+      </span>
+      <h2>
+       TOP5
+      </h2>
+     </div>
+    </div>
+    <article class="news daily-card daily-card-top" data-intel-id="3dnchu-cadrs-cf42ab88f04e844d" data-intel-role="card">
+     <div class="news-rank">
+      01
+     </div>
+     <div class="news-main">
+      <div class="meta">
+       <span class="pill">
+        case-study
+       </span>
+      </div>
+      <h3>
+       cadrs：以 Rust 核心建立可編修特徵的開源 CAD
+      </h3>
+      <p class="summary">
+       cadrs 採用 Rust 實作的 NURBS B-rep 核心與 Bevy 介面，支援草圖拘束、可回頭修改的建模特徵、組裝及圖面；內建 MCP 也能讓外部 AI 助手操作模型。
+      </p>
+      <figure class="case-preview daily-visual" data-intel-id="3dnchu-cadrs-cf42ab88f04e844d" data-intel-role="visual" data-visual-id="3dnchu-cadrs-cf42ab88f04e844d">
+       <a href="https://3dnchu.com/archives/cadrs" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-13/3dnchu-cadrs-cf42ab88f04e844d.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact daily-impact">
+       <span><b class="quick-impact-label">製作案例</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+        <h4>
+         草圖到實體保留特徵歷程
+        </h4>
+        <p>
+         介紹列出草圖的幾何及尺寸拘束，以及擠出、旋轉、掃掠、圓角和布林等建模功能，每個特徵均可事後編修；目前核心為自訂 cadrs_kernel，已不沿用初期的 OpenCASCADE。
+        </p>
+        <h4>
+         模型交換與 AI 操作接回既有流程
+        </h4>
+        <p>
+         來源列出 STEP、IGES、STL 匯入匯出及 Onshape 特徵歷史匯入。透過內建 MCP 執行的 AI 操作亦會進入特徵清單，可使用 Undo 還原，而非僅留下不可編修的結果。
+        </p>
+        <h4>
+         可離線試用，效能數字未在本文展開
+        </h4>
+        <p>
+         桌面版不需帳號且可離線使用，另有瀏覽器試用版，授權列為 MIT 或 Apache-2.0。文中雖提及第三方核心測試結果，沒有列出測試數值，不能據此量化速度優勢。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source daily-source" href="https://3dnchu.com/archives/cadrs" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </div>
+    </article>
+    <article class="news daily-card daily-card-top" data-intel-id="80-level-bioshock-creator-ken-levine-s-judas-returns-at-the-game-aw-f0faf20a7da9f107" data-intel-role="card">
+     <div class="news-rank">
+      02
+     </div>
+     <div class="news-main">
+      <div class="meta">
+       <span class="pill">
+        case-study
+       </span>
+      </div>
+      <h3>
+       《Judas》展示模組場景與角色反應系統，預計 2027 年推出
+      </h3>
+      <p class="summary">
+       Ghost Story Games 在 The Game Awards 2026 再度展示《Judas》。報導除了介紹預定發售年份，也說明三名主要角色的反應機制，以及依居住階層維持辨識度的模組化船艙設計。
+      </p>
+      <figure class="case-preview daily-visual" data-intel-id="80-level-bioshock-creator-ken-levine-s-judas-returns-at-the-game-aw-f0faf20a7da9f107" data-intel-role="visual" data-visual-id="80-level-bioshock-creator-ken-levine-s-judas-returns-at-the-game-aw-f0faf20a7da9f107">
+       <a href="https://80.lv/articles/bioshock-creator-ken-levine-s-judas-returns-at-the-game-awards-with-2027-release-date" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-13/80-level-bioshock-creator-ken-levine-s-judas-returns-at-the-game-aw-f0faf20a7da9f107.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact daily-impact">
+       <span><b class="quick-impact-label">製作案例</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+        <h4>
+         模組重組仍保留空間身分
+        </h4>
+        <p>
+         美術依空間類型製作組件，設計師定義組件在不同布局中的組合方式；高階住宅用高天花板與大窗戶，低階區域則較擁擠，讓可變布局仍保有階層差異。
+        </p>
+        <h4>
+         反應系統集中在三名角色
+        </h4>
+        <p>
+         Villainy 系統觀察玩家戰鬥、駭入、製作及處理對手的方式，三位角色可提供幫助，也可能因被忽視而敵對。製作團隊將這類反應性集中在玩家能深入認識的角色上。
+        </p>
+        <h4>
+         仍屬開發展示，沒有實作細節
+        </h4>
+        <p>
+         目前為預計 2027 年推出的開發中作品；報導敘述模組拼接與角色反應的設計，但未提供程式實作或效能數據，因此可作設計參考，不能當作已驗證的技術方案。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source daily-source" href="https://80.lv/articles/bioshock-creator-ken-levine-s-judas-returns-at-the-game-awards-with-2027-release-date" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </div>
+    </article>
+    <article class="news daily-card daily-card-top" data-intel-id="cg-channel-free-tutorial-master-fur-sculpting-in-zbrush-381f3fa826a4651b" data-intel-role="card">
+     <div class="news-rank">
+      03
+     </div>
+     <div class="news-main">
+      <div class="meta">
+       <span class="pill">
+        character-production
+       </span>
+      </div>
+      <h3>
+       Gnomon 免費 ZBrush 毛皮雕刻課：從大形到細節
+      </h3>
+      <p class="summary">
+       Krystal Sae Eua 的 30 分鐘 ZBrush 教學面向中階創作者，以縮時示範講解動物毛皮雕刻，並介紹參考圖、常用筆刷調整與快捷鍵配置。
+      </p>
+      <figure class="case-preview daily-visual" data-intel-id="cg-channel-free-tutorial-master-fur-sculpting-in-zbrush-381f3fa826a4651b" data-intel-role="visual" data-visual-id="cg-channel-free-tutorial-master-fur-sculpting-in-zbrush-381f3fa826a4651b">
+       <a href="https://www.cgchannel.com/2026/12/free-tutorial-master-fur-sculpting-in-zbrush" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-13/cg-channel-free-tutorial-master-fur-sculpting-in-zbrush-381f3fa826a4651b.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact daily-impact">
+       <span><b class="quick-impact-label">角色製作</b> ★★★★★</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+        <h4>
+         先建立形體再處理毛皮
+        </h4>
+        <p>
+         課程介紹涵蓋從粗略大形到最終細節的完整雕刻思路，示範以縮時呈現並說明各決策理由；本文沒有逐項列出筆刷名稱或參數，不應當作可直接照抄的設定表。
+        </p>
+        <h4>
+         參考素材包含不同風格
+        </h4>
+        <p>
+         講師比較寫實、風格化、繪畫感及圖像化的毛髮藝術參考，並介紹常用筆刷的客製化和快捷鍵安排，讓讀者了解課程同時關注造型判斷與操作流程。
+        </p>
+        <h4>
+         觀看免費，基底模型需註冊
+        </h4>
+        <p>
+         教學影片可免費觀看；下載課程使用的基底模型需要註冊 Gnomon Workshop 帳號。這篇介紹亦揭露 CG Channel 屬 Gnomon 所有，不能視為獨立課程評測。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source daily-source" href="https://www.cgchannel.com/2026/12/free-tutorial-master-fur-sculpting-in-zbrush" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </div>
+    </article>
+    <article class="news daily-card daily-card-top" data-intel-id="blendernation-lithi-procedural-rocks-formations-and-cliffs-for-blen-1b944cfdd4b17982" data-intel-role="card">
+     <div class="news-rank">
+      04
+     </div>
+     <div class="news-main">
+      <div class="meta">
+       <span class="pill">
+        blender
+       </span>
+      </div>
+      <h3>
+       LITHI 將 Blender 岩石生成與遊戲資產匯出串在一起
+      </h3>
+      <p class="summary">
+       LITHI 支援 Blender 5.0 以上，提供岩石、岩群與懸崖三種尺度的生成器，並把低多邊形網格、UV、貼圖烘焙與 LOD 製作整合到匯出工具。
+      </p>
+      <figure class="case-preview daily-visual" data-intel-id="blendernation-lithi-procedural-rocks-formations-and-cliffs-for-blen-1b944cfdd4b17982" data-intel-role="visual" data-visual-id="blendernation-lithi-procedural-rocks-formations-and-cliffs-for-blen-1b944cfdd4b17982">
+       <a href="https://www.blendernation.com/2026/12/12/lithi-procedural-rocks-formations-and-cliffs-for-blender" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-13/blendernation-lithi-procedural-rocks-formations-and-cliffs-for-blen-1b944cfdd4b17982.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact daily-impact">
+       <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+        <h4>
+         從既有網格調整岩石尺度
+        </h4>
+        <p>
+         三種生成器分別處理岩石、岩群與懸崖，也能套用到自訂基礎網格；介紹指出滑桿會即時更新，使用者可在自己的初始造型上調整程序化結果。
+        </p>
+        <h4>
+         表面地質與遊戲匯出銜接
+        </h4>
+        <p>
+         Surface 分頁以花崗岩、砂岩等岩種預設加入材質及層理、裂縫、磨損、苔蘚和積雪。Export 工具接續生成低模、展 UV、烘焙貼圖及製作 LOD。
+        </p>
+        <h4>
+         版本與授權範圍要對照用途
+        </h4>
+        <p>
+         來源列出的最低環境為 Blender 5.0，並區分個人與最多十位藝術家的工作室授權；UE5 宣傳場景中的岩石以此外掛製作，但文內沒有提供匯出品質或效能的比較測試。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source daily-source" href="https://www.blendernation.com/2026/12/12/lithi-procedural-rocks-formations-and-cliffs-for-blender" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </div>
+    </article>
+    <article class="news daily-card daily-card-top" data-intel-id="80-level-recreating-chinese-residential-architecture-with-houdini-u-3eb892e761fcf728" data-intel-role="card">
+     <div class="news-rank">
+      05
+     </div>
+     <div class="news-main">
+      <div class="meta">
+       <span class="pill">
+        houdini
+       </span>
+      </div>
+      <h3>
+       用 Houdini 與 UE5 建立中國住宅高樓生成管線
+      </h3>
+      <p class="summary">
+       Andrea Riccardi 將住宅高樓的陽台、管線與髒污細節整合成程序化工具：Houdini 產生幾何與紋理，UE5 自訂 C++ 外掛處理資產，並用 PCG 配置物件。
+      </p>
+      <figure class="case-preview daily-visual" data-intel-id="80-level-recreating-chinese-residential-architecture-with-houdini-u-3eb892e761fcf728" data-intel-role="visual" data-visual-id="80-level-recreating-chinese-residential-architecture-with-houdini-u-3eb892e761fcf728">
+       <a href="https://80.lv/articles/recreating-chinese-residential-architecture-with-houdini-unreal-engine-5" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+        <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-13/80-level-recreating-chinese-residential-architecture-with-houdini-u-3eb892e761fcf728.jpg"/>
+       </a>
+       <figcaption>
+        <span>
+         SOURCE PREVIEW
+        </span>
+        · Local visual evidence · 點圖開啟原始來源
+       </figcaption>
+      </figure>
+      <div class="quick-impact daily-impact">
+       <span><b class="quick-impact-label">Houdini</b> ★★★★☆</span>
+      </div>
+      <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+       <summary>
+        完整分析
+       </summary>
+       <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+        <h4>
+         局部重建的管線設計
+        </h4>
+        <p>
+         外掛提供階層式材質指定與模組、幾何、道具配置選項，可只重跑管線的特定部分，不必重新計算整棟建築；作者也以自訂 HDA 與 PCG 圖支援這些功能。
+        </p>
+        <h4>
+         材質變化與匯出一起處理
+        </h4>
+        <p>
+         材質系統混合 Base 與 Blend，並可疊加 Replace；頂點烘焙資訊和逐棟髒污紋理控制混合。Substance 圖以老化、灰塵和鏽蝕參數產生變體，匯出時直接打包 shader 所需通道。
+        </p>
+        <h4>
+         Houdini 細節仍待後續公開
+        </h4>
+        <p>
+         本文是作者的個人專案介紹，沒有提供完整操作教學；硬邊防止位移裂縫、遮蔽與滴流資訊烘焙，以及 UE5 匯入準備，被列為未來預計分享的內容。
+        </p>
+        <p class="analysis-level-note">
+         BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+        </p>
+       </div>
+      </details>
+      <a class="source daily-source" href="https://80.lv/articles/recreating-chinese-residential-architecture-with-houdini-unreal-engine-5" rel="noopener noreferrer" target="_blank">
+       來源
+      </a>
+     </div>
+    </article>
+   </section>
+   <section class="block daily-more" id="more">
+    <div class="block-head">
+     <div>
+      <span>
+       2026-12-13
+      </span>
+      <h2>
+       當日其他資訊
+      </h2>
+     </div>
+    </div>
+    <article class="daily-card daily-card-more category-news" data-intel-id="blendernation-curve-sculpt-3d-sculpt-along-3d-curves-in-blender-87f627b96d43e982" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       blender
+      </span>
+     </div>
+     <h3>
+      Curve Sculpt 3D：沿模型表面的三維曲線雕刻
+     </h3>
+     <p class="summary">
+      Mark Kingsnorth 的 Blender 外掛可在網格表面繪製及編修曲線，再使用原生筆刷沿曲線雕刻，適合面板線、接縫、皺褶與凸起紋樣。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="blendernation-curve-sculpt-3d-sculpt-along-3d-curves-in-blender-87f627b96d43e982" data-intel-role="visual" data-visual-id="blendernation-curve-sculpt-3d-sculpt-along-3d-curves-in-blender-87f627b96d43e982">
+      <a href="https://www.blendernation.com/2026/12/12/curve-sculpt-3d-sculpt-along-3d-curves-in-blender" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-13/blendernation-curve-sculpt-3d-sculpt-along-3d-curves-in-blender-87f627b96d43e982.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        把筆畫路徑移到模型表面
+       </h4>
+       <p>
+        與在螢幕空間繪製的二維 Curve 筆畫不同，此外掛的曲線沿著模型輪廓延伸，可從不同角度編修，亦可環繞物件，再由 Blender 原生筆刷沿線施作。
+       </p>
+       <h4>
+        重複細節與紋理方向一起控制
+       </h4>
+       <p>
+        介紹列出的用途包括接縫、皺褶與面板線；筆刷紋理可朝曲線方向排列，曲線也能用於繪畫和遮罩，不只服務於雕刻形變。
+       </p>
+       <h4>
+        先驗證複雜曲面的筆畫結果
+       </h4>
+       <p>
+        來源宣稱可在複雜表面建立精準且可重複的筆畫，但未提供本文中的量化測試。實作建議：以工作用的接縫與轉角檢查路徑、紋理朝向及遮罩結果，再判斷是否適合。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://www.blendernation.com/2026/12/12/curve-sculpt-3d-sculpt-along-3d-curves-in-blender" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="cgworld-jp-202612-lasengle-f1ccfe0253bb9a39" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       case-study
+      </span>
+     </div>
+     <h3>
+      Lasengle 背景製作：用 Houdini 規則讓企劃在 Unity 組裝場景
+     </h3>
+     <p class="summary">
+      這篇招募系列訪談公開 Lasengle 的背景研發案例：DungeonGenerator 將企劃配置的簡單零件轉成背景資產，環境美術與 TA 則共同維護生成規則，特殊場景仍保留手工製作。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="cgworld-jp-202612-lasengle-f1ccfe0253bb9a39" data-intel-role="visual" data-visual-id="cgworld-jp-202612-lasengle-f1ccfe0253bb9a39">
+      <a href="https://cgworld.jp/special-feature/202612-lasengle.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-13/cgworld-jp-202612-lasengle-f1ccfe0253bb9a39.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">製作案例</b> ★★★★☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        把生成規則包成 Unity 可用的 HDA
+       </h4>
+       <p>
+        企劃以四公尺方格為基本單位，在 Unity 排列地板、牆、樓梯等零件；Houdini 事先建立的轉換流程封裝為 HDA，讓企劃不用學習 Houdini 操作，也能看到組裝後的背景。
+       </p>
+       <h4>
+        一般區域程序化，重點場景留給美術
+       </h4>
+       <p>
+        生成流程也會依路徑放置光線、水窪與出口裝飾來引導玩家。團隊預計讓企劃盡量自行調整一般布局，頭目房等特殊空間則手工製作，把環境美術投入集中在重點場所。
+       </p>
+       <h4>
+        輸入分類與重複感仍需人工驗證
+       </h4>
+       <p>
+        原本單格通道被排成雙列後，系統曾誤認成房間而產生複雜形狀，團隊因此補上處理規則。即使增加零件變體，仍有人覺得一直走在相同場所，資產與燈光變化仍是改善方向。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://cgworld.jp/special-feature/202612-lasengle.html" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="cgworld-jp-202611-capcom-re01-a6823a69c37fd6b4" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       case-study
+      </span>
+     </div>
+     <h3>
+      RE ENGINE 動畫案例：視線狀態、物理倒地與受擊統計
+     </h3>
+     <p class="summary">
+      CGWORLD 的 11 月技術會議報導介紹《惡靈古堡 Requiem》的動畫設計：依心理狀態控制視線，混合既有死亡動作與布娃娃物理，並用受擊播放紀錄找出動作素材的缺口。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="cgworld-jp-202611-capcom-re01-a6823a69c37fd6b4" data-intel-role="visual" data-visual-id="cgworld-jp-202611-capcom-re01-a6823a69c37fd6b4">
+      <a href="https://cgworld.jp/article/202611-capcom-re01.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-13/cgworld-jp-202611-capcom-re01-a6823a69c37fd6b4.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        視線反應依情境過濾
+       </h4>
+       <p>
+        AdaptiveAwareness 按心理狀態、情境與角色性格改變注視目標、速度與持續時間；例如緊張戰鬥時忽略背景注目點，另以指定區域內的隨機環視避免站立時毫無反應。
+       </p>
+       <h4>
+        既有動作與失衡物理交接
+       </h4>
+       <p>
+        死亡模型讓布娃娃先跟隨動作，再對頭與脊椎三個點施加受擊方向速度；偵測重心離開支撐範圍後，保留支撐腳跟隨動作，另一腳交給物理，動畫師則設定適用與切換時機。
+       </p>
+       <h4>
+        用播放統計驗證素材投入方向
+       </h4>
+       <p>
+        Motion Play Logger 比較受擊次數與已備動作數，揭露常見反應素材不足、罕見反應卻過多的偏差。報導說系統在開發後期才導入，本作受益有限，後續才計畫按統計逐步補充動作。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://cgworld.jp/article/202611-capcom-re01.html" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="cgworld-jp-202611-capcom-re02-b27bd0f89244a8d1" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       case-study
+      </span>
+     </div>
+     <h3>
+      《Monster Hunter Bridge》如何同步十二面 4K 畫面
+     </h3>
+     <p class="summary">
+      2026 年 11 月的 CAPCOM 技術報導公開沉浸式《Monster Hunter Bridge》的多 GPU 顯示方案，以四張 RTX 6000 Ada 處理十二面 4K 輸出，並說明傳輸、同步與現場調整的取捨。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="cgworld-jp-202611-capcom-re02-b27bd0f89244a8d1" data-intel-role="visual" data-visual-id="cgworld-jp-202611-capcom-re02-b27bd0f89244a8d1">
+      <a href="https://cgworld.jp/article/202611-capcom-re02.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-13/cgworld-jp-202611-capcom-re02-b27bd0f89244a8d1.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        共用命令，分配各 GPU 的繪製面
+       </h4>
+       <p>
+        系統讓各 GPU 載入相同資源並共用繪製命令，再用 ExecMask 位元遮罩指定各面由哪張 GPU 處理；各 GPU 透過 DirectX 12 Shared Heaps 交換結果，湊齊立方體貼圖六面。
+       </p>
+       <h4>
+        壓縮傳輸並與算圖並行
+       </h4>
+       <p>
+        案例將每幀六面影像由約 384 MiB 壓縮為 192 MiB，報告中的傳輸時間由 10.8 毫秒降至 5.14 毫秒；GPU 間傳輸也與算圖並行，降低等待，數字限於該專用系統。
+       </p>
+       <h4>
+        為同步與開發風險接受限制
+       </h4>
+       <p>
+        團隊用雙緩衝接受一幀延遲來處理接縫，停用部分 VFX 功能，並在現場將同一天井或壁面集中由單一 GPU 輸出，以避開偶發同步偏移；並非所有問題都靠增加等待解決。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://cgworld.jp/article/202611-capcom-re02.html" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="cgworld-jp-202611-enigma-3bc3e7eebcc5bbd8" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       case-study
+      </span>
+     </div>
+     <h3>
+      名古屋 PARCO 裸視立體看板：用同一觀賞座標串接製作與輸出
+     </h3>
+     <p class="summary">
+      這篇 2026 年 11 月案例介紹 enigma 為名古屋 PARCO 製作的六處、十二面 LED 影像。團隊先定義最佳觀看點，再用 TouchDesigner 轉換畫面並同步控制播放與照明。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="cgworld-jp-202611-enigma-3bc3e7eebcc5bbd8" data-intel-role="visual" data-visual-id="cgworld-jp-202611-enigma-3bc3e7eebcc5bbd8">
+      <a href="https://cgworld.jp/article/202611-enigma.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-13/cgworld-jp-202611-enigma-3bc3e7eebcc5bbd8.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        最佳觀看點同時約束畫面與系統
+       </h4>
+       <p>
+        團隊為六處顯示位置設定約二至三公尺外的觀看點。TouchDesigner 工具匯入六支影片，在十二面模擬器中計算視角變形，再輸出各面影像；製作與系統共用相同座標。
+       </p>
+       <h4>
+        播放時間軸也控制現場照明
+       </h4>
+       <p>
+        控制系統把十二面影像排列為橫長畫面，再由 LED 控制器分配；時間軸排程不只播放預先算圖的影片，也在內容開始與結束時調整建築照明，部分環境影像則即時生成。
+       </p>
+       <h4>
+        手機效果與肉眼效果必須分開檢查
+       </h4>
+       <p>
+        原本以線條製作的空間格線，透過手機觀看良好但肉眼會覺得扭曲，最後改為點狀。飛向觀眾的碎片也逐鏡調整軌跡，避免撞上視點後突然消失或在畫面邊緣被切斷。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://cgworld.jp/article/202611-enigma.html" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="cgworld-jp-2611-anitsuc01-cafegroup-cb685d25fb2c4f6f" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       case-study
+      </span>
+     </div>
+     <h3>
+      CafeGroup 測試 Flow Studio：適合前期參考，尚不能直接交付動畫
+     </h3>
+     <p class="summary">
+      2026 年 11 月的講座報導記錄 CafeGroup 使用 Flow Studio 的 3D Editor 與 Canvas 製作動畫測試，肯定鏡頭控制及背景變體的用途，同時指出輸出格式、多人協作和最終品質仍有限制。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="cgworld-jp-2611-anitsuc01-cafegroup-cb685d25fb2c4f6f" data-intel-role="visual" data-visual-id="cgworld-jp-2611-anitsuc01-cafegroup-cb685d25fb2c4f6f">
+      <a href="https://cgworld.jp/article/2611-anitsuc01-cafegroup.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-13/cgworld-jp-2611-anitsuc01-cafegroup-cb685d25fb2c4f6f.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        先控制三維鏡頭，再生成風格變體
+       </h4>
+       <p>
+        團隊將角色、動作放進 3D Editor，直接調整攝影機位置和角度，再用時間重映射修改動作速度；轉入 Canvas 後，保留構圖與動作來變更背景或轉成動畫風格。
+       </p>
+       <h4>
+        讓構圖與表演較早進入溝通
+       </h4>
+       <p>
+        報導提出以生成影像和導演共享意圖，或作為繪製動畫的底稿；團隊也肯定在三維空間中調整鏡位、比較背景的用途，但將這些成果定位為前期規劃與參考。
+       </p>
+       <h4>
+        模型背面與團隊交接仍有缺口
+       </h4>
+       <p>
+        測試指出單張圖生成無法使用三面圖，未拍到的背面難以重現；Maya、Blender 輸出格式及專案綁定個人帳號也限制協作。團隊明言結果尚未達直接作最終成果的階段。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://cgworld.jp/article/2611-anitsuc01-cafegroup.html" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="cgworld-jp-01-202611-cc2-effect-7a82f809fd6e3888" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       case-study
+      </span>
+     </div>
+     <h3>
+      CyberConnect2 特效訓練：先設計節奏與現象因果
+     </h3>
+     <p class="summary">
+      CGWORLD 的 11 月介紹整理 CyberConnect2 新進人員三個月的特效訓練，以營火、落雷、冰與火焰龍捲風四個題目，練習現象觀察、動畫演出及屬性辨識。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="cgworld-jp-01-202611-cc2-effect-7a82f809fd6e3888" data-intel-role="visual" data-visual-id="cgworld-jp-01-202611-cc2-effect-7a82f809fd6e3888">
+      <a href="https://cgworld.jp/flashnews/01-202611-CC2-Effect.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-13/cgworld-jp-01-202611-cc2-effect-7a82f809fd6e3888.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        從觀察到重建，不只堆高素材精度
+       </h4>
+       <p>
+        訓練強調現象如何發生、變化與收束的節奏和說服力。營火題目要求先觀察、分析並拆解真實火焰，再重建成遊戲特效，卡通風格也需理解實際現象。
+       </p>
+       <h4>
+        把屬性放進動畫與演出
+       </h4>
+       <p>
+        冰的題目不只設定材質，也用碎裂方式、冰晶等元素及其動畫傳達寒冷；最後以火焰龍捲風整合觀察、衝擊力及屬性表現，成品須讓觀眾辨識出兩者結合。
+       </p>
+       <h4>
+        訓練成品不等於效能已可上線
+       </h4>
+       <p>
+        課題每段最長約八秒，為避免製作拖長而限制片長；來源明確說明訓練不考慮處理負荷，因此這些演出練習不能直接視為符合正式遊戲效能預算的資產。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://cgworld.jp/flashnews/01-202611-CC2-Effect.html" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="cgworld-jp-02-2611-mimaki-400c757bf1fd750b" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       case-study
+      </span>
+     </div>
+     <h3>
+      Mimaki 3DUJ-553MkII：內部填充墨水與接續列印
+     </h3>
+     <p class="summary">
+      這是 2026 年 11 月 25 日的產品消息，非今日新發表。Mimaki 介紹的新款全彩 3D 印表機以低成本填充墨水取代內部彩墨，並預告可自動接續下一個列印工作，預計 2027 年春季上市。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="cgworld-jp-02-2611-mimaki-400c757bf1fd750b" data-intel-role="visual" data-visual-id="cgworld-jp-02-2611-mimaki-400c757bf1fd750b">
+      <a href="https://cgworld.jp/flashnews/02-2611-mimaki.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-13/cgworld-jp-02-2611-mimaki-400c757bf1fd750b.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        內外用墨分工降低填充成本
+       </h4>
+       <p>
+        新填充墨水用於物件內部，取代原先使用的彩色墨水，同時保留外觀全彩表現。來源指出內部體積較大的物件更可能受益，但沒有給出具體成本降幅。
+       </p>
+       <h4>
+        色彩範圍擴大服務模型展示
+       </h4>
+       <p>
+        報導稱相較前代，色彩表現範圍約擴大至 1.4 倍，並描述鮮豔及深色表現；列出的應用為角色模型、商品與產品樣機，這屬產品介紹中的性能宣稱。
+       </p>
+       <h4>
+        接續作業仍受剩餘平台面積限制
+       </h4>
+       <p>
+        Smart Relay 需先預約下一個工作，待前一件完成後利用平台後側空位繼續列印；可列印尺寸取決於空位面積。產品仍預計於 2027 年春季開賣，不能當作已上市設備。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://cgworld.jp/flashnews/02-2611-mimaki.html" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="cgworld-jp-202611-chiyama-t-15-2-b2d4fd702625fa0e" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       case-study
+      </span>
+     </div>
+     <h3>
+      生成式 AI 研究怎麼驗證：栗山繁談程式理解與視覺檢查
+     </h3>
+     <p class="summary">
+      這篇 2026 年 11 月訪談記錄栗山繁在 CG 教育與研究中使用生成式 AI 的經驗：以可擴充程式作為作業要求，透過公開論文和程式探索題目，並由研究者確認驗證方法與視覺結果。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="cgworld-jp-202611-chiyama-t-15-2-b2d4fd702625fa0e" data-intel-role="visual" data-visual-id="cgworld-jp-202611-chiyama-t-15-2-b2d4fd702625fa0e">
+      <a href="https://cgworld.jp/regular/202611-chiyama-t-15-2.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-13/cgworld-jp-202611-chiyama-t-15-2-b2d4fd702625fa0e.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        生成程式後仍要求能自行擴充
+       </h4>
+       <p>
+        Java 課程先教物件導向基礎，再讓學生使用 LLM 產生程式，要求運用設計模式保留後續擴充能力並撰寫考察報告；受訪者明言這是首次嘗試，尚無法確認學生已具備相應能力。
+       </p>
+       <h4>
+        以最新論文與公開程式縮短探索
+       </h4>
+       <p>
+        受訪者描述從學生興趣出發，搜尋 CVPR、SIGGRAPH 等研究，必要時翻譯並下載公開程式試用；教師再協助辨識已研究充分與可繼續挖掘的方向，而非僅依研究室既有資產選題。
+       </p>
+       <h4>
+        不能只接受 AI 報告的成功與分數
+       </h4>
+       <p>
+        栗山強調驗證方法本身可能有問題，並舉出多項評估指標改善卻未得到預期結果的經驗；因此仍需將結果可視化檢查，不能以數值改善直接等同視覺品質提升。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://cgworld.jp/regular/202611-chiyama-t-15-2.html" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+    <article class="daily-card daily-card-more category-news" data-intel-id="cgworld-jp-202611-sycom-morie-24684f5a8f950501" data-intel-role="card">
+     <div class="meta">
+      <span class="pill">
+       case-study
+      </span>
+     </div>
+     <h3>
+      MORIE 製作案例：動畫工作機與 CPU 算圖機分工
+     </h3>
+     <p class="summary">
+      2026 年 12 月的 Sycom 客戶訪談記錄 MORIE 的硬體分工：動畫師工作機統一規格，CPU 算圖與大型場景使用較大記憶體配置；這是工作室使用經驗，並非獨立效能評測。
+     </p>
+     <figure class="case-preview daily-visual" data-intel-id="cgworld-jp-202611-sycom-morie-24684f5a8f950501" data-intel-role="visual" data-visual-id="cgworld-jp-202611-sycom-morie-24684f5a8f950501">
+      <a href="https://cgworld.jp/special-feature/202611-sycom-morie.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+       <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../assets/visual/2026-12-13/cgworld-jp-202611-sycom-morie-24684f5a8f950501.jpg"/>
+      </a>
+      <figcaption>
+       <span>
+        SOURCE PREVIEW
+       </span>
+       · Local visual evidence · 點圖開啟原始來源
+      </figcaption>
+     </figure>
+     <div class="quick-impact daily-impact">
+      <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+     </div>
+     <details class="canonical-analysis canonical-analysis-brief daily-full-analysis" data-analysis-level="BRIEF">
+      <summary>
+       完整分析
+      </summary>
+      <div class="detail-body canonical-analysis-body brief-analysis-body daily-analysis-body">
+       <h4>
+        依動畫操作與並行任務配置記憶體
+       </h4>
+       <p>
+        訪談稱動畫師工作機採 Core Ultra 7 265F、RTX 5060 Ti 與 64GB 記憶體；新添的兩台算圖機則用 Ryzen 9 9950X 與 128GB，CG 導演將較大記憶體需求連結到多任務處理。
+       </p>
+       <h4>
+        重場景也借用算圖工作站
+       </h4>
+       <p>
+        《千鳥》MV 最後約四十秒的沙丘鏡頭，同時包含角色與攝影機的大幅移動；團隊表示因場景負荷高，連場景組建也使用算圖機，說明設備分工會隨鏡頭需求調整。
+       </p>
+       <h4>
+        穩定性敘述限於受訪者經驗
+       </h4>
+       <p>
+        工作室主要使用 Arnold CPU 算圖，並稱 Threadripper 3970X、128GB 機器在算圖與快取負載下保持穩定。文內沒有溫度、耗時或對照測試，不能將個案評語視為通用效能保證。
+       </p>
+       <p class="analysis-level-note">
+        BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+       </p>
+      </div>
+     </details>
+     <a class="source daily-source" href="https://cgworld.jp/special-feature/202611-sycom-morie.html" rel="noopener noreferrer" target="_blank">
+      來源
+     </a>
+    </article>
+   </section>
+  </main>
+  <script src="../daily.js?v=20261213-r1-workspace-v18-focused-tracking">
+  </script>
+  <script defer="" src="../archive-nav-state.js?v=20261213-r1-workspace-v18-focused-tracking">
+  </script>
+ </body>
+</html>
