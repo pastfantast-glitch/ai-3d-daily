@@ -1,0 +1,653 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-15",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "reserve",
+  "source_run_id": 49427060934,
+  "source_head_sha": "6e362ebee9d886bf5f176750126390d747d35068",
+  "items": {
+    "80-level-unreal-engine-5-9-is-here-with-ai-tools-browser-builds-new-eee0e73562a7c116": {
+      "source_url": "https://80.lv/articles/unreal-engine-5-9-is-here-with-ai-tools-browser-builds-new-license",
+      "source_published_at": "2026-12-11",
+      "source_evidence_sha256": "7ded02913df1ef067e2192e8220340f169dde1aaa5a0e712d80a8ca3ecd26096",
+      "reviewed_on": "2026-12-15",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "title": "Unreal Engine 5.9：擴充 Python 與代理工具，動畫和 Gaussian Splats 保留實驗標示",
+      "summary": "80 Level 的 12 月 11 日報導整理 Unreal Engine 5.9 的自動化功能：Python 與 Unreal MCP 可串接代理工具，MetaHuman Animator 可由腳本處理匯入到輸出，另有實驗性的 Guided Animation 與 Gaussian Splats。",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p005",
+        "p006"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "讓代理工具取得編輯器工作資訊",
+          "text": "報導指出 Unreal MCP 隨編輯器啟動，並讓代理連線跨重啟維持；代理可查看 viewport 截圖，使用渲染、效能檢查、遊戲測試與關卡建置工具。Python 擴充則用於連接既有工具與重複製作流程。",
+          "evidence_refs": [
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "動畫流程涵蓋擷取與動作生成",
+          "text": "MetaHuman Animator 的匯入素材到匯出動畫可由 AI 代理或 Python 自動化；Guided Animation 在 Sequencer 內使用文字、角色行走樣條或關鍵影格目標姿勢生成動作，首個 pose generator 為 NVIDIA Kimodo。",
+          "evidence_refs": [
+            "p005"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "實驗功能不能視為成熟製作承諾",
+          "text": "Guided Animation 與支援 PLY、SPZ 掃描的 Gaussian Splats 都被明列為實驗功能。文章沒有提供大型專案的穩定性測試或生成品質評估，不能由功能清單推定可直接取代既有動畫或場景流程。",
+          "evidence_refs": [
+            "p005",
+            "p006"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p005",
+          "p006"
+        ]
+      }
+    },
+    "80-level-breakdown-designing-large-scale-soviet-era-architectural-s-0aa61b5633646246": {
+      "source_url": "https://80.lv/articles/breakdown-designing-large-scale-soviet-era-architectural-system-for-vr-game",
+      "source_published_at": "2026-11-27",
+      "source_evidence_sha256": "fd2ae0f2ad0ce46d89939e3a69a04887f8176746eb984e6867fc0e3c915b4058",
+      "reviewed_on": "2026-12-15",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "VR 建築案例：用分層 Level Instance 保留彈性，再收斂 Actor 與材質成本",
+      "summary": "Stanislav Petrushin 拆解 Into the Radius 2 的蘇式住宅系統：把建築、室內、可配置門窗與玩法元件分層，讓團隊平行工作；定案後再合併過度零碎的組件，並以簡化材質和實測降低 VR 場景成本。",
+      "evidence_refs": [
+        "p014",
+        "p016",
+        "p018",
+        "p020",
+        "p022",
+        "p025",
+        "p031",
+        "p034",
+        "p035",
+        "p047",
+        "p048",
+        "p049",
+        "p060",
+        "p061",
+        "p074",
+        "p075",
+        "p076",
+        "p077",
+        "p078",
+        "p085",
+        "p090"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "用可替換性決定模組邊界",
+          "text": "建築採四個邏輯層，內含巢狀 Level Instances；室內可隨玩法增刪，門窗獨立配置，避免改一間共用房間就連帶改動全部實例。16 個獨立房間模組覆蓋每層 36 或 40 個空間，基本室內牆同時提供空屋可見結構與詳細房間的牆面碰撞。",
+          "evidence_refs": [
+            "p014",
+            "p016",
+            "p018",
+            "p020",
+            "p022",
+            "p025",
+            "p031",
+            "p034",
+            "p035"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "定案後把不必要的彈性換成較低成本",
+          "text": "作者將外牆模組合併為大殼體，並把多組件窗戶改成少數單一 Static Mesh 變體，讓示例立面的窗戶 Actor 從約 550–900 降到不足 80。對不需要多層混合的房間另做簡化材質，其中牆面 shader 指令由 608 降到 298；完整多層材質留給確實需要混合的破損階段。",
+          "evidence_refs": [
+            "p047",
+            "p048",
+            "p049",
+            "p060",
+            "p061"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "區分測試條件、單項成本與展示畫面",
+          "text": "A/B 在 Unreal Editor 內以固定相機、強制 LOD 0 測試，兩版內容並非完全相同，也不是封裝遊戲效能基準；GPU Scene 降幅不能直接換算 FPS。作品集畫面另恢復原始貼圖解析度、以 Lumen 取代烘焙光照，Nanite 只用於地形，不能當成 VR 遊戲採用相同渲染設定。",
+          "evidence_refs": [
+            "p074",
+            "p075",
+            "p076",
+            "p077",
+            "p078",
+            "p085",
+            "p090"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p014",
+          "p016",
+          "p018",
+          "p020",
+          "p022",
+          "p025",
+          "p031",
+          "p034",
+          "p035",
+          "p047",
+          "p048",
+          "p049",
+          "p060",
+          "p061",
+          "p074",
+          "p075",
+          "p076",
+          "p077",
+          "p078",
+          "p085",
+          "p090"
+        ]
+      }
+    },
+    "3dnchu-advanced-stylization-material-firas-903097b9fc333d2a": {
+      "source_url": "https://3dnchu.com/archives/advanced-stylization-material-firas",
+      "source_published_at": "2026-01-29",
+      "source_evidence_sha256": "7181a86c24487f1d88a686880be345c830d096ea5016650d11ab545a53f6c10f",
+      "reviewed_on": "2026-12-15",
+      "analysis_level": "BRIEF",
+      "content_kind": "historical",
+      "title": "歷史參考｜UE 風格化材質包：以 MPC 傳入燈光，搭配可篩選物件的描邊",
+      "summary": "這是 2026 年 1 月對 Advanced Stylization Material 的介紹。產品以單一可調整主材質提供五種著色模式，搭配 Blueprint 燈光資料輔助函式及描邊後製；以下是文章列出的功能，並非本次實測結果。",
+      "evidence_refs": [
+        "p002",
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p009",
+        "p013",
+        "p010",
+        "p012"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "場景燈光經參數集合傳入材質",
+          "text": "Blueprint helper 把照明資料寫入 Material Parameter Collection，功能表列出方向光及最多 10 個點光源欄位；材質另提供五種著色模式、PBR 貼圖支援與 Unlit override。",
+          "evidence_refs": [
+            "p002",
+            "p004",
+            "p005",
+            "p006",
+            "p007"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "外觀控制涵蓋材質與後製兩層",
+          "text": "材質可調整著色顏色和強度，加入抖色或半色調的螢幕空間邊緣光，以及風格化高光。附帶描邊後製可依深度、法線生成輪廓，調整粗細、顏色與敏感度，並以 Custom Depth 控制包含或排除。",
+          "evidence_refs": [
+            "p009",
+            "p013"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "模組化描述不等於效能保證",
+          "text": "文章說明材質由模組化函式和大量 static switches 組成，並附預覽地圖展示功能；但沒有 GPU 耗時或大型場景測試。10 個點光源欄位是這個產品列出的支援範圍，不能解讀成 Unreal Engine 本身的燈光上限。",
+          "evidence_refs": [
+            "p004",
+            "p010",
+            "p012"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p009",
+          "p013",
+          "p010",
+          "p012"
+        ]
+      }
+    },
+    "3dnchu-crafting-apps-8eb45ba9fde2bcb3": {
+      "source_url": "https://3dnchu.com/archives/crafting-apps",
+      "source_published_at": "2026-10-05",
+      "source_evidence_sha256": "63a23b4b0f47d7ebe9b3aedaed9de668647ddff9194bbd548e63b3a82585a876",
+      "reviewed_on": "2026-12-15",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "Crafting Apps 工具紀錄：本機處理、CLI／MCP 自動化，但仍屬早期開發",
+      "summary": "2026 年 10 月的介紹整理 Crafting Apps 七款創作工具，涵蓋影像、向量、影片、RAW、PDF、動態圖像與排版。它們以 Rust 開發並主打本機檔案處理；當時 PhotoCraft、PrintCraft 為 Early alpha，其餘仍在開發。",
+      "evidence_refs": [
+        "p002",
+        "p004",
+        "p006",
+        "p007",
+        "p008",
+        "p043",
+        "p011",
+        "p013",
+        "p037",
+        "p038",
+        "p041",
+        "p042",
+        "p005",
+        "p044"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "本機工具也提供自動化介面",
+          "text": "文章列出 Windows、macOS、Linux 原生應用，沒有使用 Electron 或 WebView；可透過 CLI、JSON、MCP 操作。除 FilmCraft 外的六款也列有 WebAssembly 支援，但這不代表桌面版與瀏覽器版已具相同成熟度。",
+          "evidence_refs": [
+            "p002",
+            "p004",
+            "p006",
+            "p007",
+            "p008",
+            "p043"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "影像與動態製作有不同工具分工",
+          "text": "PhotoCraft 功能表包含調整圖層、濾鏡、智慧物件與 ICC 色彩管理；EffectCraft 則列出關鍵影格曲線、圖層與遮罩、JavaScript expressions，以及含 alpha 的 ProRes 和影像序列輸出。這是文章整理的功能範圍，不是本次測試成績。",
+          "evidence_refs": [
+            "p011",
+            "p013",
+            "p037",
+            "p038",
+            "p041",
+            "p042"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "開發階段決定可承擔的工作範圍",
+          "text": "文章明確提醒 PhotoCraft 與 PrintCraft 是 Early alpha，其他五款是 In development，應以確認功能及運作狀態的試用階段看待。列出熟悉的介面或格式，不能據此保證能完整替代既有製作軟體或無損開啟其專案。",
+          "evidence_refs": [
+            "p005",
+            "p043",
+            "p044"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p004",
+          "p006",
+          "p007",
+          "p008",
+          "p043",
+          "p011",
+          "p013",
+          "p037",
+          "p038",
+          "p041",
+          "p042",
+          "p005",
+          "p044"
+        ]
+      }
+    },
+    "3dnchu-siroinosotai-aeee4d2efc0773a3": {
+      "source_url": "https://3dnchu.com/archives/siroinosotai",
+      "source_published_at": "2026-08-02",
+      "source_evidence_sha256": "392ce4a8e8fbc159c3aa0987ede1b4bdcd2c14ba29c551862030ffa07eeb2639",
+      "reviewed_on": "2026-12-15",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "SiroinoSotai 素體資源：PC 與 Mobile 版本分別提供 FBX",
+      "summary": "2026 年 8 月的 SiroinoSotai 素體介紹列出 PC 版 16,704 三角面、Mobile 版 3,500 三角面，並提供兩版 FBX 與 UnityPackage 設定資料；適合先依交付格式與幾何量評估角色製作起點。",
+      "evidence_refs": [
+        "p003",
+        "p008",
+        "p004",
+        "p005",
+        "p006",
+        "p007",
+        "p002"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "用兩種幾何量區分版本",
+          "text": "PC 與 Mobile 版的三角面數分別為 16,704 與 3,500。這是模型幾何量的差異，正文沒有貼圖、骨架或材質負擔的完整數據，不能單靠面數推定實際裝置幀率。",
+          "evidence_refs": [
+            "p003",
+            "p008"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "資源交付涵蓋模型與 Unity 設定",
+          "text": "下載內容列出 PC 版 FBX、Mobile 版 FBX，以及 UnityPackage 設定資料；原文也提到可用於角色、服裝、遊戲與影像等用途，並非只描述 VRChat 場景中的使用。",
+          "evidence_refs": [
+            "p004",
+            "p005",
+            "p006",
+            "p007"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "把資源規格與完成度分開",
+          "text": "介紹將素材標示為 CC0 1.0，並轉載作者的使用說明；但沒有列出表情形變、骨架命名、權重或變形測試結果。因此不能把提供 FBX 與 Unity 設定解讀為已確認相容任何角色或服裝流程。",
+          "evidence_refs": [
+            "p002",
+            "p005",
+            "p006",
+            "p007",
+            "p008"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p003",
+          "p008",
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p002"
+        ]
+      }
+    },
+    "3dnchu-universal-animation-library-2-quaternius-0cc71a30b8f4ffd1": {
+      "source_url": "https://3dnchu.com/archives/universal-animation-library-2-quaternius",
+      "source_published_at": "2026-01-28",
+      "source_evidence_sha256": "8b14698d1617de7d1ce50546aa3d646ed93557923fa5736adef840451d36714b",
+      "reviewed_on": "2026-12-15",
+      "analysis_level": "BRIEF",
+      "content_kind": "historical",
+      "title": "歷史參考｜Universal Animation Library 2：可重定向的人形動作與可拆分連擊",
+      "summary": "2026 年 1 月介紹的 Universal Animation Library 2 收錄超過 130 個人形動作，涵蓋近戰、跑酷、農作、釣魚及殭屍移動等用途；文章列有 Blender 原始檔與 Godot、Unity、Unreal Engine 匯出版本。",
+      "evidence_refs": [
+        "p002",
+        "p004",
+        "p005",
+        "p006",
+        "p001",
+        "p003",
+        "p007"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "以共通人形 rig 提供重定向素材",
+          "text": "動作使用 universal humanoid rig 製作，文章說明可重定向，並列出三種遊戲引擎相容性。原始版本包含 rig 與動畫的 .blend 檔，適合需要檢視或修改來源動作的工作。",
+          "evidence_refs": [
+            "p002",
+            "p004",
+            "p005"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "連擊保留整段與單擊的使用方式",
+          "text": "三擊與四擊連段既提供完整 combo，也拆成帶恢復動作的單擊片段；這讓同一素材能對應整段播放或分段安排的需求。正文沒有說明遊戲端的中斷、混合或輸入控制邏輯，不能把素材庫當成完整戰鬥系統。",
+          "evidence_refs": [
+            "p006"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "不要把套件總量等同免費方案內容",
+          "text": "文章提到免費方案與 CC0，並列出超過 130 個動作及引擎專用匯出，但未逐項比較方案內容或標出引擎版本。因此不能承諾免費下載含全部原始檔，也不能宣稱已驗證所有版本的重定向結果。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p003",
+            "p004",
+            "p005",
+            "p007"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p004",
+          "p005",
+          "p006",
+          "p001",
+          "p003",
+          "p007"
+        ]
+      }
+    },
+    "cg-channel-substance-3d-painter-12-0-adds-new-decal-warp-and-post-e-42f1cf4ad7a22d98": {
+      "source_url": "https://www.cgchannel.com/2026/03/substance-3d-painter-12-0-adds-new-decal-warp-and-post-effects",
+      "source_published_at": "2026-03-10",
+      "source_evidence_sha256": "ecc860db0c63d635d57e22ce3368d6666e65ac9e3f1a4205aed7ed055b5da747",
+      "reviewed_on": "2026-12-15",
+      "analysis_level": "BRIEF",
+      "content_kind": "historical",
+      "title": "歷史參考｜Painter 12.0：曲面貼花與快速輸出合併圖層的工作方式",
+      "summary": "這是 2026 年 3 月的 Substance 3D Painter 12.0 版本紀錄。Warp to Geometry 讓貼花跟隨網格曲率與拓撲；Flatten 可將圖層群組產生合併副本，快速匯出貼圖或遮罩供其他 DCC 測試。",
+      "evidence_refs": [
+        "p003",
+        "p004",
+        "p005",
+        "p008",
+        "p009",
+        "p010",
+        "p006",
+        "p007"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "貼花投影能跟隨曲面",
+          "text": "情境工具列的 Warp to Geometry 開關讓貼花順應投影網格的曲率與拓撲。文章示例指出，它可改善曲率急變處貼花邊緣淡出的問題；正文沒有宣稱所有複雜曲面都不需人工調整。",
+          "evidence_refs": [
+            "p003",
+            "p004",
+            "p005"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "先快速輸出，再保留可編修來源",
+          "text": "Flatten 讓使用者把圖層分組並建立合併副本，直接匯出貼圖或遮罩測試，不必走完整匯出流程；原始群組可另存 Smart Material，留待日後編修。這是副本輸出與來源保存兩個不同操作。",
+          "evidence_refs": [
+            "p008",
+            "p009",
+            "p010"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "預覽後製不等於目標渲染器結果",
+          "text": "內建 viewport 增加鏡頭光暈、底片顆粒等後製，當時合計 10 種效果，用來接近最終渲染的觀察條件。文章未提供目標引擎或其他渲染器的一致性測試，不能把預覽外觀當作交付結果保證。",
+          "evidence_refs": [
+            "p006",
+            "p007"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p003",
+          "p004",
+          "p005",
+          "p008",
+          "p009",
+          "p010",
+          "p006",
+          "p007"
+        ]
+      }
+    },
+    "blender-official-46579-bb1d870c6e34ef2a": {
+      "source_url": "https://forum.blender.org/t/2026-12-8-render-cycles-meeting/46579",
+      "source_published_at": "2026-12-08",
+      "source_evidence_sha256": "f700b8de29bc9b401b7abcd6a21d241a13a7e0b9c9d598ff60708a2b0a72edcf",
+      "reviewed_on": "2026-12-15",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "title": "Cycles 12 月 8 日開發紀錄：OpenPBR 進入 main，OIDN 3 改規劃至 Blender 5.5",
+      "summary": "Blender Render／Cycles 會議指出 OpenPBR 已進入開發主線並更新手冊，但 5.4 相關工作仍包含 USD 輸入輸出與規格細節。OpenImageDenoise 3 的整合規劃則改到 Blender 5.5，尚不能視為已發布功能。",
+      "evidence_refs": [
+        "p008",
+        "p009",
+        "p010",
+        "p011",
+        "p014"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "材質標準已合併，但交換工作未完成",
+          "text": "會議明列 OpenPBR 已合併 main，手冊也已更新；對 5.4 而言，剩餘工作是 USD I/O 以及與上游確認部分規格細節。這區分了核心實作進度與交換流程的完成狀態。",
+          "evidence_refs": [
+            "p008"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "去噪與函式庫更新分屬不同時程",
+          "text": "Intel 相關函式庫升級仍以 Blender 5.4 為工作目標，會議說明當時進度正常；OpenImageDenoise 3 的路線圖則有變動，整合改規劃至 5.5。前者進展不能推論後者會提前交付。",
+          "evidence_refs": [
+            "p009",
+            "p010"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "效能與裝置修正仍需審查",
+          "text": "Viewport 停頓、GPU shader sort 與 Intel GPU 優化的 PR 還在審查；HIP-RT 三角形配對問題及 ROCm 10 支援也仍在處理。紀錄未提供效能數據或宣布全面修復，因此不應將它們寫成正式版加速保證。",
+          "evidence_refs": [
+            "p011",
+            "p014"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p008",
+          "p009",
+          "p010",
+          "p011",
+          "p014"
+        ]
+      }
+    }
+  }
+}
