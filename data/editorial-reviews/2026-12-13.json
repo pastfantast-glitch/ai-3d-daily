@@ -1,0 +1,1207 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-13",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "release",
+  "source_run_id": 49041423383,
+  "source_head_sha": "924b2a927e6d86355a5054aa00c232be13154e7f",
+  "items": {
+    "80-level-bioshock-creator-ken-levine-s-judas-returns-at-the-game-aw-f0faf20a7da9f107": {
+      "source_url": "https://80.lv/articles/bioshock-creator-ken-levine-s-judas-returns-at-the-game-awards-with-2027-release-date",
+      "source_published_at": "2026-12-11",
+      "source_evidence_sha256": "b9301a8295108899a72208c1a4209d4e9236162b56ed5abd529151270fcd414b",
+      "reviewed_on": "2026-12-13",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "title": "《Judas》展示模組場景與角色反應系統，預計 2027 年推出",
+      "summary": "Ghost Story Games 在 The Game Awards 2026 再度展示《Judas》。報導除了介紹預定發售年份，也說明三名主要角色的反應機制，以及依居住階層維持辨識度的模組化船艙設計。",
+      "evidence_refs": [
+        "p007",
+        "p008",
+        "p005",
+        "p006",
+        "p002",
+        "p009"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "模組重組仍保留空間身分",
+          "text": "美術依空間類型製作組件，設計師定義組件在不同布局中的組合方式；高階住宅用高天花板與大窗戶，低階區域則較擁擠，讓可變布局仍保有階層差異。",
+          "evidence_refs": [
+            "p007",
+            "p008"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "反應系統集中在三名角色",
+          "text": "Villainy 系統觀察玩家戰鬥、駭入、製作及處理對手的方式，三位角色可提供幫助，也可能因被忽視而敵對。製作團隊將這類反應性集中在玩家能深入認識的角色上。",
+          "evidence_refs": [
+            "p005",
+            "p006"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "仍屬開發展示，沒有實作細節",
+          "text": "目前為預計 2027 年推出的開發中作品；報導敘述模組拼接與角色反應的設計，但未提供程式實作或效能數據，因此可作設計參考，不能當作已驗證的技術方案。",
+          "evidence_refs": [
+            "p002",
+            "p007",
+            "p009"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p007",
+          "p008",
+          "p005",
+          "p006",
+          "p002",
+          "p009"
+        ]
+      }
+    },
+    "80-level-recreating-chinese-residential-architecture-with-houdini-u-3eb892e761fcf728": {
+      "source_url": "https://80.lv/articles/recreating-chinese-residential-architecture-with-houdini-unreal-engine-5",
+      "source_published_at": "2026-12-12",
+      "source_evidence_sha256": "665eec178fdcf0401f537eba35a4a532bf10cbd41b108ba5490dcca843b98b12",
+      "reviewed_on": "2026-12-13",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "用 Houdini 與 UE5 建立中國住宅高樓生成管線",
+      "summary": "Andrea Riccardi 將住宅高樓的陽台、管線與髒污細節整合成程序化工具：Houdini 產生幾何與紋理，UE5 自訂 C++ 外掛處理資產，並用 PCG 配置物件。",
+      "evidence_refs": [
+        "p003",
+        "p005",
+        "p006",
+        "p007",
+        "p008",
+        "p009",
+        "p010",
+        "p002",
+        "p011"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "局部重建的管線設計",
+          "text": "外掛提供階層式材質指定與模組、幾何、道具配置選項，可只重跑管線的特定部分，不必重新計算整棟建築；作者也以自訂 HDA 與 PCG 圖支援這些功能。",
+          "evidence_refs": [
+            "p003",
+            "p005",
+            "p006",
+            "p007"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "材質變化與匯出一起處理",
+          "text": "材質系統混合 Base 與 Blend，並可疊加 Replace；頂點烘焙資訊和逐棟髒污紋理控制混合。Substance 圖以老化、灰塵和鏽蝕參數產生變體，匯出時直接打包 shader 所需通道。",
+          "evidence_refs": [
+            "p008",
+            "p009",
+            "p010"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "Houdini 細節仍待後續公開",
+          "text": "本文是作者的個人專案介紹，沒有提供完整操作教學；硬邊防止位移裂縫、遮蔽與滴流資訊烘焙，以及 UE5 匯入準備，被列為未來預計分享的內容。",
+          "evidence_refs": [
+            "p002",
+            "p011"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p003",
+          "p005",
+          "p006",
+          "p007",
+          "p008",
+          "p009",
+          "p010",
+          "p002",
+          "p011"
+        ]
+      }
+    },
+    "cg-channel-free-tutorial-master-fur-sculpting-in-zbrush-381f3fa826a4651b": {
+      "source_url": "https://www.cgchannel.com/2026/12/free-tutorial-master-fur-sculpting-in-zbrush",
+      "source_published_at": "2026-12-12",
+      "source_evidence_sha256": "23d46c5fe73afb9d5bf881d6a39e87c78eb8df8db359d7d87d97703e81fee987",
+      "reviewed_on": "2026-12-13",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "Gnomon 免費 ZBrush 毛皮雕刻課：從大形到細節",
+      "summary": "Krystal Sae Eua 的 30 分鐘 ZBrush 教學面向中階創作者，以縮時示範講解動物毛皮雕刻，並介紹參考圖、常用筆刷調整與快捷鍵配置。",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p004",
+        "p006",
+        "p005",
+        "p007",
+        "p010",
+        "p012"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "先建立形體再處理毛皮",
+          "text": "課程介紹涵蓋從粗略大形到最終細節的完整雕刻思路，示範以縮時呈現並說明各決策理由；本文沒有逐項列出筆刷名稱或參數，不應當作可直接照抄的設定表。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p004",
+            "p006"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "參考素材包含不同風格",
+          "text": "講師比較寫實、風格化、繪畫感及圖像化的毛髮藝術參考，並介紹常用筆刷的客製化和快捷鍵安排，讓讀者了解課程同時關注造型判斷與操作流程。",
+          "evidence_refs": [
+            "p005",
+            "p006"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "觀看免費，基底模型需註冊",
+          "text": "教學影片可免費觀看；下載課程使用的基底模型需要註冊 Gnomon Workshop 帳號。這篇介紹亦揭露 CG Channel 屬 Gnomon 所有，不能視為獨立課程評測。",
+          "evidence_refs": [
+            "p007",
+            "p010",
+            "p012"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p004",
+          "p006",
+          "p005",
+          "p007",
+          "p010",
+          "p012"
+        ]
+      }
+    },
+    "blendernation-curve-sculpt-3d-sculpt-along-3d-curves-in-blender-87f627b96d43e982": {
+      "source_url": "https://www.blendernation.com/2026/12/12/curve-sculpt-3d-sculpt-along-3d-curves-in-blender",
+      "source_published_at": "2026-12-12",
+      "source_evidence_sha256": "02cfae858bb868d64072a59d002fd65788d5bfaed48ac47f8ea4dcd415f511d3",
+      "reviewed_on": "2026-12-13",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "Curve Sculpt 3D：沿模型表面的三維曲線雕刻",
+      "summary": "Mark Kingsnorth 的 Blender 外掛可在網格表面繪製及編修曲線，再使用原生筆刷沿曲線雕刻，適合面板線、接縫、皺褶與凸起紋樣。",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p004",
+        "p005",
+        "p003",
+        "p006",
+        "p007",
+        "p008"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "把筆畫路徑移到模型表面",
+          "text": "與在螢幕空間繪製的二維 Curve 筆畫不同，此外掛的曲線沿著模型輪廓延伸，可從不同角度編修，亦可環繞物件，再由 Blender 原生筆刷沿線施作。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p004",
+            "p005"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "重複細節與紋理方向一起控制",
+          "text": "介紹列出的用途包括接縫、皺褶與面板線；筆刷紋理可朝曲線方向排列，曲線也能用於繪畫和遮罩，不只服務於雕刻形變。",
+          "evidence_refs": [
+            "p003",
+            "p006",
+            "p007",
+            "p008"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "先驗證複雜曲面的筆畫結果",
+          "text": "來源宣稱可在複雜表面建立精準且可重複的筆畫，但未提供本文中的量化測試。實作建議：以工作用的接縫與轉角檢查路徑、紋理朝向及遮罩結果，再判斷是否適合。",
+          "evidence_refs": [
+            "p003",
+            "p006",
+            "p007",
+            "p008"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p004",
+          "p005",
+          "p003",
+          "p006",
+          "p007",
+          "p008"
+        ]
+      }
+    },
+    "blendernation-lithi-procedural-rocks-formations-and-cliffs-for-blen-1b944cfdd4b17982": {
+      "source_url": "https://www.blendernation.com/2026/12/12/lithi-procedural-rocks-formations-and-cliffs-for-blender",
+      "source_published_at": "2026-12-12",
+      "source_evidence_sha256": "edeab23507f110eab69ed1146e788c7ebd911708771cee588b1ba35161644426",
+      "reviewed_on": "2026-12-13",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "LITHI 將 Blender 岩石生成與遊戲資產匯出串在一起",
+      "summary": "LITHI 支援 Blender 5.0 以上，提供岩石、岩群與懸崖三種尺度的生成器，並把低多邊形網格、UV、貼圖烘焙與 LOD 製作整合到匯出工具。",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p004",
+        "p005"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "從既有網格調整岩石尺度",
+          "text": "三種生成器分別處理岩石、岩群與懸崖，也能套用到自訂基礎網格；介紹指出滑桿會即時更新，使用者可在自己的初始造型上調整程序化結果。",
+          "evidence_refs": [
+            "p001",
+            "p002"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "表面地質與遊戲匯出銜接",
+          "text": "Surface 分頁以花崗岩、砂岩等岩種預設加入材質及層理、裂縫、磨損、苔蘚和積雪。Export 工具接續生成低模、展 UV、烘焙貼圖及製作 LOD。",
+          "evidence_refs": [
+            "p003",
+            "p004"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "版本與授權範圍要對照用途",
+          "text": "來源列出的最低環境為 Blender 5.0，並區分個人與最多十位藝術家的工作室授權；UE5 宣傳場景中的岩石以此外掛製作，但文內沒有提供匯出品質或效能的比較測試。",
+          "evidence_refs": [
+            "p001",
+            "p004",
+            "p005"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p005"
+        ]
+      }
+    },
+    "blendernation-short-science-film-life-in-a-drop-bb8ecf47abd851bb": {
+      "source_url": "https://www.blendernation.com/2026/10/19/short-science-film-life-in-a-drop",
+      "source_published_at": "2026-10-19",
+      "source_evidence_sha256": "9ab6723bd343b7b5a9bb412d814016b2f6095ecf9eb28c391f029d858b128b76",
+      "reviewed_on": "2026-12-13",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "《Life in a Drop》：三位動畫師用 Blender 製作科普短片",
+      "summary": "2026 年 10 月介紹的《Life in a Drop》耗時一年半、片長 15 分鐘。團隊以 Blender 製作動畫預演與主要 3D 流程，再使用 DaVinci Resolve 剪輯及後製。",
+      "evidence_refs": [
+        "p004",
+        "p003",
+        "p005",
+        "p001"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "預演先把鏡頭與音樂放在一起",
+          "text": "前期以 Grease Pencil 和簡化三維模型建立 animatic，每個鏡頭可連同攝影機移動與音樂播放；團隊據此分配個別工作，而非等完成模型後才安排鏡頭。",
+          "evidence_refs": [
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "研究模型與科學人員支援內容",
+          "text": "水域生態研究人員先前已用 Blender 製作藻類模型，計算表面積、體積等資料並用於科學視覺化；本片另有三位科學人員提供背景，三位動畫師則以通才分工。",
+          "evidence_refs": [
+            "p003",
+            "p005"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "主要三維流程集中，剪輯仍另處理",
+          "text": "建模、材質、綁定、模擬、Geometry Nodes、外掛開發與算圖在 Blender 完成，剪輯及後製交給 Resolve。本文描述製作分工，沒有公開各步設定或效能數據，不能當作完整技術重現指南。",
+          "evidence_refs": [
+            "p001",
+            "p004"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p004",
+          "p003",
+          "p005",
+          "p001"
+        ]
+      }
+    },
+    "3dnchu-cadrs-cf42ab88f04e844d": {
+      "source_url": "https://3dnchu.com/archives/cadrs",
+      "source_published_at": "2026-12-12",
+      "source_evidence_sha256": "8dbd1dc6f0a4efcc00031a1d18d7339ea91164cea65f83809c0547d29adb1205",
+      "reviewed_on": "2026-12-13",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "title": "cadrs：以 Rust 核心建立可編修特徵的開源 CAD",
+      "summary": "cadrs 採用 Rust 實作的 NURBS B-rep 核心與 Bevy 介面，支援草圖拘束、可回頭修改的建模特徵、組裝及圖面；內建 MCP 也能讓外部 AI 助手操作模型。",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p004",
+        "p016",
+        "p014",
+        "p015",
+        "p017",
+        "p018",
+        "p020",
+        "p021"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "草圖到實體保留特徵歷程",
+          "text": "介紹列出草圖的幾何及尺寸拘束，以及擠出、旋轉、掃掠、圓角和布林等建模功能，每個特徵均可事後編修；目前核心為自訂 cadrs_kernel，已不沿用初期的 OpenCASCADE。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p004",
+            "p016"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "模型交換與 AI 操作接回既有流程",
+          "text": "來源列出 STEP、IGES、STL 匯入匯出及 Onshape 特徵歷史匯入。透過內建 MCP 執行的 AI 操作亦會進入特徵清單，可使用 Undo 還原，而非僅留下不可編修的結果。",
+          "evidence_refs": [
+            "p014",
+            "p015",
+            "p017",
+            "p018"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "可離線試用，效能數字未在本文展開",
+          "text": "桌面版不需帳號且可離線使用，另有瀏覽器試用版，授權列為 MIT 或 Apache-2.0。文中雖提及第三方核心測試結果，沒有列出測試數值，不能據此量化速度優勢。",
+          "evidence_refs": [
+            "p016",
+            "p020",
+            "p021"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p004",
+          "p016",
+          "p014",
+          "p015",
+          "p017",
+          "p018",
+          "p020",
+          "p021"
+        ]
+      }
+    },
+    "cgworld-jp-202612-lasengle-f1ccfe0253bb9a39": {
+      "source_url": "https://cgworld.jp/special-feature/202612-lasengle.html",
+      "source_published_at": "2026-12-10",
+      "source_evidence_sha256": "6205f2bb6d44532420d64f3ebfa192aa907aa5a0d7b1c02191850259f954b7c2",
+      "reviewed_on": "2026-12-13",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "Lasengle 背景製作：用 Houdini 規則讓企劃在 Unity 組裝場景",
+      "summary": "這篇招募系列訪談公開 Lasengle 的背景研發案例：DungeonGenerator 將企劃配置的簡單零件轉成背景資產，環境美術與 TA 則共同維護生成規則，特殊場景仍保留手工製作。",
+      "evidence_refs": [
+        "p001",
+        "p035",
+        "p036",
+        "p046",
+        "p049",
+        "p044"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "把生成規則包成 Unity 可用的 HDA",
+          "text": "企劃以四公尺方格為基本單位，在 Unity 排列地板、牆、樓梯等零件；Houdini 事先建立的轉換流程封裝為 HDA，讓企劃不用學習 Houdini 操作，也能看到組裝後的背景。",
+          "evidence_refs": [
+            "p001",
+            "p035",
+            "p036"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "一般區域程序化，重點場景留給美術",
+          "text": "生成流程也會依路徑放置光線、水窪與出口裝飾來引導玩家。團隊預計讓企劃盡量自行調整一般布局，頭目房等特殊空間則手工製作，把環境美術投入集中在重點場所。",
+          "evidence_refs": [
+            "p046",
+            "p049"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "輸入分類與重複感仍需人工驗證",
+          "text": "原本單格通道被排成雙列後，系統曾誤認成房間而產生複雜形狀，團隊因此補上處理規則。即使增加零件變體，仍有人覺得一直走在相同場所，資產與燈光變化仍是改善方向。",
+          "evidence_refs": [
+            "p044",
+            "p046"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p035",
+          "p036",
+          "p046",
+          "p049",
+          "p044"
+        ]
+      }
+    },
+    "cgworld-jp-202611-capcom-re01-a6823a69c37fd6b4": {
+      "source_url": "https://cgworld.jp/article/202611-capcom-re01.html",
+      "source_published_at": "2026-11-26",
+      "source_evidence_sha256": "ad225bde1713b305be0149130232af952e1db43fe1279d8b7e27ecbede287c99",
+      "reviewed_on": "2026-12-13",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "RE ENGINE 動畫案例：視線狀態、物理倒地與受擊統計",
+      "summary": "CGWORLD 的 11 月技術會議報導介紹《惡靈古堡 Requiem》的動畫設計：依心理狀態控制視線，混合既有死亡動作與布娃娃物理，並用受擊播放紀錄找出動作素材的缺口。",
+      "evidence_refs": [
+        "p020",
+        "p022",
+        "p026",
+        "p027",
+        "p030",
+        "p031"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "視線反應依情境過濾",
+          "text": "AdaptiveAwareness 按心理狀態、情境與角色性格改變注視目標、速度與持續時間；例如緊張戰鬥時忽略背景注目點，另以指定區域內的隨機環視避免站立時毫無反應。",
+          "evidence_refs": [
+            "p020",
+            "p022"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "既有動作與失衡物理交接",
+          "text": "死亡模型讓布娃娃先跟隨動作，再對頭與脊椎三個點施加受擊方向速度；偵測重心離開支撐範圍後，保留支撐腳跟隨動作，另一腳交給物理，動畫師則設定適用與切換時機。",
+          "evidence_refs": [
+            "p026",
+            "p027"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "用播放統計驗證素材投入方向",
+          "text": "Motion Play Logger 比較受擊次數與已備動作數，揭露常見反應素材不足、罕見反應卻過多的偏差。報導說系統在開發後期才導入，本作受益有限，後續才計畫按統計逐步補充動作。",
+          "evidence_refs": [
+            "p030",
+            "p031"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p020",
+          "p022",
+          "p026",
+          "p027",
+          "p030",
+          "p031"
+        ]
+      }
+    },
+    "cgworld-jp-202611-capcom-re02-b27bd0f89244a8d1": {
+      "source_url": "https://cgworld.jp/article/202611-capcom-re02.html",
+      "source_published_at": "2026-11-27",
+      "source_evidence_sha256": "bf319166f6234962aa8989ca1c6474ae2541c95a3779519795432f69526ee243",
+      "reviewed_on": "2026-12-13",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "《Monster Hunter Bridge》如何同步十二面 4K 畫面",
+      "summary": "2026 年 11 月的 CAPCOM 技術報導公開沉浸式《Monster Hunter Bridge》的多 GPU 顯示方案，以四張 RTX 6000 Ada 處理十二面 4K 輸出，並說明傳輸、同步與現場調整的取捨。",
+      "evidence_refs": [
+        "p001"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "共用命令，分配各 GPU 的繪製面",
+          "text": "系統讓各 GPU 載入相同資源並共用繪製命令，再用 ExecMask 位元遮罩指定各面由哪張 GPU 處理；各 GPU 透過 DirectX 12 Shared Heaps 交換結果，湊齊立方體貼圖六面。",
+          "evidence_refs": [
+            "p001"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "壓縮傳輸並與算圖並行",
+          "text": "案例將每幀六面影像由約 384 MiB 壓縮為 192 MiB，報告中的傳輸時間由 10.8 毫秒降至 5.14 毫秒；GPU 間傳輸也與算圖並行，降低等待，數字限於該專用系統。",
+          "evidence_refs": [
+            "p001"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "為同步與開發風險接受限制",
+          "text": "團隊用雙緩衝接受一幀延遲來處理接縫，停用部分 VFX 功能，並在現場將同一天井或壁面集中由單一 GPU 輸出，以避開偶發同步偏移；並非所有問題都靠增加等待解決。",
+          "evidence_refs": [
+            "p001"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001"
+        ]
+      }
+    },
+    "cgworld-jp-202611-enigma-3bc3e7eebcc5bbd8": {
+      "source_url": "https://cgworld.jp/article/202611-enigma.html",
+      "source_published_at": "2026-11-27",
+      "source_evidence_sha256": "c8af51a89dea2838c2b38b8dc86171ad90ec3304007affa126d5c04bc038b331",
+      "reviewed_on": "2026-12-13",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "名古屋 PARCO 裸視立體看板：用同一觀賞座標串接製作與輸出",
+      "summary": "這篇 2026 年 11 月案例介紹 enigma 為名古屋 PARCO 製作的六處、十二面 LED 影像。團隊先定義最佳觀看點，再用 TouchDesigner 轉換畫面並同步控制播放與照明。",
+      "evidence_refs": [
+        "p001",
+        "p006",
+        "p030",
+        "p031",
+        "p027",
+        "p028",
+        "p029",
+        "p012",
+        "p021"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "最佳觀看點同時約束畫面與系統",
+          "text": "團隊為六處顯示位置設定約二至三公尺外的觀看點。TouchDesigner 工具匯入六支影片，在十二面模擬器中計算視角變形，再輸出各面影像；製作與系統共用相同座標。",
+          "evidence_refs": [
+            "p001",
+            "p006",
+            "p030",
+            "p031"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "播放時間軸也控制現場照明",
+          "text": "控制系統把十二面影像排列為橫長畫面，再由 LED 控制器分配；時間軸排程不只播放預先算圖的影片，也在內容開始與結束時調整建築照明，部分環境影像則即時生成。",
+          "evidence_refs": [
+            "p027",
+            "p028",
+            "p029"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "手機效果與肉眼效果必須分開檢查",
+          "text": "原本以線條製作的空間格線，透過手機觀看良好但肉眼會覺得扭曲，最後改為點狀。飛向觀眾的碎片也逐鏡調整軌跡，避免撞上視點後突然消失或在畫面邊緣被切斷。",
+          "evidence_refs": [
+            "p012",
+            "p021"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p006",
+          "p030",
+          "p031",
+          "p027",
+          "p028",
+          "p029",
+          "p012",
+          "p021"
+        ]
+      }
+    },
+    "cgworld-jp-2611-anitsuc01-cafegroup-cb685d25fb2c4f6f": {
+      "source_url": "https://cgworld.jp/article/2611-anitsuc01-cafegroup.html",
+      "source_published_at": "2026-11-26",
+      "source_evidence_sha256": "511c14ebf67ed1308d374ad9d4d3b410bc4f8eb84ace5f74f6fa82b34505d93e",
+      "reviewed_on": "2026-12-13",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "CafeGroup 測試 Flow Studio：適合前期參考，尚不能直接交付動畫",
+      "summary": "2026 年 11 月的講座報導記錄 CafeGroup 使用 Flow Studio 的 3D Editor 與 Canvas 製作動畫測試，肯定鏡頭控制及背景變體的用途，同時指出輸出格式、多人協作和最終品質仍有限制。",
+      "evidence_refs": [
+        "p023",
+        "p029",
+        "p031",
+        "p033",
+        "p038",
+        "p040",
+        "p025",
+        "p036"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "先控制三維鏡頭，再生成風格變體",
+          "text": "團隊將角色、動作放進 3D Editor，直接調整攝影機位置和角度，再用時間重映射修改動作速度；轉入 Canvas 後，保留構圖與動作來變更背景或轉成動畫風格。",
+          "evidence_refs": [
+            "p023",
+            "p029",
+            "p031",
+            "p033"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "讓構圖與表演較早進入溝通",
+          "text": "報導提出以生成影像和導演共享意圖，或作為繪製動畫的底稿；團隊也肯定在三維空間中調整鏡位、比較背景的用途，但將這些成果定位為前期規劃與參考。",
+          "evidence_refs": [
+            "p033",
+            "p038",
+            "p040"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "模型背面與團隊交接仍有缺口",
+          "text": "測試指出單張圖生成無法使用三面圖，未拍到的背面難以重現；Maya、Blender 輸出格式及專案綁定個人帳號也限制協作。團隊明言結果尚未達直接作最終成果的階段。",
+          "evidence_refs": [
+            "p025",
+            "p036",
+            "p040"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p023",
+          "p029",
+          "p031",
+          "p033",
+          "p038",
+          "p040",
+          "p025",
+          "p036"
+        ]
+      }
+    },
+    "cgworld-jp-01-202611-cc2-effect-7a82f809fd6e3888": {
+      "source_url": "https://cgworld.jp/flashnews/01-202611-CC2-Effect.html",
+      "source_published_at": "2026-11-25",
+      "source_evidence_sha256": "88de3dbe58df02d1d7462241c8644a0cd4c72e787b7dadc51bf772c291fd6a05",
+      "reviewed_on": "2026-12-13",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "CyberConnect2 特效訓練：先設計節奏與現象因果",
+      "summary": "CGWORLD 的 11 月介紹整理 CyberConnect2 新進人員三個月的特效訓練，以營火、落雷、冰與火焰龍捲風四個題目，練習現象觀察、動畫演出及屬性辨識。",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p004",
+        "p006",
+        "p007",
+        "p003"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "從觀察到重建，不只堆高素材精度",
+          "text": "訓練強調現象如何發生、變化與收束的節奏和說服力。營火題目要求先觀察、分析並拆解真實火焰，再重建成遊戲特效，卡通風格也需理解實際現象。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "把屬性放進動畫與演出",
+          "text": "冰的題目不只設定材質，也用碎裂方式、冰晶等元素及其動畫傳達寒冷；最後以火焰龍捲風整合觀察、衝擊力及屬性表現，成品須讓觀眾辨識出兩者結合。",
+          "evidence_refs": [
+            "p006",
+            "p007"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "訓練成品不等於效能已可上線",
+          "text": "課題每段最長約八秒，為避免製作拖長而限制片長；來源明確說明訓練不考慮處理負荷，因此這些演出練習不能直接視為符合正式遊戲效能預算的資產。",
+          "evidence_refs": [
+            "p003"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p004",
+          "p006",
+          "p007",
+          "p003"
+        ]
+      }
+    },
+    "cgworld-jp-02-2611-mimaki-400c757bf1fd750b": {
+      "source_url": "https://cgworld.jp/flashnews/02-2611-mimaki.html",
+      "source_published_at": "2026-11-25",
+      "source_evidence_sha256": "041223f58ea6656f4f9a95c6b76b6025bdf304333aee6f340dd173743403cffa",
+      "reviewed_on": "2026-12-13",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "title": "Mimaki 3DUJ-553MkII：內部填充墨水與接續列印",
+      "summary": "這是 2026 年 11 月 25 日的產品消息，非今日新發表。Mimaki 介紹的新款全彩 3D 印表機以低成本填充墨水取代內部彩墨，並預告可自動接續下一個列印工作，預計 2027 年春季上市。",
+      "evidence_refs": [
+        "p004",
+        "p001",
+        "p002",
+        "p003",
+        "p005",
+        "p007"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "內外用墨分工降低填充成本",
+          "text": "新填充墨水用於物件內部，取代原先使用的彩色墨水，同時保留外觀全彩表現。來源指出內部體積較大的物件更可能受益，但沒有給出具體成本降幅。",
+          "evidence_refs": [
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "色彩範圍擴大服務模型展示",
+          "text": "報導稱相較前代，色彩表現範圍約擴大至 1.4 倍，並描述鮮豔及深色表現；列出的應用為角色模型、商品與產品樣機，這屬產品介紹中的性能宣稱。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "接續作業仍受剩餘平台面積限制",
+          "text": "Smart Relay 需先預約下一個工作，待前一件完成後利用平台後側空位繼續列印；可列印尺寸取決於空位面積。產品仍預計於 2027 年春季開賣，不能當作已上市設備。",
+          "evidence_refs": [
+            "p005",
+            "p007"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p004",
+          "p001",
+          "p002",
+          "p003",
+          "p005",
+          "p007"
+        ]
+      }
+    },
+    "cgworld-jp-202611-chiyama-t-15-2-b2d4fd702625fa0e": {
+      "source_url": "https://cgworld.jp/regular/202611-chiyama-t-15-2.html",
+      "source_published_at": "2026-11-25",
+      "source_evidence_sha256": "1ec72b02e1dfa18a1f2c15341162169f3e9b374f6128f815a7cfb400dff3fbd3",
+      "reviewed_on": "2026-12-13",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "生成式 AI 研究怎麼驗證：栗山繁談程式理解與視覺檢查",
+      "summary": "這篇 2026 年 11 月訪談記錄栗山繁在 CG 教育與研究中使用生成式 AI 的經驗：以可擴充程式作為作業要求，透過公開論文和程式探索題目，並由研究者確認驗證方法與視覺結果。",
+      "evidence_refs": [
+        "p007",
+        "p012",
+        "p013"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "生成程式後仍要求能自行擴充",
+          "text": "Java 課程先教物件導向基礎，再讓學生使用 LLM 產生程式，要求運用設計模式保留後續擴充能力並撰寫考察報告；受訪者明言這是首次嘗試，尚無法確認學生已具備相應能力。",
+          "evidence_refs": [
+            "p007"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "以最新論文與公開程式縮短探索",
+          "text": "受訪者描述從學生興趣出發，搜尋 CVPR、SIGGRAPH 等研究，必要時翻譯並下載公開程式試用；教師再協助辨識已研究充分與可繼續挖掘的方向，而非僅依研究室既有資產選題。",
+          "evidence_refs": [
+            "p012"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "不能只接受 AI 報告的成功與分數",
+          "text": "栗山強調驗證方法本身可能有問題，並舉出多項評估指標改善卻未得到預期結果的經驗；因此仍需將結果可視化檢查，不能以數值改善直接等同視覺品質提升。",
+          "evidence_refs": [
+            "p013"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p007",
+          "p012",
+          "p013"
+        ]
+      }
+    },
+    "cgworld-jp-202611-sycom-morie-24684f5a8f950501": {
+      "source_url": "https://cgworld.jp/special-feature/202611-sycom-morie.html",
+      "source_published_at": "2026-12-03",
+      "source_evidence_sha256": "80652276e60c8ba9f6cdbd4055017653c6c2563f7b9aa27c1e45af4239d24baa",
+      "reviewed_on": "2026-12-13",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "MORIE 製作案例：動畫工作機與 CPU 算圖機分工",
+      "summary": "2026 年 12 月的 Sycom 客戶訪談記錄 MORIE 的硬體分工：動畫師工作機統一規格，CPU 算圖與大型場景使用較大記憶體配置；這是工作室使用經驗，並非獨立效能評測。",
+      "evidence_refs": [
+        "p001",
+        "p007",
+        "p010",
+        "p012",
+        "p013",
+        "p014"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "依動畫操作與並行任務配置記憶體",
+          "text": "訪談稱動畫師工作機採 Core Ultra 7 265F、RTX 5060 Ti 與 64GB 記憶體；新添的兩台算圖機則用 Ryzen 9 9950X 與 128GB，CG 導演將較大記憶體需求連結到多任務處理。",
+          "evidence_refs": [
+            "p001",
+            "p007",
+            "p010"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "重場景也借用算圖工作站",
+          "text": "《千鳥》MV 最後約四十秒的沙丘鏡頭，同時包含角色與攝影機的大幅移動；團隊表示因場景負荷高，連場景組建也使用算圖機，說明設備分工會隨鏡頭需求調整。",
+          "evidence_refs": [
+            "p012",
+            "p013"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "穩定性敘述限於受訪者經驗",
+          "text": "工作室主要使用 Arnold CPU 算圖，並稱 Threadripper 3970X、128GB 機器在算圖與快取負載下保持穩定。文內沒有溫度、耗時或對照測試，不能將個案評語視為通用效能保證。",
+          "evidence_refs": [
+            "p014"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p007",
+          "p010",
+          "p012",
+          "p013",
+          "p014"
+        ]
+      }
+    },
+    "cgworld-jp-01-202610-monolith-ivy-916040772782ce34": {
+      "source_url": "https://cgworld.jp/flashnews/01-202610-Monolith-Ivy.html",
+      "source_published_at": "2026-10-26",
+      "source_evidence_sha256": "807d34d473228c405bb3d808ea8779f70f036b5f7183c5b14fa41d6d010479ec",
+      "reviewed_on": "2026-12-13",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "Houdini 藤蔓生成案例：以向量與距離控制纏繞",
+      "summary": "這篇 2026 年 10 月的技術介紹整理 Monolith Soft 的研發工具：指定起點與碰撞模型後，透過成長、分枝及壽命參數生成藤蔓，並提供範例檔案。",
+      "evidence_refs": [
+        "p005",
+        "p006",
+        "p003",
+        "p001"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "每次成長都更新方向向量",
+          "text": "工具以行進向量及其垂直向量為基礎，依各點取樣的噪聲依序旋轉，再產生新點並連線；反覆執行可維持點距，並以 Progress 調整轉動和重力影響。",
+          "evidence_refs": [
+            "p005"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "用距離讓枝條貼近又能纏繞",
+          "text": "靠碰撞物過近時加上排斥力，過遠時以引力拉回，適當距離則減弱兩者；這套距離控制不只讓枝條貼表面爬行，也用來形成環繞模型的枝勢。",
+          "evidence_refs": [
+            "p006"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "以碰撞與老化限制過密生長",
+          "text": "Self Colliding 會避開既有枝條，Branch Threshold 控制分枝頻率。枝條密集時累加 Aging，超過門檻便停止生長，讓調整集中在密度與停止條件，而非無限制增加分枝。",
+          "evidence_refs": [
+            "p003",
+            "p005"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p005",
+          "p006",
+          "p003",
+          "p001"
+        ]
+      }
+    }
+  }
+}
