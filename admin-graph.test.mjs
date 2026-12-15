@@ -94,6 +94,12 @@ test('Review block and expiry must match the exact artifact, unavailable stays u
   const run=async name=>(await reviewStatus(async path=>path.startsWith('/pulls')?[pr]:path.includes('check-runs')?{check_runs:[{name:'contract',conclusion:'failure'}]}:{artifacts:[{name,expires_at:'2026-12-19T00:00:00Z'}]},Date.parse('2026-12-18T00:00:00Z'))).items[0];
   const row=await run('collector-review-2026-12-12-48900702882');
   assert.ok(row.urgent);assert.match(row.check,/contract/);assert.match(row.evidence,/24 小時/);
-  assert.equal((await run('different')).evidence,'證據期限未知');
+  assert.equal((await run('different')).evidence,'原始證據檔已無法取得');
+  pr.head.ref='review/editorial-20261026-40246102456';
+  pr.draft=true;
+  const legacy=await run('different');
+  assert.ok(legacy.draft&&legacy.urgent);
+  const unknown=await reviewStatus(async path=>{if(path.startsWith('/pulls'))return [pr];throw Error('403');});
+  assert.equal(unknown.items[0].evidence,'證據期限未知');
   await assert.rejects(reviewStatus(async()=>{throw Error('403');}),/403/);
 });

@@ -4,8 +4,8 @@ import {axisDrag,layoutDocument,movedNodes,alignedNodes,arrangedNodes} from './a
 import {mountGraphTools} from './admin-graph-tools.mjs?v=20261202-tracking2';
 import {connectTopic,moveConnection,connectionState,stageData} from './admin-graph-model.mjs?v=20261202-tracking2';
 import {zoomAt,fitNodes,workspaceState,editHistory,changeSummary} from './admin-graph-workspace.mjs?v=20261202-tracking2';
-import {sourceHealth} from './admin-graph-health.mjs?v=20261215-supply';
-import {createGraphDetails} from './admin-graph-details.mjs?v=20261215-supply';
+import {sourceHealth} from './admin-graph-health.mjs?v=20261215-review2';
+import {createGraphDetails} from './admin-graph-details.mjs?v=20261215-review2';
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const svgEl=tag=>document.createElementNS('http://www.w3.org/2000/svg',tag);
 export function mountGraph({onChange,onEdit,onAdd,onDeleteCategory,onSave,onDiscard,onView,onValidation,onLayoutChange,onLeaveEditor,notify}) {

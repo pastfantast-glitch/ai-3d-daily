@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s),el=(tag,text,cls)=>{const e=document.create
 const states={AWAITING_REVIEW:'等待當日審稿（09:00 備援發布）',DONE:'今日已發布',UNKNOWN:'狀態未知',INVALID_RECEIPT:'發布證據不完整',NOT_STARTED:'今日尚未開始',COLLECTING:'收集中',PUBLISHING:'發布中',HANDOFF_FAILED:'交接失敗',PUBLISH_FAILED:'發布失敗',COLLECTOR_FAILED:'收集未完成',AWAITING_HANDOFF:'等待交接',NOT_PUBLISHED:'尚未確認發布'};
 const rowStates={editorial_excluded:'已審排除',index_only:'分類索引（非文章）',retry_later:'延後重查',held:'已暫緩',awaiting_review:'待審稿',recommended:'已推薦，等待收集',discovered:'待擷取正文',rejected:'待修正',recheck_required:'等待再次核對',date_ineligible:'日期不符',source_unavailable:'來源暫時無法讀取',source_disabled:'來源或主題未啟用'};
 function link(label,url){const a=el('a',label);try{const u=new URL(url);if(u.protocol!=='https:')return el('span',label);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';}catch{return el('span',label);}return a;}
-import {keyWarning,reviewStatus,showReviews} from './admin-graph-health.mjs?v=20261215-supply';
+import {keyWarning,reviewStatus,showReviews} from './admin-graph-health.mjs?v=20261215-review2';
 export function mountOperations(api,notify,onUpdate=()=>{},onArticle=()=>{}){
  const chosen={queue:new Set(),reserve:new Set()};
  let data=null,busy=false,limit={queue:10,reserve:10};
