@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   新技術 / Case｜2026-12-15｜AI 3D Daily
+  </title>
+  <meta content="2026-12-15 新技術 / Case Production Intelligence：新技術 / Production Case，共 5 項可驗證情報。" name="description"/>
+  <link href="../../styles.css?v=20261215-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../shared-components.css?v=20261215-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../category.css?v=20261215-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+ </head>
+ <body class="category-page" data-category="emerging-case" data-report-date="2026-12-15">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../../2026-12-13/emerging-case/">
+       ←
+      </a>
+      <span>
+       2026-12-15
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link" href="../#top">
+     TOP5
+    </a>
+    <a class="global-category-link" data-category="ai-generation" href="../ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link" data-category="3d-production" href="../3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="../3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link" data-category="engine-art" href="../engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link is-active" data-category="emerging-case" href="../emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link" data-category="blender-dcc" href="../blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page category-main">
+   <article class="category-card" data-intel-id="80-level-this-weird-god-game-lets-you-play-as-giant-hand-55eee2ca0c23d6f3" data-intel-role="card" id="intel-80-level-this-weird-god-game-lets-you-play-as-giant-hand-55eee2ca0c23d6f3">
+    <div class="category-meta">
+     #10 · case-study
+    </div>
+    <h2>
+     Godot 巨手原型拆解：手指 IK 鎖定、平面反射與可變地形
+    </h2>
+    <p class="summary">
+     Osuika 的 Godot 沙盒原型以巨手介入世界，手部先在 Blender 綁定與製作動畫，再以手指 IK 和射線檢測保持接地；水面及地形則採相對精簡的著色與程序生成方式。
+    </p>
+    <figure class="case-preview" data-intel-id="80-level-this-weird-god-game-lets-you-play-as-giant-hand-55eee2ca0c23d6f3" data-intel-role="visual" data-visual-id="80-level-this-weird-god-game-lets-you-play-as-giant-hand-55eee2ca0c23d6f3">
+     <a href="https://80.lv/articles/this-weird-god-game-lets-you-play-as-giant-hand" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-15/80-level-this-weird-god-game-lets-you-play-as-giant-hand-55eee2ca0c23d6f3.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">製作案例</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       每根手指獨立接地並避開牆面
+      </h4>
+      <p>
+       每根手指配一組 IK 與兩條射線：一條向下找指尖地面，另一條從指節出發避免穿牆。落地指尖保持鎖定，直到抬起或動畫偏離過遠；手掌以彈簧支撐，落地時產生彈跳。
+      </p>
+      <h4>
+       地形改動只重新計算受影響貼圖
+      </h4>
+      <p>
+       地形由多層無縫雜訊混合，抬升海床形成礁脊，再依高度、坡度及與水的距離生成貼圖。玩家修改地形時，改動區域的貼圖會即時重新計算。
+      </p>
+      <h4>
+       反射與燈光刻意限制成本
+      </h4>
+      <p>
+       水面使用鏡像攝影機的平面反射，開發者列出降解析度、不算陰影等調整方式。反射攝影機略過海平面以下物件；整體未使用 SSAO、SSR 或 GI，多數物件採 Blinn-Phong 著色。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://80.lv/articles/this-weird-god-game-lets-you-play-as-giant-hand" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cgworld-jp-asahikawa-ictpark-887b98a41d6278d6" data-intel-role="card" id="intel-cgworld-jp-asahikawa-ictpark-887b98a41d6278d6">
+    <div class="category-meta">
+     #11 · case-study
+    </div>
+    <h2>
+     旭川 ICT Park 案例：用 Bakin 工作坊與姿態遊戲拓展製作教育
+    </h2>
+    <p class="summary">
+     旭川 ICT Park 在東京電玩展以 RPG Developer Bakin 舉辦兒童製作工作坊，並展示學生遊戲。訪談也介紹以網路攝影機及 AI 骨架辨識開發運動遊戲，以及規劃中的地方 3D 素材課程。
+    </p>
+    <figure class="case-preview" data-intel-id="cgworld-jp-asahikawa-ictpark-887b98a41d6278d6" data-intel-role="visual" data-visual-id="cgworld-jp-asahikawa-ictpark-887b98a41d6278d6">
+     <a href="https://cgworld.jp/special-feature/asahikawa-ictpark.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-15/cgworld-jp-asahikawa-ictpark-887b98a41d6278d6.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">製作案例</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       把入門製作縮成可完成的工作坊
+      </h4>
+      <p>
+       Bakin 工作坊以滑鼠操作及積木程式製作 RPG，每場四組、四十分鐘。學生協助教學，團隊使用事先準備的教材，重視完成作品的體驗，而非要求兒童先寫複雜程式。
+      </p>
+      <h4>
+       學生展示與使用者回饋形成改良循環
+      </h4>
+      <p>
+       學生遊戲展示直接收集參觀者回饋。另一項專案以網路攝影機捕捉活動，與山口縣立大學共同開發使用 AI 骨架辨識模仿姿勢的 Mimic Pose，並在特別支援學校等場所試驗。
+      </p>
+      <h4>
+       實證與未來素材計畫須分清
+      </h4>
+      <p>
+       文中姿態遊戲仍以實證實驗描述，不能據此宣稱已證明療效。以 3D Gaussian Splatting 建立旭川名物與景點素材、再供兒童製作遊戲的課程，則屬訪談中的後續規劃。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://cgworld.jp/special-feature/asahikawa-ictpark.html" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cgworld-jp-whosnextbg2026v2-d15b71dc2d8c5a85" data-intel-role="card" id="intel-cgworld-jp-whosnextbg2026v2-d15b71dc2d8c5a85">
+    <div class="category-meta">
+     #12 · case-study
+    </div>
+    <h2>
+     WHO’S NEXT 學生背景講評：從素材比例與老化痕跡檢查可信度
+    </h2>
+    <p class="summary">
+     CGWORLD 的 2026 年第二回學生競賽講評整理背景與道具作品，提供具體的畫面檢查案例。本文擷取作者的素材說明及評審對貼圖一致性、汙損分布的建議，供作品修整參考。
+    </p>
+    <figure class="case-preview" data-intel-id="cgworld-jp-whosnextbg2026v2-d15b71dc2d8c5a85" data-intel-role="visual" data-visual-id="cgworld-jp-whosnextbg2026v2-d15b71dc2d8c5a85">
+     <a href="https://cgworld.jp/regular/whosnextbg2026v2.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-15/cgworld-jp-whosnextbg2026v2-d15b71dc2d8c5a85.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       作者說明有助於辨認真正製作方法
+      </h4>
+      <p>
+       田野場景作者明列草使用 Megascans 資產，山與雲採 Adobe Stock 照片；不能因評審稱讚雲的細節，就推論作者自行模擬雲。這份素材說明讓畫面評論與製作來源可分別閱讀。
+      </p>
+      <h4>
+       老化表現需要和使用情境一致
+      </h4>
+      <p>
+       針對菸草店作品，鈴木卓矢建議統一牆、時鐘與抽屜的貼圖解析度及劣化表現；對廢棄研究室，川上穗波則建議觀察雨漏、積塵與位置關係，避免整面牆均勻塗滿汙漬。
+      </p>
+      <h4>
+       講評是修整建議，不是已實現效果
+      </h4>
+      <p>
+       這些改動屬評審建議，不能視為作者已完成的步驟。同一研究室作品中，另有評審指出窗外建築透視與空間結構不合；檢查背景時，素材細節與透視一致性需分別判斷。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://cgworld.jp/regular/whosnextbg2026v2.html" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cgworld-jp-202611-cygames-c2f9bdbf30323764" data-intel-role="card" id="intel-cgworld-jp-202611-cygames-c2f9bdbf30323764">
+    <div class="category-meta">
+     #13 · case-study
+    </div>
+    <h2>
+     大阪 Cygames 動捕流程：地面投影協助對戲，交付分三種深度
+    </h2>
+    <p class="summary">
+     這篇 2026 年 11 月訪談介紹大阪 Cygames 動捕服務與工作方法，包括把場景圖和已錄動作投影到地面、由工作人員操作收錄，以及依專案需求選擇骨架清理、重定向或後續修整。
+    </p>
+    <figure class="case-preview" data-intel-id="cgworld-jp-202611-cygames-c2f9bdbf30323764" data-intel-role="visual" data-visual-id="cgworld-jp-202611-cygames-c2f9bdbf30323764">
+     <a href="https://cgworld.jp/special-feature/202611-cygames.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-15/cgworld-jp-202611-cygames-c2f9bdbf30323764.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       把場景與前次表演投影到地面
+      </h4>
+      <p>
+       工作室可依上視圖及基準尺寸投影場景布局；一人分飾兩角時，先錄一方，再把資料烘焙到 MotionBuilder Story 播放並投影，讓另一段表演對準先前動作的時機。
+      </p>
+      <h4>
+       交付深度決定後續動畫工作
+      </h4>
+      <p>
+       Minimal 提供清理後骨架資料，Regular 加上角色重定向，Edit 再處理穿插、接地與姿勢。工作室負責操作及資料交付，費用與工期依所需處理內容討論。
+      </p>
+      <h4>
+       即時預覽與臉部交付範圍不同
+      </h4>
+      <p>
+       提供角色模型後，可使用 MotionBuilder 或 Unreal 做即時預覽；臉部服務基本上交付表情影片，而不是已解算表情動畫。額外道具設計及特殊動作準備，也可能增加時間與費用。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://cgworld.jp/special-feature/202611-cygames.html" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cgworld-jp-2609-mouse-daiv-cg2026-9f9e7429233cdcf2" data-intel-role="card" id="intel-cgworld-jp-2609-mouse-daiv-cg2026-9f9e7429233cdcf2">
+    <div class="category-meta">
+     #16 · case-study
+    </div>
+    <h2>
+     CGWORLD 製作環境調查：記憶體與 GPU 選擇要連同工作類型看
+    </h2>
+    <p class="summary">
+     這篇 2026 年 9 月報導整理當年 7 月、151 家公司的製作環境問卷，並與 Mouse Computer 討論硬體配置。數據顯示不同工作負載的選擇有差異，不宜只靠使用軟體名稱推定所需規格。
+    </p>
+    <figure class="case-preview" data-intel-id="cgworld-jp-2609-mouse-daiv-cg2026-9f9e7429233cdcf2" data-intel-role="visual" data-visual-id="cgworld-jp-2609-mouse-daiv-cg2026-9f9e7429233cdcf2">
+     <a href="https://cgworld.jp/special-feature/2609-mouse-daiv-cg2026.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-15/cgworld-jp-2609-mouse-daiv-cg2026-9f9e7429233cdcf2.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">製作案例</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       配置評估回到實際製作環節
+      </h4>
+      <p>
+       文章指出，即使同樣使用 Maya，建模與動畫為主，或涉及模擬及即時引擎連動，所需配置仍可能不同。這是工作類型導向的分析，不是每個軟體對應一台固定電腦。
+      </p>
+      <h4>
+       樣本中 VFX 使用者偏向較大記憶體
+      </h4>
+      <p>
+       64GB 在整體問卷占 47%，128GB 占 26%；實拍 VFX 回答者的六十筆資料中，二十九筆選擇 128GB 以上。報導也指出這群使用者較常以渲染及特效模擬作為選購理由。
+      </p>
+      <h4>
+       問卷比例不能當普遍硬體門檻
+      </h4>
+      <p>
+       調查以 CG 年鑑刊載企業為主要邀請對象，採電子郵件問卷，共 151 家回覆。主工具是單選，並不等於所有使用工具；文章含電腦廠商的配置分析，也不是獨立效能基準測試。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://cgworld.jp/special-feature/2609-mouse-daiv-cg2026.html" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <nav aria-label="相鄰分類" class="category-bottom-nav">
+    <a href="../engine-art/">
+     ← 遊戲引擎
+    </a>
+    <a href="../#top">
+     TOP5
+    </a>
+    <a href="../blender-dcc/">
+     Blender / DCC →
+    </a>
+   </nav>
+  </main>
+  <script defer="" src="../../archive-nav-state.js?v=20261215-r1-workspace-v18-focused-tracking">
+  </script>
+ </body>
+</html>
