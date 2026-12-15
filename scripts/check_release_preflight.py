@@ -1,7 +1,7 @@
 """Replay preparation and rendering in a disposable copy; never publish or fetch.
 
 The latest canonical date supplies a real fixture, including its session and
-decision ledger. Only the isolated fixture's DONE is removed to exercise prepare.
+decision ledger. The isolated fixture omits DONE and today's HTML to exercise a first publication.
 No credentials, Git metadata, ignored evidence, or new source content is copied.
 """
 import json
@@ -76,9 +76,13 @@ def main():
                 shutil.copyfile(source, target)
         # Test fixture only. The actual worktree receipt and canonical are untouched.
         (root / f'data/publish/{date}.done.json').unlink(missing_ok=True)
+        (root / date / 'index.html').unlink(missing_ok=True)
         if '--focused-single' in sys.argv:
             focused_fixture(root,date)
         sequence = [('prepare_release_candidate.py', date), ('check_ready_contract.py', date),
+            # Prepare restores public HTML. Rebuild the new day's seed just as
+            # the publisher does, before navigating or rendering the archive.
+            ('normalize_release_seed.py', date), ('check_release_input.py', date),
             ('render_daily_navigation.py',), ('render_home_archive_links.py',),
             ('render_information_architecture.py', date), ('build_intelligence.py', date),
             ('inject_visual_previews.py', date), ('render_topic_pages.py', date),
@@ -87,9 +91,22 @@ def main():
             ('check_daily_contract.py',), ('check_information_architecture.py', date),
             ('check_pages_tier_contract.py',), ('check_historical_regression.py', '--days', '4')]
         for script, *args in sequence:
+            if script == 'inject_visual_previews.py' and (
+                    (not (ROOT / f'data/publish/{date}.done.json').exists()
+                     and not (root / 'assets/visual' / date / 'manifest.json').exists())
+                    or '--offline-cards' in sys.argv):
+                # A persisted Collector session precedes visual extraction. Exercise
+                # the real fallback renderer in the disposable copy only.
+                print('ISOLATED RELEASE: offline source cards (no network)', flush=True)
+                subprocess.run([sys.executable, '-c',
+                    "import sys; sys.path.insert(0, 'scripts'); "
+                    "import extract_visual_assets as visual; from unittest.mock import patch; "
+                    "patch.object(visual, 'request_with_retry', side_effect=OSError('offline preflight')).start(); "
+                    "patch.object(visual, 'verified_visual_cache', return_value={}).start(); visual.main()",
+                    date], cwd=root, check=True)
             print('ISOLATED RELEASE:', script, *args, flush=True)
             subprocess.run([sys.executable, str(root / 'scripts' / script), *args], cwd=root, check=True)
-    print(f'ISOLATED RELEASE PASS: {date}; prepare/render/history gates, existing visual cache; no Discovery, network extraction, deployment or DONE written to repository.')
+    print(f'ISOLATED RELEASE PASS: {date}; prepare/render/history gates, visual checks; no Discovery, network extraction, deployment or DONE written to repository.')
 
 
 if __name__ == '__main__':

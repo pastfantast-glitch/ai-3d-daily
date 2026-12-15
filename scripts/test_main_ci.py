@@ -16,6 +16,29 @@ def run_record(**overrides):
 
 
 class MainCITests(unittest.TestCase):
+    def test_ci_limits_wait_but_permissions_and_long_resets_stop(self):
+        import io
+        import finalize_collector_trigger as bridge
+        from urllib.error import HTTPError
+        def forbidden(headers):
+            return HTTPError('https://api.github.com', 403, 'Forbidden', headers, io.BytesIO(b'{}'))
+        self.assertIsNone(ci.retry_delay(forbidden({})))
+        self.assertEqual(ci.retry_delay(forbidden({'Retry-After':'42'})),42)
+        with patch.object(ci.time, 'time', return_value=100):
+            self.assertEqual(ci.retry_delay(forbidden({'X-RateLimit-Remaining':'0','X-RateLimit-Reset':'600'})),501)
+        def result(code, msg=''):
+            return subprocess.CompletedProcess([], code, stdout='', stderr=msg)
+        with patch.object(bridge.time, 'sleep') as sleep, patch.object(bridge, 'run') as run:
+            run.side_effect=[result(75,'MAIN_CI_RETRY_AFTER=42'),result(0)]
+            bridge.wait_for_main_ci()
+            sleep.assert_called_once_with(42)
+            sleep.reset_mock()
+            run.side_effect=[result(75,'MAIN_CI_RETRY_AFTER=501'),result(1,'403 Forbidden')]
+            for _ in range(2):
+                with self.assertRaises(SystemExit):
+                    bridge.wait_for_main_ci()
+            sleep.assert_not_called()
+
     def test_source_evidence_follows_main_merge_in_real_git_history(self):
         with tempfile.TemporaryDirectory(prefix="main-ci-merge-") as temporary:
             root = Path(temporary)

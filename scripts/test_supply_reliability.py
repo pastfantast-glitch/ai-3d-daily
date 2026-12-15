@@ -11,6 +11,21 @@ from review_window import review_window, fresh_first
 
 
 class SupplyReliabilityTests(unittest.TestCase):
+    def test_source_budgets_keep_rotation_queue_and_total_bound(self):
+        from source_yield import budgets, source_health
+        ids = ['a','b','c','d']
+        rows = {sid:dict(status='checked',evidence_extracted=int(sid in ('a','b'))) for sid in ids}
+        rows['d']['status']='not-scheduled'
+        history = [dict(date=f'2026-12-0{d}',sources=rows) for d in [1,1,2,3]]
+        m = dict(yield_history=history,yield_inventory={'a':{'approved_30d':1}})
+        self.assertEqual([source_health(m,s,'2026-12-03') for s in ids],['stable','low','abnormal','trial'])
+        self.assertEqual(source_health(m,'c','2026-12-02'),'trial')
+        self.assertEqual(source_health(m,'a','2027-01-04'),'trial')
+        sizes=budgets(m,'2026-12-03',ids,{'c':list(range(37))},40,50)
+        self.assertEqual(sizes,{'a':48,'b':35,'c':37,'d':40})
+        self.assertEqual(sum(sizes.values()),160)
+        self.assertEqual(budgets(m,'2026-12-03',ids,{},40,50)['a'],50)
+
     def test_unreadable_source_returns_diagnostic_without_aborting_collector(self):
         from unittest.mock import patch
         import requests

@@ -32,6 +32,18 @@ class Fake:
         return {'oid': 'c' * 40}
 
 class WatchdogTests(unittest.TestCase):
+    @patch('collector_watchdog.time.sleep')
+    def test_pagination_restarts_only_incomplete_reads(self, sleep):
+        client=GitHub('test-not-a-credential')
+        partial={'total_count':1,'workflow_runs':[]}
+        good={'total_count':1,'workflow_runs':[{'id':3}]}
+        with patch.object(client,'get',side_effect=[partial,good]):
+            self.assertEqual(client.runs({}),[{'id':3}])
+        with patch.object(client,'get',return_value=partial) as get:
+            with self.assertRaisesRegex(RuntimeError,'Incomplete'):
+                client.runs({})
+            self.assertEqual(get.call_count,3)
+
     def test_confirmation_requires_exact_push_run_and_never_writes_again(self):
         c = Fake()
         result = execute(c, DAY, True)
