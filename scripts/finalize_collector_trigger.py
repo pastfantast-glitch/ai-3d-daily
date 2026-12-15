@@ -92,15 +92,28 @@ def read_trigger(date: str) -> Path:
 def wait_for_main_ci() -> None:
     script = ROOT / "scripts" / "check_main_ci.py"
     last = ""
+    deadline = time.monotonic() + 300
+    transient = 0
     for attempt in range(1, 19):
         proc = run(sys.executable, str(script), check=False, capture=True)
         output = print_proc(proc)
         if proc.returncode == 0:
             return
         last = output.strip()
+        delay = 10
+        retry = re.search(r"^MAIN_CI_RETRY_AFTER=(\d+)$", output, re.M)
+        if proc.returncode == 75 and retry:
+            if transient >= 3:
+                break
+            delay = max(int(retry[1]), 10 * 2**transient)
+            transient += 1
+        elif 'MISSING:' not in output and not ('NOT_SUCCESS:' in output and 'completed/' not in output):
+            break
+        if time.monotonic() + delay > deadline:
+            break
         if attempt < 18:
-            print(f"COLLECTOR BRIDGE: current-main CI not green yet ({attempt}/18)")
-            time.sleep(10)
+            print(f"COLLECTOR BRIDGE: rechecking current-main CI in {delay}s ({attempt}/18)")
+            time.sleep(delay)
     raise SystemExit("COLLECTOR BRIDGE FAILED: current-main CI gate did not become green: " + last)
 
 

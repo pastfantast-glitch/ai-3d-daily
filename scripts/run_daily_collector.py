@@ -749,6 +749,7 @@ def source_probe(
     index_pages = int(disc_cfg.get("index_pages_per_source", 0) or 0)
     feed_urls_limit = int(disc_cfg.get("feed_urls_per_source", 0) or 0)
     source_id = source["id"]
+    max_pages = getattr(session, 'daily_budgets', {}).get(source_id, max_pages)
     domain = source["domain"]
     published_sources = published_sources or set()
     skipped_published: set[str] = set()
@@ -1426,6 +1427,8 @@ def main() -> int:
     from collection_queue import pending_seeds
     from editorial_controls import held_urls
     session.pending_by_source = pending_seeds(ROOT, report_date, settings, published_sources, held_urls(ROOT))
+    from source_yield import daily_budgets
+    session.daily_budgets = daily_budgets(ROOT, report_date, selected, session.pending_by_source, runtime['discovery'])
     # Queue URLs get priority inside source_probe, not authority to change the
     # deterministic initial/refill source plan. Unscheduled sources stay queued
     # until reached by this run's bounded refill or a later rotation.
@@ -1456,6 +1459,7 @@ def main() -> int:
             expansion_terms=expansion_terms, personal_cfg=personal_cfg,
             published_sources=published_sources, collection_settings=settings,
         )
+        record["article_budget"] = session.daily_budgets.get(source_id, runtime['discovery']['max_pages_per_source'])
         record["selection_phase"] = "daily-plan"
         probe_records[source_id] = record
         discovered.extend(candidates)
@@ -1741,7 +1745,7 @@ def main() -> int:
             'sources': {sid: {key: record.get(key) for key in (
                 'status', 'candidates_found', 'published_links_skipped', 'reason',
                 'index_pages_checked', 'feed_urls_checked', 'refill_links_checked',
-                'article_pages_checked', 'evidence_extracted', 'body_readable_before_topic', 'topic_rejected', 'awaiting_review', 'review_approved',
+                'article_budget', 'article_pages_checked', 'evidence_extracted', 'body_readable_before_topic', 'topic_rejected', 'awaiting_review', 'review_approved',
                 'quality_pass_unpublished', 'selected', 'approved_reserve',
                 'discovered_links', 'deferred_links', 'pagination_remaining', 'url_observations',
                 'endpoint_results', 'coverage_scope', 'observation_overflow',

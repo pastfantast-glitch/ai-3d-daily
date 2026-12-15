@@ -68,6 +68,16 @@ class GitHub:
         return json.loads(base64.b64decode(value['content']))
 
     def runs(self, query):
+        # A run can change state while GitHub is counting and paging results.
+        for attempt in range(3):
+            try:
+                return self._runs_snapshot(query)
+            except RuntimeError as exc:
+                if str(exc) != 'Incomplete Actions pagination' or attempt == 2:
+                    raise
+                time.sleep(2 ** attempt)
+
+    def _runs_snapshot(self, query):
         results = []
         for page in range(1, 12):
             data = self.get(PREFIX + '/actions/runs?' + urllib.parse.urlencode(
@@ -75,7 +85,7 @@ class GitHub:
             if data['total_count'] > 1000:
                 raise RuntimeError('Actions search exceeds API coverage limit')
             results.extend(data['workflow_runs'])
-            if len(results) >= data['total_count']:
+            if len(results) == data['total_count'] and len({r['id'] for r in results}) == len(results):
                 return results
             if not data['workflow_runs']:
                 raise RuntimeError('Incomplete Actions pagination')

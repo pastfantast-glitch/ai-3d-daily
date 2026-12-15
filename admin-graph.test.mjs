@@ -75,3 +75,25 @@ test('stage badges preserve unknowns and never equate approval with publication'
  const done=stageData({date:'2026-11-25',state:'DONE',counts:{published:12},reserve_count:0},null);
  assert.equal(done.find(x=>x.id==='publish').value,'已發布 12 篇');
 });
+
+import {sourceHealth,keyWarning,reviewStatus} from './admin-graph-health.mjs';
+test('Source days and key expiry warnings use calendar days',()=>{
+  const date='2026-12-15';
+  const sample=(d,n,status='checked')=>({date:'2026-12-'+d,sources:{a:{status,evidence_extracted:n}}});
+  const monitor={yield_history:[sample(10,1),sample(10,0),sample(11,0),sample(12,0,'not-scheduled'),sample(13,1)],yield_inventory:{a:{approved_30d:2}}};
+  const health=sourceHealth(monitor,'a',date);
+  assert.equal(health.tier,'穩定');assert.equal(health.week.label,'67%');assert.equal(health.last,'2026-12-13');
+  assert.equal(sourceHealth(monitor,'b',date).month.label,'—');
+  for(const [day,expected] of [[30,''],[29,'提醒'],[22,'本週'],[18,'緊急'],[14,'已過期']]){
+    const result=keyWarning('2026-12-'+day,date);
+    assert.ok(expected?result.includes(expected):!result);
+  }
+});
+test('Review block and expiry must match the exact artifact, unavailable stays unknown',async()=>{
+  const pr={number:204,title:'Review',created_at:'2026-12-12',head:{repo:{full_name:'pastfantast-glitch/ai-3d-daily'},ref:'codex/editorial-20261212-48900702882',sha:'a'.repeat(40)}};
+  const run=async name=>(await reviewStatus(async path=>path.startsWith('/pulls')?[pr]:path.includes('check-runs')?{check_runs:[{name:'contract',conclusion:'failure'}]}:{artifacts:[{name,expires_at:'2026-12-19T00:00:00Z'}]},Date.parse('2026-12-18T00:00:00Z'))).items[0];
+  const row=await run('collector-review-2026-12-12-48900702882');
+  assert.ok(row.urgent);assert.match(row.check,/contract/);assert.match(row.evidence,/24 小時/);
+  assert.equal((await run('different')).evidence,'證據期限未知');
+  await assert.rejects(reviewStatus(async()=>{throw Error('403');}),/403/);
+});

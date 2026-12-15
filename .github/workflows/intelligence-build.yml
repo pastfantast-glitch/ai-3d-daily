@@ -179,6 +179,7 @@ jobs:
       - name: Finalize persisted Collector handoff
         id: bridge
         env:
+          GH_TOKEN: ${{ github.token }}
           COLLECTOR_HANDOFF_DATE: ${{ needs.route.outputs.mode == 'collector_handoff' && needs.route.outputs.date || '' }}
         run: python scripts/finalize_collector_trigger.py
 

@@ -8,6 +8,8 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import time
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -218,9 +220,34 @@ def check():
     }
 
 
+def retry_delay(error):
+    if not isinstance(error, HTTPError):
+        return 10
+    headers = error.headers or {}
+    limited = error.code == 429 or (error.code == 403 and (
+        headers.get('Retry-After') or headers.get('X-RateLimit-Remaining') == '0'
+        or 'rate limit' in error.read(2048).decode('utf8', 'replace').lower()))
+    if not limited and error.code not in (500, 502, 503, 504):
+        return None
+    try:
+        floor = int(headers.get('Retry-After', 60 if limited else 10))
+        if headers.get('X-RateLimit-Remaining') == '0':
+            floor = max(floor, int(headers.get('X-RateLimit-Reset', 0)) - int(time.time()) + 1)
+        return max(10, floor)
+    except ValueError:
+        return None
+
+
 def main():
     try:
         print(json.dumps(check(), indent=2))
+    except (URLError, TimeoutError, ConnectionError) as exc:
+        delay = retry_delay(exc)
+        print(f"MAIN CI GATE FAILED: {exc}", file=sys.stderr)
+        if delay is None:
+            return 1
+        print(f"MAIN_CI_RETRY_AFTER={delay}", file=sys.stderr)
+        return 75
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         print(f"MAIN CI GATE FAILED: {exc}", file=sys.stderr)
         return 1
