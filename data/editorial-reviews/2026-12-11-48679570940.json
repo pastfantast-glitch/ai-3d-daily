@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "reserve",
+  "source_run_id": 48679570940,
+  "source_head_sha": "87234fe6e15b78b8bb04f647d6b4b4b0591aba0d",
+  "items": {
+    "80-level-check-out-vfx-breakdown-of-the-cg-jaguar-from-horror-drama-c9423a48f4850461": {
+      "source_url": "https://80.lv/articles/check-out-vfx-breakdown-of-the-cg-jaguar-from-horror-drama-ferine",
+      "source_published_at": "2026-11-13",
+      "source_evidence_sha256": "a40df1a8dd65ca98e0ac816e1955d2ce2a2c6904dc9c30f810f1fdbec223317a",
+      "reviewed_on": "2026-12-11",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "《FERINE》美洲豹製作：從解剖模擬到現場毛髮參考",
+      "summary": "EDI 的《FERINE》CG 美洲豹以既有老虎模型改造，建立骨骼、肌肉、脂肪、筋膜到皮毛的分層模擬。團隊也拍攝不同色調毛球的受光表現，供 grooming 與 lookdev 對照。",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p004",
+        "p003",
+        "p005",
+        "p006",
+        "p007"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "既有貓科模型改造成新解剖",
+          "text": "團隊以先前製作的老虎為基礎，修改解剖形態匹配美洲豹，並模擬骨骼、肌肉、脂肪、筋膜、皮膚及毛髮層次。這些層次的目的是讓運動自然，而非只替表面更換斑紋。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "臉部造型服務情感表演",
+          "text": "美洲豹需要與女演員交換情感，不能只像紀錄片中的動物。模型主管指出團隊修改口鼻部的皺紋與體積，讓角色更有生命感，將精準解剖與表情目的同時納入造型。",
+          "evidence_refs": [
+            "p003",
+            "p005"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "毛髮外觀以實拍作參考",
+          "text": "除了自製反射著色器，團隊在拍攝時用不同色調的毛球與色卡記錄各種光照反應，提供 grooming 和 lookdev 依據。正文未公開著色器節點或模擬數值，可借用參考蒐集方式，不能直接重建整套設定。",
+          "evidence_refs": [
+            "p006",
+            "p007"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p004",
+          "p003",
+          "p005",
+          "p006",
+          "p007"
+        ]
+      }
+    }
+  }
+}
