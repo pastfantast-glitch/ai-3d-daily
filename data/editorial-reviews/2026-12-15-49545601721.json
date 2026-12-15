@@ -1,0 +1,597 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-15",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "reserve",
+  "source_run_id": 49545601721,
+  "source_head_sha": "4a6086e252c1a4c450218f6df56f53ddb143ba92",
+  "items": {
+    "80-level-a-practical-guide-to-applying-physically-based-lighting-in-8c767224b790b3af": {
+      "source_url": "https://80.lv/articles/a-practical-guide-to-applying-physically-based-lighting-in-unreal-engine-5",
+      "source_published_at": "2026-06-04",
+      "source_evidence_sha256": "66d5fd65121d618c89cd17a06f4cd7a83e9e26157427aaefadd0e1c3b6c689e2",
+      "reviewed_on": "2026-12-15",
+      "analysis_level": "BRIEF",
+      "content_kind": "historical",
+      "title": "歷史參考｜用四組燈光研究理解 Unreal Engine 5 的物理照明",
+      "summary": "2026 年 6 月，Arthur Tasquin 以四組燈光研究示範如何將物理照明原理用在自己的 Unreal Engine 專案，並討論引擎表現與物理準確度之間的落差。",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p005",
+        "p006",
+        "p008"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "從研究轉入場景",
+          "text": "Tasquin 先研究光照原理，再開發 PBL Database。這套工具讓美術人員能在 Unreal Engine 5 中學習並實作物理照明流程。",
+          "evidence_refs": [
+            "p002"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "四組案例各自拆解技法",
+          "text": "這一集沿用作者自己的專案經驗，透過四個不同的照明研究拆解技法，說明物理照明在哪些製作情境下能發揮作用。",
+          "evidence_refs": [
+            "p003",
+            "p005",
+            "p006"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "工具能協助判讀，布光仍由人完成",
+          "text": "PBL Database 提供研究現實光線行為的工具，實際燈光仍需由美術人員建立。作者也特別討論了引擎在還原物理現象時的限制。",
+          "evidence_refs": [
+            "p006",
+            "p008"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p005",
+          "p006",
+          "p008"
+        ]
+      }
+    },
+    "80-level-inside-mava-games-16-000-game-browser-portal-df456860e0495be8": {
+      "source_url": "https://80.lv/articles/inside-mava-games-16-000-game-browser-portal",
+      "source_published_at": "2026-12-02",
+      "source_evidence_sha256": "c28fde75a4c7dd2389dc124e6abe7ca914df78485a00fdffa1bc0af492c20c2e",
+      "reviewed_on": "2026-12-15",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "從 Defold 雙人足球到情境分類，Mava Games 如何安排網頁遊戲入口",
+      "summary": "西班牙團隊 Mava Games 經營五種語言、超過 1.6 萬款免費遊戲的入口網站。自製的《Toy Soccer Cup》支援雙人共用裝置，因而能與合作團隊的作品一起列入雙人精選。",
+      "evidence_refs": [
+        "p001",
+        "p007",
+        "p009",
+        "p010",
+        "p013",
+        "p014",
+        "p016",
+        "p017",
+        "p024"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "用手勢區分操作與視角",
+          "text": "團隊以 Defold 搭配 HTML5 與 WebGL 製作桌上足球。手機玩家用單指拉動、放開來彈射球員，雙指縮放或平移球桌，每回合最長 15 秒。",
+          "evidence_refs": [
+            "p001",
+            "p016",
+            "p017"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "讓玩家先確認手邊設備能否遊玩",
+          "text": "網站除了依遊戲類型分組，也整理共用鍵盤、低階電腦等情境。團隊量測下載大小並標在卡片上，另以簡表說明輸入方式、同機人數與每局時間。",
+          "evidence_refs": [
+            "p007",
+            "p009",
+            "p010",
+            "p014",
+            "p016"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "五種語言的維護成本",
+          "text": "巴西葡語版依當地搜尋習慣建立逾百個精選集。團隊自撰介紹前會先試玩，還要處理玩家回報的錯誤，合作作品持續加入也讓編務長期存在。",
+          "evidence_refs": [
+            "p013",
+            "p014",
+            "p024"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p007",
+          "p009",
+          "p010",
+          "p013",
+          "p014",
+          "p016",
+          "p017",
+          "p024"
+        ]
+      }
+    },
+    "3dnchu-quadloom-0-1-0-623c38bf7b6e092b": {
+      "source_url": "https://3dnchu.com/archives/quadloom-0-1-0",
+      "source_published_at": "2026-12-15",
+      "source_evidence_sha256": "7100672b1e9114a06fcd79ef63422686675a6f45c7c15e1d587b10c67832ced6",
+      "reviewed_on": "2026-12-15",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "QuadLoom 在 Blender 重拓撲前，先規劃眼、口與關節的環線",
+      "summary": "QuadLoom 先決定表情與關節變形需要的環線和面密度，再分區建立四邊面。公開的 0.1.0 版可由 Claude Code 或 Codex 操作 Blender。",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p008"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "在渲染圖上規劃走線",
+          "text": "論文方法用影像生成模型在輸入網格的渲染圖上描繪邊流，據此安排環線位置與建模順序，補足只跟隨曲率排面時容易忽略的變形需求。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "逐區建面並檢查覆蓋率",
+          "text": "建模代理從主要環線開始，以擠出與橋接向外鋪面。另一個代理檢視渲染結果，系統也逐區檢查四邊面比例、極點位置、覆蓋率與貼合程度。",
+          "evidence_refs": [
+            "p004",
+            "p005"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "基本功能和論文示範的設定有別",
+          "text": "0.1.0 版需要 Blender 3.6 以上、Python 3.10 以上及 Claude Code 或 Codex。基本功能免加 QuadLoom 專用金鑰，影像模型繪製邊流草圖則須另設閘道。",
+          "evidence_refs": [
+            "p008"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p008"
+        ]
+      }
+    },
+    "cgworld-jp-01-202612-bambulabs1-7c45f1442b038ba9": {
+      "source_url": "https://cgworld.jp/flashnews/01-202612-BambuLabS1.html",
+      "source_published_at": "2026-12-15",
+      "source_evidence_sha256": "b3533cd5b08eb52bc062776a714aa8c6db1924c8e01931f2b26170d40353411d",
+      "reviewed_on": "2026-12-15",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "title": "Bambu Lab S1 用四種模式掃描實物，Bambu Scan 可比對模型偏差",
+      "summary": "Bambu Lab 於 11 月 26 日推出手持式 S1。三種藍光雷射模式與一種紅外線結構光模式都能取得彩色紋理，掃描後可在 Bambu Scan 量測尺寸、檢查形狀差異。",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p006"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "按幾何特徵切換光源",
+          "text": "34 道交叉雷射用於高速掃描，7 道平行雷射用於高密度取樣，單道雷射則深入螺絲孔等凹陷處。紅外線結構光也適合掃描人體。",
+          "evidence_refs": [
+            "p001",
+            "p002"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "比對掃描件與參考模型",
+          "text": "Bambu Scan 可匯入既有模型作為參考，用偏差熱圖為兩個模型的形狀差異上色，也能直接從點雲、網格或三維剖面量測尺寸。",
+          "evidence_refs": [
+            "p006"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "點間距與量測精度各有條件",
+          "text": "高密度掃描的最小點間距是 0.05 毫米。藍光雷射標示的最高單幀精度為 0.02 毫米，物件長度達一公尺時，按體積精度公式計算的標稱誤差為 0.08 毫米。",
+          "evidence_refs": [
+            "p001",
+            "p002"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p006"
+        ]
+      }
+    },
+    "cgworld-jp-01-202610-usdtoolkit-1f9ff5a5f3ba2b82": {
+      "source_url": "https://cgworld.jp/flashnews/01-202610-USDToolkit.html",
+      "source_published_at": "2026-10-27",
+      "source_evidence_sha256": "ab9106185f7576d0e91acefb0217362ddf9d2dbc77d1d1ab31d319aec4ebd3ec",
+      "reviewed_on": "2026-12-15",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "Unity USD Toolkit 如何與 Isaac Sim 雙向同步物件姿態",
+      "summary": "2026 年 10 月報導的 Unity USD Toolkit 實驗版可在應用程式執行時讀寫 USD。隨附的同步原型先交換場景幾何，再傳送物件位置與旋轉的變化。",
+      "evidence_refs": [
+        "p001",
+        "p003",
+        "p005",
+        "p006",
+        "p007"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "匯入前先核對座標系",
+          "text": "Unity 可預覽網格數、三角形數與座標軸，再非同步讀取場景。匯入時可校正向上軸和單位，讓 Unity 處理採用 Z 軸朝上的 Isaac Sim 場景。",
+          "evidence_refs": [
+            "p001",
+            "p003",
+            "p005"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "先傳場景，再傳變換量",
+          "text": "Unity 將幾何寫成 base_stage.usda，供 Isaac Sim 載入。兩端接著透過 TCP 傳送 JSON 格式的變換資料，省去每次重新傳送整套幾何的負擔。",
+          "evidence_refs": [
+            "p006"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "回寫有物件權限限制",
+          "text": "Isaac Sim 的模擬結果只能寫回 Unity 允許遠端修改的物件。報導指出，當時 Unity 尚未支援此實驗套件用於正式製作，蒙皮網格與動畫的匯入匯出也有限制。",
+          "evidence_refs": [
+            "p006",
+            "p007"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p003",
+          "p005",
+          "p006",
+          "p007"
+        ]
+      }
+    },
+    "tripo3d-agentic-canvas-game-character-752e2c268bcda811": {
+      "source_url": "https://www.tripo3d.ai/tutorials/agentic-canvas-game-character",
+      "source_published_at": "2026-10-29",
+      "source_evidence_sha256": "370b8cc4e53375bac4564a8e4c3fbd96bdf8ee02dac252a12a4955842a2f47fe",
+      "reviewed_on": "2026-12-15",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "Tripo 角色製作教學：在節點畫布單獨重做頭部，再匯出帶骨架的 FBX",
+      "summary": "Tripo 示範如何從概念圖分別生成身體、服裝與鞋子，用 AI 3D Lab 組裝，另開分支替換頭部，最後綁定骨架並在 Unreal Engine 展示跑步效果。",
+      "evidence_refs": [
+        "p001",
+        "p030",
+        "p035",
+        "p037",
+        "p039",
+        "p051",
+        "p054",
+        "p055",
+        "p058",
+        "p060",
+        "p062",
+        "p065",
+        "p078"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "拆件生成後再組裝",
+          "text": "參考圖進入 Agentic Canvas 後，選擇 Split into parts 讓部件能各自調整。將各模型節點和概念圖一併接入 AI 3D Lab，指定依原畫組成完整角色。",
+          "evidence_refs": [
+            "p001",
+            "p035",
+            "p037",
+            "p039",
+            "p078"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "局部修改保住原有成果",
+          "text": "從概念圖分出 Element Extraction 節點擷取頭像，生成附紋理的 Smart Mesh。將新頭部、原參考圖和已組裝角色接入另一個 AI 3D Lab 節點，就能單獨換頭。",
+          "evidence_refs": [
+            "p051",
+            "p054",
+            "p055",
+            "p058"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "生成點數與骨架的確認時機",
+          "text": "教學說明，檢視計畫時不扣點，確認並開始生成才消耗點數。案例在組裝滿意後才接入 Rigging，匯出時選擇帶骨架的 FBX，以便後續套用動畫。",
+          "evidence_refs": [
+            "p030",
+            "p060",
+            "p062",
+            "p065"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p030",
+          "p035",
+          "p037",
+          "p039",
+          "p051",
+          "p054",
+          "p055",
+          "p058",
+          "p060",
+          "p062",
+          "p065",
+          "p078"
+        ]
+      }
+    },
+    "godot-official-dev-snapshot-godot-4-8-dev-5-acfdbf1b9e4807c4": {
+      "source_url": "https://godotengine.org/article/dev-snapshot-godot-4-8-dev-5",
+      "source_published_at": "2026-09-10",
+      "source_evidence_sha256": "72842dfd80da0acf24f9561c671f68f0c74ed31300288b72cf42b22bc346b46b",
+      "reviewed_on": "2026-12-15",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "Godot 4.8 dev 5 技術回顧：按距離載入貼圖，保留遠景透明細節",
+      "summary": "2026 年 9 月的 Godot 4.8 dev 5 預覽版說明了兩項貼圖處理技術。引擎可依需求載入不同解析度的 mipmap，貼圖縮小時也能保留 Alpha 資訊。",
+      "evidence_refs": [
+        "p005",
+        "p006",
+        "p007",
+        "p008",
+        "p009",
+        "p010",
+        "p011",
+        "p029"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "啟用串流後重新匯入貼圖",
+          "text": "在專案設定啟用貼圖串流並重新啟動編輯器，匯入時選擇 Texture2D Streamed。執行期間則可透過 TextureStreaming 調整串流設定。",
+          "evidence_refs": [
+            "p005",
+            "p008",
+            "p009"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "遠景減少顯示記憶體用量",
+          "text": "遠處或受到遮蔽的物件可載入較低細節的貼圖層級。官方指出這對大型開放世界尤其有幫助，個別貼圖還能覆寫全域解析度上下限，保留重要細節。",
+          "evidence_refs": [
+            "p006",
+            "p007",
+            "p009"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "檢查透明裁切材質的遠距離表現",
+          "text": "原文指出，貼圖縮小後過度過濾可能讓透明裁切材質逐漸消失。這個預覽版加入保留 Alpha 資訊的處理方式，官方也提醒測試前備份專案。",
+          "evidence_refs": [
+            "p010",
+            "p011",
+            "p029"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p005",
+          "p006",
+          "p007",
+          "p008",
+          "p009",
+          "p010",
+          "p011",
+          "p029"
+        ]
+      }
+    },
+    "godot-official-dev-snapshot-godot-4-8-dev-6-c3f679c47474b671": {
+      "source_url": "https://godotengine.org/article/dev-snapshot-godot-4-8-dev-6",
+      "source_published_at": "2026-09-15",
+      "source_evidence_sha256": "9054184374e621aca3cb39db76f0d5170dd98b70d9f897792e28dd815f302fb6",
+      "reviewed_on": "2026-12-15",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "Godot 4.8 dev 6 技術回顧：方向光如何混合螢幕空間接觸陰影",
+      "summary": "Godot 在 2026 年 9 月的 4.8 dev 6 預覽版中，讓方向光能搭配螢幕空間接觸陰影，也修正前一版在 macOS 啟動時發生的當機問題。",
+      "evidence_refs": [
+        "p002",
+        "p007",
+        "p008",
+        "p009",
+        "p016",
+        "p019",
+        "p025",
+        "p027"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "每盞方向光各建一張陰影貼圖",
+          "text": "環境資源與方向光節點都加入接觸陰影選項。啟用後，系統會替場景中的每盞方向光建立 R8 陰影貼圖，再與既有陰影貼圖混合。",
+          "evidence_refs": [
+            "p007",
+            "p008",
+            "p009"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "多光源場景要分開量測",
+          "text": "官方說明著重畫質與效能，該段未提供幀時間數據。依每盞方向光都會建立貼圖的設計，建議在同一視角比較單燈和多燈開啟效果後的幀時間。",
+          "evidence_refs": [
+            "p009"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "區分已修復與仍待調查的問題",
+          "text": "這次快照修正 Metal 啟動當機。另一項加入多層投影相機的變更則伴隨 OpenXR Spatial Container 整合退步，發布說明當時仍將它列為調查中的問題。",
+          "evidence_refs": [
+            "p002",
+            "p016",
+            "p019",
+            "p025",
+            "p027"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p007",
+          "p008",
+          "p009",
+          "p016",
+          "p019",
+          "p025",
+          "p027"
+        ]
+      }
+    }
+  }
+}
