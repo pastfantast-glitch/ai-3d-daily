@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-16",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "reserve",
+  "source_run_id": 49679800542,
+  "source_head_sha": "b01aa4a01536c3db6ca26d8039627751801d6887",
+  "items": {
+    "80-level-how-to-implement-basic-shallow-water-simulation-in-unity-874c10987c4be2d1": {
+      "source_url": "https://80.lv/articles/how-to-implement-basic-shallow-water-simulation-in-unity",
+      "source_published_at": "2026-12-15",
+      "source_evidence_sha256": "82675ab8b020cc2c0bb3d55f608c4a32a48c7352dcb5dc0cba9bed11d28bbada",
+      "reviewed_on": "2026-12-16",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "Unity 淺水模擬拆解，用一張貼圖記錄水位與流速",
+      "summary": "Jan Mróz 用四個小型著色器和一個 C# 元件實作淺水池，透過水量傳輸、壓力求解與平流，讓水流和漩渦在格點間傳遞。",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p004",
+        "p005"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "水柱間的管線",
+          "text": "每個像素代表一根水柱，水位放在格子中央，流速記在相鄰格子之間的邊。連接兩根水柱的虛擬管線會隨水深改變通水能力。",
+          "evidence_refs": [
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "把每幀拆成獨立步驟",
+          "text": "先搬移水量並維持總量，再由壓力求解更新流速，最後讓速度跟著水流傳遞。作者用 C# 元件呼叫 Inspector 中指定的材質，另示範擴散步驟。",
+          "evidence_refs": [
+            "p003",
+            "p005"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "測速有明確場景限制",
+          "text": "報導列出的 0.054 毫秒來自 GTX 1650 與 128×128 貼圖的水池案例。池底沒有地形，水也無法流出邊界。據此推論，開放河道須另行測速。",
+          "evidence_refs": [
+            "p004",
+            "p005"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p004",
+          "p005"
+        ]
+      }
+    },
+    "80-level-how-melon-sandbox-went-from-ragdoll-physics-to-a-usd1-37-m-c89faa87d31e3b2f": {
+      "source_url": "https://80.lv/articles/how-melon-sandbox-went-from-ragdoll-physics-to-a-usd1-37-million-creator-economy",
+      "source_published_at": "2026-12-15",
+      "source_evidence_sha256": "2f986feafc664c2e8a44715aa5433cf5554f1e9c397182ce1f3d73985f534027",
+      "reviewed_on": "2026-12-16",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "Melon Sandbox 為何在視覺節點之外加入 Lua 腳本",
+      "summary": "PlayDucky 共同創辦人 Alisher Yakubov 解釋手機物理沙盒如何讓玩家同時操控大量物件，也談到多人模式下同步頻率的取捨。",
+      "evidence_refs": [
+        "p001",
+        "p009",
+        "p017",
+        "p028",
+        "p032",
+        "p033"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "節點何時變得笨重",
+          "text": "若每種互動都需要專用節點，選項會越堆越多。原有節點已支援迴圈和陣列，團隊加入 Lua 後，創作者能直接用腳本批次控制場景物件。",
+          "evidence_refs": [
+            "p001",
+            "p009",
+            "p017"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "依動態程度分配網路更新",
+          "text": "多人連線時，活動頻繁的瓜人需要密集同步，箱子則可降低更新頻率。團隊也把物件控制權分散出去，以減少網路流量與伺服器負擔。",
+          "evidence_refs": [
+            "p032"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "腳本同步仍在開發",
+          "text": "受訪時團隊仍在處理 Lua Chip 及其場景效果的跨玩家同步，完整除錯系統也尚未到位，當時正著手改善日誌工具。",
+          "evidence_refs": [
+            "p028",
+            "p033"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p009",
+          "p017",
+          "p028",
+          "p032",
+          "p033"
+        ]
+      }
+    },
+    "tripo3d-mcp-guide-75bc65b2ed33bd2a": {
+      "source_url": "https://www.tripo3d.ai/zh/product-doc/studio/mcp/mcp-guide",
+      "source_published_at": "2026-11-25",
+      "source_evidence_sha256": "a7184f3efdfd75214e439a0cee6950120a42af49d2380c061e6f4aa5f2b83273",
+      "reviewed_on": "2026-12-16",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "title": "Tripo Studio MCP 製作指南，如何找回生成任務與下載模型",
+      "summary": "Tripo 說明如何先用唯讀查詢確認連線，再逐步生成、貼圖及綁定。任務送出後若沒有回應，可先找回原任務，避免重複扣點。",
+      "evidence_refs": [
+        "p067",
+        "p092",
+        "p095",
+        "p096",
+        "p127",
+        "p128",
+        "p129",
+        "p143"
+      ],
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "用現有模型檢查連線",
+          "text": "指南建議先請代理列出帳號內的前五個模型，藉此檢查授權與工具存取。即使清單是空的，也可能只是該帳號還沒建立模型。",
+          "evidence_refs": [
+            "p067",
+            "p127"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "逐步確認每次扣點",
+          "text": "MCP 和網頁版共用 Studio 點數，生成、貼圖與綁定各自計費。提交狀態不明時可先查原任務，直接重送會建立另一筆付費任務。",
+          "evidence_refs": [
+            "p092",
+            "p128",
+            "p129"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "下載連結有時效",
+          "text": "透過 MCP 生成的模型不會自動出現在網頁資產庫。要在網頁版繼續製作，須先透過原代理下載再上傳，若連結逾期可重新取得。",
+          "evidence_refs": [
+            "p095",
+            "p096",
+            "p143"
+          ]
+        }
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p067",
+          "p092",
+          "p095",
+          "p096",
+          "p127",
+          "p128",
+          "p129",
+          "p143"
+        ]
+      }
+    }
+  }
+}
