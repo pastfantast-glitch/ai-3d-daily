@@ -1,0 +1,807 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "release",
+  "source_run_id": 49933842897,
+  "source_head_sha": "b516564aa3a317c56b87aa082e2c35f8cdbd96e2",
+  "items": {
+    "80-level-vfx-artist-reveals-an-elden-ring-inspired-combo-attack-cre-90ba21e31247decd": {
+      "title": "Jacob Wynn 拆解 UE5 魔法光效，三層網格如何呈現平滑漸層",
+      "summary": "特效師 Jacob Wynn 公開作品《Lucira’s Heavenly Reign》的製作拆解。主要魔法光效由三片不同大小的網格疊成，他在 Blender 建模，再送到 Houdini 處理頂點漸層。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "source_url": "https://80.lv/articles/vfx-artist-reveals-an-elden-ring-inspired-combo-attack-created-in-ue5",
+      "source_published_at": "2026-12-16",
+      "source_evidence_sha256": "f670cbe58e570dda2c4b0085fba2ea80509c62ab8a2533e17a666bfa83077458",
+      "reviewed_on": "2026-12-17",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p004"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004"
+        ]
+      },
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "三片網格各自著色",
+          "text": "主光效拆成薄、中、大三片獨立網格。模型進入 Houdini 後，Wynn 使用 VEX 處理頂點著色，讓色彩呈現平滑過渡。",
+          "evidence_refs": [
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "播放與製作順序不同",
+          "text": "畫面依序呈現橫向、縱向和範圍效果，製作時卻先完成範圍效果，之後才回頭處理前兩段的光效。",
+          "evidence_refs": [
+            "p003",
+            "p004"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "技術拆解涵蓋的範圍",
+          "text": "報導列出 EmberGen 和 IlluGen 也參與製作，但沒有說明兩者各自負責哪些畫面。可以確定的是，特效貼圖、模型和即時效果都由 Wynn 製作。",
+          "evidence_refs": [
+            "p002",
+            "p003",
+            "p004"
+          ]
+        }
+      ]
+    },
+    "80-level-vfx-artist-shows-how-to-delete-default-cube-in-unreal-engi-a89e791148a50186": {
+      "title": "從光束到地板塌陷，Unreal Engine 5 特效師用四階段破壞「刪除」方塊",
+      "summary": "即時特效師 Dmitrii Aksiutenko 把刪除預設方塊的玩笑做成數秒動畫。光束引發場景碎裂、地板塌陷與下方的宇宙空洞，結尾還讓方塊像氣球般膨脹。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "source_url": "https://80.lv/articles/vfx-artist-shows-how-to-delete-default-cube-in-unreal-engine-5",
+      "source_published_at": "2026-12-16",
+      "source_evidence_sha256": "e40a132e03bc6deaf267e69523f7f9c6c7ac7c916882d2e7a6908927937fb07b",
+      "reviewed_on": "2026-12-17",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p006"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p006"
+        ]
+      },
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "剛體與布料分工",
+          "text": "作者透過 Christian Bohm 的 Houdini 課程學習剛體破碎，片尾方塊膨脹則運用了他從 Unreal Engine 5 特效書學來的布料模擬技巧。",
+          "evidence_refs": [
+            "p006"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "讓效果延伸到環境",
+          "text": "作者刻意打破光束只有閃光和光暈的預期，設計四個破壞階段。隨著地面陷落，觀眾能看見原本藏在場景下方的空洞。",
+          "evidence_refs": [
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "個人作品的時間尺度",
+          "text": "這段數秒的效果花了一整個月製作。作者將它當成可以在美術館展示的作品，與平常必須配合遊戲玩法的特效有不同目標。",
+          "evidence_refs": [
+            "p001",
+            "p004",
+            "p006"
+          ]
+        }
+      ]
+    },
+    "80-level-a-closer-look-at-jinx-s-hallucinations-in-arcane-season-2-3625977429e20193": {
+      "title": "《奧術》第二季特效拆解：吉茵珂絲的幻覺裡藏著伊莎的反擊",
+      "summary": "Guillaume Degroote 分享《奧術》第二季第四集的二維特效片段。吉茵珂絲得知伊莎被帶走後再度出現幻覺，放慢畫面還能看到伊莎在其中與幻象搏鬥。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "source_url": "https://80.lv/articles/a-closer-look-at-jinx-s-hallucinations-in-arcane-season-2",
+      "source_published_at": "2026-12-16",
+      "source_evidence_sha256": "58278c818fb2c8cb18e7e59cf6dfde19bf50ac9f272a4cd5837d25826998be41",
+      "reviewed_on": "2026-12-17",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p004"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p005"
+        ]
+      },
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "延續第一季的視覺設計",
+          "text": "Degroote 與 Aurélien Ressencourt、Oscar Cotte 共同推進這段二維特效設計，沿用第一季的幻覺風格，再把視覺表現推向更大膽的方向。",
+          "evidence_refs": [
+            "p001",
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "讓消息中的人物進入幻覺",
+          "text": "瑟薇卡說出伊莎在突襲中被帶走的消息，伊莎卻在幻覺中主動反擊。從敘事上看，這個反差把吉茵珂絲聽到的消息和她心中的畫面連在一起。",
+          "evidence_refs": [
+            "p004"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "正常速度下容易漏看的動作",
+          "text": "原文特別指出要放慢片段、仔細觀察，才能辨認伊莎向幻象射擊的動作。這裡能核對的是角色動作，報導未交代特效的繪製軟體或合成步驟。",
+          "evidence_refs": [
+            "p001",
+            "p004",
+            "p005"
+          ]
+        }
+      ]
+    },
+    "80-level-pack-thousands-of-uv-islands-in-seconds-with-this-engine-a-28f3665c655eb5a0": {
+      "title": "Blender 外掛 UVPackmaster 4 可按群組排版，鎖住重疊的 UV 島",
+      "summary": "UVPackmaster 4 能同時運用 CPU 與多張 GPU，將 UV 島分配到 UDIM 圖塊。美術人員可逐島指定紋素密度，也能用內建的 Python 編寫排版規則。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "source_url": "https://80.lv/articles/pack-thousands-of-uv-islands-in-seconds-with-this-engine-accelerated-blender-add-on",
+      "source_published_at": "2026-12-16",
+      "source_evidence_sha256": "d59842a15d6d68eddc110eabe6989e5cc2dfd24d9cce79944f5657883965e27e",
+      "reviewed_on": "2026-12-17",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p004",
+        "p013"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p004",
+          "p005",
+          "p008",
+          "p010",
+          "p013",
+          "p014"
+        ]
+      },
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "先分區再排版",
+          "text": "使用者可以為 UV 島命名分組，直接在 UV 編輯器中指定各組的目標範圍，並為每座島分別設定旋轉方式。",
+          "evidence_refs": [
+            "p004",
+            "p010"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "重疊關係可以保留",
+          "text": "相似的島能用對齊工具自動堆疊，再鎖定堆疊結果，避免排版時被拆開。已有配置也能再加入新的島，由外掛找出可放入的比例。",
+          "evidence_refs": [
+            "p005",
+            "p008"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "速度數字缺少硬體條件",
+          "text": "報導提到數秒內可排好數千座島，但未列出測試平台的處理器、顯示卡型號與島形複雜度，無法據此推算特定場景耗時。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p014"
+          ]
+        }
+      ]
+    },
+    "cg-channel-clo-virtual-fashion-releases-marvelous-designer-2026-2-c634af26322aa22f": {
+      "title": "Marvelous Designer 2026.2 加入動畫曲線編輯器，可直接調整 MetaHuman 姿勢",
+      "summary": "CLO Virtual Fashion 推出 Marvelous Designer 2026.2，新增製作布邊磨損、繩結和扣件的工具。動畫師也能在軟體內調整匯入的 MetaHuman 臉部和身體姿勢，套用 FBX 動畫。",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "source_url": "https://www.cgchannel.com/2026/12/clo-virtual-fashion-releases-marvelous-designer-2026-2",
+      "source_published_at": "2026-12-16",
+      "source_evidence_sha256": "f2f0d403e20867edb838ca8de7fcb3ea9f30443f2796fae00f3314e21fa1615e",
+      "reviewed_on": "2026-12-17",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p008",
+        "p012",
+        "p013"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p008",
+          "p009",
+          "p010",
+          "p012",
+          "p013",
+          "p017"
+        ]
+      },
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "在兩個姿勢之間模擬衣物",
+          "text": "新的姿勢插值系統會自動算出虛擬角色從一個姿勢過渡到另一個姿勢的過程，同時模擬身上衣物的反應。",
+          "evidence_refs": [
+            "p009"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "成段調整角色動作",
+          "text": "除了在曲線編輯器中處理動畫，使用者還能同時縮放多個關鍵影格，把連續的動作關鍵影格編成片段，一次移動或合併。",
+          "evidence_refs": [
+            "p008",
+            "p010"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "舊款 Mac 的升級界線",
+          "text": "這是最後支援 Intel 處理器 Mac 的版本。報導列出的系統要求包括 macOS 15.0 以上，軟體僅提供租用授權。",
+          "evidence_refs": [
+            "p017"
+          ]
+        }
+      ]
+    },
+    "cg-channel-download-marmosets-free-materials-for-toolbag-5-230c253d976072cc": {
+      "title": "Toolbag 5 素材庫第八批新增 145 項，包含鞋帶筆刷與包裝符號模板",
+      "summary": "CG Channel 在 2026 年 12 月 16 日更新報導，確認 Marmoset 推出 Toolbag Library Drop 08。這批免費資源包含 23 支筆刷、58 種材質和 64 張紋理。",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "source_url": "https://www.cgchannel.com/2026/12/download-marmosets-free-materials-for-toolbag-5",
+      "source_published_at": "2026-12-16",
+      "source_evidence_sha256": "f7a46cf0b7239b32c828923e6225f27627cacb0bed81b59bff60617232a79798",
+      "reviewed_on": "2026-12-17",
+      "evidence_refs": [
+        "p002",
+        "p016",
+        "p017",
+        "p019"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p007",
+          "p008",
+          "p016",
+          "p017",
+          "p018",
+          "p019",
+          "p020",
+          "p021"
+        ]
+      },
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "從預覽到下載",
+          "text": "Toolbag 的 Library 視窗先顯示素材預覽，選好後再從雲端下載實際檔案。使用三十天免費試用版也能存取素材庫。",
+          "evidence_refs": [
+            "p007",
+            "p008"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "兩類細節有不同用途",
+          "text": "本批筆刷包含可重複排列的條帶預設，能畫出鞋帶等複雜細節。新增紋理則以包裝上常見的符號模板為主。",
+          "evidence_refs": [
+            "p018"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "免費範圍與版本",
+          "text": "免費的是提供給 Toolbag 使用者的素材。報導列出的軟體版本為 5.03，正式使用仍有永久授權與訂閱兩種計費方式。",
+          "evidence_refs": [
+            "p019",
+            "p020",
+            "p021"
+          ]
+        }
+      ]
+    },
+    "blender-official-46655-315a54815bf6b439": {
+      "title": "Blender 剪輯器新增音訊壓縮器，開發團隊追查切點爆音",
+      "summary": "Blender 12 月 15 日剪輯器會議紀錄列出音訊片段新增的壓縮器與音軌索引顯示。團隊也討論了聲音可能多播一幀、在剪接點產生喀噠聲的問題。",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "source_url": "https://forum.blender.org/t/2026-12-15-sequencer-meeting/46655",
+      "source_published_at": "2026-12-15",
+      "source_evidence_sha256": "24f7bc83941299fc072c8af30ac8fcb00e4a2d2dfdabfb444c4b9f7b583df375",
+      "reviewed_on": "2026-12-17",
+      "evidence_refs": [
+        "p005",
+        "p016",
+        "p018",
+        "p031"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p016",
+          "p017",
+          "p018",
+          "p031"
+        ]
+      },
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "時間換算有三種做法",
+          "text": "場景的次幀時間換算成音訊取樣位置時，有的地方截尾，有的向上取整或四捨五入。會中提出統一採用帶容差的向上取整方式。",
+          "evidence_refs": [
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "音軌選擇與辨識",
+          "text": "剪輯器加入只新增一條音軌的選項，音訊片段也能顯示軌道索引，剪輯師可據此辨認片段對應的音軌。",
+          "evidence_refs": [
+            "p017",
+            "p018"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "定位誤差仍待處理",
+          "text": "部分跳轉位置只差一個取樣點，Matroska 的誤差卻可達 60 毫秒。會議紀錄仍在詢問修正提案進度，尚未確認問題已解決。",
+          "evidence_refs": [
+            "p004",
+            "p006"
+          ]
+        }
+      ]
+    },
+    "blendernation-testing-new-boolean-tools-coming-to-blender-5-4-greas-cc40d225dfd7000f": {
+      "title": "Blender 5.4 Alpha 測試 Grease Pencil 布林工具，可直接在填色區挖洞",
+      "summary": "Mumu Mundo 示範 Grease Pencil 開發中的四項布林功能，包含輪廓自我聯集、橡皮擦相減、編輯模式筆畫運算與繪圖模式自動布林。開發團隊正徵求測試意見。",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "source_url": "https://www.blendernation.com/2026/12/16/testing-new-boolean-tools-coming-to-blender-5-4-grease-pencil-developers-need-our-feedback",
+      "source_published_at": "2026-12-16",
+      "source_evidence_sha256": "83147c2f032ab147046be2a4f3503945907037f939a20dcdf13aa70f1a083ff2",
+      "reviewed_on": "2026-12-17",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p004",
+        "p005",
+        "p006"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p009"
+        ]
+      },
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "分清兩個模式的運算",
+          "text": "編輯模式針對筆畫提供交集、聯集和差集。繪圖模式的自動布林則有 Union、Cut 與 Flatten 三種選項。",
+          "evidence_refs": [
+            "p005",
+            "p006"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "填色區也能直接雕出形狀",
+          "text": "硬式橡皮擦能用布林相減直接切入填色區或挖洞。影片還把輪廓工具和自動布林搭配起來，用來快速建立有機形狀。",
+          "evidence_refs": [
+            "p004",
+            "p007"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "功能仍在實驗分支",
+          "text": "示範使用的是 Blender 5.4 Alpha 實驗分支。讀者可以下載該測試版本，透過 Blender 論壇將問題回報給開發團隊。",
+          "evidence_refs": [
+            "p001",
+            "p002",
+            "p009"
+          ]
+        }
+      ]
+    },
+    "blendernation-whik-studio-a-free-node-based-compositor-with-a-live-4ba93e12c34e5bc4": {
+      "title": "WHIK Studio 免費合成工具可直接讀取 Blender 場景與渲染通道",
+      "summary": "WHIK Studio 透過兩個節點連接正在執行的 Blender，修改場景時省去反覆匯出、匯入渲染圖的步驟。合成師還能在同一張節點圖裡載入 3D 高斯潑濺場景並配置攝影機。",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "source_url": "https://www.blendernation.com/2026/12/16/whik-studio-a-free-node-based-compositor-with-a-live-blender-link-and-3d-gaussian-splatting",
+      "source_published_at": "2026-12-16",
+      "source_evidence_sha256": "5081d277beb2f2be4e93eaa93507c84b771118bc3169e5219209906b2e4ade7b",
+      "reviewed_on": "2026-12-17",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p003",
+        "p004"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p012"
+        ]
+      },
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "場景與通道分開接入",
+          "text": "BlenderLive 負責接入場景，BlenderPasses 則讀取渲染通道。兩者都會在繼續操作 Blender 時將資料帶進合成畫面。",
+          "evidence_refs": [
+            "p002"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "從取景到局部調整",
+          "text": "處理高斯潑濺場景時，可透過 SceneRead、SplatRender 和 SceneLayers 完成取景與合成，再用 PointGrade 等節點編輯點資料。",
+          "evidence_refs": [
+            "p004"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "離線使用有期限",
+          "text": "目前支援 64 位元 Windows 10、11 與 Linux，尚無 macOS 版本。使用者需要免費帳號，兩次登入之間可離線工作三十天。",
+          "evidence_refs": [
+            "p012"
+          ]
+        }
+      ]
+    },
+    "blendernation-prorender-cloud-gpu-rendering-for-blender-cycles-arti-a02967df68620eba": {
+      "title": "Blender Cycles 雲端渲染怎麼估價？ProRender Cloud 用本機單格耗時試算",
+      "summary": "BlenderNation 的付費介紹指出，ProRender Cloud 讓使用者透過 Blender 外掛提交並追蹤 Cycles 渲染工作。渲染節點按實際運算秒數收費，排隊時間不計費。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "source_url": "https://www.blendernation.com/2026/12/14/prorender-cloud-gpu-rendering-for-blender-cycles-artists-and-studios",
+      "source_published_at": "2026-12-14",
+      "source_evidence_sha256": "d5a76fdfb04d4fc9557129a848673270851061d8f2a176341aed9d2ff0da32f8",
+      "reviewed_on": "2026-12-17",
+      "evidence_refs": [
+        "p001",
+        "p002"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p005"
+        ]
+      },
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "比較不同顯示卡的估價",
+          "text": "試算器依據使用者的顯示卡、本機單格渲染時間和總格數，搭配 Blender Open Data 分數，估計各個運算資源池的耗時和費用。",
+          "evidence_refs": [
+            "p002",
+            "p003"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "製片可對照實際案例",
+          "text": "服務網站列出已完成的 Cycles 動畫、渲染設定、時間與費用。若工作室要用自己的場景試算，服務方也提供測試協助和上傳前的保密協議。",
+          "evidence_refs": [
+            "p004",
+            "p005"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "估時不含上傳和啟動",
+          "text": "試算會受場景影響，沒有計入上傳和啟動時間。原文建議先渲染一格核對實際耗時，交期緊迫時還需事先確認可用容量。",
+          "evidence_refs": [
+            "p003",
+            "p005"
+          ]
+        }
+      ]
+    },
+    "3dnchu-mesh-2-hair-e3461fca854641d3": {
+      "title": "mesh-2-hair 將角色頭部網格上的髮型轉成可編輯曲線",
+      "summary": "開源工具 mesh-2-hair 針對頭髮與頭部連成一體的角色模型，分析原有髮型和紋理走向來產生導引曲線，並可將結果送到 Blender 或 Unreal Engine 5。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "source_url": "https://3dnchu.com/archives/mesh-2-hair",
+      "source_published_at": "2026-12-16",
+      "source_evidence_sha256": "0f21fd0e2c05bb3a8227a35393dcc762c646b7542aaee60b8372afa53aaca7c6",
+      "reviewed_on": "2026-12-17",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p010",
+        "p011"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p010",
+          "p011",
+          "p012"
+        ]
+      },
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "先分辨毛髮和皮膚",
+          "text": "輸入的 GLB 模型需保留頭髮紋理，並用綠色標記皮膚和服裝。工具辨認毛髮區域、修正混入的綠色，再重建移除毛髮後的頭臉形狀。",
+          "evidence_refs": [
+            "p010"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "兩種軟體各有匯入方式",
+          "text": "要送進 Unreal Engine 5 的 Groom 系統，可以輸出 Alembic。若要在 Blender 繼續梳理，則能匯出 JSON 和 Python 腳本轉成毛髮曲線。",
+          "evidence_refs": [
+            "p011"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "本機執行的條件",
+          "text": "專案採 MIT 授權，目前要從 GitHub 取得原始碼，透過 Node.js 等環境在本機啟動，並使用支援 WebGPU 的瀏覽器。",
+          "evidence_refs": [
+            "p012"
+          ]
+        }
+      ]
+    },
+    "3dnchu-foil-0c67b4d117d896aa": {
+      "title": "Foil 自動展開 UV，優先沿不易看見的邊切開網格",
+      "summary": "CodePawl 開發的開源工具 Foil 會自動選擇接縫、展開三角網格，把 UV 島排進一張正方形圖集。它以 Rust 編寫，可作為程式庫、命令列工具或 WebAssembly 模組使用。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "source_url": "https://3dnchu.com/archives/foil",
+      "source_published_at": "2026-12-15",
+      "source_evidence_sha256": "5bf2a1579b6e1e17d53d7f3414bd2fc5ee13c4e019c4464e066436e6f4299188",
+      "reviewed_on": "2026-12-17",
+      "evidence_refs": [
+        "p001",
+        "p002"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p003",
+          "p004",
+          "p007",
+          "p008"
+        ]
+      },
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "用射線找出隱蔽接縫",
+          "text": "Foil 從網格邊發射射線以評估可見性，優先切開從外部不易看見的邊或形狀的摺痕，再以 SLIM 將各島攤平。",
+          "evidence_refs": [
+            "p003",
+            "p004"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "保留四邊面的接縫意圖",
+          "text": "使用 WebAssembly 版本時，可指定要切開的邊，也能提供原始多邊形資訊，避免在四邊面轉成三角形後沿對角線切開。",
+          "evidence_refs": [
+            "p007"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "排版利用率和變形程度各有取捨",
+          "text": "開發者比較十二種網格，Foil 平均圖集使用率為 59.9%，高於 xatlas 0.0.11 的 55.4%，但後者的平均變形和第 95 百分位變形都較小。",
+          "evidence_refs": [
+            "p008"
+          ]
+        }
+      ]
+    }
+  }
+}
