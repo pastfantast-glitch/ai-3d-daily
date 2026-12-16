@@ -1,3 +1,4 @@
+import {decode} from './settings-flow.mjs';
 import {isReviewFile,reviewAgenda,reservePlan,sourcePerformance} from './supply-plan.mjs';
 import {urlKey,reserveInventory,recoveryAdvice,sourceMatch} from './supply.mjs';
 export const CONTROL_PATH='config/editorial-selection.json';
@@ -27,17 +28,9 @@ export function recentSource(date,today){
  const d=new Date(today+'T00:00:00Z'),month=d.getUTCMonth();d.setUTCFullYear(d.getUTCFullYear()-1);if(d.getUTCMonth()!==month)d.setUTCDate(0);
  return date>=d.toISOString().slice(0,10)&&date<=today;
 }
-// Avoid allocating an array of boxed numbers per byte of the evidence indexes.
-export function decodeContents(content){
- const base64=content.replace(/\s/g,'');
- if(typeof Uint8Array.fromBase64==='function')return new TextDecoder().decode(Uint8Array.fromBase64(base64));
- const binary=atob(base64),bytes=new Uint8Array(binary.length);
- for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
- return new TextDecoder().decode(bytes);
-}
 export async function operations(github,publicRuns,now=new Date()){
  const date=taipeiDate(now),head=(await github('/git/ref/heads/main')).object.sha;
- const file=async(path,ref=head)=>{try{const r=await github(`/contents/${path}?ref=${ref}`);return{sha:r.sha,data:JSON.parse(decodeContents(r.content))};}catch(e){if(e.message==='repository_404')return{sha:null,data:null};throw e;}};
+ const file=async(path,ref=head)=>{try{const r=await github(`/contents/${path}?ref=${ref}`);return{sha:r.sha,data:decode(r)};}catch(e){if(e.message==='repository_404')return{sha:null,data:null};throw e;}};
  const paths=['data/publish/latest-success.json',`data/publish/${date}.done.json`,`data/daily/${date}.json`,'data/ops/collection-monitor.json','data/candidates/rolling-backlog.json',CONTROL_PATH,'data/candidates/published-registry-snapshot.json',`data/candidates/decision-ledger/${date}.json`,`data/candidates/collection-session/${date}.json`];
  const files=await Promise.all(paths.map(p=>file(p)));const [latest,receipt,canonical,monitor,backlog,controls,registry,ledger,session]=files.map(f=>f.data);
  const held=new Set(validateControls(controls||{schema_version:1,held_urls:[]}).held_urls);

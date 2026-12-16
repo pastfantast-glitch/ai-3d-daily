@@ -14,6 +14,7 @@ const $=s=>document.querySelector(s),el=(tag,text,cls)=>{const e=document.create
 let settings=null,activeSettings=null,sha='',head='',pendingSha=null,validation=null,metrics=null,monitor=null,session=null,editing=null,busy=false;
 const messages={validation_required:'設定尚未通過驗證，現行版本保持不變。',owner_required:'這個帳號沒有站主權限。',admin_not_configured:'管理服務尚未完成部署設定。',version_conflict:'設定已被其他操作更新。請重新整理後再修改；本次沒有覆蓋新設定。',origin_not_allowed:'請從正式網站開啟後臺。',unsafe_source_url:'請使用公開網站的 HTTPS 網址。',unsafe_source_address:'這個網址不是可收集的公開網路位址。'};
 function notify(text,error=false){$('#notice').textContent=text;$('#notice').classList.toggle('error',error);}
+const readErrors=new Map();
 async function api(op,body={}){
   // Same two publisher-declared feed aliases as the Collector. The server
   // still validates HTTPS/public DNS; this preview never approves an article.
@@ -21,7 +22,16 @@ async function api(op,body={}){
   if(body.settings)body={...body,settings:unprojectSettings(body.settings)};
   const current=await auth.auth.getSession();session=current.data.session;if(!session)throw new Error('請先登入站主帳號。');
   let response;try{response=await fetch(`${base}/functions/v1/collection-admin`,{method:'POST',headers:{apikey:key,Authorization:`Bearer ${session.access_token}`,'Content-Type':'application/json'},body:JSON.stringify({op,...body}),signal:AbortSignal.timeout(op==='probe'?90000:45000)});}catch{throw new Error('無法連線管理服務，請稍後重試；尚未確認儲存成功。');}
-  const data=await response.json();if(!response.ok){if(data.error==='version_conflict')studio?.checkRemote();throw new Error(messages[data.error]||data.message||`操作未完成（${data.error||response.status}）`);}if(data.settings)data.settings=projectSettings(data.settings);if(data.validation?.draft)data.validation.draft=projectSettings(data.validation.draft);return data;
+  const data=await response.json();if(!response.ok){
+    if(data.error==='version_conflict')studio?.checkRemote();
+    const reason=messages[data.error]||data.message||('操作未完成（'+(data.error||response.status)+'）');
+    if(op==='operations'||op==='load')readErrors.set(op,reason);
+    throw new Error(reason);
+  }
+  const prior=readErrors.get(op);
+  if(prior&&[prior,'遠端版本未確認：'+prior].includes($('#notice').textContent))notify('');
+  readErrors.delete(op);
+  if(data.settings)data.settings=projectSettings(data.settings);if(data.validation?.draft)data.validation.draft=projectSettings(data.validation.draft);return data;
 }
 let graphDirty=false,savedSettings=null,currentView='graph',operationsData=null,publicState=null,studio=null,layoutView=null,leaving=false;
 const operationsView=mountOperations(api,notify,data=>{if(data&&monitor?.date===data.date)data.reviewStartedAt=monitor.review_started_at;operationsData=data;if(settings)render();else updateGraph();},row=>studio.showArticle(row));

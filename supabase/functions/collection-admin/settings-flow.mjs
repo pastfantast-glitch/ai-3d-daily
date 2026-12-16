@@ -1,6 +1,14 @@
 import {SETTINGS,validateSettings} from './policy.mjs';
 export const PENDING='config/collection-pending.json';
-export const decode=f=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\s/g,'')),c=>c.charCodeAt(0))));
+// Avoid allocating an array of boxed numbers per byte of the evidence indexes.
+export function decodeContents(content){
+ const base64=content.replace(/\s/g,'');
+ if(typeof Uint8Array.fromBase64==='function')return new TextDecoder().decode(Uint8Array.fromBase64(base64));
+ const binary=atob(base64),bytes=new Uint8Array(binary.length);
+ for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+ return new TextDecoder().decode(bytes);
+}
+export const decode=f=>JSON.parse(f.encoding==='none'&&typeof f.rawText==='string'?f.rawText:decodeContents(f.content));
 export function encode(value){let s='';for(const b of new TextEncoder().encode(JSON.stringify(value,null,2)+'\n'))s+=String.fromCharCode(b);return btoa(s);}
 export async function snapshot(github){
  const head=(await github('/git/ref/heads/main')).object.sha;
