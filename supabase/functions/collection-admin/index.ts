@@ -8,9 +8,10 @@ const MAX_BODY=100000, MAX_REMOTE=2000000;
 function reply(status:number, body:unknown, origin:string){return new Response(JSON.stringify(body),{status,headers:{
   'Content-Type':'application/json','Cache-Control':'no-store','Vary':'Origin',
   ...(origin===ORIGIN?{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'authorization,apikey,content-type','Access-Control-Allow-Methods':'POST,OPTIONS'}:{})}});}
-async function limited(response:Response,max:number){
+async function limited(response:Response,max:number,expected?:number){
   const reader=response.body?.getReader();if(!reader)throw new Error('empty_response');let size=0;const chunks=[];
   while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>max){await reader.cancel();throw new Error('response_too_large');}chunks.push(value);}
+  if(expected!==undefined&&size!==expected)throw new Error("repository_file_size_mismatch");
   const out=new Uint8Array(size);let offset=0;for(const c of chunks){out.set(c,offset);offset+=c.length;}return new TextDecoder().decode(out);
 }
 async function github(path:string, method='GET',body?:unknown, observe?:(headers:Headers)=>void){
@@ -26,10 +27,9 @@ async function github(path:string, method='GET',body?:unknown, observe?:(headers
     const raw=await fetch(`https://api.github.com/repos/${REPO}/git/blobs/${result.sha}`,{headers:{Authorization:`Bearer ${key}`,Accept:'application/vnd.github.raw+json','X-GitHub-Api-Version':'2022-11-28'},signal:AbortSignal.timeout(15000)});
     if(observe)observe(raw.headers);
     if(!raw.ok)throw new Error(`repository_${raw.status}`);
-    const bytes=new TextEncoder().encode(await limited(raw,4*1024*1024));
-    if(bytes.length!==result.size)throw new Error('repository_file_size_mismatch');
-    let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
-    return {...result,encoding:'base64',content:btoa(binary)};
+    // Preserve the byte and immutable-blob checks without encoding megabytes twice.
+    const rawText=await limited(raw,4*1024*1024,result.size);
+    return {...result,rawText};
   }
   return result;
 }
@@ -140,7 +140,7 @@ export async function handle(req:Request){
     if(body.op==='version'){
       if(!/^[a-f0-9]{40}$/.test(body.commit))throw new Error('invalid_version');
       const file=await github(`/contents/${SETTINGS}?ref=${body.commit}`);
-      return reply(200,{settings:validateSettings(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(file.content.replace(/\s/g,'')),c=>c.charCodeAt(0)))))},origin);
+      return reply(200,{settings:validateSettings(decode(file))},origin);
     }
     if(body.op==='probe'){
       const {text,url}=await external(body.url);const index=await inspection(text,url);const samples=[];

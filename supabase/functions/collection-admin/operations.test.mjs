@@ -98,8 +98,10 @@ test('same evidence exclusion is not offered as another review; changed hash is 
  assert.equal(result.queue.length,1);assert.equal(result.review_progress.excluded,1);assert.equal(result.review_progress.ready_to_resume,0);
 });
 
-import {decodeContents} from './operations.mjs';
+import {decodeContents,decode} from './settings-flow.mjs';
 test('large UTF-8 inventory is decoded without per-byte boxed arrays',()=>{
  const s='內容測試🌍'.repeat(90000);
+ assert.equal(decode({encoding:'none',rawText:JSON.stringify({s})}).s,s);
+ assert.throws(()=>decode({encoding:'none',rawText:'{'}));
  assert.equal(decodeContents(Buffer.from(s).toString('base64').replace(/.{76}/g,'$&\n')),s);
 });
