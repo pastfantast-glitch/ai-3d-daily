@@ -11,6 +11,48 @@ from review_window import review_window, fresh_first
 
 
 class SupplyReliabilityTests(unittest.TestCase):
+    def test_reviewed_supply_only_and_flexible_features(self):
+        from review_window import allocation, feature_order, release_key
+        from review_window import fresh_first
+        day = '2026-12-16'
+        def item(i,title,kind='practice',boost=0):
+            return dict(source_id=str(i),source_url=str(i),ranking_score=100-i+boost,
+                        base_ranking_score=100-i,category='general',meta=dict(published=day),
+                        reader_copy=dict(title=title,content_kind=kind,analysis_level='BRIEF'))
+        rows = [item(1,'UE 5.9 正式版','news'),item(2,'Unreal Engine 5.9','news'),
+                item(3,'模擬技術'),item(4,'新工具'),item(5,'製作流程'),item(6,'我的偏好','practice',1)]
+        self.assertEqual([x['source_id'] for x in feature_order(rows,day)], list('134562'))
+        self.assertIsNone(release_key('UE 5.9 Preview'))
+        self.assertNotEqual(release_key('UE 5.9.1'),release_key('UE 5.9'))
+        rows[1]['reader_copy']['analysis_level']='FULL'
+        self.assertEqual(feature_order(rows,day)[0],rows[1])
+        for n,news,expected in [(34,0,20),(65,10,25),(70,10,30),(50,24,24),(32,31,30)]:
+            batch=fresh_first([item(i,'稿件','news' if i<news else 'practice') for i in reversed(range(n))],day)
+            self.assertEqual(allocation(batch,day,20,30),(expected,n,news))
+            self.assertTrue(all(i['reader_copy']['content_kind']=='news' for i in batch[:min(news,30)]))
+
+    def test_observation_rotation_and_rate_limit_recovery(self):
+        from source_yield import observation_days
+        from handoff_diagnostics import save_failure
+        history=[dict(date=f'2026-12-0{k}',sources={'x':dict(status='blocked')}) for k in (1,2,3)]
+        self.assertEqual(sum(observation_days({'yield_history':history},'x',f'2026-12-0{k}') for k in (4,5,6)),2)
+        with tempfile.TemporaryDirectory() as tmp:
+            from handoff_diagnostics import recovery_error
+            from unittest.mock import patch
+            root, day = Path(tmp), '2026-12-16'
+            def save(output):
+                return save_failure(root,day,'pre-request','current-main-ci-failed',output,1)
+            save('HTTP Error 403: Forbidden')
+            self.assertTrue(recovery_error(root,day))
+            signal = 'MAIN_CI_RATE_LIMITED=1\nMAIN_CI_RETRY_AFTER=600'
+            with patch('handoff_diagnostics.time.time',return_value=1000):
+                save(signal)
+                self.assertIn('cooldown',recovery_error(root,day))
+            with patch('handoff_diagnostics.time.time',return_value=1601):
+                self.assertIsNone(recovery_error(root,day))
+                save(signal)
+                self.assertIn('limit reached',recovery_error(root,day))
+
     def test_source_budgets_keep_rotation_queue_and_total_bound(self):
         from source_yield import budgets, source_health
         ids = ['a','b','c','d']

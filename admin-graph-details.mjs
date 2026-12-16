@@ -1,4 +1,4 @@
-import {sourceHealth,showReviews} from './admin-graph-health.mjs?v=20261215-review2';
+import {sourceHealth,showReviews} from './admin-graph-health.mjs?v=20261216-supply3';
 import {matchesCategory,unprojectSettings} from './category-model.mjs?v=20261202-tracking2';
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const labels={editorial_excluded:'已審排除',index_only:'分類索引',retry_later:'延後重查',recommended:'已推薦',discovered:'待擷取正文',awaiting_review:'待審稿',rejected:'待修正',held:'已暫緩',recheck_required:'已審，使用前待複核',date_ineligible:'日期不符',source_unavailable:'來源暫時無法讀取',source_disabled:'來源或主題未啟用',published:'已發布'};
@@ -24,7 +24,9 @@ export function createGraphDetails(){
       if(key.startsWith('source:')&&!state.article){
         const h=sourceHealth(data.monitor,key.slice(7),ops?.date);
         const rate=r=>r.label+'（'+r.hits+'/'+r.total+' 天）';
-        area.append(el('h4','正文取得率 · '+h.tier),
+        area.append(el('h4',h.group+'來源 · '+h.tier),
+          el('p',h.reason+' · '+(h.light?'輕量探測':'依輪替計畫檢查')),
+          el('p','監測快照近 7 日已發布 '+h.published+' 篇（未更新顯示 —）'),
           el('p','近 7 日 '+rate(h.week)+' · 近 30 日 '+rate(h.month)),
           el('p','本批初次抓取額度 '+(data.monitor?.sources?.[key.slice(7)]?.article_budget??'—')+' 頁'),
           el('p','最近取得正文 '+(h.last||'觀測期間無紀錄')+' · 30 日核准快照 '+(h.approved??'—')+' 篇'),

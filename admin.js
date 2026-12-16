@@ -1,9 +1,9 @@
 import {categoryStatus,newCategoryVisibility} from './admin-category-state.mjs?v=20261202-status';
 import {mountLayoutStorage} from './admin-graph-storage.mjs?v=20261202-tracking2';
 import {mountStudio} from './admin-studio.mjs?v=20261204-supply1';
-import {mountGraph} from './admin-graph.js?v=20261215-review2';
+import {mountGraph} from './admin-graph.js?v=20261216-supply3';
 import {validateGraphDraft,removeCustomCategory} from './admin-graph-model.mjs?v=20261202-tracking2';
-import {mountOperations} from './admin-operations.js?v=20261215-review2';
+import {mountOperations} from './admin-operations.js?v=20261216-supply3';
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.116.0?bundle';
 import {validateGraphSettings as validateSettings} from './admin-graph-model.mjs?v=20261202-tracking2';
 import {projectSettings,unprojectSettings,categoryItems,BUILTINS} from './category-model.mjs?v=20261202-tracking2';
@@ -24,7 +24,7 @@ async function api(op,body={}){
   const data=await response.json();if(!response.ok){if(data.error==='version_conflict')studio?.checkRemote();throw new Error(messages[data.error]||data.message||`操作未完成（${data.error||response.status}）`);}if(data.settings)data.settings=projectSettings(data.settings);if(data.validation?.draft)data.validation.draft=projectSettings(data.validation.draft);return data;
 }
 let graphDirty=false,savedSettings=null,currentView='graph',operationsData=null,publicState=null,studio=null,layoutView=null,leaving=false;
-const operationsView=mountOperations(api,notify,data=>{operationsData=data;if(settings)render();else updateGraph();},row=>studio.showArticle(row));
+const operationsView=mountOperations(api,notify,data=>{if(data&&monitor?.date===data.date)data.reviewStartedAt=monitor.review_started_at;operationsData=data;if(settings)render();else updateGraph();},row=>studio.showArticle(row));
 const graphView=mountGraph({
   onChange:next=>{if(busy){notify('正在儲存，請稍候再修改。');return;}try{validateGraphDraft(next);settings=next;graphDirty=JSON.stringify(settings)!==JSON.stringify(savedSettings);render();}catch(e){notify(e.message,true);updateGraph();}},
   onEdit:(kind,id)=>openEditor(kind,id),onAdd:kind=>openEditor(kind),onDeleteCategory:deleteCategory,

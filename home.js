@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     await mod.hydrateCanonicalAnalysis();
   }catch(err){console.warn('Canonical intelligence renderer unavailable',err);}
 
-  cards.forEach(card=>{const all=[...card.querySelectorAll('details')];all.slice(1).forEach(d=>d.remove());});
+  cards.forEach(card=>{const all=[...card.querySelectorAll('details.home-full-analysis')].filter(el=>el.closest('[data-library-id]')===card);all.slice(1).forEach(d=>d.remove());});
   const analyses=[...document.querySelectorAll('.home-full-analysis')];
   analyses.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)analyses.forEach(other=>{if(other!==d)other.open=false;});}));
 });
@@ -215,6 +215,37 @@ document.addEventListener('DOMContentLoaded',()=>{
   const freshness=library.querySelector('#today-freshness');
   const more=library.querySelector('#today-load-more');
   let limit=10;
+  const opened=new Set();
+  function groupReports(active){
+    // Restore article nodes before removing the old disclosure, including on search.
+    for(const row of rows){
+      if(row.parentElement?.classList.contains('event-reports'))grid.append(row);
+    }
+    document.querySelectorAll('.event-reports').forEach(el=>el.remove());
+    const groups=new Map(),folded=new Set();
+    if(active)return folded;
+    for(const row of rows){
+      const {releaseEvent:key,releaseHost:host}=row.dataset;
+      if(!key)continue;
+      if(!groups.has(key))groups.set(key,new Map());
+      const reports=groups.get(key);
+      if(!reports.has(host)&&(!reports.size||!featuredSet.has(row)))reports.set(host,row);
+    }
+    for(const [key,reports] of groups){
+      if(reports.size<2)continue;
+      const [lead,...others]=reports.values();
+      const details=document.createElement('details'),label=document.createElement('summary');
+      details.className='event-reports';details.open=opened.has(key);
+      label.textContent='同一事件 · '+reports.size+' 個來源 ｜ '+[...reports.keys()].join('、');
+      details.append(label);
+      for(const row of others){row.hidden=false;details.append(row);folded.add(row);}
+      details.addEventListener('toggle',()=>{
+        if(details.isConnected)details.open?opened.add(key):opened.delete(key);
+      });
+      (lead.querySelector('.top-main')||lead).append(details);
+    }
+    return folded;
+  }
   function filter(){
     const query=search.value.trim().toLocaleLowerCase();
     const kind=library.querySelector('#today-kind')?.value||'all';
@@ -224,7 +255,8 @@ document.addEventListener('DOMContentLoaded',()=>{
       card.classList.toggle('top-item',!active);card.classList.toggle('more-card',active);
       if(!active){card.hidden=false;topList.append(card);}
     });
-    const candidates=rows.filter(row=>active||!featuredSet.has(row));
+    const folded=groupReports(active);
+    const candidates=rows.filter(row=>active||(!featuredSet.has(row)&&!folded.has(row)));
     candidates.forEach(row=>grid.append(row));
     const matches=candidates.filter(row=>searchable.get(row).includes(query)&&
       (category.value==='all'||(row.dataset.categoryIds||row.dataset.category||'').split(' ').includes(category.value))&&
@@ -234,6 +266,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     candidates.forEach(row=>{row.hidden=!visible.has(row);});
     library.querySelector('#today-result-count').textContent=active?
       `符合 ${matches.length} 篇，已顯示 ${visible.size} 篇（搜尋本期全部 ${rows.length} 篇）`:
+      folded.size?`精選之外共 ${rows.length-featured.length} 篇，${folded.size} 篇併入同一事件，另顯示 ${visible.size} 張卡片`:
       `精選之外共 ${matches.length} 篇，已顯示 ${visible.size} 篇`;
     library.querySelector('#today-empty').hidden=matches.length!==0;
     more.hidden=limit>=matches.length;
@@ -271,13 +304,16 @@ document.addEventListener('DOMContentLoaded',async()=>{
     if(!response.ok)throw new Error('canonical unavailable');
     const data=await response.json();
     if(data.date!==date||!Array.isArray(data.items))throw new Error('edition mismatch');
-    const {contentPurpose,contentLabels:labels}=await import('./reader-content.mjs?v=20261204-supply1');
+    const {contentPurpose,contentLabels:labels,releaseEvent}=await import('./reader-content.mjs?v=20261216-supply3');
     const counts=Object.fromEntries(Object.keys(labels).map(k=>[k,0]));let sameDay=0;
     data.items.forEach(item=>{
       const {kind,source}=contentPurpose(item,date);
       counts[kind]++;if(source===date)sameDay++;
       const row=document.querySelector(`[data-library-id="${CSS.escape(item.id)}"]`);
-      if(row){row.dataset.contentKind=kind;const tag=document.createElement('span');tag.className='content-kind';tag.textContent=` · ${labels[kind]}`;row.querySelector('.library-meta')?.append(tag);}
+      if(row){
+        const event=releaseEvent(item,kind);
+        if(event){row.dataset.releaseEvent=event.key;row.dataset.releaseHost=event.host;}
+        row.dataset.contentKind=kind;const tag=document.createElement('span');tag.className='content-kind';tag.textContent=` · ${labels[kind]}`;row.querySelector('.library-meta')?.append(tag);}
     });
     const mix=document.createElement('p');mix.className='content-mix';mix.setAttribute('role','status');
     mix.textContent=Object.entries(counts).filter(([key,n])=>key!=='unknown'||n).map(([key,n])=>`${labels[key]} ${n} 篇`).join(' · ');

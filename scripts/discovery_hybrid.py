@@ -547,11 +547,13 @@ def coverage_audit_errors(data, category_ids, cfg=None):
     remaining = audit.get('backlog_remaining_eligible')
     maximum = int(cfg['low_volume_release']['maximum'])
     # A full edition cannot consume more eligible reserve without exceeding the
-    # publication cap. Keep the truthful count; below the cap, exhaust it first.
+    # publication cap. Below the cap only a reconciled reserve plan is allowed.
     if type(remaining) is not int or remaining < 0:
         errors.append('discovery coverage: backlog_remaining_eligible must be integer >=0')
-    elif remaining and len(data.get('items') or []) != maximum:
-        errors.append('discovery coverage: backlog_remaining_eligible must be 0 unless daily maximum is reached')
+    elif 'reserve_allocation' in audit or (remaining and len(data.get('items') or []) != maximum):
+        from review_window import planned_reserve
+        if not planned_reserve(data, int(cfg['low_volume_release']['normal_floor']), maximum, remaining):
+            errors.append('discovery coverage: backlog_remaining_eligible must be 0 unless daily maximum is reached or verified surplus is protected')
 
     windows = audit.get('windows') or {}
     for window in required_windows:

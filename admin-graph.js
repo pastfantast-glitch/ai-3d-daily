@@ -4,8 +4,8 @@ import {axisDrag,layoutDocument,movedNodes,alignedNodes,arrangedNodes} from './a
 import {mountGraphTools} from './admin-graph-tools.mjs?v=20261202-tracking2';
 import {connectTopic,moveConnection,connectionState,stageData} from './admin-graph-model.mjs?v=20261202-tracking2';
 import {zoomAt,fitNodes,workspaceState,editHistory,changeSummary} from './admin-graph-workspace.mjs?v=20261202-tracking2';
-import {sourceHealth} from './admin-graph-health.mjs?v=20261215-review2';
-import {createGraphDetails} from './admin-graph-details.mjs?v=20261215-review2';
+import {sourceHealth} from './admin-graph-health.mjs?v=20261216-supply3';
+import {createGraphDetails} from './admin-graph-details.mjs?v=20261216-supply3';
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const svgEl=tag=>document.createElementNS('http://www.w3.org/2000/svg',tag);
 export function mountGraph({onChange,onEdit,onAdd,onDeleteCategory,onSave,onDiscard,onView,onValidation,onLayoutChange,onLeaveEditor,notify}) {
@@ -76,8 +76,8 @@ export function mountGraph({onChange,onEdit,onAdd,onDeleteCategory,onSave,onDisc
   }
   function render(){if(!data)return;nodes.replaceChildren();visible=[];stageNodes=[];const sources=filtered();
     (mode==='configuration'?sources:[]).forEach((s,i)=>{const key='source:'+s.id;const p=pos(key,{x:35,y:55+data.settings.sources.findIndex(x=>x.id===s.id)*150});const n={key,...p,width:255,height:130};visible.push(n);const m=data.monitor?.sources?.[s.id];const state=!s.topic_ids.length?'未連接分類 · 不參與收集':!s.enabled?'已暫停':m?.status==='blocked'?'讀取被拒':m?.status==='unavailable'?'讀取失敗':m?.status==='not-scheduled'?'本批未排入':m?'本批已檢查':'尚無紀錄';const h=sourceHealth(data.monitor,s.id,data.operations?.date);
-    const box=node(n,s.name,`正文 ${m?.evidence_extracted??'—'} · 核准 ${m?.review_approved??'—'} · 待審 ${m?.awaiting_review??'—'}`,(JSON.stringify(data.activeSettings?.sources.find(x=>x.id===s.id))!==JSON.stringify(s)?'待套用 · ':'')+(s.enabled&&s.topic_ids.length?h.tier+' · 7日 '+h.week.label+' / 30日 '+h.month.label:state),'source');
-    box.title=state+' · 最近取得正文 '+(h.last||'未觀測到')+' · '+h.advice;
+    const box=node(n,s.name,`正文 ${m?.evidence_extracted??'—'} · 核准 ${m?.review_approved??'—'} · 待審 ${m?.awaiting_review??'—'}`,(JSON.stringify(data.activeSettings?.sources.find(x=>x.id===s.id))!==JSON.stringify(s)?'待套用 · ':'')+(s.enabled&&s.topic_ids.length?h.group+' · 7日 '+h.week.label+(h.published==='—'?' · 今日 '+(data.operations?.source_supply?.find(x=>x.source_id===s.id)?.published??'—'):' · 收錄 '+h.published):state),'source');
+    box.title=state+' · '+h.reason+' · 最近取得正文 '+(h.last||'未觀測到')+' · '+h.advice;
     box.classList.toggle('muted-node',!s.enabled);box.classList.toggle('warning-node',s.enabled&&(h.tier==='異常'||['blocked','unavailable'].includes(m?.status)));
       const port=action('●',()=>{if(clickBlocked||data.busy||editing())return;armed=armed===s.id?null:s.id;select(key);renderHint();},'graph-port output');port.setAttribute('aria-label','連接來源 '+s.name);port.onpointerdown=e=>{if(e.button!==0||data.busy||editing())return;e.stopPropagation();const r=world.getBoundingClientRect();gesture={kind:'connect',capture:port,id:e.pointerId,source:s.id,startX:e.clientX,startY:e.clientY,to:{x:(e.clientX-r.left)/zoom,y:(e.clientY-r.top)/zoom}};port.setPointerCapture(e.pointerId);root.classList.add('connecting');};box.append(port);
     });

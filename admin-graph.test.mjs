@@ -103,3 +103,28 @@ test('Review block and expiry must match the exact artifact, unavailable stays u
   assert.equal(unknown.items[0].evidence,'證據期限未知');
   await assert.rejects(reviewStatus(async()=>{throw Error('403');}),/403/);
 });
+
+import {supplyNotice} from './admin-graph-health.mjs';
+import {releaseEvent} from './reader-content.mjs';
+test('date-bound alerts distinguish stock, publication and review wait',()=>{
+  const date='2026-12-16',now=Date.parse(date+'T08:45:00+08:00');
+  const d={date,state:'AWAITING_REVIEW',collector_snapshot:{date,observed_at:new Date(now-60*60000).toISOString()}};
+  for(const [n,band] of [[null,'未評估'],[11,'危險'],[12,'不足'],[20,'偏低'],[39,'偏低'],[40,'充足']])
+    assert.equal(supplyNotice({...d,reserve_count:n},now).band,band);
+  assert.match(supplyNotice(d,now).message,/逾時.*60/);
+  assert.equal(supplyNotice(d,now-1).urgent,false);
+  assert.equal(supplyNotice({...d,state:'DONE'},now).message,'');
+  assert.equal(supplyNotice({...d,date:'2026-12-17'},now).minutes,null);
+  assert.equal(supplyNotice({...d,state:'DONE',reserve_count:11},now).urgent,true);
+  const h=sourceHealth({yield_inventory:{x:{published_7d:7}},sources:{x:{reason:'http-403',probe_depth:'light'}}},'x',date);
+  assert.equal(h.published,7);assert.ok(h.light);assert.match(h.reason,/拒絕/);
+});
+test('only group unambiguous release coverage on the same source date',()=>{
+  const event=(title,kind='news',source_published_at='2026-12-11')=>releaseEvent({title,source_published_at,source_url:'https://80.lv/news'},kind)?.key;
+  const expected=event('Unreal Engine 5.9 更新');
+  assert.ok(expected);assert.equal(expected,event('UE5.9 正式推出'));
+  for(const title of ['UE5.9 preview','UE5.9 beta','UE5.9 教學','UE5.9.1','UE5.90','UE5.9a','UE5.9 RC2'])
+    assert.notEqual(expected,event(title));
+  assert.notEqual(expected,event('UE5.9','news','2026-12-12'));
+  assert.equal(event('UE5.9','practice'),undefined);
+});
