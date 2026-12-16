@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Blender / DCC｜2026-12-16｜AI 3D Daily
+  </title>
+  <meta content="2026-12-16 Blender / DCC Production Intelligence：Blender / DCC 工具與工作流 / Blender Tips，共 9 項可驗證情報。" name="description"/>
+  <link href="../../styles.css?v=20261216-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../shared-components.css?v=20261216-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../category.css?v=20261216-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+ </head>
+ <body class="category-page" data-category="blender-dcc" data-report-date="2026-12-16">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../../2026-12-15/blender-dcc/">
+       ←
+      </a>
+      <span>
+       2026-12-16
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link" href="../#top">
+     TOP5
+    </a>
+    <a class="global-category-link" data-category="ai-generation" href="../ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link" data-category="3d-production" href="../3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="../3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link" data-category="engine-art" href="../engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link" data-category="emerging-case" href="../emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link is-active" data-category="blender-dcc" href="../blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page category-main">
+   <article class="category-card" data-intel-id="cg-channel-insydium-releases-nexus-2026-1-1cc750c3ae51bb8d" data-intel-role="card" id="intel-cg-channel-insydium-releases-nexus-2026-1-1cc750c3ae51bb8d">
+    <div class="category-meta">
+     #05 · blender
+    </div>
+    <h2>
+     NeXus 2026.1 統一雙平台模擬核心，加入多材質求解器
+    </h2>
+    <p class="summary">
+     NeXus 2026.1 讓 Blender 與 Cinema 4D 共用 Theron 模擬引擎，新增可混合液體、雪、砂等材質的 nxMPM，並擴充海面與非牛頓流體模擬。
+    </p>
+    <figure class="case-preview" data-intel-id="cg-channel-insydium-releases-nexus-2026-1-1cc750c3ae51bb8d" data-intel-role="visual" data-visual-id="cg-channel-insydium-releases-nexus-2026-1-1cc750c3ae51bb8d">
+     <a href="https://www.cgchannel.com/2026/12/insydium-releases-nexus-2026-1" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-16/cg-channel-insydium-releases-nexus-2026-1-1cc750c3ae51bb8d.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       多材質與休眠機制
+      </h4>
+      <p>
+       nxMPM 可在同一次模擬混合液體、彈性物、雪、砂、金屬等材質，並依粒子年齡、速度或損傷轉換材質；靜止粒子可暫停計算，直到碰撞或力再次喚醒。
+      </p>
+      <h4>
+       跨軟體銜接
+      </h4>
+      <p>
+       兩個版本改用相同 Theron 核心；依廠商說法，共享求解器、修改器與結果。Blender 版亦可匯入及匯出 Cinema 4D 場景，保留幾何、攝影機、燈光與 NeXus 物件。
+      </p>
+      <h4>
+       預覽與版本條件
+      </h4>
+      <p>
+       煙火工具新增的快速求解器以半速度場解析度預覽，不宜把預覽與完整計算混為一談。原文列出的最低版本為 Blender 4.3 與 Cinema 4D 19，作業系統支援範圍不同。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.cgchannel.com/2026/12/insydium-releases-nexus-2026-1" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="3dnchu-wquads-91163eed4619fc1a" data-intel-role="card" id="intel-3dnchu-wquads-91163eed4619fc1a">
+    <div class="category-meta">
+     #09 · blender
+    </div>
+    <h2>
+     WQuads：用引導曲線與密度繪製控制四邊面重建
+    </h2>
+    <p class="summary">
+     WondersLab 推出 Blender 四邊面重建外掛 WQuads，提供曲面與軸向兩種佈線方式，可繪製引導曲線及局部密度，並重用中間網格加快反覆調整。
+    </p>
+    <figure class="case-preview" data-intel-id="3dnchu-wquads-91163eed4619fc1a" data-intel-role="visual" data-visual-id="3dnchu-wquads-91163eed4619fc1a">
+     <a href="https://3dnchu.com/archives/wquads" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-16/3dnchu-wquads-91163eed4619fc1a.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       選擇佈線方向
+      </h4>
+      <p>
+       Surface 沿曲面與彎曲形狀產生邊流，Axial 偏向軸向與圓形邊緣；表面引導曲線可直接繪於來源網格，密度繪製則用於局部多邊形分配。
+      </p>
+      <h4>
+       重複調整與減量
+      </h4>
+      <p>
+       使用相同來源網格時可重用代理網格快取，修改引導後重新檢視結果；另有指定邊保護與硬邊偵測，Post Optimize 對靜態硬表面模型刪減不必要的邊環。
+      </p>
+      <h4>
+       比較數據與未來版本
+      </h4>
+      <p>
+       速度優於其他重建工具的說法來自開發商比較，不能當成所有模型的保證。Maya 與 Cinema 4D 版本仍是計畫，報導本次實際介紹的是 Blender 版。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://3dnchu.com/archives/wquads" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="80-level-ultimate-stylized-shader-lookdev-toolkit-for-blender-40adae2779b254d9" data-intel-role="card" id="intel-80-level-ultimate-stylized-shader-lookdev-toolkit-for-blender-40adae2779b254d9">
+    <div class="category-meta">
+     #10 · blender
+    </div>
+    <h2>
+     MANI NPR：整合描邊、網點與筆觸的 Blender 風格化工具
+    </h2>
+    <p class="summary">
+     Mani Salguero 發表 MANI NPR，將陰影調整、兩種描邊方式、動漫臉部法線與後製效果整合為可混搭的工具組；僅支援 EEVEE，開發測試版本為 Blender 5.2.2 LTS。
+    </p>
+    <figure class="case-preview" data-intel-id="80-level-ultimate-stylized-shader-lookdev-toolkit-for-blender-40adae2779b254d9" data-intel-role="visual" data-visual-id="80-level-ultimate-stylized-shader-lookdev-toolkit-for-blender-40adae2779b254d9">
+     <a href="https://80.lv/articles/ultimate-stylized-shader-lookdev-toolkit-for-blender" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-16/80-level-ultimate-stylized-shader-lookdev-toolkit-for-blender-40adae2779b254d9.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       將風格效果組合
+      </h4>
+      <p>
+       工具可控制陰影、中間調、高光與輪廓光，並用 Grease Pencil Line Art 或反向外殼描邊；另能加入排線、網點，以及不改幾何的動漫臉部法線。
+      </p>
+      <h4>
+       減少重建設定
+      </h4>
+      <p>
+       作者因反覆重建著色器、節點與合成效果而開發這套工具。使用者可從預設調整或自行組合，並將效果指定到局部、材質或物件，服務不同的視覺探索。
+      </p>
+      <h4>
+       引擎與版本範圍
+      </h4>
+      <p>
+       購買內容附安裝指南及基礎逐步教學，但原文明確限定 EEVEE，且以 Blender 5.2.2 LTS 開發與測試；沒有提供其他渲染器相容性的保證。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://80.lv/articles/ultimate-stylized-shader-lookdev-toolkit-for-blender" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="blendernation-maltese-studios-pie-menu-four-radial-menus-for-everyd-9805c3661eeb5e24" data-intel-role="card" id="intel-blendernation-maltese-studios-pie-menu-four-radial-menus-for-everyd-9805c3661eeb5e24">
+    <div class="category-meta">
+     #18 · blender
+    </div>
+    <h2>
+     Maltese Studios 圓餅選單：在視窗內調整建模與材質
+    </h2>
+    <p class="summary">
+     Jorge Barrero 分享四組 Blender 圓形選單，透過拖曳或滾輪在視窗內調整建模、材質、場景與幾何節點操作，提供零歐元起的自由定價下載。
+    </p>
+    <figure class="case-preview" data-intel-id="blendernation-maltese-studios-pie-menu-four-radial-menus-for-everyd-9805c3661eeb5e24" data-intel-role="visual" data-visual-id="blendernation-maltese-studios-pie-menu-four-radial-menus-for-everyd-9805c3661eeb5e24">
+     <a href="https://www.blendernation.com/2026/12/11/maltese-studios-pie-menu-four-radial-menus-for-everyday-blender-work" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-16/blendernation-maltese-studios-pie-menu-four-radial-menus-for-everyd-9805c3661eeb5e24.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       邊操作邊調整
+      </h4>
+      <p>
+       四組選單配置在滑鼠按鈕下，支援拖曳或滾輪調值；建模項目包括即時厚度的實體化、晶格、布林、鏡射與投射到目標的縮裹操作。
+      </p>
+      <h4>
+       整理重複工作
+      </h4>
+      <p>
+       材質選單可切換影像投射、複製材質及清理重複槽位；幾何節點選單則包含陣列與從資產庫套用自己的設定，涵蓋作者日常概念設計常用操作。
+      </p>
+      <h4>
+       作者工作流程的適用範圍
+      </h4>
+      <p>
+       這套選單刻意只保留作者常用項目，並非完整快捷鍵大全。原文可運行版本列為 Blender 5.0 與 5.01，採零歐元起自由定價，未列出其他版本的相容結果。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.blendernation.com/2026/12/11/maltese-studios-pie-menu-four-radial-menus-for-everyday-blender-work" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="80-level-tutorial-animation-in-blender-for-complete-beginners-d2d1c633889bee4a" data-intel-role="card" id="intel-80-level-tutorial-animation-in-blender-for-complete-beginners-d2d1c633889bee4a">
+    <div class="category-meta">
+     #19 · blender
+    </div>
+    <h2>
+     Blender 動畫入門：用方塊練習關鍵影格與曲線編輯
+    </h2>
+    <p class="summary">
+     Ryan King Art 的教學以移動方塊介紹 Blender 動畫，涵蓋關鍵影格、時間軸與曲線編輯器，最後安排綜合練習；這篇報導提供課程導覽。
+    </p>
+    <figure class="case-preview" data-intel-id="80-level-tutorial-animation-in-blender-for-complete-beginners-d2d1c633889bee4a" data-intel-role="visual" data-visual-id="80-level-tutorial-animation-in-blender-for-complete-beginners-d2d1c633889bee4a">
+     <a href="https://80.lv/articles/tutorial-animation-in-blender-for-complete-beginners" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-16/80-level-tutorial-animation-in-blender-for-complete-beginners-d2d1c633889bee4a.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       以方塊建立動畫
+      </h4>
+      <p>
+       教學用簡單方塊的移動串起新增關鍵影格、操作時間軸與曲線編輯器，練習重點是物件動畫的基本操作，而非直接製作角色表演。
+      </p>
+      <h4>
+       從操作接到練習
+      </h4>
+      <p>
+       影片最後安排一個整合先前內容的練習。應用推論：初學者可依這個順序先熟悉動畫控制，再銜接報導另列的骨架與權重教學。
+      </p>
+      <h4>
+       課程導覽的界線
+      </h4>
+      <p>
+       原文說明課程涵蓋的介面與練習方向，沒有列出關鍵影格數值或曲線設定；若要重現方塊動畫，仍須觀看連結中的實際影片步驟。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://80.lv/articles/tutorial-animation-in-blender-for-complete-beginners" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="3dnchu-quadloom-0-1-0-623c38bf7b6e092b" data-intel-role="card" id="intel-3dnchu-quadloom-0-1-0-623c38bf7b6e092b">
+    <div class="category-meta">
+     #20 · blender
+    </div>
+    <h2>
+     QuadLoom 在 Blender 重拓撲前，先規劃眼、口與關節的環線
+    </h2>
+    <p class="summary">
+     QuadLoom 先決定表情與關節變形需要的環線和面密度，再分區建立四邊面。公開的 0.1.0 版可由 Claude Code 或 Codex 操作 Blender。
+    </p>
+    <figure class="case-preview" data-intel-id="3dnchu-quadloom-0-1-0-623c38bf7b6e092b" data-intel-role="visual" data-visual-id="3dnchu-quadloom-0-1-0-623c38bf7b6e092b">
+     <a href="https://3dnchu.com/archives/quadloom-0-1-0" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-16/3dnchu-quadloom-0-1-0-623c38bf7b6e092b.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       在渲染圖上規劃走線
+      </h4>
+      <p>
+       論文方法用影像生成模型在輸入網格的渲染圖上描繪邊流，據此安排環線位置與建模順序，補足只跟隨曲率排面時容易忽略的變形需求。
+      </p>
+      <h4>
+       逐區建面並檢查覆蓋率
+      </h4>
+      <p>
+       建模代理從主要環線開始，以擠出與橋接向外鋪面。另一個代理檢視渲染結果，系統也逐區檢查四邊面比例、極點位置、覆蓋率與貼合程度。
+      </p>
+      <h4>
+       基本功能和論文示範的設定有別
+      </h4>
+      <p>
+       0.1.0 版需要 Blender 3.6 以上、Python 3.10 以上及 Claude Code 或 Codex。基本功能免加 QuadLoom 專用金鑰，影像模型繪製邊流草圖則須另設閘道。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://3dnchu.com/archives/quadloom-0-1-0" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="blendernation-facekeys-check-free-add-on-that-checks-an-avatar-for-8f6cda2d26731544" data-intel-role="card" id="intel-blendernation-facekeys-check-free-add-on-that-checks-an-avatar-for-8f6cda2d26731544">
+    <div class="category-meta">
+     #21 · blender
+    </div>
+    <h2>
+     FaceKeys Check：檢查虛擬角色的表情形態鍵命名
+    </h2>
+    <p class="summary">
+     免費 Blender 外掛 FaceKeys Check 對照 VRChat 臉部追蹤所需名稱，列出缺少與近似拼錯的形態鍵，也統計 ARKit 與口型鍵；工具只讀取名稱，不會修改檔案。
+    </p>
+    <figure class="case-preview" data-intel-id="blendernation-facekeys-check-free-add-on-that-checks-an-avatar-for-8f6cda2d26731544" data-intel-role="visual" data-visual-id="blendernation-facekeys-check-free-add-on-that-checks-an-avatar-for-8f6cda2d26731544">
+     <a href="https://www.blendernation.com/2026/12/10/facekeys-check-free-add-on-that-checks-an-avatar-for-vrchats-face-tracking-keys" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-16/blendernation-facekeys-check-free-add-on-that-checks-an-avatar-for-8f6cda2d26731544.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       對照三組表情鍵
+      </h4>
+      <p>
+       依報導，工具統計臉部網格具有多少個 VRChat 的 102 個追蹤鍵、52 個 ARKit 鍵與 15 個口型鍵，並依群組列出缺項與近似但不正確的命名。
+      </p>
+      <h4>
+       找出自動填入漏項
+      </h4>
+      <p>
+       原文指出 SDK 的自動填入會略過不完全匹配的名稱，例如 EyeClosed_L 或 jawopen。外掛會提示應使用的精確名稱，讓角色整理時能定位這類命名問題。
+      </p>
+      <h4>
+       只讀名稱的檢查範圍
+      </h4>
+      <p>
+       FaceKeys Check 只檢查形態鍵名稱，不改動檔案，因此不能把通過命名檢查等同表情變形效果已驗證。原文列支援 Blender 4.2 至 5.2，介面提供英文與日文。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.blendernation.com/2026/12/10/facekeys-check-free-add-on-that-checks-an-avatar-for-vrchats-face-tracking-keys" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="blender-official-46579-bb1d870c6e34ef2a" data-intel-role="card" id="intel-blender-official-46579-bb1d870c6e34ef2a">
+    <div class="category-meta">
+     #24 · blender
+    </div>
+    <h2>
+     Cycles 12 月 8 日開發紀錄：OpenPBR 進入 main，OIDN 3 改規劃至 Blender 5.5
+    </h2>
+    <p class="summary">
+     Blender Render／Cycles 會議指出 OpenPBR 已進入開發主線並更新手冊，但 5.4 相關工作仍包含 USD 輸入輸出與規格細節。OpenImageDenoise 3 的整合規劃則改到 Blender 5.5，尚不能視為已發布功能。
+    </p>
+    <figure class="case-preview" data-intel-id="blender-official-46579-bb1d870c6e34ef2a" data-intel-role="visual" data-visual-id="blender-official-46579-bb1d870c6e34ef2a">
+     <a href="https://forum.blender.org/t/2026-12-8-render-cycles-meeting/46579" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-16/blender-official-46579-bb1d870c6e34ef2a.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       材質標準已合併，但交換工作未完成
+      </h4>
+      <p>
+       會議明列 OpenPBR 已合併 main，手冊也已更新；對 5.4 而言，剩餘工作是 USD I/O 以及與上游確認部分規格細節。這區分了核心實作進度與交換流程的完成狀態。
+      </p>
+      <h4>
+       去噪與函式庫更新分屬不同時程
+      </h4>
+      <p>
+       Intel 相關函式庫升級仍以 Blender 5.4 為工作目標，會議說明當時進度正常；OpenImageDenoise 3 的路線圖則有變動，整合改規劃至 5.5。前者進展不能推論後者會提前交付。
+      </p>
+      <h4>
+       效能與裝置修正仍需審查
+      </h4>
+      <p>
+       Viewport 停頓、GPU shader sort 與 Intel GPU 優化的 PR 還在審查；HIP-RT 三角形配對問題及 ROCm 10 支援也仍在處理。紀錄未提供效能數據或宣布全面修復，因此不應將它們寫成正式版加速保證。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://forum.blender.org/t/2026-12-8-render-cycles-meeting/46579" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="blendernation-from-intact-house-to-ruin-with-geometry-nodes-in-blen-691d74d6ebce23b8" data-intel-role="card" id="intel-blendernation-from-intact-house-to-ruin-with-geometry-nodes-in-blen-691d74d6ebce23b8">
+    <div class="category-meta">
+     #30 · blender
+    </div>
+    <h2>
+     Timberwright 1.1：用同一組幾何節點生成完整屋與廢墟
+    </h2>
+    <p class="summary">
+     Timberwright 1.1 為半木構造房屋加入廢墟狀態，以四階段磨損與破壞種子控制外觀，另附七種廢墟道具；用途限定平地外景，不提供可行走樓層或室內。
+    </p>
+    <figure class="case-preview" data-intel-id="blendernation-from-intact-house-to-ruin-with-geometry-nodes-in-blen-691d74d6ebce23b8" data-intel-role="visual" data-visual-id="blendernation-from-intact-house-to-ruin-with-geometry-nodes-in-blen-691d74d6ebce23b8">
+     <a href="https://www.blendernation.com/2026/12/11/from-intact-house-to-ruin-with-geometry-nodes-in-blender" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-16/blendernation-from-intact-house-to-ruin-with-geometry-nodes-in-blen-691d74d6ebce23b8.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Blender</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       同一生成器控制破壞
+      </h4>
+      <p>
+       房屋從完整到廢墟都使用同一套 Blender 幾何節點生成器，四種磨損階段決定老化程度，Damage Seed 則控制建築破裂的位置。
+      </p>
+      <h4>
+       外景資產的組合
+      </h4>
+      <p>
+       新版為每棟房屋加入廢墟，並附七種廢墟道具，每種有兩種碎片配置；房屋位置仍由使用者自行擺放，這套工具提供的是平地外景資產。
+      </p>
+      <h4>
+       幾何與硬體限制
+      </h4>
+      <p>
+       廢墟沒有可行走地板或室內；若出現破壞太淺或懸浮碎片，原文建議更換種子。工具列支援 Windows 上的 Blender 5.2 以上，建議記憶體為 32 GB。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.blendernation.com/2026/12/11/from-intact-house-to-ruin-with-geometry-nodes-in-blender" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <nav aria-label="相鄰分類" class="category-bottom-nav">
+    <a href="../emerging-case/">
+     ← 新技術 / Case
+    </a>
+    <a href="../#top">
+     TOP5
+    </a>
+    <a href="../ai-generation/">
+     AI 生成 →
+    </a>
+   </nav>
+  </main>
+  <script defer="" src="../../archive-nav-state.js?v=20261216-r1-workspace-v18-focused-tracking">
+  </script>
+ </body>
+</html>
