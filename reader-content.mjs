@@ -17,3 +17,16 @@ export function annotatePurpose(card,item,editionDate){
  for(const text of [p.timing,p.tools.length?'文中提及：'+p.tools.join('、'):null].filter(Boolean)){const small=document.createElement('small');small.textContent=text;box.append(small);}
  return p;
 }
+
+// Only combine matching dated release headlines from distinct publishers.
+export function releaseEvent(item,kind){
+  if(kind!=='news'||!item.source_published_at)return null;
+  const title=(item.title||'').trim();
+  const match=title.match(/^(unreal engine|ue|blender|godot|unity|houdini|maya|substance 3d painter)\s*(\d+\.\d+(?:\.\d+)?)(?![\d.a-z])/i);
+  if(!match||/alpha|beta|preview|dev\s*\d|\brc\d*\b|測試|預覽|教學|實作|案例|指南|候選/i.test(title))return null;
+  let host;
+  try{host=new URL(item.source_url).hostname.replace(/^www\./,'');}catch{return null;}
+  if(!host)return null;
+  const product=match[1].toLowerCase();
+  return {key:[product==='ue'?'unreal engine':product,match[2],item.source_published_at].join('|'),host};
+}

@@ -37,6 +37,10 @@ class ReliabilityTests(unittest.TestCase):
         self.assertNotIn('水彩風格', production_details(m))
 
     def test_refill_continues_past_twenty_and_preserves_verified_overflow(self):
+        self.check_overflow('news', 4)
+        self.check_overflow('practice', 14)
+
+    def check_overflow(self, kind, expected):
         topics = ['肩膀','膝蓋','手腕','腳踝','腰部','頸部','手指','眼睛','嘴巴','眉毛','肘部','髖部','胸部','衣服','帽子','鞋子','裙子','頭髮','背包','手套','門窗','屋頂','地板','岩石','樹木','草地','河流','橋樑','牆面','階梯','欄杆','雕像','路燈','長椅']
         cases = []
         for i, topic in enumerate(topics):
@@ -49,7 +53,7 @@ class ReliabilityTests(unittest.TestCase):
             # This test covers refill/overflow routing. Supply reviewed fixture
             # copy so it does not depend on the unreviewed prose fallback.
             c['reader_copy'] = {
-                'id': c['candidate_id'], 'title': c['meta']['title'],
+                'id': c['candidate_id'], 'title': c['meta']['title'], 'content_kind': kind,
                 'summary': c['meta']['description'],
                 'full_analysis': [
                     {'label': '技術／流程變更', 'text': f'{topic}示範以基礎網格開始，逐步建立輪廓與細節，再展示分層修改器的排列方式及最終輸出。'},
@@ -79,18 +83,18 @@ class ReliabilityTests(unittest.TestCase):
              patch('builtins.print'):
             collector.main()
         self.assertEqual(mocked.call_count, 2)
-        self.assertEqual(len(outputs['backlog']['items']), 4)
-        self.assertEqual(len({x['source_url'] for x in outputs['backlog']['items']}), 4)
-        self.assertEqual(len(outputs['data/daily/2026-10-13.json']['items']), 30)
+        self.assertEqual(len(outputs['backlog']['items']), expected)
+        self.assertEqual(len({x['source_url'] for x in outputs['backlog']['items']}), expected)
+        self.assertEqual(len(outputs['data/daily/2026-10-13.json']['items']), 34-expected)
         daily = outputs['data/daily/2026-10-13.json']
         # Queue continuation must not silently promote a refill source into the
         # initial plan (the November 29 production handoff failure).
         audit = daily['metadata']['discovery_coverage']['registered_source_probe']
         self.assertEqual(audit['initial_selected'], ['80-level'])
         self.assertEqual(audit['refill_selected'], ['cg-channel'])
-        self.assertEqual(daily['metadata']['discovery_coverage']['backlog_remaining_eligible'], 4)
+        self.assertEqual(daily['metadata']['discovery_coverage']['backlog_remaining_eligible'], expected)
         reserve_ids = {x['id'] for x in outputs['backlog']['items']}
-        self.assertEqual(len(reserve_ids), 4)
+        self.assertEqual(len(reserve_ids), expected)
         self.assertFalse(reserve_ids & {x['id'] for x in daily['items']})
         decisions = outputs['data/candidates/decision-ledger/2026-10-13.json']['items']
         self.assertEqual({x['candidate_id'] for x in decisions if x['decision'] == 'backlog'}, reserve_ids)
@@ -101,6 +105,11 @@ class ReliabilityTests(unittest.TestCase):
         cfg['coverage_audit']['require_registered_source_probe_when_effective'] = False
         cfg['coverage_audit']['require_candidate_decision_ledger_when_effective'] = False
         self.assertEqual(coverage_audit_errors(daily, cfg['coverage_audit']['required_categories'], cfg), [])
+
+        if kind == 'practice':
+            audit = daily['metadata']['discovery_coverage']
+            audit['reserve_allocation']['primary_verified'] = 90
+            self.assertTrue(coverage_audit_errors(daily, cfg['coverage_audit']['required_categories'], cfg))
 
     def test_blender_headline_after_translation_passes_the_actual_language_rule(self):
         for title in ["Blender 4.2 LTS Is Finally Here", "Blender 4.5 LTS Is Out: Check Out Its Features"]:

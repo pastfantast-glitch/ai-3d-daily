@@ -28,7 +28,47 @@ export function sourceHealth(monitor,id,today=taipeiDate()){
     '低產':'檢查主題符合度與待審原因，保留基本抓取額度。',
     '穩定':'優先分配剩餘額度，檢查預算延後的網址。'
   }[tier];
-  return {week,month,tier,advice,last:dates.find(d=>days.get(d)),approved};
+  const group=tier==='穩定'?'核心':tier==='異常'?'觀察':tier==='未知'?'未知':'一般';
+  const lastRow=monitor?.source_coverage?.[id]||monitor?.sources?.[id];
+  const reasons={'source-challenge-required':'需要網站驗證','no-readable-article-body':'沒有可讀正文',
+    'no-article-links-in-readable-index':'入口未找到文章','http-403':'網站拒絕存取','timeout':'來源逾時',
+    'RequestException':'網路請求失敗','deterministic-rolling-probe-not-selected':'本批輪替未排入'};
+  const reason=!lastRow?'尚無觀測':lastRow.evidence_extracted>0?'已取得正文':
+    reasons[lastRow.reason]||(lastRow.reason==='article-evidence-observed'?'已掃描但沒有可讀正文':lastRow.reason||'尚無正文');
+  return {week,month,tier,group,reason,advice,last:dates.find(d=>days.get(d)),approved,
+    published:monitor?.yield_inventory?.[id]?.published_7d??'—',light:lastRow?.probe_depth==='light'};
+}
+
+export function supplyNotice(data,now=Date.now()){
+  const count=data?.reserve_count;
+  const band=!Number.isInteger(count)||data.focused_tracking?'未評估':
+    count<12?'危險':count<20?'不足':count<40?'偏低':'充足';
+  const policy={'未評估':'本批沒有完整庫存數據或使用追蹤模式。','危險':'優先處理待審稿，逐篇核對證據。','不足':'先補實作稿，避免用盡備稿。','偏低':'優先累積工具與製作案例。','充足':'照常收錄並持續補稿。'};
+  const result={band,policy:policy[band],urgent:band==='危險',message:'',minutes:null};
+  if(!data||data.state==='DONE')return result;
+  if(data.state==='HANDOFF_FAILED'&&data.issues?.includes('github-api-rate-limit')&&data.recovery?.action!=='limit_reached'){
+    result.urgent=true;
+    result.message='GitHub API 已限流。保留本批稿件，額度恢復後由原交接流程重新驗證 CI。';
+    return result;
+  }
+  if(['HANDOFF_FAILED','PUBLISH_FAILED','INVALID_RECEIPT'].includes(data.state)){
+    result.urgent=true;
+    result.message=data.recovery?.next_step||data.issues?.[0]||'請檢查流程紀錄，保留現有批次。';
+    return result;
+  }
+  const shot=data.collector_snapshot;
+  const start=Date.parse(data.reviewStartedAt||shot?.observed_at);
+  if(!['AWAITING_REVIEW','CANDIDATES_INSUFFICIENT','COLLECTOR_FAILED'].includes(data.state)
+    ||shot?.date!==data.date||!Number.isFinite(start)||start>now||
+    !(data.state==='AWAITING_REVIEW'||data.review_progress?.ready_to_resume>0))return result;
+  result.minutes=Math.floor((now-start)/60000);
+  const late=result.minutes>=60||now>=Date.parse(data.date+'T09:00:00+08:00');
+  result.urgent ||= late;
+  const n=data.review_progress?.ready_to_resume;
+  result.message=(late?'審稿逾時':'等待審稿')+' · 已等 '+result.minutes+' 分鐘'+
+    (Number.isInteger(n)?' · 可接續 '+n+' 篇':'')+'。'+
+    (data.review_progress?.next_step||'查看已核准稿件與現有 PR，先交接合格子集。');
+  return result;
 }
 
 export function keyWarning(expiry,today=taipeiDate()){

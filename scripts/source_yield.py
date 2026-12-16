@@ -41,10 +41,22 @@ def budgets(monitor, today, selected, queued, base, cap):
     return sizes
 
 
+def observation_days(monitor, sid, today):
+    """After three empty days, rotate deep checks. Still probe the index every day."""
+    if source_health(monitor, sid, today) != 'abnormal':
+        return False
+    # Spread full checks across days without relying on process-randomized hash().
+    return (date.fromisoformat(today).toordinal() + sum(sid.encode())) % 3 != 0
+
+
 def daily_budgets(root, today, selected, queued, config):
     path = root / 'data/ops/collection-monitor.json'
     if not path.exists() or 'adaptive_page_cap' not in config:
         return {}
     monitor = json.loads(path.read_text('utf8'))
-    return budgets(monitor, today, selected, queued, int(config['max_pages_per_source']),
-                   int(config['adaptive_page_cap']))
+    sizes = budgets(monitor, today, selected, queued, int(config['max_pages_per_source']),
+                    int(config['adaptive_page_cap']))
+    for sid in sizes:
+        if observation_days(monitor, sid, today):
+            sizes[sid] = min(sizes[sid], max(4, len(queued.get(sid, []))))
+    return sizes

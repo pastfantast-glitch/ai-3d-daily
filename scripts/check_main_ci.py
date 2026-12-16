@@ -246,6 +246,8 @@ def main():
         print(f"MAIN CI GATE FAILED: {exc}", file=sys.stderr)
         if delay is None:
             return 1
+        if isinstance(exc, HTTPError) and exc.code in (403, 429):
+            print("MAIN_CI_RATE_LIMITED=1", file=sys.stderr)
         print(f"MAIN_CI_RETRY_AFTER={delay}", file=sys.stderr)
         return 75
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:

@@ -56,7 +56,7 @@ def summarize(packet, conclusion):
     counts = {k: supply[k] for k in ('body_readable', 'review_approved', 'awaiting_review',
               'quality_pass_unpublished', 'selected', 'approved_reserve') if type(supply.get(k)) is int}
     sources = {str(k)[:80]: {field: value[:300] if isinstance(value, str) else value for field, value in v.items()
-               if field in ('status', 'candidates_found', 'published_links_skipped', 'reason', 'article_budget', 'article_pages_checked', 'evidence_extracted', 'body_readable_before_topic', 'topic_rejected', 'awaiting_review', 'review_approved', 'quality_pass_unpublished', 'selected', 'approved_reserve')
+               if field in ('status', 'candidates_found', 'published_links_skipped', 'reason', 'probe_depth', 'article_budget', 'article_pages_checked', 'evidence_extracted', 'body_readable_before_topic', 'topic_rejected', 'awaiting_review', 'review_approved', 'quality_pass_unpublished', 'selected', 'approved_reserve')
                and isinstance(value, (str, int, bool))} for k, v in list((packet.get('sources') or {}).items())[:100] if isinstance(v, dict)}
     for sid, row in sources.items():
         raw = packet['sources'][sid]
@@ -95,27 +95,39 @@ in the live reserve view immediately and in this trend at the next observation.
             records.extend(r for r in data['items'].values() if r.get('review', {}).get('approved') is True)
     unique = {canonicalize_url(r['source_url']): r for r in records}
     published = set()
+    published_week = set()
+    week_start = (day.fromisoformat(date) - timedelta(days=6)).isoformat()
     for p in (root/'data/publish').glob('*.done.json'):
         data_path = root/'data/daily'/f'{p.name[:10]}.json'
         if data_path.exists():
             receipt = json.loads(p.read_text('utf-8'))
             data = json.loads(data_path.read_text('utf-8'))
             from collection_settings import all_items
-            if not any(canonicalize_url(x.get('source_url','')) in unique for x in all_items(data)):
+            if p.name[:10] < week_start and not any(canonicalize_url(x.get('source_url','')) in unique for x in all_items(data)):
                 continue
             from daily_release_status import receipt_errors, read
             if not receipt_errors(p.name[:10],root,receipt,data,read(root/'data/publish/latest-success.json'),allow_newer_latest=True):
-                published.update(canonicalize_url(x.get('source_url','')) for x in all_items(data) if x.get('source_url'))
+                urls = {canonicalize_url(x['source_url']) for x in all_items(data) if x.get('source_url')}
+                published.update(urls)
+                if week_start <= p.name[:10] <= date:
+                    published_week.update(urls)
     seeds = reserve_seeds(root, date, settings['sources'])
     def source_for(url):
-        host = (urlsplit(url).hostname or '').removeprefix('www.')
-        return next((s['id'] for s in settings['sources'] if host == (urlsplit(s['base_url']).hostname or '').removeprefix('www.')), None)
+        from collection_queue import source_for as registered
+        source = registered(url, settings['sources'])
+        return source['id'] if source else None
     supply = {}
     for s in settings['sources']:
         sid = s['id']
         urls = {u for u in unique if source_for(u) == sid}
-        supply[sid] = {'approved_30d':len(urls), 'published_from_approvals_30d':len(urls & published),
+        supply[sid] = {'published_7d':sum(source_for(url) == sid for url in published_week),
+                       'approved_30d':len(urls), 'published_from_approvals_30d':len(urls & published),
                        'reserve_pending_recheck':sum(x['source_id'] == sid for x in seeds)}
+    # Repeated observations of the same pending edition must not restart its clock.
+    if current.get('counts', {}).get('awaiting_review', 0) > 0:
+        continuing = previous.get('date') == date and previous.get('counts', {}).get('awaiting_review', 0) > 0
+        start = (previous.get('review_started_at') or previous.get('observed_at')) if continuing else None
+        current['review_started_at'] = start if isinstance(start, str) and len(start) <= 40 else current['observed_at']
     observation = {k:current[k] for k in ('date','source_run_id','source_head_sha','mode','counts')}
     observation['sources'] = {sid:{k:v for k,v in row.items() if k not in ('url_observations','endpoint_results')} for sid,row in current['sources'].items()}
     observation.update(observed_at=current['observed_at'], inventory=supply)

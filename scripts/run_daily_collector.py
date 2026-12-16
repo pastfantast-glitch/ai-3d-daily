@@ -750,6 +750,8 @@ def source_probe(
     feed_urls_limit = int(disc_cfg.get("feed_urls_per_source", 0) or 0)
     source_id = source["id"]
     max_pages = getattr(session, 'daily_budgets', {}).get(source_id, max_pages)
+    if source_id in getattr(session, 'light_probes', ()):
+        refill_pages = min(refill_pages, 1)
     domain = source["domain"]
     published_sources = published_sources or set()
     skipped_published: set[str] = set()
@@ -1427,7 +1429,10 @@ def main() -> int:
     from collection_queue import pending_seeds
     from editorial_controls import held_urls
     session.pending_by_source = pending_seeds(ROOT, report_date, settings, published_sources, held_urls(ROOT))
-    from source_yield import daily_budgets
+    from source_yield import daily_budgets, observation_days
+    monitor_path = ROOT / 'data/ops/collection-monitor.json'
+    prior_monitor = load_json(monitor_path) if monitor_path.exists() else {}
+    session.light_probes = {sid for sid in source_map if observation_days(prior_monitor, sid, report_date)}
     session.daily_budgets = daily_budgets(ROOT, report_date, selected, session.pending_by_source, runtime['discovery'])
     # Queue URLs get priority inside source_probe, not authority to change the
     # deterministic initial/refill source plan. Unscheduled sources stay queued
@@ -1564,6 +1569,7 @@ def main() -> int:
             batch = [sid for sid in refill_plan.get("selected", []) if sid not in selected + refill_selected]
             if not batch:
                 break
+            session.daily_budgets.update(daily_budgets(ROOT, report_date, batch, session.pending_by_source, runtime['discovery']))
             for source_id in batch:
                 source = source_map[source_id]
                 endpoints = configured_endpoints.get(source_id) or [source["base_url"]]
@@ -1572,6 +1578,7 @@ def main() -> int:
                     expansion_terms=expansion_terms, personal_cfg=personal_cfg,
                     published_sources=published_sources, collection_settings=settings,
                 )
+                record["article_budget"] = session.daily_budgets.get(source_id, runtime['discovery']['max_pages_per_source'])
                 record["selection_phase"] = "targeted-refill"
                 probe_records[source_id] = record
                 for candidate in candidates:
@@ -1686,9 +1693,14 @@ def main() -> int:
         from edition_append import pin_retained
         survivors = pin_retained(survivors, append_base, maximum)
     from topic_contract import select_topics
-    from review_window import fresh_first, review_window
+    from review_window import TARGET, allocation, feature_order, fresh_first, review_window
     survivors = fresh_first(survivors, report_date)
-    selected_items, topic_selected, overflow = select_topics(survivors, settings, maximum)
+    ceiling, primary_count, recent_news = allocation(survivors, report_date, normal_floor, maximum)
+    if focused_mode or append_base:
+        ceiling = maximum
+    selected_items, topic_selected, overflow = select_topics(survivors, settings, ceiling)
+    if not focused_mode and not append_base:
+        selected_items = feature_order(selected_items, report_date)
 
     for candidate in selected_items + topic_selected:
         decisions.append({
@@ -1704,7 +1716,7 @@ def main() -> int:
             "source_url": candidate["source_url"],
             "discovery_channels": decision_channels(candidate),
             "decision": "backlog",
-            "reason_code": "quality-pass-beyond-daily-maximum",
+            "reason_code": "quality-pass-protected-reserve" if ceiling < maximum else "quality-pass-beyond-daily-maximum",
         })
 
     # Preserve bounded public-source diagnostics in the runner log even when a
@@ -1716,6 +1728,7 @@ def main() -> int:
         record['awaiting_review'] = sum((c.get('scheduled_review') or {}).get('status') == 'awaiting-review' for c in source_candidates)
         record['review_approved'] = sum((c.get('scheduled_review') or {}).get('status') == 'approved' for c in source_candidates)
         record['quality_pass_unpublished'] = sum(c['source_id'] == source_id for c in survivors)
+        record['probe_depth'] = ('light' if source_id in session.light_probes else 'normal') if record.get('status') != 'not-scheduled' else 'deferred'
         record['selected'] = sum(c['source_id'] == source_id for c in selected_items + topic_selected)
         record['approved_reserve'] = sum(c['source_id'] == source_id for c in overflow)
     evidence_audit = loss_summary(discovered, editorial_rejections)
@@ -1745,7 +1758,7 @@ def main() -> int:
             'sources': {sid: {key: record.get(key) for key in (
                 'status', 'candidates_found', 'published_links_skipped', 'reason',
                 'index_pages_checked', 'feed_urls_checked', 'refill_links_checked',
-                'article_budget', 'article_pages_checked', 'evidence_extracted', 'body_readable_before_topic', 'topic_rejected', 'awaiting_review', 'review_approved',
+                'probe_depth', 'article_budget', 'article_pages_checked', 'evidence_extracted', 'body_readable_before_topic', 'topic_rejected', 'awaiting_review', 'review_approved',
                 'quality_pass_unpublished', 'selected', 'approved_reserve',
                 'discovered_links', 'deferred_links', 'pagination_remaining', 'url_observations',
                 'endpoint_results', 'coverage_scope', 'observation_overflow',
@@ -1839,6 +1852,8 @@ def main() -> int:
         "fill_ladder_exhausted": fill_ladder_exhausted,
         "backlog_checked": True,
         "backlog_remaining_eligible": backlog_remaining_eligible,
+        **({"reserve_allocation": {"target": TARGET, "primary_verified": primary_count,
+                                   "recent_news": recent_news}} if ceiling < min(primary_count, maximum) else {}),
         "targeted_refill_performed": targeted_refill_stage_complete,
         "quality_first_confirmed": True,
         "windows": {
