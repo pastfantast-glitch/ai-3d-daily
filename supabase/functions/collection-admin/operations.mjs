@@ -27,9 +27,17 @@ export function recentSource(date,today){
  const d=new Date(today+'T00:00:00Z'),month=d.getUTCMonth();d.setUTCFullYear(d.getUTCFullYear()-1);if(d.getUTCMonth()!==month)d.setUTCDate(0);
  return date>=d.toISOString().slice(0,10)&&date<=today;
 }
+// Avoid allocating an array of boxed numbers per byte of the evidence indexes.
+export function decodeContents(content){
+ const base64=content.replace(/\s/g,'');
+ if(typeof Uint8Array.fromBase64==='function')return new TextDecoder().decode(Uint8Array.fromBase64(base64));
+ const binary=atob(base64),bytes=new Uint8Array(binary.length);
+ for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+ return new TextDecoder().decode(bytes);
+}
 export async function operations(github,publicRuns,now=new Date()){
  const date=taipeiDate(now),head=(await github('/git/ref/heads/main')).object.sha;
- const file=async(path,ref=head)=>{try{const r=await github(`/contents/${path}?ref=${ref}`);return{sha:r.sha,data:JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(r.content.replace(/\s/g,'')),c=>c.charCodeAt(0))))};}catch(e){if(e.message==='repository_404')return{sha:null,data:null};throw e;}};
+ const file=async(path,ref=head)=>{try{const r=await github(`/contents/${path}?ref=${ref}`);return{sha:r.sha,data:JSON.parse(decodeContents(r.content))};}catch(e){if(e.message==='repository_404')return{sha:null,data:null};throw e;}};
  const paths=['data/publish/latest-success.json',`data/publish/${date}.done.json`,`data/daily/${date}.json`,'data/ops/collection-monitor.json','data/candidates/rolling-backlog.json',CONTROL_PATH,'data/candidates/published-registry-snapshot.json',`data/candidates/decision-ledger/${date}.json`,`data/candidates/collection-session/${date}.json`];
  const files=await Promise.all(paths.map(p=>file(p)));const [latest,receipt,canonical,monitor,backlog,controls,registry,ledger,session]=files.map(f=>f.data);
  const held=new Set(validateControls(controls||{schema_version:1,held_urls:[]}).held_urls);
@@ -57,13 +65,21 @@ export async function operations(github,publicRuns,now=new Date()){
  const reserve=reserveInventory(backlog,reviewFiles,{published,held,date,recentSource,settings});
  const originalByURL=new Map();for(const x of raw){const key=urlKey(x.source_url);if(!originalByURL.has(key))originalByURL.set(key,x);}
  for(const row of queue){const original=originalByURL.get(urlKey(row.source_url));Object.assign(row,{first_seen:original?.first_seen||monitor?.date,last_attempt_on:original?.last_attempt_on||monitor?.date,evidence_date:original?.evidence_date||monitor?.date,source_run_id:original?.source_run_id||monitor?.source_run_id,source_head_sha:original?.source_head_sha||monitor?.source_head_sha,source_evidence_sha256:original?.source_evidence_sha256});if(!row.held&&original?.state)row.state=original.state;if(!row.held&&row.source_date&&!recentSource(row.source_date,date))row.state='date_ineligible';}
- for(const batch of exclusionFiles)for(const record of Object.values(batch.items||{}))for(const row of queue)if(urlKey(row.source_url)===urlKey(record.source_url)&&!row.held&&row.state!=='date_ineligible'&&(row.source_evidence_sha256?row.source_evidence_sha256===record.source_evidence_sha256:row.source_run_id===batch.source_run_id)){row.state='editorial_excluded';row.errors=[record.reason];row.exclusion_date=batch.date;}
+ // A single normalized URL may have multiple observations with different hashes.
+ const byURL=new Map();
+ for(const row of queue){
+  const key=urlKey(row.source_url);
+  if(!byURL.has(key))byURL.set(key,[]);
+  byURL.get(key).push(row);
+ }
+ for(const batch of exclusionFiles)for(const record of Object.values(batch.items||{}))for(const row of byURL.get(urlKey(record.source_url))||[])if(!row.held&&row.state!=='date_ineligible'&&(row.source_evidence_sha256?row.source_evidence_sha256===record.source_evidence_sha256:row.source_run_id===batch.source_run_id)){row.state='editorial_excluded';row.errors=[record.reason];row.exclusion_date=batch.date;}
  // Keep a negative decision visible even when its original observation fell outside the queue cap.
  // A newer observation takes precedence, including a changed body which may be reviewed again.
- for(const batch of exclusionFiles.slice().reverse())for(const [id,record] of Object.entries(batch.items||{}))if(!published.has(urlKey(record.source_url))&&!originalByURL.has(urlKey(record.source_url))&&!queue.some(x=>urlKey(x.source_url)===urlKey(record.source_url)))queue.push({id,title:record.source_url,source_url:record.source_url,source_date:record.source_published_at||'',source_evidence_sha256:record.source_evidence_sha256,source_run_id:batch.source_run_id,source_head_sha:batch.source_head_sha,evidence_date:batch.date,exclusion_date:batch.date,errors:[record.reason],held:held.has(record.source_url),state:held.has(record.source_url)?'held':'editorial_excluded'});
+ const listed=new Set(byURL.keys());
+ for(const batch of exclusionFiles.slice().reverse())for(const [id,record] of Object.entries(batch.items||{}))if(!published.has(urlKey(record.source_url))&&!originalByURL.has(urlKey(record.source_url))&&!listed.has(urlKey(record.source_url))){listed.add(urlKey(record.source_url));queue.push({id,title:record.source_url,source_url:record.source_url,source_date:record.source_published_at||'',source_evidence_sha256:record.source_evidence_sha256,source_run_id:batch.source_run_id,source_head_sha:batch.source_head_sha,evidence_date:batch.date,exclusion_date:batch.date,errors:[record.reason],held:held.has(record.source_url),state:held.has(record.source_url)?'held':'editorial_excluded'});}
  const intakeFile=await file('config/collection-intake.json');
  const intake=intakeFile.data?.items||[];
- for(const item of intake)if(!published.has(urlKey(item.source_url))&&!queue.some(x=>urlKey(x.source_url)===urlKey(item.source_url))&&!reserve.some(x=>urlKey(x.source_url)===urlKey(item.source_url)))queue.push({...item,id:item.source_url,title:item.source_url,source_date:'',errors:['owner-recommended'],state:'recommended',held:false,first_seen:item.requested_on});
+ for(const item of intake)if(!published.has(urlKey(item.source_url))&&!listed.has(urlKey(item.source_url))&&!reserve.some(x=>urlKey(x.source_url)===urlKey(item.source_url)))queue.push({...item,id:item.source_url,title:item.source_url,source_date:'',errors:['owner-recommended'],state:'recommended',held:false,first_seen:item.requested_on});
  for(const row of queue){const s=sourceMatch(row.source_url,settings.sources);row.source_id=s?.id;row.topic_ids=s?.topic_ids||[];}
  // Merged approval is not still awaiting review. Keep held rows manageable.
  const approvedReserveURLs=new Set(reserve.filter(x=>x.approved).map(x=>urlKey(x.source_url)));

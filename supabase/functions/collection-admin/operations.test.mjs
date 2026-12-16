@@ -97,3 +97,9 @@ test('same evidence exclusion is not offered as another review; changed hash is 
  result=await operations(gh,async()=>[],new Date(date+'T00:00:00Z'));
  assert.equal(result.queue.length,1);assert.equal(result.review_progress.excluded,1);assert.equal(result.review_progress.ready_to_resume,0);
 });
+
+import {decodeContents} from './operations.mjs';
+test('large UTF-8 inventory is decoded without per-byte boxed arrays',()=>{
+ const s='內容測試🌍'.repeat(90000);
+ assert.equal(decodeContents(Buffer.from(s).toString('base64').replace(/.{76}/g,'$&\n')),s);
+});
