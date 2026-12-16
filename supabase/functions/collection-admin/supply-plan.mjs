@@ -37,6 +37,12 @@ export function reservePlan(rows,{complete,date,dailyMinimum=20}){
   verified_for_next_release:null,note:'兩天備稿以 20 篇／天規劃，優先累積工具／教學；新聞另列並優先檢查時效。重新核對通過前，不算下一次可發布篇數。'};
 }
 export function sourcePerformance(settings,monitor,reviews,reserve,queue,published,date,complete){
+ // Resolve each URL against the source list once per request, never once per node.
+ const ids=new Map();
+ function sourceId(url){
+  if(!ids.has(url))ids.set(url,sourceMatch(url,settings.sources)?.id);
+  return ids.get(url);
+ }
  return settings.sources.map(source=>{
   const observations=new Map();
   for(const h of [...(monitor?.yield_history||[]),...(monitor?[monitor]:[])]){
@@ -45,7 +51,7 @@ export function sourcePerformance(settings,monitor,reviews,reserve,queue,publish
   }
   const rows=[...observations.values()].sort((a,b)=>a.at.localeCompare(b.at)),last=rows.at(-1);
   let failures=0;for(const r of [...rows].reverse()){if(['blocked','unavailable'].includes(r.status))failures++;else break;}
-  const belongs=x=>sourceMatch(x.source_url,settings.sources)?.id===source.id;
+  const belongs=x=>sourceId(x.source_url)===source.id;
   const approvals=new Set(reviews.filter(r=>days(date,r.date)>=0&&days(date,r.date)<=29).flatMap(r=>Object.values(r.items||{}).filter(x=>x.review?.approved&&belongs(x)).map(x=>urlKey(x.source_url))));
   let advice='尚無足夠觀測，保留未知。',status='unknown';
   if(rows.length){status='observed';advice='持續觀察核准產量；各次候選可能重複，不相加。';}
