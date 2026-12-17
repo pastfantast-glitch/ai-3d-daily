@@ -1,0 +1,808 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "reviewer": "chatgpt-scheduled-task",
+  "purpose": "reserve",
+  "source_run_id": 49936871063,
+  "source_head_sha": "fbaa665237eade09ca5b00ec6b3e6d8b450310bf",
+  "items": {
+    "80-level-nintendo-is-cracking-down-on-eshop-slop-and-clones-5e3c5b7a4bf4c6cd": {
+      "title": "任天堂 eShop 擬加強審查重複素材與誤導宣傳，既有遊戲也納入",
+      "summary": "據 80 Level 報導，任天堂預計自 2027 年 1 月 6 日起，對 Switch 與 Switch 2 的新舊遊戲採用新版 eShop 內容標準。大量沿用其他作品內容且變化有限的遊戲，即使出自同一發行商也可能受影響。",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "source_url": "https://80.lv/articles/nintendo-is-cracking-down-on-eshop-slop-and-clones",
+      "source_published_at": "2026-12-16",
+      "source_evidence_sha256": "54a977266c3bc352bf2aae7c20ed533bc386f3ae0c0445821825835dba9e0872",
+      "reviewed_on": "2026-12-17",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p006"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p006",
+          "p007",
+          "p008",
+          "p009"
+        ]
+      },
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "審查延伸到商店頁面",
+          "text": "依報導列出的標準，除了遊戲素材和玩法，商店頁面與行銷材料也會納入比較。名稱、美術或描述模仿其他作品同樣可能引起審查。",
+          "evidence_refs": [
+            "p006",
+            "p007"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "送審前能檢查什麼",
+          "text": "報導提到素材不一致、重大錯誤未修復及主機實測不足。對開發團隊而言，可據此把素材一致性與任天堂硬體測試結果列入送審前的檢查項目。",
+          "evidence_refs": [
+            "p006"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "已上架作品的風險",
+          "text": "報導列出的處置包括隱藏搜尋結果、撤下商店頁或移除遊戲。先前通過審查的作品仍可能被重新檢視，並非一律直接下架。",
+          "evidence_refs": [
+            "p008",
+            "p009"
+          ]
+        }
+      ]
+    },
+    "80-level-how-blendanything-transfers-motion-between-different-chara-352ca3b33a6cdef9": {
+      "title": "BlendAnything 在 Blender 裡混合不同骨架的動作，如何控制過渡時間？",
+      "summary": "BlendAnything 把跨骨架動作混合與重定向帶進 Blender 的非線性動畫編輯器。動畫師可調整兩個片段的重疊長度，再用影響力曲線控制動作交替的節奏。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "source_url": "https://80.lv/articles/how-blendanything-transfers-motion-between-different-character-rigs",
+      "source_published_at": "2026-12-16",
+      "source_evidence_sha256": "cae38c9e5aedf05246573f0d9f77bf1d3417bdbcbb62e45b8ae6b72ff1f34508",
+      "reviewed_on": "2026-12-17",
+      "evidence_refs": [
+        "p006",
+        "p018",
+        "p020"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p006",
+          "p012",
+          "p013",
+          "p018",
+          "p019",
+          "p020",
+          "p024"
+        ]
+      },
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "逐格保留動作節奏",
+          "text": "編碼器把每一幀的關節資訊彙整成固定維度的向量，保留時間與相位資訊。解碼器再依目標骨架結構和動作向量逐步去噪，重建動作。",
+          "evidence_refs": [
+            "p012",
+            "p013"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "混合與重定向的操作差異",
+          "text": "混合時要選兩段動畫和目標骨架，單純重定向只需一段。生成結果回到 Blender 後，仍可微調時間或與其他動畫片段疊加。",
+          "evidence_refs": [
+            "p018",
+            "p019",
+            "p020"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "先檢查接地與抖動",
+          "text": "研究團隊指出，骨架差異越大，接觸動作和抖動越容易出問題。目前混合控制作用於整副骨架，尚不能只指定某條腿或手臂。",
+          "evidence_refs": [
+            "p019",
+            "p024"
+          ]
+        }
+      ]
+    },
+    "80-level-how-to-build-stylized-wayfinder-inspired-japanese-hare-shr-4c75ea897300a009": {
+      "title": "UE5 日式兔神社場景拆解：如何用草浪、落葉和流蘇表現微風",
+      "summary": "Lili Bruijn 先測試模組化房屋能否拼接，再搭建神社場景。她讓草色隨貼圖移動，用 Niagara 製作飄落的葉片，並在平面上加入霧氣拉開中景與遠景。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "source_url": "https://80.lv/articles/how-to-build-stylized-wayfinder-inspired-japanese-hare-shrine-in-unreal-engine-5",
+      "source_published_at": "2026-12-16",
+      "source_evidence_sha256": "0eb8a71758390ec50f5f2fd1c90262a149cf89385d798944d521ecd0210af089",
+      "reviewed_on": "2026-12-17",
+      "evidence_refs": [
+        "p001",
+        "p011",
+        "p033",
+        "p034",
+        "p035",
+        "p039"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p011",
+          "p033",
+          "p034",
+          "p035",
+          "p036",
+          "p037",
+          "p039",
+          "p041",
+          "p042"
+        ]
+      },
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "草浪從顏色開始",
+          "text": "作者用風力節點驅動植栽，再讓貼圖掃過草地，透過 Lerp 混合草色後接到基礎色輸入端。草浪移動速度與疏密都能在材質實例裡調整。",
+          "evidence_refs": [
+            "p033",
+            "p034"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "建立前後景的風向感",
+          "text": "鏡頭附近與遠處各放一組落葉，讓葉片緩慢下降並明顯側移。建築上的流蘇另以時間軸控制旋轉，避免植栽都在動，流蘇卻靜止。",
+          "evidence_refs": [
+            "p035",
+            "p036",
+            "p037"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "輸出遇到顯示卡當機",
+          "text": "作者的筆電使用 Movie Render Queue 時，即使降到最低設定仍會發生 GPU 當機。這個專案改由 Sequencer 直接輸出，反而能使用較高設定。",
+          "evidence_refs": [
+            "p041",
+            "p042"
+          ]
+        }
+      ]
+    },
+    "80-level-creating-an-immersive-urban-street-environment-using-blend-b707c929733881ab": {
+      "title": "城市街景製作拆解：用頂點色區分植栽，兩個參數切換乾濕材質",
+      "summary": "Pauline Ferrand 在 2026 年 6 月分享街景製作過程。她用 Blender 搭建街道，在 Substance 3D Designer 製作可平鋪材質，再到 Unreal Engine 以頂點色調整植物色差。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "source_url": "https://80.lv/articles/creating-an-immersive-urban-street-environment-using-blender-and-substance-3d",
+      "source_published_at": "2026-06-25",
+      "source_evidence_sha256": "5adb2928650a5711b9c7e6e6637bafc2c35e71da65a398f463538b19cff5d226",
+      "reviewed_on": "2026-12-17",
+      "evidence_refs": [
+        "p001",
+        "p006",
+        "p009",
+        "p015"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p006",
+          "p009",
+          "p015",
+          "p016",
+          "p019"
+        ]
+      },
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "把葉色拆成三個通道",
+          "text": "紅色通道負責隨機色差，綠色依照各枝葉的漸層變色，也用於風吹效果。藍色依植株在群體中的位置變色，讓整片植栽有不同層次。",
+          "evidence_refs": [
+            "p015"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "集中控制雨天材質",
+          "text": "作者將資產粗糙度與植栽飽和度接到材質參數集合，以兩個滑桿切換乾濕狀態，省下逐一修改材質實例的工作。天候效果另由 UltraDynamicSky 處理。",
+          "evidence_refs": [
+            "p019"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "追查植栽上的黑斑",
+          "text": "這個場景使用硬體光線追蹤時，植物出現大片黑斑。作者在光線追蹤的著色階段以抖色調整植栽不透明度，消除畫面上的黑塊。",
+          "evidence_refs": [
+            "p016"
+          ]
+        }
+      ]
+    },
+    "80-level-making-layered-water-vfx-inspired-by-avatar-the-last-airbe-758f39c60d445cbe": {
+      "title": "遊戲水流特效拆解：一套材質做出水花、蓄力與衝刺",
+      "summary": "Daniele Ellimah 用 RGBA 貼圖分開水流的色層，再疊加泡沫、漸層和暗部。他先做出最後爆開的水花，再沿用材質設計蓄力與衝刺效果。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "source_url": "https://80.lv/articles/making-layered-water-vfx-inspired-by-avatar-the-last-airbender",
+      "source_published_at": "2026-10-23",
+      "source_evidence_sha256": "9b5b1725cfb8a424f9a4ee903998ce9140c9fb4d38b4b87b9b7f079bda79b2d5",
+      "reviewed_on": "2026-12-17",
+      "evidence_refs": [
+        "p001",
+        "p011",
+        "p013",
+        "p016",
+        "p017",
+        "p018"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p011",
+          "p012",
+          "p013",
+          "p015",
+          "p016",
+          "p017",
+          "p018"
+        ]
+      },
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "讓水流看得出厚薄",
+          "text": "作者讓各層略微錯開，在水和空氣混合最多的位置加入泡沫，再用漸層打破均勻底色。局部暗斑則讓同一股水流呈現不同厚度。",
+          "evidence_refs": [
+            "p011"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "沿用材質改變動勢",
+          "text": "蓄力段調整 UV 平鋪、速度和泡沫分布，搭配按距離生成的帶狀軌跡。到了衝刺段，作者用世界空間偏移配合捲動貼圖模擬波浪。",
+          "evidence_refs": [
+            "p017",
+            "p018"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "淡出時的邊緣處理",
+          "text": "作者用獨立噪聲貼圖和 HLSL 控制溶解邊緣厚度。初版接受回饋時，開場流向和結尾淡出仍被指出有問題，兩處都需要再調整。",
+          "evidence_refs": [
+            "p012",
+            "p015"
+          ]
+        }
+      ]
+    },
+    "cg-channel-escape-motions-releases-rebelle-8-ce6b980d8a3d2fc0": {
+      "title": "Rebelle 8.5 推出 Linux 版，四種變形操作整合到同一工具",
+      "summary": "Escape Motions 在 12 月 15 日推出 Rebelle 8.5，支援 Ubuntu、Debian 與 Fedora。畫師可在同一工具裡調整透視與扭曲，逐步復原或重做。",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "source_url": "https://www.cgchannel.com/2026/12/escape-motions-releases-rebelle-8",
+      "source_published_at": "2026-12-15",
+      "source_evidence_sha256": "fa6ee5813242f4dcf87a8bafbdbf2bcf88aa7978aec728dfe46f0b57e98f52cc",
+      "reviewed_on": "2026-12-17",
+      "evidence_refs": [
+        "p059",
+        "p060",
+        "p061"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p049",
+          "p050",
+          "p051",
+          "p059",
+          "p060",
+          "p061",
+          "p062",
+          "p063"
+        ]
+      },
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "保留每一步調整",
+          "text": "Transform、Deform、Perspective 和 Warp 現在共用同一工具。以先調透視再扭曲為例，逐步復原就能撤銷最後一次扭曲，保留前面的透視調整。",
+          "evidence_refs": [
+            "p060"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "接入特效工作室的繪圖流程",
+          "text": "報導認為，Linux 版有助於特效工作室整合繪圖流程。若要把筆觸起伏帶進三維場景，早在 8.3 版就能將高度圖輸出為 16 位元 EXR，搭配原圖重建畫面表面。",
+          "evidence_refs": [
+            "p049",
+            "p050",
+            "p051",
+            "p062"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "核對工作站的發行版",
+          "text": "報導列出的最低 Linux 版本分別是 Ubuntu 20.04、Debian 11 與 Fedora 32。這份相容清單沒有涵蓋所有 Linux 發行版。",
+          "evidence_refs": [
+            "p061",
+            "p063"
+          ]
+        }
+      ]
+    },
+    "cg-channel-aswf-adopts-openpgl-after-intel-ends-development-008da002c83e5981": {
+      "title": "歷史參考｜Intel 停止開發後，OpenPGL 加入 ASWF 沙盒計畫",
+      "summary": "2026 年 4 月的報導指出，Intel 於 2025 年底前停止開發 OpenPGL 後，Academy Software Foundation 將這套路徑引導函式庫納入沙盒計畫，由 Sebastian Herholz 繼續維護。",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "source_url": "https://www.cgchannel.com/2026/04/aswf-adopts-openpgl-after-intel-ends-development",
+      "source_published_at": "2026-04-13",
+      "source_evidence_sha256": "a9db5d10e4fa9a174d68f13f98ed3cbfc2b832ae0aaa19fd3a5299d7ca95d71a",
+      "reviewed_on": "2026-12-17",
+      "evidence_refs": [
+        "p002",
+        "p003",
+        "p009",
+        "p011",
+        "p013"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p002",
+          "p003",
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p009",
+          "p011",
+          "p013"
+        ]
+      },
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "取樣如何影響雜訊",
+          "text": "OpenPGL 讓路徑追蹤渲染器優先取樣與場景表面互動的光路，目的是更快把雜訊降到可接受的程度，可用於互動預覽與最終渲染。",
+          "evidence_refs": [
+            "p004",
+            "p005"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "製作端已有的整合",
+          "text": "Blender 的 Cycles、Chaos 的 V-Ray 與 Houdini 的 Karma 都已採用這套函式庫。迪士尼也將它用於 Hyperion 第二代路徑引導系統。",
+          "evidence_refs": [
+            "p006",
+            "p007"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "沙盒階段的意義",
+          "text": "ASWF 用沙盒來標示發展初期的開源專案。這次消息確認了託管與維護安排，報導並未列出下一次主要版本的交付日期。",
+          "evidence_refs": [
+            "p009",
+            "p011",
+            "p013"
+          ]
+        }
+      ]
+    },
+    "blendernation-behind-the-scenes-the-world-behind-the-gpu-5f2f6ba81472f777": {
+      "title": "用 Blender 把顯示卡變成微縮村落：從電路板建模到角色特寫",
+      "summary": "創作者 Sysina 在 PNY 贊助的專案中，用 Blender 重建 RTX 5080 顯示卡，為六位守護者打造森林村落。產品動畫呈現硬體結構，另一支動畫則帶觀眾走進村中。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "source_url": "https://www.blendernation.com/2026/12/14/behind-the-scenes-the-world-behind-the-gpu",
+      "source_published_at": "2026-12-14",
+      "source_evidence_sha256": "a6c4f770c4d5f112c5a8794183fe4c8f106b189f10a662019cea81e79e7115f2",
+      "reviewed_on": "2026-12-17",
+      "evidence_refs": [
+        "p001",
+        "p011",
+        "p013",
+        "p066",
+        "p079",
+        "p080",
+        "p081",
+        "p096"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p011",
+          "p013",
+          "p014",
+          "p015",
+          "p016",
+          "p046",
+          "p047",
+          "p048",
+          "p049",
+          "p066",
+          "p079",
+          "p080",
+          "p081",
+          "p084",
+          "p086",
+          "p087",
+          "p088",
+          "p096"
+        ]
+      },
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "缺少工程圖時如何還原硬體",
+          "text": "作者比對不同角度的參考照片和論壇圖片，推敲零件比例與結構。即使電路板在村落全景裡大多被遮住，仍完整建模，另以產品動畫呈現內部細節。",
+          "evidence_refs": [
+            "p014",
+            "p015",
+            "p016"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "用前景建立微縮尺度",
+          "text": "全景靠建築、橋梁和水面的相對位置突出顯示卡。切到守護者特寫時，作者把大葉片放在前景，以淺景深柔化葉緣，襯出角色的細小尺度。",
+          "evidence_refs": [
+            "p046",
+            "p047",
+            "p048",
+            "p049"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "估算系列作品的製作時間",
+          "text": "第一座村落從零建立風格與模型，耗時約三個月。後續沿用資產後，六名角色和六棟房屋通常需一至兩週，這段工時尚未包含場景組裝、打光與動畫。",
+          "evidence_refs": [
+            "p084",
+            "p086",
+            "p087",
+            "p088"
+          ]
+        }
+      ]
+    },
+    "blendernation-how-to-speed-up-blender-rendering-8ceb31781cd1cb50": {
+      "title": "歷史參考｜Blender 動畫如何透過 Fox Renderfarm 分派影格",
+      "summary": "當本機渲染拖慢其他工作時，可以把不同影格分給多台機器同時計算。BlenderNation 於 2026 年 4 月刊出的付費介紹，以 Fox Renderfarm 說明 Blender 動畫的遠端送算方式。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "source_url": "https://www.blendernation.com/2026/04/10/how-to-speed-up-blender-rendering",
+      "source_published_at": "2026-04-10",
+      "source_evidence_sha256": "dd566e58c86fc547b4c70d7d875ab9ae421092e8ec9e7dd96e2c4cd7aac38bab",
+      "reviewed_on": "2026-12-17",
+      "evidence_refs": [
+        "p008",
+        "p012",
+        "p013",
+        "p014",
+        "p018",
+        "p028"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p006",
+          "p007",
+          "p008",
+          "p012",
+          "p013",
+          "p014",
+          "p018",
+          "p022",
+          "p023",
+          "p024",
+          "p025",
+          "p026",
+          "p027",
+          "p028",
+          "p030",
+          "p031",
+          "p032"
+        ]
+      },
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "從本機移交到遠端",
+          "text": "場景建立與最佳化仍在 Blender 內完成。外掛負責上傳專案，使用者設定運算資源和影格、送出工作，待遠端完成後再下載成品。",
+          "evidence_refs": [
+            "p022",
+            "p023",
+            "p024",
+            "p025",
+            "p026",
+            "p027"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "多機分工的單位",
+          "text": "文中描述的平行處理以動畫影格為單位，多部機器可同時算不同畫格。製作者因而能在遠端運算期間繼續用本機處理其他工作。",
+          "evidence_refs": [
+            "p012",
+            "p018",
+            "p028"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "能否預估節省時間",
+          "text": "介紹列出長動畫、記憶體不足等使用情境，但沒有提供同一場景的本機與雲端計時對照，無法據此推算特定專案能節省多少時間。",
+          "evidence_refs": [
+            "p006",
+            "p007",
+            "p030",
+            "p031",
+            "p032"
+          ]
+        }
+      ]
+    },
+    "3dnchu-3dcg-software-history-h-subculture-f7c9b78e50e0c78c": {
+      "title": "從 Softimage 轉向 Maya，資深使用者回顧更換三維製作工具的代價",
+      "summary": "一部日本影片以當年的公告與報導，梳理 Softimage 從 2008 年被收購到 2014 年宣布停止開發的歷程。文章作者也回顧自己曾為舊軟體編寫腳本，後來改用 Maya，連工作步驟都得重新安排。",
+      "analysis_level": "BRIEF",
+      "content_kind": "practice",
+      "source_url": "https://3dnchu.com/archives/3dcg-software-history_h-subculture",
+      "source_published_at": "2026-12-16",
+      "source_evidence_sha256": "63cda1d4d0fb73c09ed23153c4635c1282087cf372e7474eacb2f84d8adb9441",
+      "reviewed_on": "2026-12-17",
+      "evidence_refs": [
+        "p001",
+        "p003",
+        "p010",
+        "p011",
+        "p014",
+        "p015"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p003",
+          "p009",
+          "p010",
+          "p011",
+          "p014",
+          "p015",
+          "p017"
+        ]
+      },
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "三款軟體如何走到同一家公司",
+          "text": "影片沿著工作站、移植 Windows NT 與降價競爭的時間線，追溯原由不同公司開發的 3ds Max、Maya 和 Softimage 如何在 2008 年底前同屬 Autodesk。",
+          "evidence_refs": [
+            "p003",
+            "p009",
+            "p010"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "最難移植的是工作習慣",
+          "text": "作者已熟悉 Softimage 到能自行撰寫腳本，改用 Maya 時仍得重新安排作業步驟。依他的經驗，原先拆解製作問題的思路也需要調整。",
+          "evidence_refs": [
+            "p014",
+            "p015"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "哪些經驗可以帶走",
+          "text": "作者建議把長期累積的技術轉用到其他環境。他也把人與 AI 如何分工列為未來的選擇，並保留傳統三維軟體仍會派上用場的可能性。",
+          "evidence_refs": [
+            "p017"
+          ]
+        }
+      ]
+    },
+    "3dnchu-fluorite-979c85a783aeba0e": {
+      "title": "歷史參考｜Toyota Connected 發表整合 Flutter 的遊戲引擎 Fluorite",
+      "summary": "2026 年 2 月，Toyota Connected North America 發表開源遊戲引擎 Fluorite。開發者可用 Dart 撰寫遊戲邏輯，透過 FluoriteView 同時顯示三維場景的多個視角，並讓遊戲實體與介面元件共享狀態。",
+      "analysis_level": "BRIEF",
+      "content_kind": "news",
+      "source_url": "https://3dnchu.com/archives/fluorite",
+      "source_published_at": "2026-02-12",
+      "source_evidence_sha256": "1945a74b622ccb4566c481e7424c1e5e2fffc535e9bb8fdf8733d4336bcf9cf9",
+      "reviewed_on": "2026-12-17",
+      "evidence_refs": [
+        "p001",
+        "p002",
+        "p005"
+      ],
+      "review": {
+        "approved": true,
+        "method": "second-pass-source-check",
+        "checks": {
+          "faithful_to_source": true,
+          "dates_and_versions_correct": true,
+          "traditional_chinese_clear": true,
+          "source_specific": true,
+          "inferences_labeled": true,
+          "evidence_sufficient": true
+        },
+        "issues": [],
+        "unsupported_claims": [],
+        "evidence_refs": [
+          "p001",
+          "p002",
+          "p004",
+          "p005",
+          "p006",
+          "p007",
+          "p009"
+        ]
+      },
+      "full_analysis": [
+        {
+          "angle": "workflow_or_technical_change",
+          "label": "遊戲邏輯與渲染分工",
+          "text": "Fluorite 以 C++ 實作資料導向的實體元件系統，對外提供 Dart 遊戲介面。三維渲染則採用 Google 的 Filament，支援後製效果與自訂著色器。",
+          "evidence_refs": [
+            "p004",
+            "p005",
+            "p007"
+          ]
+        },
+        {
+          "angle": "production_impact",
+          "label": "從模型指定點擊區域",
+          "text": "文章描述的互動設計由美術人員在 Blender 標示可點擊區域，開發者再監聽帶有指定標籤的 onClick 事件，將模型上的區域接到互動邏輯。",
+          "evidence_refs": [
+            "p006"
+          ]
+        },
+        {
+          "angle": "test_risk_or_limit",
+          "label": "當時的整合範圍",
+          "text": "報導把 Blender 連動及採用 Jolt Physics 的物理模擬列為後續計畫，單憑當時的觸控區域介紹無法確認完整整合已交付。",
+          "evidence_refs": [
+            "p006",
+            "p009"
+          ]
+        }
+      ]
+    }
+  },
+  "supplements": "data/editorial-reviews/2026-12-17-49936871063.json"
+}
