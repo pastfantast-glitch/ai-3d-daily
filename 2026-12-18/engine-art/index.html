@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   遊戲引擎｜2026-12-18｜AI 3D Daily
+  </title>
+  <meta content="2026-12-18 遊戲引擎 Production Intelligence：遊戲引擎 / 引擎端美術內容，共 5 項可驗證情報。" name="description"/>
+  <link href="../../styles.css?v=20261218-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../shared-components.css?v=20261218-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+  <link href="../../category.css?v=20261218-r1-workspace-v18-focused-tracking" rel="stylesheet"/>
+ </head>
+ <body class="category-page" data-category="engine-art" data-report-date="2026-12-18">
+  <nav aria-label="Production Intelligence 分類" class="global-category-nav">
+   <div class="page global-category-nav-inner">
+    <div class="archive-nav-controls">
+     <a class="archive-nav-home" href="../../">
+      ← 首頁
+     </a>
+     <div class="archive-nav-date">
+      <a aria-label="前一日日報" class="archive-nav-arrow" href="../../2026-12-17/engine-art/">
+       ←
+      </a>
+      <span>
+       2026-12-18
+      </span>
+     </div>
+    </div>
+    <span aria-hidden="true" class="archive-nav-divider">
+    </span>
+    <a class="global-category-link" href="../#top">
+     TOP5
+    </a>
+    <a class="global-category-link" data-category="ai-generation" href="../ai-generation/">
+     AI 生成
+    </a>
+    <a class="global-category-link" data-category="3d-production" href="../3d-production/">
+     3D 製作
+    </a>
+    <a class="global-category-link" data-category="3d-animation" href="../3d-animation/">
+     3D 動作
+    </a>
+    <a class="global-category-link is-active" data-category="engine-art" href="../engine-art/">
+     遊戲引擎
+    </a>
+    <a class="global-category-link" data-category="emerging-case" href="../emerging-case/">
+     新技術 / Case
+    </a>
+    <a class="global-category-link" data-category="blender-dcc" href="../blender-dcc/">
+     Blender / DCC
+    </a>
+    <a class="global-category-link global-history-link" data-global-view="history" href="../../history/">
+     歷史日報
+    </a>
+    <a class="global-admin-link" href="../../admin/">
+     管理後臺
+    </a>
+   </div>
+  </nav>
+  <main class="page category-main">
+   <article class="category-card" data-intel-id="80-level-how-to-build-stylized-wayfinder-inspired-japanese-hare-shr-4c75ea897300a009" data-intel-role="card" id="intel-80-level-how-to-build-stylized-wayfinder-inspired-japanese-hare-shr-4c75ea897300a009">
+    <div class="category-meta">
+     #09 · unreal
+    </div>
+    <h2>
+     UE5 日式兔神社場景拆解：如何用草浪、落葉和流蘇表現微風
+    </h2>
+    <p class="summary">
+     Lili Bruijn 先測試模組化房屋能否拼接，再搭建神社場景。她讓草色隨貼圖移動，用 Niagara 製作飄落的葉片，並在平面上加入霧氣拉開中景與遠景。
+    </p>
+    <figure class="case-preview" data-intel-id="80-level-how-to-build-stylized-wayfinder-inspired-japanese-hare-shr-4c75ea897300a009" data-intel-role="visual" data-visual-id="80-level-how-to-build-stylized-wayfinder-inspired-japanese-hare-shr-4c75ea897300a009">
+     <a href="https://80.lv/articles/how-to-build-stylized-wayfinder-inspired-japanese-hare-shrine-in-unreal-engine-5" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-18/80-level-how-to-build-stylized-wayfinder-inspired-japanese-hare-shr-4c75ea897300a009.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Unreal</b> ★★★★☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       草浪從顏色開始
+      </h4>
+      <p>
+       作者用風力節點驅動植栽，再讓貼圖掃過草地，透過 Lerp 混合草色後接到基礎色輸入端。草浪移動速度與疏密都能在材質實例裡調整。
+      </p>
+      <h4>
+       建立前後景的風向感
+      </h4>
+      <p>
+       鏡頭附近與遠處各放一組落葉，讓葉片緩慢下降並明顯側移。建築上的流蘇另以時間軸控制旋轉，避免植栽都在動，流蘇卻靜止。
+      </p>
+      <h4>
+       輸出遇到顯示卡當機
+      </h4>
+      <p>
+       作者的筆電使用 Movie Render Queue 時，即使降到最低設定仍會發生 GPU 當機。這個專案改由 Sequencer 直接輸出，反而能使用較高設定。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://80.lv/articles/how-to-build-stylized-wayfinder-inspired-japanese-hare-shrine-in-unreal-engine-5" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cg-channel-marmoset-releases-toolbag-5-03-090ae8f838749969" data-intel-role="card" id="intel-cg-channel-marmoset-releases-toolbag-5-03-090ae8f838749969">
+    <div class="category-meta">
+     #11 · rendering
+    </div>
+    <h2>
+     8 月版本回顧：Toolbag 5.03 用文字與散布圖層處理模型表面
+    </h2>
+    <p class="summary">
+     據 8 月 13 日報導，Marmoset 在 Toolbag 5.03 加入兩種貼圖圖層，能將字樣貼合網格或在表面散布物件。燈光也支援 IES 配光檔和實體亮度單位。
+    </p>
+    <figure class="case-preview" data-intel-id="cg-channel-marmoset-releases-toolbag-5-03-090ae8f838749969" data-intel-role="visual" data-visual-id="cg-channel-marmoset-releases-toolbag-5-03-090ae8f838749969">
+     <a href="https://www.cgchannel.com/2026/08/marmoset-releases-toolbag-5-03" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-18/cg-channel-marmoset-releases-toolbag-5-03-090ae8f838749969.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">渲染</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       文字與標誌的放置
+      </h4>
+      <p>
+       文字圖層能將文字投射到模型或依網格表面對齊，字型樣式、間距與對齊方式可調。已有的標誌和標籤也能透過 SVG 向量檔匯入。
+      </p>
+      <h4>
+       石塊與葉片如何分布
+      </h4>
+      <p>
+       建立散布圖層後，可指定一塊表面分布石塊或樹葉，也能選擇二維、三維投射或從貼花平面投射，依場景配置決定散布方式。
+      </p>
+      <h4>
+       效能數字的適用範圍
+      </h4>
+      <p>
+       報導提到約 2.7 倍的效能提升，指的是一般專案中的圖層快取，不能據此推算最終渲染的加速幅度。個別 UDIM 圖塊另可暫停或停用。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.cgchannel.com/2026/08/marmoset-releases-toolbag-5-03" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="cgworld-jp-01-202610-usdtoolkit-1f9ff5a5f3ba2b82" data-intel-role="card" id="intel-cgworld-jp-01-202610-usdtoolkit-1f9ff5a5f3ba2b82">
+    <div class="category-meta">
+     #15 · unity
+    </div>
+    <h2>
+     Unity USD Toolkit 如何與 Isaac Sim 雙向同步物件姿態
+    </h2>
+    <p class="summary">
+     2026 年 10 月報導的 Unity USD Toolkit 實驗版可在應用程式執行時讀寫 USD。隨附的同步原型先交換場景幾何，再傳送物件位置與旋轉的變化。
+    </p>
+    <figure class="case-preview" data-intel-id="cgworld-jp-01-202610-usdtoolkit-1f9ff5a5f3ba2b82" data-intel-role="visual" data-visual-id="cgworld-jp-01-202610-usdtoolkit-1f9ff5a5f3ba2b82">
+     <a href="https://cgworld.jp/flashnews/01-202610-USDToolkit.html" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-18/cgworld-jp-01-202610-usdtoolkit-1f9ff5a5f3ba2b82.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">Unity</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       匯入前先核對座標系
+      </h4>
+      <p>
+       Unity 可預覽網格數、三角形數與座標軸，再非同步讀取場景。匯入時可校正向上軸和單位，讓 Unity 處理採用 Z 軸朝上的 Isaac Sim 場景。
+      </p>
+      <h4>
+       先傳場景，再傳變換量
+      </h4>
+      <p>
+       Unity 將幾何寫成 base_stage.usda，供 Isaac Sim 載入。兩端接著透過 TCP 傳送 JSON 格式的變換資料，省去每次重新傳送整套幾何的負擔。
+      </p>
+      <h4>
+       回寫有物件權限限制
+      </h4>
+      <p>
+       Isaac Sim 的模擬結果只能寫回 Unity 允許遠端修改的物件。報導指出，當時 Unity 尚未支援此實驗套件用於正式製作，蒙皮網格與動畫的匯入匯出也有限制。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://cgworld.jp/flashnews/01-202610-USDToolkit.html" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="godot-official-dev-snapshot-godot-4-8-dev-6-c3f679c47474b671" data-intel-role="card" id="intel-godot-official-dev-snapshot-godot-4-8-dev-6-c3f679c47474b671">
+    <div class="category-meta">
+     #16 · tools
+    </div>
+    <h2>
+     Godot 4.8 dev 6 技術回顧：方向光如何混合螢幕空間接觸陰影
+    </h2>
+    <p class="summary">
+     Godot 在 2026 年 9 月的 4.8 dev 6 預覽版中，讓方向光能搭配螢幕空間接觸陰影，也修正前一版在 macOS 啟動時發生的當機問題。
+    </p>
+    <figure class="case-preview" data-intel-id="godot-official-dev-snapshot-godot-4-8-dev-6-c3f679c47474b671" data-intel-role="visual" data-visual-id="godot-official-dev-snapshot-godot-4-8-dev-6-c3f679c47474b671">
+     <a href="https://godotengine.org/article/dev-snapshot-godot-4-8-dev-6" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-18/godot-official-dev-snapshot-godot-4-8-dev-6-c3f679c47474b671.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">引擎工具</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       每盞方向光各建一張陰影貼圖
+      </h4>
+      <p>
+       環境資源與方向光節點都加入接觸陰影選項。啟用後，系統會替場景中的每盞方向光建立 R8 陰影貼圖，再與既有陰影貼圖混合。
+      </p>
+      <h4>
+       多光源場景要分開量測
+      </h4>
+      <p>
+       官方說明著重畫質與效能，該段未提供幀時間數據。依每盞方向光都會建立貼圖的設計，建議在同一視角比較單燈和多燈開啟效果後的幀時間。
+      </p>
+      <h4>
+       區分已修復與仍待調查的問題
+      </h4>
+      <p>
+       這次快照修正 Metal 啟動當機。另一項加入多層投影相機的變更則伴隨 OpenXR Spatial Container 整合退步，發布說明當時仍將它列為調查中的問題。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://godotengine.org/article/dev-snapshot-godot-4-8-dev-6" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <article class="category-card" data-intel-id="blendernation-how-to-speed-up-blender-rendering-8ceb31781cd1cb50" data-intel-role="card" id="intel-blendernation-how-to-speed-up-blender-rendering-8ceb31781cd1cb50">
+    <div class="category-meta">
+     #20 · rendering
+    </div>
+    <h2>
+     歷史參考｜Blender 動畫如何透過 Fox Renderfarm 分派影格
+    </h2>
+    <p class="summary">
+     當本機渲染拖慢其他工作時，可以把不同影格分給多台機器同時計算。BlenderNation 於 2026 年 4 月刊出的付費介紹，以 Fox Renderfarm 說明 Blender 動畫的遠端送算方式。
+    </p>
+    <figure class="case-preview" data-intel-id="blendernation-how-to-speed-up-blender-rendering-8ceb31781cd1cb50" data-intel-role="visual" data-visual-id="blendernation-how-to-speed-up-blender-rendering-8ceb31781cd1cb50">
+     <a href="https://www.blendernation.com/2026/04/10/how-to-speed-up-blender-rendering" rel="noopener noreferrer" target="_blank" title="開啟原始案例">
+      <img alt="SOURCE PREVIEW preview" decoding="async" loading="lazy" onerror="this.closest('.case-preview').style.display='none'" src="../../assets/visual/2026-12-18/blendernation-how-to-speed-up-blender-rendering-8ceb31781cd1cb50.jpg"/>
+     </a>
+     <figcaption>
+      <span>
+       SOURCE PREVIEW
+      </span>
+      · Local visual evidence · 點圖開啟原始來源
+     </figcaption>
+    </figure>
+    <div class="quick-impact">
+     <span><b class="quick-impact-label">渲染</b> ★★★☆☆</span>
+    </div>
+    <details class="canonical-analysis canonical-analysis-brief" data-analysis-level="BRIEF">
+     <summary>
+      完整分析
+     </summary>
+     <div class="detail-body canonical-analysis-body brief-analysis-body">
+      <h4>
+       從本機移交到遠端
+      </h4>
+      <p>
+       場景建立與最佳化仍在 Blender 內完成。外掛負責上傳專案，使用者設定運算資源和影格、送出工作，待遠端完成後再下載成品。
+      </p>
+      <h4>
+       多機分工的單位
+      </h4>
+      <p>
+       文中描述的平行處理以動畫影格為單位，多部機器可同時算不同畫格。製作者因而能在遠端運算期間繼續用本機處理其他工作。
+      </p>
+      <h4>
+       能否預估節省時間
+      </h4>
+      <p>
+       介紹列出長動畫、記憶體不足等使用情境，但沒有提供同一場景的本機與雲端計時對照，無法據此推算特定專案能節省多少時間。
+      </p>
+      <p class="analysis-level-note">
+       BRIEF｜來源已驗證；證據深度較有限，完整分析會明確區分已知資訊與待驗證事項。
+      </p>
+     </div>
+    </details>
+    <a class="source" href="https://www.blendernation.com/2026/04/10/how-to-speed-up-blender-rendering" rel="noopener noreferrer" target="_blank">
+     來源 ↗
+    </a>
+   </article>
+   <nav aria-label="相鄰分類" class="category-bottom-nav">
+    <a href="../3d-animation/">
+     ← 3D 動作
+    </a>
+    <a href="../#top">
+     TOP5
+    </a>
+    <a href="../emerging-case/">
+     新技術 / Case →
+    </a>
+   </nav>
+  </main>
+  <script defer="" src="../../archive-nav-state.js?v=20261218-r1-workspace-v18-focused-tracking">
+  </script>
+ </body>
+</html>
